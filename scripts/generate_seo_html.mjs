@@ -542,14 +542,17 @@ function buildHomeHtml(template, lang) {
 // routes can never drift from marketRoutes.js / seoPageData.js. Bump the
 // lastmod constants when the related content changes.
 const CORE_SITEMAP_URLS = [
-  { path: '/', lastmod: '2026-06-03', changefreq: 'monthly', priority: '1.0' },
-  { path: '/services', lastmod: '2026-06-03', changefreq: 'monthly', priority: '0.9' },
-  { path: '/projects', lastmod: '2026-06-03', changefreq: 'monthly', priority: '0.8' },
-  { path: '/about', lastmod: '2026-06-03', changefreq: 'monthly', priority: '0.7' },
+  { path: '/', lastmod: '2026-12-07', changefreq: 'monthly', priority: '1.0' },
+  { path: '/services', lastmod: '2026-12-07', changefreq: 'monthly', priority: '0.9' },
+  { path: '/projects', lastmod: '2026-12-07', changefreq: 'monthly', priority: '0.8' },
+  { path: '/about', lastmod: '2026-12-07', changefreq: 'monthly', priority: '0.7' },
   { path: '/contact', lastmod: '2026-06-03', changefreq: 'monthly', priority: '0.8' },
   { path: '/market-research', lastmod: '2026-06-03', changefreq: 'monthly', priority: '0.5' },
 ];
 const MARKET_LASTMOD = '2026-07-03';
+const MARKET_LASTMOD_OVERRIDES = {
+  '/mercati/chicago': '2026-12-07',
+};
 const SEO_LASTMOD_DEFAULT = '2026-06-03';
 const SEO_LASTMOD_OVERRIDES = {
   '/buyer-readiness-usa': '2026-07-02',
@@ -563,7 +566,7 @@ function renderSitemap() {
     ...CORE_SITEMAP_URLS,
     ...marketRoutes.map(({ slug }) => ({
       path: marketPath(slug),
-      lastmod: MARKET_LASTMOD,
+      lastmod: MARKET_LASTMOD_OVERRIDES[marketPath(slug)] ?? MARKET_LASTMOD,
       changefreq: 'monthly',
       priority: '0.8',
     })),

@@ -460,7 +460,7 @@ Su mobile (< 768px):
 **Case study correlati:**
 - 🍷 Cantina Toscana — FDA + USDA Organic + primo container CA in 5 mesi.
 - 🫒 Oleificio Puglia — Recall evitato grazie a re-labeling preventivo, +€1.2M revenue Year 1.
-- 🥫 Conserve Sicilia — 47 SKU registrate in 9 settimane, ingresso Whole Foods.
+- 🥫 Conserve Sicilia — 47 SKU registrate in 9 settimane, ingresso in un retailer natural/organic.
 
 **FAQ (5):**
 1. La mia certificazione bio italiana vale come USDA Organic?

@@ -56,7 +56,7 @@ export const translations = {
       experience1: 'Un team operativo che unisce business development, negoziazione e presenza sul campo, con l\'esperienza imprenditoriale di Gianluca Piazza come leva e punto di sintesi. Entriamo quando un\'azienda italiana ha un prodotto valido, ma deve trasformarlo in canali, accordi, presidio locale e crescita misurabile negli Stati Uniti.',
       experience2: 'Il nostro lavoro collega strategia e realtà operativa: analisi del mercato, scelta dei partner, trattativa commerciale, modello distributivo, team locale e gestione delle frizioni che normalmente bloccano l\'espansione. L\'esperienza personale del founder resta al servizio del metodo, non davanti al team.',
       projectsTitle: 'Dove il team ha già giocato la partita',
-      projects: 'Nel percorso operativo tra Miami e Stati Uniti abbiamo costruito esperienza diretta con distribuzione, retail e relazioni con catene e partner come Starbucks Reserve, Walmart, Publix, Target, Sedano\'s, Fresh Market e Niagara Waters. Non sono loghi messi in fila: sono contesti in cui prezzo, margini, logistica, posizionamento e fiducia decidono se un progetto entra davvero nel mercato.',
+      projects: 'Nel percorso operativo tra Miami e Stati Uniti abbiamo lavorato sul campo nella distribuzione e nel retail con catene della grande distribuzione nazionale americana, una catena premium di caffetterie, rivenditori di prodotti naturali e biologici e un distributore nazionale di acque. In questi contesti prezzo, margini, logistica, posizionamento e fiducia decidono se un progetto entra davvero nel mercato.',
       backgroundTitle: 'Il tratto distintivo',
       background: 'Il valore non è “conoscere l\'America”. È sapere leggere il punto in cui prodotto, partner, compliance, distribuzione e cultura commerciale si incastrano. Da lì costruiamo percorsi concreti: pochi passaggi chiari, priorità operative, responsabilità definite.',
       philosophyTitle: 'Metodo',
@@ -110,7 +110,7 @@ export const translations = {
       },
       service3: {
         title: 'Partnership e Negoziazione',
-        description: 'Negoziazione e gestione di partnership strategiche con grandi catene retail, distributori e player di mercato. Esperienza diretta con network come Walmart, Starbucks, Target, Publix.',
+        description: 'Negoziazione e gestione di partnership strategiche con grandi catene retail, distributori e player di mercato. Esperienza diretta con la grande distribuzione nazionale americana e con una catena premium di caffetterie.',
         items: [
           'Identificazione partner strategici',
           'Negoziazione contratti',
@@ -154,17 +154,17 @@ export const translations = {
       title: 'Progetti e Case Studies',
       subtitle: 'Alcuni dei progetti e partnership strategiche sul mercato USA che ho guidato con successo.',
       project1: {
-        title: 'Birrificio Angelo Poretti × Starbucks Reserve',
+        title: 'Un birrificio storico lombardo in una catena premium di caffetterie USA',
         client: 'Cliente:',
-        clientName: 'Vine N Ale Distributors / Birrificio Angelo Poretti',
+        clientName: 'Un distributore USA e un birrificio storico lombardo',
         market: 'Mercato:',
         marketName: 'USA - Miami',
         objective: 'Obiettivo:',
-        objectiveText: 'Introduzione prodotti premium italiani nel circuito Starbucks Reserve',
+        objectiveText: 'Introduzione prodotti premium italiani in un circuito premium di caffetterie',
         results: 'Risultati:',
         resultsList: [
-          'Partnership strategica con Starbucks Reserve',
-          'Introduzione prodotti iconici del Birrificio Angelo Poretti',
+          'Partnership strategica con una catena premium di caffetterie',
+          'Prodotti del birrificio portati nella catena',
           'Espansione presenza brand italiano nel mercato premium USA',
           'Creazione modello replicabile per altri brand'
         ],
@@ -172,19 +172,19 @@ export const translations = {
         skillsList: ['Negoziazione partnership', 'Posizionamento premium', 'Gestione relazioni strategiche']
       },
       project2: {
-        title: 'Acque Minerali d\'Italia × Niagara Waters',
+        title: 'Un produttore italiano di acque minerali nella distribuzione nazionale USA',
         client: 'Cliente:',
-        clientName: 'Acque Minerali d\'Italia',
+        clientName: 'Un produttore italiano di acque minerali',
         partner: 'Partner:',
-        partnerName: 'Niagara Waters',
+        partnerName: 'Distributore nazionale di acque',
         market: 'Mercato:',
         marketName: 'USA - Network nazionale',
         objective: 'Obiettivo:',
         objectiveText: 'Distribuzione eccellenza italiana nelle principali catene retail USA',
         results: 'Risultati:',
         resultsList: [
-          'Accordo distributivo con Niagara Waters',
-          'Presenza in Walmart, Publix, Target, Sedano\'s, Fresh Market',
+          'Accordo distributivo con un distributore nazionale di acque',
+          'Prodotti presenti in catene della grande distribuzione nazionale americana e presso rivenditori di prodotti naturali e biologici',
           'Espansione nazionale del brand',
           'Consolidamento presenza mercato USA'
         ],
@@ -192,19 +192,19 @@ export const translations = {
         skillsList: ['Partnership strategiche', 'Negoziazione con grandi catene', 'Supply chain internazionale']
       },
       project3: {
-        title: 'Walmart - Bag-in-Box Wine Distribution',
+        title: 'Distribuzione nazionale di vini bag-in-box in GDO USA',
         client: 'Cliente:',
         clientName: 'Produttori vinicoli italiani',
         partner: 'Partner:',
-        partnerName: 'Walmart',
+        partnerName: 'Catena GDO nazionale USA',
         market: 'Mercato:',
         marketName: 'USA - Network nazionale',
         objective: 'Obiettivo:',
-        objectiveText: 'Inserimento nazionale vini bag-in-box seguendo manuale logistico Walmart',
+        objectiveText: 'Inserimento nazionale vini bag-in-box seguendo il manuale logistico di una grande catena GDO',
         results: 'Risultati:',
         resultsList: [
-          'Creazione flow di delivery ai centri distribuzione Walmart',
-          'Sistema logistico ottimizzato conforme a Walmart',
+          'Creazione flow di delivery ai centri distribuzione di una grande catena GDO',
+          'Sistema logistico ottimizzato conforme agli standard della catena',
           'Distribuzione nazionale vini bag-in-box',
           'Sviluppo listino e trattativa prezzi completata'
         ],
@@ -212,17 +212,17 @@ export const translations = {
         skillsList: ['Supply chain management', 'Negoziazione retail', 'Logistica internazionale']
       },
       project4: {
-        title: 'Pastificio Ceccato - Gourmet Lines',
+        title: 'Un pastificio italiano e le sue linee gourmet',
         client: 'Cliente:',
-        clientName: 'Pastificio Ceccato',
+        clientName: 'Un pastificio italiano',
         market: 'Mercato:',
-        marketName: 'USA - Whole Foods, Fresh Market',
+        marketName: 'USA - rivenditori di prodotti naturali e biologici e negozi alimentari specializzati',
         objective: 'Obiettivo:',
         objectiveText: 'Sviluppo linee gourmet e inserimento in GDO premium USA',
         results: 'Risultati:',
         resultsList: [
-          'Inserimento prodotti in Whole Foods',
-          'Presenza consolidata in Fresh Market',
+          'Prodotti inseriti presso rivenditori di prodotti naturali e biologici',
+          'Presenza consolidata in catene grocery specialty',
           'Posizionamento premium raggiunto',
           'Espansione brand gourmet nel mercato USA'
         ],
@@ -250,27 +250,27 @@ export const translations = {
         skillsList: ['Entrepreneurship', 'IoT Technology', 'Innovation management']
       },
       project6: {
-        title: 'Meta & Teslasuit - VR Training Solutions',
+        title: 'Formazione in realtà virtuale con un\'azienda tech globale',
         client: 'Partner:',
-        clientName: 'Meta, Teslasuit',
+        clientName: 'Un\'azienda tech globale e un produttore di tute aptiche',
         market: 'Mercato:',
         marketName: 'Internazionale',
         objective: 'Obiettivo:',
-        objectiveText: 'Progetti innovativi per formazione forze armate e avanzamento ecosistema Meta',
+        objectiveText: 'Progetti di formazione per le forze armate in realtà virtuale',
         results: 'Risultati:',
         resultsList: [
-          'Partnership strategica con Meta',
-          'Integrazione Teslasuit per training immersivo',
-          'Progetti innovativi training militare sviluppati',
+          'Partnership con un\'azienda tech globale',
+          'Tute aptiche integrate nella formazione immersiva',
+          'Progetti di formazione militare sviluppati',
           'Contributo avanzamento ecosistema VR/AR (rallentato da COVID-19)'
         ],
         skills: 'Competenze Applicate:',
         skillsList: ['Innovation management', 'VR/AR technology', 'Strategic partnerships']
       },
       project7: {
-        title: 'Servizio di Video Sorveglianza AI per RFI',
+        title: 'Videosorveglianza con intelligenza artificiale per la rete ferroviaria italiana',
         client: 'Cliente:',
-        clientName: 'RFI (Rete Ferroviaria Italiana) e Consorziate',
+        clientName: 'Il gestore della rete ferroviaria italiana e le imprese consorziate',
         market: 'Mercato:',
         marketName: 'Italia - Progetto Alta Velocità PNRR',
         objective: 'Obiettivo:',
@@ -516,7 +516,7 @@ export const translations = {
       experience1: 'An operating team combining business development, negotiation, and field execution, with Gianluca Piazza\'s entrepreneurial experience as a lever and point of synthesis. We step in when an Italian company has a strong product, but needs to turn it into channels, agreements, local presence, and measurable growth in the United States.',
       experience2: 'Our work connects strategy with operating reality: market analysis, partner selection, commercial negotiation, distribution model, local team, and the frictions that usually block expansion. The founder\'s personal experience serves the method, not the other way around.',
       projectsTitle: 'Where the team has already played the game',
-      projects: 'Across Miami and the United States, our operating experience includes distribution, retail, and relationships with chains and partners including Starbucks Reserve, Walmart, Publix, Target, Sedano\'s, Fresh Market, and Niagara Waters. These are not logos in a row: they are contexts where price, margins, logistics, positioning, and trust decide whether a project truly enters the market.',
+      projects: 'Across Miami and the United States, we have worked on the ground in distribution and retail with national US grocery chains, a premium coffeehouse chain, natural and organic retailers, and a national water distributor. In these settings, price, margins, logistics, positioning, and trust decide whether a project truly enters the market.',
       backgroundTitle: 'The differentiator',
       background: 'The value is not “knowing America”. It is knowing where product, partner, compliance, distribution, and commercial culture need to lock together. From there we build concrete paths: clear steps, operating priorities, defined responsibility.',
       philosophyTitle: 'Method',
@@ -570,7 +570,7 @@ export const translations = {
       },
       service3: {
         title: 'Partnership and Negotiation',
-        description: 'Negotiation and management of strategic partnerships with major retail chains, distributors and market players. Direct experience with networks such as Walmart, Starbucks, Target, Publix.',
+        description: 'Negotiation and management of strategic partnerships with major retail chains, distributors and market players. Direct experience with national US grocery chains and a premium coffeehouse chain.',
         items: [
           'Strategic partner identification',
           'Contract negotiation',
@@ -614,17 +614,17 @@ export const translations = {
       title: 'Projects and Case Studies',
       subtitle: 'Some of the internationalization and strategic partnership projects I have successfully led.',
       project1: {
-        title: 'Birrificio Angelo Poretti × Starbucks Reserve',
+        title: 'A historic Lombardy brewery in a premium US coffeehouse chain',
         client: 'Client:',
-        clientName: 'Vine N Ale Distributors / Birrificio Angelo Poretti',
+        clientName: 'A US distributor and a historic Lombardy brewery',
         market: 'Market:',
         marketName: 'USA - Miami',
         objective: 'Objective:',
-        objectiveText: 'Introduction of premium Italian products in the Starbucks Reserve circuit',
+        objectiveText: 'Introduction of premium Italian products in a premium coffeehouse circuit',
         results: 'Results:',
         resultsList: [
-          'Strategic partnership with Starbucks Reserve',
-          'Introduction of iconic Birrificio Angelo Poretti products',
+          'Strategic partnership with a premium coffeehouse chain',
+          'The brewery\'s products brought into the chain',
           'Expansion of Italian brand presence in premium US market',
           'Creation of replicable model for other brands'
         ],
@@ -632,19 +632,19 @@ export const translations = {
         skillsList: ['Partnership negotiation', 'Premium positioning', 'Strategic relationship management']
       },
       project2: {
-        title: 'Acque Minerali d\'Italia × Niagara Waters',
+        title: 'An Italian mineral water producer in national US distribution',
         client: 'Client:',
-        clientName: 'Acque Minerali d\'Italia',
+        clientName: 'An Italian mineral water producer',
         partner: 'Partner:',
-        partnerName: 'Niagara Waters',
+        partnerName: 'National water distributor',
         market: 'Market:',
         marketName: 'USA - National network',
         objective: 'Objective:',
         objectiveText: 'Distribution of Italian excellence in major US retail chains',
         results: 'Results:',
         resultsList: [
-          'Distribution agreement with Niagara Waters',
-          'Presence in Walmart, Publix, Target, Sedano\'s, Fresh Market',
+          'Distribution agreement with a national water distributor',
+          'Products on the shelves of national US grocery chains and natural and organic retailers',
           'National brand expansion',
           'Consolidation of US market presence'
         ],
@@ -652,19 +652,19 @@ export const translations = {
         skillsList: ['Strategic partnerships', 'Negotiation with major chains', 'International supply chain']
       },
       project3: {
-        title: 'Walmart - Bag-in-Box Wine Distribution',
+        title: 'National bag-in-box wine distribution in US grocery retail',
         client: 'Client:',
         clientName: 'Italian wine producers',
         partner: 'Partner:',
-        partnerName: 'Walmart',
+        partnerName: 'National US grocery chain',
         market: 'Market:',
         marketName: 'USA - National network',
         objective: 'Objective:',
-        objectiveText: 'National rollout of bag-in-box wines following Walmart logistics manual',
+        objectiveText: 'National rollout of bag-in-box wines following a major grocery chain logistics manual',
         results: 'Results:',
         resultsList: [
-          'Created delivery flow to Walmart distribution centers',
-          'Optimized logistics system compliant with Walmart standards',
+          'Created delivery flow to a major grocery chain\'s distribution centers',
+          'Optimized logistics system compliant with the chain\'s standards',
           'National distribution of bag-in-box wines',
           'Completed pricing list development and negotiation'
         ],
@@ -672,17 +672,17 @@ export const translations = {
         skillsList: ['Supply chain management', 'Retail negotiation', 'International logistics']
       },
       project4: {
-        title: 'Pastificio Ceccato - Gourmet Lines',
+        title: 'An Italian pasta maker and its gourmet lines',
         client: 'Client:',
-        clientName: 'Pastificio Ceccato',
+        clientName: 'An Italian pasta maker',
         market: 'Market:',
-        marketName: 'USA - Whole Foods, Fresh Market',
+        marketName: 'USA - natural and organic retailers, specialty grocery stores',
         objective: 'Objective:',
         objectiveText: 'Development of gourmet lines and placement in premium US retail',
         results: 'Results:',
         resultsList: [
-          'Product placement in Whole Foods',
-          'Consolidated presence in Fresh Market',
+          'Products placed with natural and organic retailers',
+          'Consolidated presence in specialty grocery chains',
           'Premium positioning achieved',
           'Gourmet brand expansion in US market'
         ],
@@ -710,27 +710,27 @@ export const translations = {
         skillsList: ['Entrepreneurship', 'IoT Technology', 'Innovation management']
       },
       project6: {
-        title: 'Meta & Teslasuit - VR Training Solutions',
+        title: 'Virtual reality training with a global tech company',
         client: 'Partner:',
-        clientName: 'Meta, Teslasuit',
+        clientName: 'A global tech company and a haptic suit maker',
         market: 'Market:',
         marketName: 'International',
         objective: 'Objective:',
-        objectiveText: 'Innovative projects for military training and Meta ecosystem advancement',
+        objectiveText: 'Virtual reality training projects for the armed forces',
         results: 'Results:',
         resultsList: [
-          'Strategic partnership with Meta',
-          'Teslasuit integration for immersive training',
-          'Innovative military training projects developed',
+          'Partnership with a global tech company',
+          'Haptic suits integrated into immersive training',
+          'Military training projects developed',
           'Contribution to VR/AR ecosystem advancement (slowed by COVID-19)'
         ],
         skills: 'Applied Skills:',
         skillsList: ['Innovation management', 'VR/AR technology', 'Strategic partnerships']
       },
       project7: {
-        title: 'AI Video Surveillance Service for RFI',
+        title: 'AI video surveillance for the Italian railway network',
         client: 'Client:',
-        clientName: 'RFI (Italian Railway Network) and Consortium Partners',
+        clientName: 'The Italian railway network operator and its consortium partners',
         market: 'Market:',
         marketName: 'Italy - High-Speed Rail PNRR Project',
         objective: 'Objective:',
