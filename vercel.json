@@ -56,5 +56,22 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/images/project-acque-minerali.jpg",
+      "destination": "/images/project-mineral-water.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/images/project-teslasuit.png",
+      "destination": "/images/project-haptic-suit.png",
+      "permanent": true
+    },
+    {
+      "source": "/images/project-rfi-surveillance.jpg",
+      "destination": "/images/project-railway-surveillance.jpg",
+      "permanent": true
+    }
   ]
 }

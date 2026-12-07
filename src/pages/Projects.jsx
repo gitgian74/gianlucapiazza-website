@@ -23,12 +23,12 @@ export function Projects() {
 
     const projectImages = [
         "https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=800", // Coffee/cafe vibe
-        "/images/project-acque-minerali.jpg", // Sorgente sulfurea di Guiglia photo
+        "/images/project-mineral-water.jpg", // Mineral spring photo
         "https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&q=80&w=800", // Logistics/Warehouse
         "https://images.unsplash.com/photo-1568689595552-ae5eb971f704?auto=format&fit=crop&q=80&w=800", // Colorful pasta assortment (Judy Doherty / Unsplash)
         "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800", // Tech/IoT
-        "/images/project-teslasuit.png", // Teslasuit full suit image
-        "/images/project-rfi-surveillance.jpg", // Railway construction cranes photo
+        "/images/project-haptic-suit.png", // Haptic suit image
+        "/images/project-railway-surveillance.jpg", // Railway construction cranes photo
     ];
 
     const projectImagePositions = [
