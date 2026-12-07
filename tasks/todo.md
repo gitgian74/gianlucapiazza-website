@@ -161,7 +161,7 @@ Focus sui leve veri: **peso immagini + LCP + header**.
 ## Roadmap GEO contenuti (da ricerca agenti, non implementata oggi)
 - [x] Intro answer-first sulle 12 landing città (IT+EN) — statistiche con fonte esterna (ISTAT/ICE) restano da aggiungere quando ci sono dati veri GP
 - [x] FAQ 5 domande conversazionali per landing città IT+EN (body + FAQPage JSON-LD + fallback statico)
-- [ ] 3-5 case study con numeri (progetti Poretti/Starbucks, AMI/Niagara già in /projects ora prerenderizzati)
+- [ ] 3-5 case study con numeri (progetti Poretti/caffetterie premium, AMI/distribuzione acque già in /projects ora prerenderizzati)
 - [ ] Digital PR: IACC directory, testate export, LinkedIn long-form (85% citazioni AI da earned media — Muck Rack)
 - [ ] Panel 25-30 prompt "money" IT/EN + monitoraggio mensile (Otterly ~$29/mese) + segmento GA4 referral AI
 - [x] LinkedIn personale Gianluca nel sameAs Person (https://www.linkedin.com/in/gianlucapiazza/)

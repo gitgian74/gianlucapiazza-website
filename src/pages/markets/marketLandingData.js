@@ -1289,7 +1289,7 @@ export const marketLandingData = {
         },
         {
           "name": "Minneapolis (MN)",
-          "note": "Tech, retail (Target, Best Buy HQ), agri-business"
+          "note": "Tech, retail (sede di una grande catena GDO nazionale e Best Buy), agri-business"
         }
       ],
       "services": "Cosa offriamo",
@@ -1365,7 +1365,7 @@ export const marketLandingData = {
         },
         {
           "name": "Minneapolis (MN)",
-          "note": "Tech, retail (Target, Best Buy HQ), agri-business"
+          "note": "Tech, retail (HQ of a major national general merchandise chain and Best Buy), agri-business"
         }
       ],
       "services": "What We Offer",
