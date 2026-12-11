@@ -58,6 +58,11 @@ export function ConversionTracker() {
             if (!link) {
                 return;
             }
+            // data-no-conversion: il link non e' un contatto commerciale (per esempio
+            // l'indirizzo per le richieste privacy) e non deve gonfiare le conversioni.
+            if (link.hasAttribute('data-no-conversion')) {
+                return;
+            }
 
             const match = classifyLink(link, window.location.pathname);
             if (!match) {

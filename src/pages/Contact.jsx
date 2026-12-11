@@ -246,6 +246,7 @@ export function Contact() {
                                 <InfoRow icon={ShieldCheck} label={t.contact.info.privacyLabel}>
                                     <a
                                         href={`mailto:${t.privacy.controller.email}`}
+                                        data-no-conversion
                                         className="text-lg font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-white break-all"
                                     >
                                         {t.privacy.controller.email}
