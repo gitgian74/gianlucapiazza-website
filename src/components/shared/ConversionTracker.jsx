@@ -25,6 +25,11 @@ function classifyLink(link, currentPath) {
     const href = link.getAttribute('href') || '';
 
     if (href.startsWith('mailto:')) {
+        // Le richieste privacy non sono contatti commerciali: nessun contact_click
+        // sulle pagine privacy (/privacy, /en/privacy) ne' per i mailto privacy@.
+        if (splitLangPath(currentPath).path === '/privacy' || /^mailto:\s*privacy@/i.test(href)) {
+            return null;
+        }
         return { event: ANALYTICS_EVENTS.CONTACT_CLICK, destination: 'mailto' };
     }
 
