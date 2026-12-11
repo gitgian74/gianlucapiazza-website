@@ -74,7 +74,7 @@ export const seoPages = {
     path: '/business-development-usa',
     keywords: 'business development USA, sviluppo commerciale Stati Uniti, consulente business development America, partnership commerciali USA',
     it: {
-      title: 'Business Development USA | Gianluca Piazza',
+      title: 'Business Development USA per PMI italiane | Gianluca Piazza',
       description: 'Sviluppo commerciale negli Stati Uniti per aziende italiane: partner, buyer, pipeline, canali e negoziazione iniziale.',
       hero: 'Business Development USA',
       subtitle: 'Un presidio commerciale per trasformare interesse USA in conversazioni, partner e opportunita qualificate.',
@@ -134,8 +134,8 @@ export const seoPages = {
     path: '/ricerca-distributori-usa',
     keywords: 'ricerca distributori USA, distributori Stati Uniti prodotti italiani, importatori USA, canali distribuzione America',
     it: {
-      title: 'Ricerca distributori USA per aziende italiane | GP & Partners',
-      description: 'GP & Partners aiuta aziende italiane ed europee a identificare, qualificare e attivare distributori USA con un processo operativo, non una lista di contatti generici.',
+      title: 'Ricerca distributori USA per PMI italiane | GP & Partners',
+      description: 'GP & Partners aiuta aziende italiane ed europee a identificare, qualificare e attivare distributori USA con un processo operativo, non una lista di contatti.',
       hero: 'Ricerca distributori USA',
       subtitle: 'Trova distributori USA che possono davvero portare il tuo prodotto sul mercato.',
       answer: 'Non cerchiamo nomi in database massivi. Costruiamo una short list qualificata, prepariamo il messaggio commerciale, apriamo conversazioni e filtriamo chi ha margine, canale e interesse reale.',
@@ -223,7 +223,7 @@ export const seoPages = {
     },
     en: {
       title: 'US Retail Partnerships for Italian Brands | GP & Partners',
-      description: 'We prepare Italian and European brands to talk to US buyers, retail partners, showrooms, hospitality, and premium channels with materials, positioning, and process.',
+      description: 'We prepare Italian and European brands for talks with US buyers, retail partners, showrooms, hospitality and premium channels: materials, positioning, process.',
       hero: 'US Retail Partnerships',
       subtitle: 'Before talking to a US buyer, make the brand buyable.',
       answer: 'We help Italian brands turn product, story, and materials into a clear proposition for US retail buyers, showrooms, hospitality, foodservice, and commercial partners.',
@@ -256,7 +256,7 @@ export const seoPages = {
     keywords: 'buyer readiness USA, distributor readiness USA, checklist buyer USA, preparare buyer deck USA, readiness mercato americano',
     downloadPath: '/lead-magnets/buyer-distributor-readiness-checklist.pdf',
     it: {
-      title: 'Buyer Readiness USA: prepara azienda e materiali | GP & Partners',
+      title: 'Buyer Readiness USA: azienda e materiali | GP & Partners',
       description: 'Checklist e sprint operativo per capire se la tua azienda è pronta a parlare con buyer, distributori e partner USA senza bruciare opportunità.',
       hero: 'Buyer Readiness USA',
       subtitle: 'Il problema non è trovare un buyer. È arrivare pronto quando risponde.',
@@ -285,7 +285,7 @@ export const seoPages = {
       secondaryCta: 'Scarica la Buyer/Distributor Readiness Checklist',
     },
     en: {
-      title: 'Buyer Readiness USA: prepare company and materials | GP & Partners',
+      title: 'Buyer Readiness USA: company and materials | GP & Partners',
       description: 'Checklist and operating sprint to understand whether your company is ready to speak with US buyers, distributors, and partners without wasting opportunities.',
       hero: 'Buyer Readiness USA',
       subtitle: 'The problem is not finding a buyer. It is being ready when the buyer replies.',
@@ -378,8 +378,8 @@ export const seoPages = {
     path: '/temporary-export-manager-usa',
     keywords: 'temporary export manager USA, sales manager in outsourcing USA, export manager Stati Uniti, sviluppo commerciale USA aziende italiane',
     it: {
-      title: 'Temporary Export Manager USA per PMI italiane | GP & Partners',
-      description: 'Un presidio operativo USA per aziende italiane: strategia, partner, buyer, follow-up, pipeline e coordinamento commerciale senza assumere subito un team interno.',
+      title: 'Temporary Export Manager USA per PMI | GP & Partners',
+      description: 'Un presidio operativo USA per aziende italiane: strategia, partner, buyer, follow-up, pipeline e coordinamento commerciale senza assumere un team interno.',
       hero: 'Temporary Export Manager USA',
       subtitle: 'Un Temporary Export Manager USA quando serve execution, non un altro report.',
       answer: 'GP & Partners affianca l\'azienda come presidio operativo per validare mercato, costruire pipeline, gestire conversazioni e portare disciplina commerciale nell\'ingresso USA.',
@@ -406,8 +406,8 @@ export const seoPages = {
       cta: contactCta.it,
     },
     en: {
-      title: 'Temporary Export Manager USA for Italian SMEs | GP & Partners',
-      description: 'An operating US commercial presence for Italian companies: strategy, partners, buyers, follow-up, pipeline, and coordination without hiring a full internal team.',
+      title: 'Temporary Export Manager USA for SMEs | GP & Partners',
+      description: 'An operating US commercial presence for Italian companies: strategy, partners, buyers, follow-up, pipeline and coordination without hiring an internal team.',
       hero: 'Temporary Export Manager USA',
       subtitle: 'A Temporary Export Manager USA when you need execution, not another report.',
       answer: 'GP & Partners supports the company as an operating presence to validate the market, build pipeline, manage conversations, and bring commercial discipline to US entry.',
@@ -438,8 +438,8 @@ export const seoPages = {
     path: '/food-beverage-usa',
     keywords: 'food beverage wine USA prodotti italiani, esportare food negli USA, distributori food USA, vino italiano America, caffè italiano USA',
     it: {
-      title: 'Food, Beverage & Wine USA per Prodotti Italiani | Gianluca Piazza',
-      description: 'Supporto per aziende food, beverage e wine italiane negli USA: canali, distributori, buyer readiness, foodservice, retail e posizionamento commerciale. Il caffè viene trattato come categoria dedicata quando serve.',
+      title: 'Food, Beverage & Wine italiani negli USA | Gianluca Piazza',
+      description: 'Supporto per aziende food, beverage e wine italiane negli USA: canali, distributori, buyer readiness, foodservice, retail e posizionamento commerciale.',
       hero: 'Food, Beverage & Wine USA per Prodotti Italiani',
       subtitle: 'Portare food, beverage e wine italiani nel mercato americano con canali, materiali e partner coerenti — senza confondere categorie diverse come il caffè.',
       answer: 'Il food, beverage e wine italiano negli USA richiede piu di qualita e origine: servono canale corretto, pricing sostenibile, materiali buyer-ready, chiarezza su importazione, logistica, margini e posizionamento. GP & Partners aiuta a leggere il mercato, qualificare distributori/importatori e preparare conversazioni commerciali credibili. Il caffè non viene infilato genericamente nel F&B: quando è rilevante, ha una traiettoria commerciale dedicata.',
@@ -466,8 +466,8 @@ export const seoPages = {
       cta: contactCta.it,
     },
     en: {
-      title: 'Food, Beverage & Wine USA for Italian Products | Gianluca Piazza',
-      description: 'Support for Italian food, beverage, and wine companies in the USA: channels, distributors, buyer readiness, foodservice, retail, and commercial positioning. Coffee is treated as a dedicated category when needed.',
+      title: 'Italian Food, Beverage & Wine USA | Gianluca Piazza',
+      description: 'Support for Italian food, beverage and wine companies in the USA: channels, distributors, buyer readiness, foodservice, retail and commercial positioning.',
       hero: 'Food, Beverage & Wine USA for Italian Products',
       subtitle: 'Bring Italian food, beverage, and wine products into the American market with the right channels, materials, and partners — without mixing different categories such as coffee.',
       answer: 'Italian food, beverage, and wine in the USA require more than quality and origin: companies need the right channel, sustainable pricing, buyer-ready materials, clarity on import, logistics, margins, and positioning. GP & Partners helps read the market, qualify distributors/importers, and prepare credible commercial conversations. Coffee is not casually bundled into F&B: when relevant, it gets its own commercial path.',

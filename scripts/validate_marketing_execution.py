@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import re
+from html import unescape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,9 +43,9 @@ def main() -> None:
         assert_contains("scripts/generate_seo_html.mjs", needle)
     assert_contains("src/pages/seo/seoPageData.js", "buyerReadinessUsa")
     assert_contains("src/pages/seo/seoPageData.js", "Il problema non è trovare un buyer. È arrivare pronto quando risponde.")
-    assert_contains("src/pages/seo/seoPageData.js", "Ricerca distributori USA per aziende italiane | GP & Partners")
+    assert_contains("src/pages/seo/seoPageData.js", "Ricerca distributori USA per PMI italiane | GP & Partners")
     assert_contains("src/pages/seo/seoPageData.js", "Retail Partnerships USA per brand italiani | GP & Partners")
-    assert_contains("src/pages/seo/seoPageData.js", "Temporary Export Manager USA per PMI italiane | GP & Partners")
+    assert_contains("src/pages/seo/seoPageData.js", "Temporary Export Manager USA per PMI | GP & Partners")
     assert_contains("src/components/shared/analyticsEvents.js", "'download_checklist'")
     assert_contains("src/components/shared/analyticsEvents.js", "'book_call'")
     assert_contains("src/components/shared/analyticsEvents.js", "'landing_cta_click'")
@@ -93,7 +95,53 @@ def main() -> None:
     strategy = json.loads(comment_strategy.read_text(encoding="utf-8"))
     assert len(strategy["daily_targets"]) >= 5
 
+    validate_redirects()
+    validate_dist_meta()
     print("marketing execution validation passed")
+
+
+
+CLIENT_NAMES = ("Starbucks", "Walmart", "Publix", "Target", "Niagara", "Whole Foods", "Sedano", "Fresh Market")
+
+
+def validate_redirects() -> None:
+    config = json.loads(read("vercel.json"))
+    www = [
+        rule for rule in config.get("redirects", [])
+        if any(h.get("type") == "host" and h.get("value") == "www.gianlucapiazza.com" for h in rule.get("has", []))
+    ]
+    assert len(www) == 1, "vercel.json must redirect www.gianlucapiazza.com exactly once"
+    rule = www[0]
+    assert rule.get("statusCode") == 301, "www redirect must be a 301 (not permanent:true, which Vercel sends as 308)"
+    assert rule["destination"] == "https://gianlucapiazza.com/$1" and rule["source"] == "/(.*)"
+
+
+def validate_dist_meta() -> None:
+    """Title <= 60, description <= 160, no duplicate titles, no client names.
+
+    Runs only when dist/ exists: CI builds before running this script.
+    """
+    dist = ROOT / "dist"
+    if not dist.exists():
+        print("dist/ not found: skipping built-page meta checks (run pnpm build first)")
+        return
+    titles: dict[str, str] = {}
+    for page in sorted(dist.rglob("index.html")):
+        html = page.read_text(encoding="utf-8")
+        route = "/" + page.parent.relative_to(dist).as_posix()
+        title = unescape(re.search(r"<title>(.*?)</title>", html, re.S).group(1))
+        desc = unescape(re.search(r'<meta name="description" content="(.*?)"', html, re.S).group(1))
+        assert len(title) <= 60, f"{route}: title is {len(title)} chars (max 60): {title}"
+        assert len(desc) <= 160, f"{route}: description is {len(desc)} chars (max 160)"
+        assert title not in titles, f"{route}: title duplicates {titles[title]}: {title}"
+        titles[title] = route
+    texts = [p.read_text(encoding="utf-8") for p in dist.rglob("*.html")]
+    texts += [(dist / name).read_text(encoding="utf-8") for name in ("llms.txt", "llms-full.txt")]
+    for name in CLIENT_NAMES:
+        pattern = re.compile(rf"\b{re.escape(name)}\b")
+        assert not any(pattern.search(text) for text in texts), f"client name must not reappear: {name}"
+    for blocked in ("/blog", "/faq"):
+        assert not any(re.search(rf'href="{blocked}"|href="/en{blocked}"', text) for text in texts), f"no internal link to {blocked} (page does not exist)"
 
 
 if __name__ == "__main__":

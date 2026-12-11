@@ -1,0 +1,80 @@
+import { useEffect } from 'react';
+import { BOOKING_URL, hasBooking } from '../../lib/bookingLink';
+import { splitLangPath } from '../../lib/locale';
+import { ANALYTICS_EVENTS } from './analyticsEvents';
+import { trackSiteEvent } from './tracking';
+
+// Conversioni per le campagne, in un punto solo.
+//
+// Ascolta i clic sui link dell'intero sito, quindi copre anche i pulsanti
+// aggiunti in futuro senza doverli collegare uno per uno:
+//   - link verso /contact (o /en/contact)        -> book_call_click
+//   - link verso il calendario di prenotazione   -> book_call_click
+//   - link mailto:                               -> contact_click
+// trackSiteEvent controlla comunque il consenso analytics: senza consenso non
+// parte nulla. Gli eventi vanno solo a GA4 (vercel: false).
+function placementOf(link) {
+    if (link.closest('#mobile-navigation')) return 'mobile_menu';
+    if (link.closest('footer')) return 'footer';
+    if (link.closest('nav')) return 'header';
+    if (link.closest('form') || link.closest('[role="status"]')) return 'contact_form';
+    return 'page';
+}
+
+function classifyLink(link, currentPath) {
+    const href = link.getAttribute('href') || '';
+
+    if (href.startsWith('mailto:')) {
+        return { event: ANALYTICS_EVENTS.CONTACT_CLICK, destination: 'mailto' };
+    }
+
+    let url;
+    try {
+        url = new URL(link.href, window.location.href);
+    } catch {
+        return null;
+    }
+
+    if (hasBooking && link.href.startsWith(BOOKING_URL)) {
+        return { event: ANALYTICS_EVENTS.BOOK_CALL_CLICK, destination: 'booking_calendar' };
+    }
+
+    if (url.origin === window.location.origin) {
+        const { path } = splitLangPath(url.pathname);
+        // Un clic su /contact mentre si e' gia' su /contact non e' un invito
+        // all'azione: non e' una conversione.
+        if (path === '/contact' && splitLangPath(currentPath).path !== '/contact') {
+            return { event: ANALYTICS_EVENTS.BOOK_CALL_CLICK, destination: '/contact' };
+        }
+    }
+
+    return null;
+}
+
+export function ConversionTracker() {
+    useEffect(() => {
+        const handleClick = (event) => {
+            const link = event.target instanceof Element ? event.target.closest('a[href]') : null;
+            if (!link) {
+                return;
+            }
+
+            const match = classifyLink(link, window.location.pathname);
+            if (!match) {
+                return;
+            }
+
+            trackSiteEvent(match.event, {
+                destination: match.destination,
+                placement: placementOf(link),
+                cta_text: (link.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60),
+                page_path: window.location.pathname,
+            }, { vercel: false });
+        };
+
+        document.addEventListener('click', handleClick, true);
+        return () => document.removeEventListener('click', handleClick, true);
+    }, []);
+
+    return null;
+}

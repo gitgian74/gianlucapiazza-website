@@ -144,7 +144,11 @@ export function trackSiteEvent(name, properties = {}, options = {}) {
         ...properties,
     };
 
-    track(name, eventProperties);
+    // Le conversioni per le campagne passano solo da GA4 (options.vercel ===
+    // false): niente eventi personalizzati in piu' sul piano Vercel Analytics.
+    if (options.vercel !== false) {
+        track(name, eventProperties);
+    }
 
     if (typeof window.gtag === 'function') {
         window.gtag('event', name, eventProperties);

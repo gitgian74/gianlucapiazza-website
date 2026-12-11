@@ -4,6 +4,7 @@ import { Analytics } from '@vercel/analytics/react';
 import { LanguageProvider } from './hooks/use-language';
 import { Layout } from './components/Layout';
 import { GoogleAnalytics } from './components/shared/GoogleAnalytics';
+import { ConversionTracker } from './components/shared/ConversionTracker';
 import { ScrollToTop } from './components/shared/ScrollToTop';
 import { MetaPixel } from './components/shared/MetaPixel';
 import { Seo } from './components/shared/Seo';
@@ -180,6 +181,7 @@ function App() {
           </ErrorBoundary>
         </Layout>
         <EngagementTracker />
+        <ConversionTracker />
         <VercelAnalyticsWithConsent />
         <GoogleAnalytics />
         <MetaPixel />

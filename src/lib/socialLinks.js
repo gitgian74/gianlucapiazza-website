@@ -20,3 +20,11 @@ export const socialProfiles = [
 ];
 
 export const socialProfileUrls = socialProfiles.map((profile) => profile.url);
+
+// Profilo personale del fondatore. Fonte: JSON-LD "Person" in index.html
+// (sameAs). Non e' tra i canali social del marchio, quindi sta a parte.
+export const founderLinkedIn = {
+    id: 'founder-linkedin',
+    label: 'LinkedIn',
+    url: 'https://www.linkedin.com/in/gianlucapiazza/',
+};

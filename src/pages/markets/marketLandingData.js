@@ -4,7 +4,7 @@ export const marketLandingData = {
     "keywords": "mercato Miami aziende italiane, espansione USA Miami, Made in Italy Florida, distributori Florida, Brickell business development, PortMiami logistica, Camera di Commercio Italo-Americana Miami, ingresso mercato americano, Italian companies Miami market entry, US expansion Florida, Latin America gateway, Italian export Miami",
     "it": {
       "seoTitle": "Mercato Miami per Aziende Italiane | GP & Partners",
-      "seoDesc": "Porta d'ingresso negli USA e gateway verso l'America Latina. GP & Partners aiuta le aziende italiane a entrare nel mercato di Miami: distributori, partner e presenza locale.",
+      "seoDesc": "Porta d'ingresso negli USA e gateway verso l'America Latina. GP & Partners aiuta le aziende italiane a entrare a Miami: distributori, partner e presenza locale.",
       "hero": "Mercato Miami",
       "heroSub": "La porta degli USA verso l'America Latina e il Made in Italy",
       "intro": "Un'azienda italiana entra nel mercato di Miami perché è il principale punto d'ingresso commerciale tra Stati Uniti e America Latina: un'unica base per servire l'intero emisfero americano. Miami International Airport è l'aeroporto cargo più trafficato degli USA — decisivo per food & beverage e prodotti ad alto valore — e PortMiami collega direttamente Europa e Sud America. A Brickell, il maggiore centro bancario internazionale del Paese, si concentrano capitali e investitori. GP & Partners affianca le PMI italiane come partner operativo: selezione di distributori e buyer, partnership e presidio locale continuativo.",
@@ -159,8 +159,8 @@ export const marketLandingData = {
     "image": "/images/heroes/dallas.jpg",
     "keywords": "mercato Dallas aziende italiane, Dallas Fort Worth export Italia, ingresso mercato USA Texas, Dallas Market Center Made in Italy, business development Dallas, Italy-America Chamber Texas, internazionalizzazione Texas, Dallas Fort Worth Italian companies, US market entry Dallas, Texas distributors Italian brands, GP & Partners Dallas, AllianceTexas logistics",
     "it": {
-      "seoTitle": "Mercato Dallas–Fort Worth per Aziende Italiane | GP & Partners",
-      "seoDesc": "GP & Partners accompagna le aziende italiane nel mercato di Dallas–Fort Worth: strategia d'ingresso, distributori, partnership e sviluppo commerciale nel cuore del Texas.",
+      "seoTitle": "Mercato Dallas–Fort Worth per PMI italiane | GP & Partners",
+      "seoDesc": "GP & Partners accompagna le aziende italiane a Dallas–Fort Worth: strategia d'ingresso, distributori, partnership e sviluppo commerciale nel cuore del Texas.",
       "hero": "Mercato Dallas–Fort Worth",
       "heroSub": "Il motore economico del Texas e porta d'accesso al Sud degli Stati Uniti.",
       "intro": "Le aziende italiane dovrebbero considerare Dallas–Fort Worth perché è la quarta area metropolitana USA per popolazione, la quinta per PIL e da sette anni consecutivi la prima destinazione americana per il trasferimento di sedi aziendali: capitali, talento e consumatori in costante afflusso. Per le PMI italiane il mercato di Dallas offre il Dallas Market Center — il più grande marketplace wholesale di arredo e design del Nord America — l'hub logistico di DFW e AllianceTexas e l'assenza di imposta statale sul reddito d'impresa. GP & Partners è il partner operativo sul posto: distributori, buyer, partnership e presidio commerciale continuativo.",
@@ -235,8 +235,8 @@ export const marketLandingData = {
       ]
     },
     "en": {
-      "seoTitle": "Dallas–Fort Worth Market for Italian Companies | GP & Partners",
-      "seoDesc": "GP & Partners helps Italian companies enter the Dallas–Fort Worth market: entry strategy, distributors, partnerships and ongoing business development in the heart of Texas.",
+      "seoTitle": "Dallas–Fort Worth Market for Italian SMEs | GP & Partners",
+      "seoDesc": "GP & Partners helps Italian companies enter Dallas–Fort Worth: entry strategy, distributors, partnerships and business development in the heart of Texas.",
       "hero": "Dallas–Fort Worth Market",
       "heroSub": "The economic engine of Texas and gateway to the American South.",
       "intro": "Italian companies should consider Dallas–Fort Worth because it is the fourth-largest US metro by population, fifth by GDP, and the number-one American destination for corporate headquarters relocations for seven straight years — capital, talent and consumers keep flowing in. For Italian SMEs, the Dallas market offers the Dallas Market Center, North America's largest wholesale home and design marketplace, the DFW and AllianceTexas logistics hub, and no state corporate income tax. GP & Partners is the operating partner on the ground: distributors, buyers, partnerships and ongoing commercial coverage.",
@@ -316,7 +316,7 @@ export const marketLandingData = {
     "keywords": "mercato Houston aziende italiane, espansione USA Houston, internazionalizzazione Texas, Made in Italy Houston, distributori Houston Texas, Houston market entry Italian companies, US market expansion Houston, Texas business development, Port Houston import, Italy-America Chamber Texas, GP & Partners Houston, energy capital Houston Italy",
     "it": {
       "seoTitle": "Mercato Houston per Aziende Italiane | GP & Partners",
-      "seoDesc": "Entra nel mercato di Houston con GP & Partners: capitale energetica USA, hub portuale n.1 per import e Texas Medical Center. Strategia e partner locali per le PMI italiane.",
+      "seoDesc": "Entra a Houston con GP & Partners: capitale energetica USA, hub portuale n.1 per import e Texas Medical Center. Strategia e partner locali per PMI italiane.",
       "hero": "Mercato Houston",
       "heroSub": "La porta del Golfo: energia, logistica e crescita demografica record del Texas.",
       "intro": "Un'azienda italiana dovrebbe entrare nel mercato di Houston perché è la sesta economia metropolitana USA, capitale mondiale dell'energia con oltre 4.000 aziende del settore e sede di Port Houston, primo porto degli Stati Uniti per tonnellaggio estero: import diretto dall'Italia senza passare dagli hub della East Coast. Per le PMI italiane si aggiungono la prima crescita di popolazione del Paese, nessuna imposta statale sul reddito in Texas e il Texas Medical Center con circa 10 milioni di pazienti l'anno. GP & Partners è il partner operativo: individua distributori e buyer, struttura le partnership e garantisce presidio locale continuativo.",
@@ -392,7 +392,7 @@ export const marketLandingData = {
     },
     "en": {
       "seoTitle": "Houston Market for Italian Companies | GP & Partners",
-      "seoDesc": "Enter the Houston market with GP & Partners: America's energy capital, the No.1 US port for imports and the Texas Medical Center. Strategy and local partners for Italian SMEs.",
+      "seoDesc": "Enter Houston with GP & Partners: America's energy capital, the No.1 US import port and the Texas Medical Center. Strategy and local partners for Italian SMEs.",
       "hero": "Houston Market",
       "heroSub": "The Gulf gateway: energy, logistics and Texas's record-setting population growth.",
       "intro": "Italian companies should consider Houston because it is the sixth-largest metro economy in the US, the world's energy capital with over 4,000 energy firms, and home to Port Houston, the No.1 US port by foreign tonnage — direct import logistics from Italy without routing through East Coast hubs. For Italian SMEs, add the nation's fastest population growth, no state income tax in Texas, and the Texas Medical Center treating roughly 10 million patients a year. GP & Partners acts as the operating partner on the ground: qualifying distributors and buyers, structuring partnerships and maintaining a continuous local presence.",
@@ -628,7 +628,7 @@ export const marketLandingData = {
     "keywords": "mercato New York aziende italiane, ingresso mercato USA New York, export Italia New York, New York market entry Italian companies, business development New York, distributori USA New York, Made in Italy New York, Italy-America Chamber of Commerce, Port of New York New Jersey, Javits Center fiere, consulenza internazionalizzazione USA, GP & Partners",
     "it": {
       "seoTitle": "Mercato New York per Aziende Italiane | GP & Partners",
-      "seoDesc": "Entra a New York con GP & Partners: strategia di ingresso, distributori e buyer locali, accesso alla Camera Italo-Americana e supporto fiere per aziende italiane.",
+      "seoDesc": "Entra a New York con GP & Partners: strategia, distributori e buyer locali, accesso alla Camera Italo-Americana e supporto fiere per aziende italiane.",
       "hero": "Mercato di New York",
       "heroSub": "La porta d'ingresso al mercato statunitense per il Made in Italy",
       "intro": "Un'azienda italiana entra nel mercato di New York perché è la piazza economica più densa e influente degli Stati Uniti: capitale di finanza (Wall Street, NYSE, Nasdaq), moda, design e media, dove chi convince i buyer acquisisce credibilità sull'intero mercato americano. L'area Tri-State è tra i maggiori bacini USA per vino e specialità italiane, e il Porto di New York e New Jersey — il più grande della costa atlantica — ne alimenta la logistica. GP & Partners affianca le PMI italiane come partner operativo: distributori, importatori, buyer, partnership e presidio locale continuativo.",
@@ -704,7 +704,7 @@ export const marketLandingData = {
     },
     "en": {
       "seoTitle": "New York Market for Italian Companies | GP & Partners",
-      "seoDesc": "Enter New York with GP & Partners: market-entry strategy, local distributors and buyers, Italy-America Chamber access and trade-show support for Italian companies.",
+      "seoDesc": "Enter New York with GP & Partners: entry strategy, local distributors and buyers, Italy-America Chamber access and trade-show support for Italian companies.",
       "hero": "New York Market",
       "heroSub": "The gateway to the US market for Italian excellence",
       "intro": "Italian companies enter the New York market because it is the most concentrated, influential business arena in the United States: the capital of finance (Wall Street, the NYSE, Nasdaq), fashion, design and media, where winning over buyers builds credibility across the entire US market. The Tri-State area is among the largest US markets for Italian wine and specialty foods, and the Port of New York and New Jersey — the largest on the East Coast — anchors its logistics. GP & Partners works alongside Italian SMEs as their operating partner: distributors, importers, buyers, partnerships and an ongoing local presence.",
@@ -940,7 +940,7 @@ export const marketLandingData = {
     "keywords": "mercato San Diego aziende italiane, espansione USA San Diego, internazionalizzazione California, biotech San Diego, difesa San Diego, Cali-Baja Tijuana, Little Italy San Diego, export Italia California, distributori San Diego, business development San Diego, San Diego market entry Italian companies, San Diego biotech cluster, cross-border Tijuana",
     "it": {
       "seoTitle": "Mercato San Diego per Aziende Italiane | GP & Partners",
-      "seoDesc": "Porta la tua azienda italiana a San Diego: biotech, difesa, manifattura cross-border con Tijuana e la più grande Little Italy degli USA. Strategia con GP & Partners.",
+      "seoDesc": "Porta la tua azienda a San Diego: biotech, difesa, manifattura cross-border con Tijuana e la più grande Little Italy degli USA. Strategia con GP & Partners.",
       "hero": "Mercato San Diego",
       "heroSub": "La porta sul Pacifico tra innovazione, difesa e confine messicano",
       "intro": "Le aziende italiane dovrebbero considerare San Diego perché ospita il terzo cluster biotech e life sciences degli Stati Uniti e confina direttamente con Tijuana, dove la regione Cali-Baja muove decine di miliardi di scambi ogni anno. Il mercato di San Diego è benestante e meno saturo di Los Angeles, con la più grande Little Italy d'America, retail premium e una domanda costante di tecnologia e componentistica legata alla spesa per la difesa. GP & Partners opera come partner operativo sul territorio: individua distributori e buyer qualificati, struttura partnership e accordi distributivi e presidia il mercato nel tempo.",
@@ -1016,7 +1016,7 @@ export const marketLandingData = {
     },
     "en": {
       "seoTitle": "San Diego Market for Italian Companies | GP & Partners",
-      "seoDesc": "Bring your Italian company to San Diego: biotech, defense, cross-border manufacturing with Tijuana and the largest Little Italy in the US. Strategy with GP & Partners.",
+      "seoDesc": "Bring your company to San Diego: biotech, defense, cross-border manufacturing with Tijuana and the largest Little Italy in the US. Strategy with GP & Partners.",
       "hero": "San Diego Market",
       "heroSub": "The Pacific gateway between innovation, defense and the Mexican border",
       "intro": "Italian companies should look at San Diego because it hosts the third-largest biotech and life sciences cluster in the United States and sits directly on the Tijuana border, where the Cali-Baja region moves tens of billions in trade every year. San Diego is an affluent market, less saturated than Los Angeles, home to the largest Little Italy in America, premium retail and steady defense-driven demand for advanced components and technology. GP & Partners works as an operating partner on the ground: qualifying distributors and buyers, structuring partnerships and distribution agreements, and covering the market over time.",
@@ -1096,7 +1096,7 @@ export const marketLandingData = {
     "keywords": "mercato Silicon Valley aziende italiane, internazionalizzazione San Jose, export Italia California, distributori Bay Area, ingresso mercato USA Silicon Valley, Italian companies Silicon Valley, market entry Bay Area, Italy California business development, San Jose distributors, GP & Partners Silicon Valley",
     "it": {
       "seoTitle": "Mercato Silicon Valley per Aziende Italiane | GP & Partners",
-      "seoDesc": "Entra nella Silicon Valley con GP & Partners: strategia d'ingresso, distributori e partner locali, accesso a camere e network italo-americani per le aziende italiane.",
+      "seoDesc": "Entra nella Silicon Valley con GP & Partners: strategia, distributori e partner locali, accesso a camere e network italo-americani per aziende italiane.",
       "hero": "Mercato Silicon Valley",
       "heroSub": "Il polo tecnologico e ad alto reddito della Bay Area: la porta d'accesso premium degli innovatori e dei capitali USA.",
       "intro": "Le aziende italiane dovrebbero guardare alla Silicon Valley perché l'area di San Jose concentra la più alta densità di milionari e miliardari degli Stati Uniti ed è la capitale mondiale della tecnologia, con i quartier generali di Apple, Google, Nvidia e Meta. Per le PMI italiane significa clienti con altissimo potere d'acquisto e una committenza residenziale — da Atherton a Palo Alto — tra le più ricettive verso design, arredo e food & beverage premium made in Italy. GP & Partners opera come partner operativo: seleziona distributori e buyer, apre i network italo-americani della Bay Area e presidia il mercato dopo l'ingresso.",
@@ -1172,7 +1172,7 @@ export const marketLandingData = {
     },
     "en": {
       "seoTitle": "Silicon Valley Market for Italian Companies | GP & Partners",
-      "seoDesc": "Enter Silicon Valley with GP & Partners: market-entry strategy, local distributors and partners, access to Italian-American chambers and networks for Italian firms.",
+      "seoDesc": "Enter Silicon Valley with GP & Partners: entry strategy, local distributors and partners, access to Italian-American chambers and networks for Italian firms.",
       "hero": "Silicon Valley Market",
       "heroSub": "The Bay Area's high-income tech powerhouse: the premium gateway to US innovators and capital.",
       "intro": "Italian companies should consider Silicon Valley because the San Jose area holds the highest concentration of millionaires and billionaires in the United States and is the world capital of technology, headquarters to Apple, Google, Nvidia and Meta. For Italian SMEs that means customers with exceptional purchasing power and residential clients — from Atherton to Palo Alto — among the most receptive in the US to Italian design, furniture and premium food and beverage. GP & Partners acts as an operating partner: vetting distributors and buyers, opening the Bay Area's Italian-American networks, and staying on the ground after entry.",
@@ -1251,7 +1251,7 @@ export const marketLandingData = {
     "image": "/images/heroes/chicago.jpg",
     "keywords": "consulente Chicago azienda italiana, mercato Chicago italiani, business development Chicago, Midwest USA italiani, GP Partners",
     "it": {
-      "seoTitle": "Consulente Mercato Chicago per Aziende Italiane | GP & Partners",
+      "seoTitle": "Consulente Mercato Chicago per PMI italiane | GP & Partners",
       "seoDesc": "GP & Partners apre il mercato di Chicago per le PMI italiane. Business development, partnership e market entry nel Midwest USA — consulenza specializzata.",
       "hero": "Mercato Chicago & Midwest",
       "heroSub": "La porta d'ingresso al cuore economico degli Stati Uniti",
@@ -1327,7 +1327,7 @@ export const marketLandingData = {
       ]
     },
     "en": {
-      "seoTitle": "Chicago Market Consultant for Italian Companies | GP & Partners",
+      "seoTitle": "Chicago Market Consultant for Italian SMEs | GP & Partners",
       "seoDesc": "GP & Partners opens the Chicago and Midwest market for Italian SMEs. Business development, partnerships and market entry — specialized consulting.",
       "hero": "Chicago & Midwest Market",
       "heroSub": "The gateway to the economic heart of the United States",
@@ -1407,7 +1407,7 @@ export const marketLandingData = {
     "image": "/images/heroes/boston.jpg",
     "keywords": "consulente Boston mercato americano italiani, business development Boston, azienda italiana Boston, New England mercato USA, GP Partners",
     "it": {
-      "seoTitle": "Consulente Mercato Boston per Aziende Italiane | GP & Partners",
+      "seoTitle": "Consulente Mercato Boston per PMI italiane | GP & Partners",
       "seoDesc": "GP & Partners apre il mercato di Boston e New England per le PMI italiane. Tech, biotech, università, food — market entry e business development specializzato.",
       "hero": "Mercato Boston & New England",
       "heroSub": "Il polo tech, biotech e universitario degli USA — opportunità per le aziende italiane",
@@ -1483,7 +1483,7 @@ export const marketLandingData = {
       ]
     },
     "en": {
-      "seoTitle": "Boston Market Consultant for Italian Companies | GP & Partners",
+      "seoTitle": "Boston Market Consultant for Italian SMEs | GP & Partners",
       "seoDesc": "GP & Partners opens the Boston and New England market for Italian SMEs. Tech, biotech, universities, food — specialized market entry and business development.",
       "hero": "Boston & New England Market",
       "heroSub": "The US hub for tech, biotech and academia — opportunities for Italian companies",
@@ -1563,8 +1563,8 @@ export const marketLandingData = {
     "image": "/images/heroes/las-vegas.jpg",
     "keywords": "consulente Las Vegas italiani, business Las Vegas azienda italiana, mercato Nevada italiani, hospitality Las Vegas Made in Italy, GP Partners",
     "it": {
-      "seoTitle": "Consulente Mercato Las Vegas per Aziende Italiane | GP & Partners",
-      "seoDesc": "GP & Partners apre il mercato di Las Vegas e Nevada per le PMI italiane. Hospitality, food & beverage, luxury, entertainment — business development specializzato.",
+      "seoTitle": "Consulente Las Vegas per PMI italiane | GP & Partners",
+      "seoDesc": "GP & Partners apre Las Vegas e il Nevada alle PMI italiane. Hospitality, food & beverage, luxury, entertainment: business development specializzato.",
       "hero": "Mercato Las Vegas & Nevada",
       "heroSub": "Il polo globale dell'hospitality e dell'entertainment — opportunità uniche per il Made in Italy",
       "intro": "Le aziende italiane dovrebbero puntare su Las Vegas perché è uno dei mercati più concentrati al mondo per luxury hospitality e food & beverage premium: 42 milioni di visitatori l'anno, oltre 200 hotel di lusso — MGM, Wynn, Bellagio, Caesars — e più di 15.000 ristoranti con forte domanda di prodotti italiani. È anche l'hub delle grandi fiere americane — CES, NAB Show, MAGIC — e il Nevada non applica income tax. GP & Partners affianca le PMI italiane come partner operativo: identifica buyer e distributori, struttura accordi di fornitura con i resort del Strip e presidia il mercato in loco.",
@@ -1639,7 +1639,7 @@ export const marketLandingData = {
       ]
     },
     "en": {
-      "seoTitle": "Las Vegas Market Consultant for Italian Companies | GP & Partners",
+      "seoTitle": "Las Vegas Market Consultant for Italian SMEs | GP & Partners",
       "seoDesc": "GP & Partners opens the Las Vegas and Nevada market for Italian SMEs. Hospitality, food & beverage, luxury, entertainment — specialized business development.",
       "hero": "Las Vegas & Nevada Market",
       "heroSub": "The global hub for hospitality and entertainment — unique opportunities for Made in Italy",
@@ -1719,8 +1719,8 @@ export const marketLandingData = {
     "image": "/images/heroes/caraibi.jpg",
     "keywords": "consulente caraibi italiani, business development caraibi, mercato caraibico aziende italiane, market entry caraibi, GP Partners",
     "it": {
-      "seoTitle": "Consulente Business Development Caraibi per Aziende Italiane | GP & Partners",
-      "seoDesc": "GP & Partners apre il mercato caraibico per le PMI italiane. Business development, partnership commerciali e market entry nei Caraibi — dalla strategia all'esecuzione.",
+      "seoTitle": "Consulente Business Development Caraibi | GP & Partners",
+      "seoDesc": "GP & Partners apre il mercato caraibico alle PMI italiane: business development, partnership commerciali e market entry, dalla strategia all'esecuzione.",
       "hero": "Mercato Caraibico",
       "heroSub": "Il tuo partner strategico per il business development nei Caraibi",
       "intro": "Il mercato caraibico è una delle opportunità meno sfruttate dalle aziende italiane: oltre 35 milioni di turisti internazionali l'anno, forte domanda di Made in Italy — food, design, moda, hospitality — e una penetrazione competitiva molto più bassa rispetto a USA ed Europa, con un first-mover advantage reale. La regione offre hub logistici strategici, a partire da Puerto Rico, territorio USA con accesso diretto al mercato americano senza barriere doganali, e una classe media locale in crescita con aspirazioni premium. GP & Partners è il partner operativo delle PMI italiane nei Caraibi: qualifica distributori e buyer locali, struttura partnership e garantisce business development continuativo con presidio locale.",
@@ -1795,8 +1795,8 @@ export const marketLandingData = {
       ]
     },
     "en": {
-      "seoTitle": "Caribbean Business Development Consultant for Italian Companies | GP & Partners",
-      "seoDesc": "GP & Partners opens the Caribbean market for Italian SMEs. Business development, commercial partnerships and market entry across the Caribbean — from strategy to execution.",
+      "seoTitle": "Caribbean Business Development Consultant | GP & Partners",
+      "seoDesc": "GP & Partners opens the Caribbean market for Italian SMEs: business development, commercial partnerships and market entry, from strategy to execution.",
       "hero": "Caribbean Market",
       "heroSub": "Your strategic partner for business development in the Caribbean",
       "intro": "The Caribbean is one of the most underexploited markets for Italian companies: over 35 million international tourists a year, strong demand for Made in Italy — food, design, fashion, hospitality — and lower competitive penetration than the US or Europe, a real first-mover advantage. The region offers strategic logistics hubs, starting with Puerto Rico, a US territory with direct, duty-free access to the American market, and a growing local middle class with premium aspirations. GP & Partners is the operating partner for Italian SMEs in the Caribbean: qualifying local distributors and buyers, structuring partnerships, and providing continuous business development with local presence.",

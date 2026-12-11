@@ -38,7 +38,9 @@ Meta receives the mapped `Lead` event only after marketing consent.
 | `contact_form_success` | Contact form accepted by the backend | Yes |
 | `generate_lead` | GA4 recommended lead event after successful contact form submission | Yes |
 | `contact_form_error` | Contact form server/network error | No |
-| `contact_click` | Email or phone click | Yes, optional |
+| `book_call_click` | Click on any link to /contact (header, footer, hero, service pages) or to the booking calendar. Sent by `ConversionTracker.jsx`, GA4 only | **Yes** |
+| `contact_click` | Click on a `mailto:` link (contact email or privacy email), GA4 only | Yes, optional |
+| `book_call` | Legacy event: also fires after a successful form submit when a booking URL exists, so it is **not** a clean conversion | No |
 | `cta_click` | Contact/service CTA click | No |
 | `navigation_click` | Header/footer/mobile navigation click | No |
 | `social_click` | Click to LinkedIn, Instagram, or Facebook | No |
@@ -49,12 +51,14 @@ Meta receives the mapped `Lead` event only after marketing consent.
 | `market_research_error` | AI Market Research rate limit, timeout, or server error | No |
 | `language_switch` | Language toggle | No |
 
-Recommended GA4 key events for first reporting cycle:
+Recommended GA4 key events for first reporting cycle (to be marked by the GA4 property owner, not by code):
 
-1. `generate_lead`
-2. `contact_form_success`
-3. `contact_click`
-4. `market_research_success`
+1. `generate_lead` (form submitted and accepted by the backend)
+2. `book_call_click` (intent: click on a contact or booking CTA)
+3. `contact_form_success` (fires at the same moment as `generate_lead`: mark only one of the two for ads, to avoid double counting)
+4. `market_research_success` (optional)
+
+All events need analytics consent. Without consent nothing is sent, so GA4 counts are a lower bound.
 
 ## What Is Not Active
 

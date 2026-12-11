@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { LangLink as Link } from '../components/shared/LangLink';
 import { useLanguage } from '../hooks/use-language';
-import { Send, Building2 } from 'lucide-react';
+import { Send, Building2, MapPin, Mail, CalendarCheck, Languages, ShieldCheck } from 'lucide-react';
 import { PageHeader } from '../components/shared/PageHeader';
 import { Section } from '../components/shared/Section';
 import { Card } from '../components/shared/Card';
@@ -11,6 +11,7 @@ import { SocialLinks } from '../components/shared/SocialLinks';
 import { getLeadAttribution, trackSiteEvent } from '../components/shared/tracking';
 import { ANALYTICS_EVENTS } from '../components/shared/analyticsEvents';
 import { BOOKING_URL, hasBooking } from '../lib/bookingLink';
+import { founderLinkedIn } from '../lib/socialLinks';
 
 const messageLengthBucket = (message) =>
     message.length < 250 ? 'short' : message.length < 1000 ? 'medium' : 'long';
@@ -21,6 +22,22 @@ const TURNSTILE_SITEKEY = import.meta.env.VITE_TURNSTILE_SITEKEY;
 // tu e non finisce nel codice per svista.
 const FALLBACK_EMAIL = import.meta.env.VITE_CONTACT_FALLBACK_EMAIL;
 const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+
+// Riga della scheda contatti: icona + etichetta + valore. Le etichette sono
+// termini (dt) e i valori le relative definizioni (dd) per i lettori di schermo.
+function InfoRow({ icon: Icon, label, children }) {
+    return (
+        <div className="flex items-start gap-4">
+            <div className="p-3 bg-indigo-900/20 text-indigo-400 rounded-xl">
+                <Icon size={24} aria-hidden="true" />
+            </div>
+            <div className="min-w-0">
+                <dt className="text-sm font-medium text-muted-foreground mb-1">{label}</dt>
+                <dd>{children}</dd>
+            </div>
+        </div>
+    );
+}
 
 export function Contact() {
     const { t } = useLanguage();
@@ -194,25 +211,61 @@ export function Contact() {
                         >
                             <h2 className="text-2xl font-bold text-white mb-8">{t.contact.info.title}</h2>
 
-                            <div className="space-y-8">
-                                {/* Address IT */}
-                                {/* Address US */}
-                                <div className="flex items-start gap-4 group">
-                                    <div className="p-3 bg-indigo-900/20 text-indigo-400 rounded-xl group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-                                        <Building2 size={24} />
-                                    </div>
-                                    <div>
-                                        <h3 className="text-sm font-medium text-muted-foreground mb-1">Office (USA)</h3>
-                                        <p className="text-lg font-medium text-white">
-                                            {t.contact.info.addressUS}
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
+                            <dl className="space-y-6">
+                                <InfoRow icon={Building2} label={t.contact.info.entityLabel}>
+                                    <p className="text-lg font-medium text-white">{t.contact.info.entity}</p>
+                                </InfoRow>
+                                <InfoRow icon={MapPin} label={t.contact.info.addressLabel}>
+                                    <p className="text-lg font-medium text-white">{t.contact.info.addressUS}</p>
+                                </InfoRow>
+                                {FALLBACK_EMAIL && (
+                                    <InfoRow icon={Mail} label={t.contact.info.emailLabel}>
+                                        <a
+                                            href={`mailto:${FALLBACK_EMAIL}`}
+                                            className="text-lg font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-white break-all"
+                                        >
+                                            {FALLBACK_EMAIL}
+                                        </a>
+                                    </InfoRow>
+                                )}
+                                {hasBooking && (
+                                    <InfoRow icon={CalendarCheck} label={t.contact.info.callLabel}>
+                                        <a
+                                            href={BOOKING_URL}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center gap-2 text-lg font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-white"
+                                        >
+                                            {t.contact.info.callLink}
+                                        </a>
+                                    </InfoRow>
+                                )}
+                                <InfoRow icon={Languages} label={t.contact.info.languagesLabel}>
+                                    <p className="text-lg font-medium text-white">{t.contact.info.languages}</p>
+                                </InfoRow>
+                                <InfoRow icon={ShieldCheck} label={t.contact.info.privacyLabel}>
+                                    <a
+                                        href={`mailto:${t.privacy.controller.email}`}
+                                        className="text-lg font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-white break-all"
+                                    >
+                                        {t.privacy.controller.email}
+                                    </a>
+                                </InfoRow>
+                            </dl>
 
                             <div className="mt-8 border-t border-border pt-8">
                                 <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-muted-foreground">{t.contact.info.followSocial}</h3>
                                 <SocialLinks showLabels linkClassName="bg-slate-950/30" />
+                                <p className="mt-4 text-sm">
+                                    <a
+                                        href={founderLinkedIn.url}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="text-muted-foreground underline underline-offset-4 hover:text-white"
+                                    >
+                                        {t.contact.info.founderLinkedin}
+                                    </a>
+                                </p>
                             </div>
 
                         </Card>

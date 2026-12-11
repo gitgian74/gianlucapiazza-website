@@ -241,3 +241,23 @@ html {
 html.js .seo-static-fallback {
   display: none;
 }
+
+/* Banner cookie: --cookie-banner-h e' impostata da CookieConsent con l'altezza
+   reale del banner (assente quando il banner e' chiuso). Il fondo pagina
+   lascia spazio, cosi' footer e ultimi pulsanti restano raggiungibili. */
+body {
+  padding-bottom: var(--cookie-banner-h, 0px);
+}
+
+/* Hero della home: i pulsanti principali stanno sopra il banner cookie. */
+.hero-safe-bottom {
+  padding-bottom: calc(3rem + var(--cookie-banner-h, 0px));
+  transition: padding-bottom 0.25s ease-out;
+}
+
+@media (min-width: 1024px) {
+  .hero-safe-bottom {
+    padding-bottom: calc(4rem + var(--cookie-banner-h, 0px));
+  }
+}
+

@@ -311,9 +311,18 @@ export const translations = {
       },
       info: {
         title: 'Informazioni di Contatto',
-        addressLabel: 'Sede',
+        entityLabel: 'Società',
+        entity: '8Hz LLC, operativa con il marchio GP & Partners',
+        addressLabel: 'Sede (USA)',
         addressUS: '8Hz LLC, 4660 Arboretum Cir Unit 201, Naples FL 34112',
+        emailLabel: 'Email',
+        callLabel: 'Call',
+        callLink: 'Prenota una Market Readiness Call',
+        languagesLabel: 'Lingue',
+        languages: 'Italiano e inglese',
+        privacyLabel: 'Richieste sulla privacy',
         linkedin: 'LinkedIn',
+        founderLinkedin: 'Profilo LinkedIn di Gianluca Piazza',
         followSocial: 'Seguici sui social'
       }
     },
@@ -771,9 +780,18 @@ export const translations = {
       },
       info: {
         title: 'Contact Information',
-        addressLabel: 'Office',
+        entityLabel: 'Company',
+        entity: '8Hz LLC, trading as GP & Partners',
+        addressLabel: 'Office (USA)',
         addressUS: '8Hz LLC, 4660 Arboretum Cir Unit 201, Naples FL 34112',
+        emailLabel: 'Email',
+        callLabel: 'Call',
+        callLink: 'Book a Market Readiness Call',
+        languagesLabel: 'Languages',
+        languages: 'Italian and English',
+        privacyLabel: 'Privacy requests',
         linkedin: 'LinkedIn',
+        founderLinkedin: 'Gianluca Piazza on LinkedIn',
         followSocial: 'Follow us on social'
       }
     },

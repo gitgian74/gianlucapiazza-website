@@ -422,6 +422,7 @@ function renderProjectsFallback(t, lang) {
 
 function renderContactFallback(t, lang) {
   const info = t.contact.info;
+  const privacyEmail = t.privacy.controller.email;
 
   return `
       <main class="seo-static-fallback">
@@ -430,8 +431,14 @@ function renderContactFallback(t, lang) {
         <p>${escapeHtml(t.contact.subtitle)}</p>
         <h2>${escapeHtml(info.title)}</h2>
         <ul>
+          <li>${escapeHtml(info.entityLabel)}: ${escapeHtml(info.entity)}</li>
           <li>${escapeHtml(info.addressLabel)}: ${escapeHtml(info.addressUS)}</li>
+          <li>${escapeHtml(info.languagesLabel)}: ${escapeHtml(info.languages)}</li>
+          <li>${escapeHtml(info.privacyLabel)}: <a href="mailto:${escapeAttr(privacyEmail)}">${escapeHtml(privacyEmail)}</a></li>
           <li><a href="https://www.linkedin.com/company/gp-and-partners/">LinkedIn — GP &amp; Partners</a></li>
+          <li><a href="https://www.instagram.com/gpandpartners/">Instagram — gpandpartners</a></li>
+          <li><a href="https://www.facebook.com/1187612164429372">Facebook — GP &amp; Partners</a></li>
+          <li><a href="https://www.linkedin.com/in/gianlucapiazza/">${escapeHtml(info.founderLinkedin)}</a></li>
         </ul>
         <p>${escapeHtml(t.contact.form.nextStep)}</p>
       </main>
