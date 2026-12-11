@@ -20,3 +20,6 @@ Lavoro svolto da Coder (agente Grok Bot). Skill consultate:
 - access-protected-vercel-deployment (plugin Vercel): accesso alle anteprime protette per screenshot e Lighthouse, senza disattivare la protezione.
 - code-changes / source-control: gestione di branch e PR; clone sul box come richiesto dal brief.
 - web-perf (Cloudflare, plugin): soglie Core Web Vitals e metodo Lighthouse per il confronto produzione/anteprima.
+- verification-before-completion (plugin): nessuna dichiarazione di "fatto" senza output dei controlli (lint, build, validatore, 58 URL della preview, Lighthouse).
+
+Non usate: humanize-copy (sta solo sul Mac, non raggiungibile dal box in questo lavoro: le etichette nuove sono minime e senza testi promozionali) e new-branch-and-pr / deployments-cicd (non caricate; branch e PR fatti con git e gh).
