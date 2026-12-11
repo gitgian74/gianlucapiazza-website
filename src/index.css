@@ -249,7 +249,10 @@ body {
   padding-bottom: var(--cookie-banner-h, 0px);
 }
 
-/* Hero della home: i pulsanti principali stanno sopra il banner cookie. */
+/* Hero della home: i pulsanti principali stanno sopra il banner cookie.
+   Lo spazio e' riservato fin dal primo paint (stima in index.html) e poi
+   allineato all'altezza reale del banner: cosi' quando il banner compare, dopo
+   1 secondo, la hero non si sposta e il CLS resta a zero. */
 .hero-safe-bottom {
   padding-bottom: calc(3rem + var(--cookie-banner-h, 0px));
   transition: padding-bottom 0.25s ease-out;
@@ -261,3 +264,8 @@ body {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .hero-safe-bottom {
+    transition: none;
+  }
+}

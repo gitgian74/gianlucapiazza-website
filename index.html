@@ -3,6 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <script>document.documentElement.classList.add('js');</script>
+    <script>
+      // Chi non ha ancora scelto sui cookie vedra' il banner dopo 1 secondo:
+      // la hero riserva subito lo spazio (stima per larghezza dello schermo),
+      // cosi' il banner non sposta nulla quando compare. CookieConsent
+      // sostituisce la stima con l'altezza reale appena il banner e' visibile.
+      try {
+        var raw = localStorage.getItem('cookieConsent');
+        var current = false;
+        try { current = Boolean(raw) && JSON.parse(raw).version === 2; } catch (e) { current = false; }
+        if (!current) {
+          var w = window.innerWidth;
+          document.documentElement.style.setProperty('--cookie-banner-h', (w >= 1024 ? 110 : w >= 768 ? 160 : 172) + 'px');
+        }
+      } catch (e) { /* storage non disponibile: nessuna stima */ }
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

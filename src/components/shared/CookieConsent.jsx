@@ -33,7 +33,12 @@ export function CookieConsent() {
         const root = document.documentElement;
         const node = bannerRef.current;
         if (!isVisible || !node) {
-            root.style.removeProperty('--cookie-banner-h');
+            // Se la scelta non c'e' ancora, il banner sta per comparire e
+            // index.html ha gia' messo una stima: la si tiene per non far
+            // saltare la hero. Con una scelta valida lo spazio non serve.
+            if (isConsentCurrent()) {
+                root.style.removeProperty('--cookie-banner-h');
+            }
             return undefined;
         }
         const publish = () => {
