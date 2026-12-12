@@ -8,9 +8,11 @@
 // Regole (00-comune.md e brief del blocco 5): nessun indirizzo, telefono o
 // email; nessuna etichetta sulla dimensione delle aziende; nessun nome di
 // aziende terze (elenco in scripts/forbidden-terms.json). La descrizione è la
-// frase di posizionamento della proposta (§1), alla lettera; serviceType sono i
-// quattro servizi (titoli delle card della home, §3); knowsAbout sono le
+// frase di posizionamento della proposta (§1), alla lettera; knowsAbout sono le
 // competenze della pagina About (§4.1). `t` è translations[lang].
+// Blocco 6, punto 9: niente serviceType sul nodo azienda; sta sui nodi Service
+// delle pagine servizio, area e guida (servicePageData.js, marketAreaData.js,
+// seoPageData.js).
 import { langPath } from './locale.js';
 
 const SITE_URL = 'https://gianlucapiazza.com';
@@ -40,7 +42,6 @@ export function buildSiteJsonLd(lang, t) {
           { '@type': 'Place', name: 'Europe' },
         ],
         knowsLanguage: ['it', 'en'],
-        serviceType: t.home.areas.items.map((item) => item.title),
         sameAs: [
           'https://www.linkedin.com/company/gp-and-partners/',
           'https://www.instagram.com/gpandpartners/',

@@ -5,7 +5,7 @@ import { LangLink as Link } from './LangLink';
 import { Button } from './Button';
 import { getLeadAttribution, trackSiteEvent } from './tracking';
 import { ANALYTICS_EVENTS } from './analyticsEvents';
-import { TURNSTILE_SITEKEY, useTurnstile } from './useTurnstile';
+import { TURNSTILE_SITEKEY, turnstileCanSubmit, useTurnstile } from './useTurnstile';
 
 // Modulo di contatto, unico per tutto il sito: pagina Contatti e sezione finale
 // della home (#contatto) usano questo stesso componente, quindi stesso endpoint
@@ -15,6 +15,10 @@ import { TURNSTILE_SITEKEY, useTurnstile } from './useTurnstile';
 // Blocco 4 (proposta §4.3): niente calendario né prenotazione dopo l'invio
 // («metti email e basta», Gian 12/12/2026); niente segnaposto nei campi (erano
 // in inglese e in prima persona singolare: le etichette bastano).
+// Blocco 6 (punto 1): con Turnstile attivo il bottone d'invio resta disattivato
+// finché il widget non dà un token valido; sotto il bottone una riga di stato
+// (aria-live) dice che la verifica è in corso, oppure che non è riuscita o è
+// scaduta, con «Riprova».
 
 const messageLengthBucket = (message) =>
     message.length < 250 ? 'short' : message.length < 1000 ? 'medium' : 'long';
@@ -55,10 +59,17 @@ export function ContactForm({
     // alla prima interazione, così chi non usa il modulo non scarica lo script.
     const turnstileRef = React.useRef(null);
     const [turnstileWanted, setTurnstileWanted] = React.useState(!lazyTurnstile);
-    const { reset: resetTurnstile } = useTurnstile(turnstileRef, { enabled: turnstileWanted });
+    const {
+        status: verification,
+        getToken: getTurnstileToken,
+        reset: resetTurnstile,
+        retry: retryTurnstile,
+    } = useTurnstile(turnstileRef, { enabled: turnstileWanted });
     const wakeTurnstile = () => {
         if (TURNSTILE_SITEKEY && !turnstileWanted) setTurnstileWanted(true);
     };
+    const submitBlocked = status === 'sending' || !turnstileCanSubmit(verification);
+    const verifyStatusId = `${idPrefix}-verify-status`;
 
     const handleChange = (e) => {
         if (!hasTrackedFormStart.current && e.target.name !== 'website') {
@@ -77,8 +88,11 @@ export function ContactForm({
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        // Il bottone è già disattivato: questo copre l'invio con Invio da tastiera
+        // o da script mentre la verifica non è pronta.
+        if (submitBlocked) return;
         const turnstileToken = TURNSTILE_SITEKEY
-            ? String(new FormData(e.currentTarget).get('cf-turnstile-response') || '')
+            ? (getTurnstileToken() || String(new FormData(e.currentTarget).get('cf-turnstile-response') || ''))
             : '';
         setStatus('sending');
         const formTrackingPayload = {
@@ -235,12 +249,35 @@ export function ContactForm({
 
             <Button
                 type="submit"
-                disabled={status === 'sending'}
+                disabled={submitBlocked}
+                aria-disabled={submitBlocked}
+                aria-describedby={TURNSTILE_SITEKEY ? verifyStatusId : undefined}
                 className="w-full py-4 text-lg shadow-lg shadow-blue-500/20 hover:shadow-xl hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
             >
                 {status === 'sending' ? t.contact.form.sending : (submitLabel || t.cta.formSubmit)}
                 <Send size={20} />
             </Button>
+
+            {/* Stato della verifica antispam, sotto il bottone (blocco 6, punto 1). */}
+            {TURNSTILE_SITEKEY && (
+                <div id={verifyStatusId} role="status" aria-live="polite" className="text-center text-sm text-muted-foreground">
+                    {(verification === 'idle' || verification === 'loading') && (
+                        <p>{t.contact.form.verifying}</p>
+                    )}
+                    {(verification === 'error' || verification === 'expired') && (
+                        <p className="text-red-400">
+                            {verification === 'expired' ? t.contact.form.verifyExpired : t.contact.form.verifyError}{' '}
+                            <button
+                                type="button"
+                                onClick={retryTurnstile}
+                                className="rounded font-semibold text-white underline underline-offset-2 hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                            >
+                                {t.contact.form.verifyRetry}
+                            </button>
+                        </p>
+                    )}
+                </div>
+            )}
 
             {showNextStep && (
                 <p className="text-center text-sm text-muted-foreground">{t.contact.form.nextStep}</p>

@@ -6,14 +6,15 @@ import { PageHeader } from '../components/shared/PageHeader';
 import { trackSiteEvent } from '../components/shared/tracking';
 import { ANALYTICS_EVENTS } from '../components/shared/analyticsEvents';
 import { GUIDE_PATHS, serviceAreaPath } from '../lib/siteLinks';
-import { servicePages } from './services/servicePageData';
+import { servicePages, servicesIndexItems } from './services/servicePageData';
 
 // Indice Servizi (blocco 2, proposta §3.5). Ordine: H1 e sottotitolo → intro e
 // blocco «Modulare e scalabile» → le quattro aree, con link alle pagine
 // servizio → card secondaria «Problem solving» (al posto di Litigation) →
 // «Percorsi USA» (guide) → bottone finale. Titolo e testo delle aree sono
-// quelli approvati della home (t.home.areas); «Cosa include» elenca i passi
-// approvati di ogni pagina servizio. Tutti i bottoni sono la CTA unica
+// quelli approvati della home (t.home.areas); «Cosa include» elenca 4 passi
+// approvati di ogni pagina servizio (servicesIndexItems, blocco 6, punto 10:
+// gli ultimi quattro di «Come lavoriamo»). Tutti i bottoni sono la CTA unica
 // (t.cta.button → /contact, cta-home.md), senza righe introduttive.
 // Stessi testi, stesso ordine nell'HTML statico (generate_seo_html.mjs).
 
@@ -106,10 +107,10 @@ export function Services() {
                                 </p>
                                 <h3 className="mt-6 text-sm font-semibold text-foreground">{s.includes}</h3>
                                 <ul className="mt-3 flex-1 space-y-2">
-                                    {page[language].steps.map((step) => (
-                                        <li key={step.title} className="flex items-start gap-3 text-sm text-muted-foreground">
+                                    {servicesIndexItems(item.id, language).map((title) => (
+                                        <li key={title} className="flex items-start gap-3 text-sm text-muted-foreground">
                                             <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--us-red)]" aria-hidden="true"></span>
-                                            <span>{step.title}</span>
+                                            <span>{title}</span>
                                         </li>
                                     ))}
                                 </ul>

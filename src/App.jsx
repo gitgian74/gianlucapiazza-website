@@ -10,7 +10,7 @@ import { MetaPixel } from './components/shared/MetaPixel';
 import { Seo } from './components/shared/Seo';
 import { ErrorBoundary } from './components/shared/ErrorBoundary';
 import { CONSENT_EVENT, hasAnalyticsConsent } from './components/shared/analyticsConsent';
-import { rememberAttribution, trackSiteEvent } from './components/shared/tracking';
+import { rememberAttribution, stripVercelEventUrl, trackSiteEvent } from './components/shared/tracking';
 import { ANALYTICS_EVENTS } from './components/shared/analyticsEvents';
 import { seoPages } from './pages/seo/seoPageData';
 import { SERVICE_IDS, servicePages } from './pages/services/servicePageData';
@@ -79,12 +79,16 @@ function VercelAnalyticsWithConsent() {
     return null;
   }
 
-  return <Analytics />;
+  // Blocco 6, punto 2: pageview ed eventi escono senza query string né hash.
+  return <Analytics beforeSend={stripVercelEventUrl} />;
 }
 
 function EngagementTracker() {
   const location = useLocation();
+  // Con la query string: serve solo a ricordare le UTM della visita.
   const trackedPath = `${location.pathname}${location.search}`;
+  // Ad analytics va il solo percorso (blocco 6, punto 2).
+  const pagePath = location.pathname;
   const pageGroup = getPageGroup(location.pathname);
 
   useEffect(() => {
@@ -107,7 +111,7 @@ function EngagementTracker() {
           thresholds.add(threshold);
           trackSiteEvent(ANALYTICS_EVENTS.SCROLL_DEPTH, {
             depth_percent: threshold,
-            page_path: trackedPath,
+            page_path: pagePath,
           });
         }
       });
@@ -116,7 +120,7 @@ function EngagementTracker() {
         thresholds.add(ANALYTICS_EVENTS.LANDING_SCROLL_75);
         trackSiteEvent(ANALYTICS_EVENTS.LANDING_SCROLL_75, {
           depth_percent: 75,
-          page_path: trackedPath,
+          page_path: pagePath,
           page_group: pageGroup,
         });
       }
@@ -128,7 +132,7 @@ function EngagementTracker() {
     return () => {
       window.removeEventListener('scroll', handleScroll);
     };
-  }, [trackedPath, pageGroup]);
+  }, [pagePath, pageGroup]);
 
   return null;
 }

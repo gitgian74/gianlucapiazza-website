@@ -33,7 +33,11 @@ export const translations = {
     home: {
       hero: {
         title: 'Entrare negli USA è un progetto, non una missione commerciale.',
-        subtitle: 'Aiutiamo le aziende italiane ed europee ad aprire un canale di vendita USA, offline e online, e gestiamo la transizione verso una sede produttiva, un ufficio commerciale o un evento di alto livello.'
+        subtitle: 'Aiutiamo le aziende italiane ed europee ad aprire un canale di vendita USA, offline e online, e gestiamo la transizione verso una sede produttiva, un ufficio commerciale o un evento di alto livello.',
+        // Blocco 6, punto 5: etichetta del bottone a icona pausa/riproduci del
+        // video (aria-label fissa, lo stato lo dà aria-pressed). Stringa nuova,
+        // annotata in AMBIGUITA.md.
+        videoPause: 'Metti in pausa il video'
       },
       trust: [
         'Oltre 18 anni nei mercati internazionali',
@@ -409,6 +413,12 @@ export const translations = {
         privacyNoticePre: "Inviando il modulo accetti il trattamento dei tuoi dati come descritto nell'",
         privacyNoticeLink: 'Informativa privacy',
         sending: 'Invio in corso...',
+        // Stato della verifica antispam sotto il bottone (blocco 6, punto 1):
+        // stringhe brevi e neutre, annotate in AMBIGUITA.md.
+        verifying: 'Verifica in corso…',
+        verifyError: 'Verifica non riuscita.',
+        verifyExpired: 'Verifica scaduta.',
+        verifyRetry: 'Riprova',
         // Conferma approvata (proposta §4.3); il modulo è condiviso con la home.
         success: 'Grazie. Abbiamo ricevuto il messaggio e ti rispondiamo via email.',
         error: 'Non è stato possibile inviare il messaggio. Riprova o scrivi direttamente via email.',
@@ -492,7 +502,6 @@ export const translations = {
           "Dati tecnici di navigazione trattati dall’infrastruttura di hosting Vercel e dal proxy Cloudflare (es. indirizzo IP, log di richiesta, orari, user agent, stato della risposta).",
           "Dati forniti volontariamente dall’utente: nome, email, azienda e messaggio nel modulo di contatto.",
           "Dati di provenienza del contatto, allegati alla richiesta inviata dal modulo: parametri UTM, referrer, pagine di ingresso e un identificativo di sessione. Raccolti solo previo consenso analytics.",
-          "Prompt e messaggi inseriti volontariamente nello strumento AI Market Research, trattati tramite API Google Gemini per generare la risposta.",
           "Dati aggregati di utilizzo tramite Vercel Web Analytics, previo consenso analytics e senza cookie di terza parte.",
           "Preferenze tecniche salvate nel browser, come scelta della lingua ed esito del banner cookie.",
           "Dati di navigazione per misurazione marketing tramite Meta Pixel, solo previo consenso marketing: pagine visitate, referrer, browser, dispositivo e interazioni tecniche essenziali alla misurazione."
@@ -504,7 +513,6 @@ export const translations = {
         list: [
           'Rispondere alle richieste di contatto e informazioni',
           'Fornire i servizi di consulenza richiesti',
-          'Generare risposte alle richieste inviate allo strumento AI Market Research',
           'Migliorare l\'esperienza utente sul sito',
           'Analisi statistiche aggregate sull\'utilizzo del sito, sui referrer e sulle pagine visitate',
           'Misurare l’efficacia di campagne e contenuti social/advertising tramite Meta Pixel, solo previo consenso marketing',
@@ -526,7 +534,7 @@ export const translations = {
         text: 'Il sito separa preferenze tecniche, analytics e marketing. Nello specifico:',
         types: [
           "Preferenze tecniche salvate nel browser, non cookie: siteLanguage (lingua scelta) e cookieConsent (esito del banner). Restano finché non vengono cancellate dal browser e non richiedono consenso.",
-          "Cloudflare Turnstile: caricato sulla sola pagina di contatto per distinguere le persone dai bot. È una misura tecnica di sicurezza necessaria al funzionamento del modulo e non richiede consenso preventivo.",
+          "Cloudflare Turnstile: caricato sul modulo di contatto, sia nella pagina Contatti sia nella sezione finale della home, per distinguere le persone dai bot. È una misura tecnica di sicurezza necessaria al funzionamento del modulo e non richiede consenso preventivo.",
           "Vercel Web Analytics: attivato solo dopo consenso analytics. Misura pagine visitate, referrer, browser, sistema operativo, paese e tipo di dispositivo, senza cookie di terza parte.",
           "Google Analytics 4: attivato solo dopo consenso analytics. Imposta i cookie _ga e _ga_7DW4MMZWP3, entrambi con durata di 2 anni, usati per distinguere gli utenti e mantenere lo stato della sessione. L’indirizzo IP è anonimizzato.",
           "Meta Pixel: caricato solo dopo consenso marketing separato e solo se configurato con un Pixel ID valido. Imposta il cookie _fbp, durata 3 mesi, usato per l’attribuzione delle campagne.",
@@ -541,7 +549,7 @@ export const translations = {
         list: [
           "Vercel Inc. (Stati Uniti) per hosting, deploy, sicurezza, log tecnici e Web Analytics.",
           "Cloudflare, Inc. (Stati Uniti) come CDN e proxy dell’intero dominio: tratta indirizzo IP e dati tecnici di ogni visita, e fornisce il servizio antibot Turnstile sul modulo di contatto.",
-          "Google LLC (Stati Uniti) per Google Analytics 4 e per le API Gemini utilizzate dallo strumento AI Market Research.",
+          "Google LLC (Stati Uniti) per Google Analytics 4.",
           "Meta Platforms, Inc. (Stati Uniti) per il Pixel, solo previo consenso marketing e solo se il Pixel ID è configurato.",
           "Resend (Stati Uniti) per il recapito delle email generate dal modulo di contatto, incluse la notifica al Titolare e la conferma inviata all’utente."
         ],
@@ -557,10 +565,8 @@ export const translations = {
           "Dati analytics e marketing: secondo le impostazioni di conservazione dei relativi strumenti, nel rispetto del consenso prestato."
         ]
       },
-      ai: {
-        title: 'Strumento AI Market Research',
-        text: 'Le domande inserite nello strumento AI Market Research vengono inviate a Google Gemini tramite API per generare una risposta. Lo strumento è pensato per richieste generali di ricerca di mercato: non inserire dati personali, informazioni riservate, segreti commerciali, accordi non pubblici o dati di terzi.'
-      },
+      // Blocco 6, punto 8: tolta la sezione sullo strumento AI Market Research
+      // (pagina rimossa nel blocco 2); testo originale in AMBIGUITA.md.
       rights: {
         title: 'Diritti degli Interessati',
         text: 'Gli utenti nell’UE/SEE, Regno Unito e giurisdizioni analoghe possono chiedere accesso, rettifica, cancellazione, limitazione, portabilità, opposizione al trattamento e revoca del consenso. Hanno inoltre diritto di proporre reclamo all’autorità di controllo competente: per l’Italia è il Garante per la protezione dei dati personali (www.garanteprivacy.it).'
@@ -609,7 +615,10 @@ export const translations = {
     home: {
       hero: {
         title: 'Entering the US is a project, not a trade mission.',
-        subtitle: 'We help Italian and European companies open a US sales channel, offline and online, and manage the move to a US production site, a commercial office or a high-level event.'
+        subtitle: 'We help Italian and European companies open a US sales channel, offline and online, and manage the move to a US production site, a commercial office or a high-level event.',
+        // Block 6, point 5: label of the pause/play icon button of the video
+        // (fixed aria-label, the state comes from aria-pressed).
+        videoPause: 'Pause video'
       },
       trust: [
         '18+ years in international markets',
@@ -983,6 +992,12 @@ export const translations = {
         privacyNoticePre: "By submitting this form you accept the processing of your data as described in the ",
         privacyNoticeLink: 'Privacy Policy',
         sending: 'Sending...',
+        // Anti-spam check status below the button (block 6, point 1): short,
+        // neutral strings, noted in AMBIGUITA.md.
+        verifying: 'Verifying…',
+        verifyError: 'Verification failed.',
+        verifyExpired: 'Verification expired.',
+        verifyRetry: 'Try again',
         // Approved confirmation (proposal §4.3); the form is shared with the home.
         success: 'Thank you. We have your message and will reply by email.',
         // «we» voice (00-comune.md, rule 7): «email me» → «email us».
@@ -1065,7 +1080,6 @@ export const translations = {
           "Technical navigation data processed by the Vercel hosting infrastructure and the Cloudflare proxy (for example IP address, request logs, timestamps, user agent, response status).",
           "Data voluntarily provided by the user: name, email, company and message in the contact form.",
           "Contact attribution data attached to the request sent through the form: UTM parameters, referrer, landing pages and a session identifier. Collected only after analytics consent.",
-          "Prompts and messages voluntarily entered in the AI Market Research tool, processed through the Google Gemini APIs to generate the answer.",
           "Aggregated usage data through Vercel Web Analytics, after analytics consent and without third-party cookies.",
           "Technical preferences stored in the browser, such as the chosen language and the cookie banner outcome.",
           "Navigation data for marketing measurement through the Meta Pixel, only after marketing consent: visited pages, referrer, browser, device and technical interactions essential to measurement."
@@ -1077,7 +1091,6 @@ export const translations = {
         list: [
           'Respond to contact and information requests',
           'Provide requested consulting services',
-          'Generate answers to requests submitted through the AI Market Research tool',
           'Improve user experience on the site',
           'Aggregate statistical analysis of site usage, referrers and visited pages',
           'Measure the effectiveness of social and advertising campaigns through Meta Pixel, only after marketing consent',
@@ -1099,7 +1112,7 @@ export const translations = {
         text: 'The website separates technical preferences, analytics and marketing. Specifically:',
         types: [
           "Technical preferences stored in the browser, not cookies: siteLanguage (chosen language) and cookieConsent (banner outcome). They persist until cleared from the browser and require no consent.",
-          "Cloudflare Turnstile: loaded on the contact page only, to tell people from bots. It is a technical security measure necessary for the form to work and requires no prior consent.",
+          "Cloudflare Turnstile: loaded on the contact form, both on the Contact page and in the final section of the home page, to tell people from bots. It is a technical security measure necessary for the form to work and requires no prior consent.",
           "Vercel Web Analytics: enabled only after analytics consent. It measures visited pages, referrer, browser, operating system, country and device type, without third-party cookies.",
           "Google Analytics 4: enabled only after analytics consent. It sets the cookies _ga and _ga_7DW4MMZWP3, both lasting 2 years, used to distinguish users and keep session state. The IP address is anonymised.",
           "Meta Pixel: loaded only after separate marketing consent and only if configured with a valid Pixel ID. It sets the _fbp cookie, lasting 3 months, used for campaign attribution.",
@@ -1114,7 +1127,7 @@ export const translations = {
         list: [
           "Vercel Inc. (United States) for hosting, deployment, security, technical logs and Web Analytics.",
           "Cloudflare, Inc. (United States) as CDN and proxy for the whole domain: it processes the IP address and technical data of every visit, and provides the Turnstile anti-bot service on the contact form.",
-          "Google LLC (United States) for Google Analytics 4 and for the Gemini APIs used by the AI Market Research tool.",
+          "Google LLC (United States) for Google Analytics 4.",
           "Meta Platforms, Inc. (United States) for the Pixel, only after marketing consent and only if the Pixel ID is configured.",
           "Resend (United States) for delivering the emails generated by the contact form, including the notification to the Controller and the confirmation sent to the user."
         ],
@@ -1130,10 +1143,8 @@ export const translations = {
           "Analytics and marketing data: according to the retention settings of the respective tools, in line with the consent given."
         ]
       },
-      ai: {
-        title: 'AI Market Research Tool',
-        text: 'Questions entered in the AI Market Research tool are sent to Google Gemini through an API to generate an answer. The tool is intended for general market research requests: do not submit personal data, confidential information, trade secrets, non-public agreements, or third-party data.'
-      },
+      // Block 6, point 8: section on the AI Market Research tool removed (page
+      // removed in block 2); original text in AMBIGUITA.md.
       rights: {
         title: 'Rights of Data Subjects',
         text: 'Users in the EU/EEA, United Kingdom and similar jurisdictions may request access, correction, deletion, restriction, portability, objection to processing and withdrawal of consent. They may also lodge a complaint with the competent supervisory authority: in Italy this is the Garante per la protezione dei dati personali (www.garanteprivacy.it).'

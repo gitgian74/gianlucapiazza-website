@@ -68,15 +68,9 @@ export function Privacy() {
                                 </section>
                             ))}
 
-                            {/* AI Tool */}
-                            <section>
-                                <h2 className="text-2xl font-bold text-foreground mb-4">{t.privacy.ai.title}</h2>
-                                <p className="text-muted-foreground leading-relaxed">
-                                    {t.privacy.ai.text}
-                                </p>
-                            </section>
-
-                            {/* Rights */}
+                            {/* Rights. La sezione sullo strumento AI Market
+                                Research (pagina rimossa) è stata tolta nel
+                                blocco 6, punto 8. */}
                             <section>
                                 <h2 className="text-2xl font-bold text-foreground mb-4">{t.privacy.rights.title}</h2>
                                 <p className="text-muted-foreground leading-relaxed">

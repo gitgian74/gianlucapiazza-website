@@ -6,9 +6,10 @@ import { POSITIONING, buildSiteJsonLd } from '../src/lib/siteJsonLd.js';
 import { MARKET_AREA_IDS, buildMarketAreaJsonLd, marketAreaPages } from '../src/pages/markets/marketAreaData.js';
 import { translations } from '../src/translations.js';
 import { coreMetaByLang } from '../src/lib/coreMeta.js';
+import { buildCorePageJsonLd } from '../src/lib/corePageJsonLd.js';
 import { alternatePath, langPath, LANGS } from '../src/lib/locale.js';
 import { CONTACT_ANCHOR, CONTACT_EMAIL, GUIDE_PATHS, MARKET_AREAS, serviceAreaPath } from '../src/lib/siteLinks.js';
-import { SERVICE_IDS, buildServicePageJsonLd, servicePages } from '../src/pages/services/servicePageData.js';
+import { SERVICE_IDS, buildServicePageJsonLd, servicePages, servicesIndexItems } from '../src/pages/services/servicePageData.js';
 import { FAQ_PATH, buildFaqPageJsonLd, faqGroups } from '../src/pages/faq/faqPageData.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -308,13 +309,14 @@ function renderAboutFallback(t, lang) {
 
 // Indice Servizi (blocco 2, proposta §3.5): stessi testi e stesso ordine di
 // src/pages/Services.jsx. Le quattro aree hanno titolo e testo della home e,
-// come «Cosa include», i passi approvati della pagina servizio.
+// come «Cosa include», 4 passi approvati della pagina servizio
+// (servicesIndexItems, blocco 6, punto 10).
 function renderServicesFallback(t, lang) {
   const s = t.services;
   const contactLink = `<p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.cta.button)}</a></p>`;
   const areas = t.home.areas.items
     .map((item) => {
-      const includes = listItems(servicePages[item.id][lang].steps.map((step) => step.title));
+      const includes = listItems(servicesIndexItems(item.id, lang));
       return `<article><h2><a href="${escapeAttr(serviceAreaPath(item.id, lang))}">${escapeHtml(item.title)}</a></h2><p>${escapeHtml(item.text)}</p><h3>${escapeHtml(s.includes)}</h3><ul>${includes}</ul></article>`;
     })
     .join('');
@@ -516,7 +518,9 @@ const CORE_FALLBACKS = {
 };
 
 // Pagine core con JSON-LD proprio, uguale a quello della pagina React
-// (stesso builder): la FAQ (FAQPage + BreadcrumbList). Le altre: WebPage.
+// (stesso builder): la FAQ (FAQPage + BreadcrumbList). Le altre: WebPage +
+// BreadcrumbList da src/lib/corePageJsonLd.js, lo stesso builder di Seo.jsx
+// (blocco 6, punto 9).
 const CORE_JSON_LD = {
   [FAQ_PATH]: (lang) => buildFaqPageJsonLd(lang, translations[lang]),
 };
@@ -530,15 +534,9 @@ function buildCorePageHtml(template, pagePath, lang) {
     description: escapeAttr(meta.description),
     pageUrl,
     image: defaultImage,
-    jsonLd: JSON.stringify(CORE_JSON_LD[pagePath] ? CORE_JSON_LD[pagePath](lang) : {
-      '@context': 'https://schema.org',
-      '@type': 'WebPage',
-      '@id': pageUrl,
-      name: meta.title,
-      description: meta.description,
-      url: pageUrl,
-      isPartOf: { '@id': `${siteUrl}/#organization` },
-    }),
+    jsonLd: JSON.stringify(CORE_JSON_LD[pagePath]
+      ? CORE_JSON_LD[pagePath](lang)
+      : buildCorePageJsonLd(pagePath, lang, translations[lang])),
     fallback: CORE_FALLBACKS[pagePath](translations[lang], lang),
     lang,
     basePath: pagePath,
@@ -547,7 +545,7 @@ function buildCorePageHtml(template, pagePath, lang) {
 
 // Il JSON-LD di sito (Organization/Person/WebSite) lo scrive applyMeta in ogni
 // pagina, nella lingua della pagina (withSiteJsonLd); qui la home aggiunge
-// solo il proprio WebPage e il fallback.
+// solo il proprio WebPage (senza breadcrumb, blocco 6) e il fallback.
 function buildHomeHtml(template, lang) {
   const meta = coreMetaByLang[lang]['/'];
   const pageUrl = `${siteUrl}${langPath('/', lang)}`;
@@ -557,16 +555,7 @@ function buildHomeHtml(template, lang) {
     description: escapeAttr(meta.description),
     pageUrl,
     image: defaultImage,
-    jsonLd: JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'WebPage',
-      '@id': pageUrl,
-      name: meta.title,
-      description: meta.description,
-      url: pageUrl,
-      inLanguage: lang,
-      isPartOf: { '@id': `${siteUrl}/#organization` },
-    }),
+    jsonLd: JSON.stringify(buildCorePageJsonLd('/', lang, translations[lang])),
     fallback: renderHomeFallback(translations[lang], lang),
     lang,
     basePath: '/',
@@ -752,11 +741,19 @@ function build404Html(template) {
   const usefulLinks = (dict, lang) => `<ul>${NOT_FOUND_LINKS
     .map(([pagePath, navKey]) => `<li><a href="${escapeAttr(langPath(pagePath, lang))}">${escapeHtml(dict.nav[navKey])}</a></li>`)
     .join('')}</ul>`;
+  // Blocco 6, punto 7: niente canonical, niente hreflang (il modello non ne
+  // ha: li aggiunge solo applyMeta), niente og:url; noindex, follow; title
+  // della 404 anche in og/twitter. Un solo file per le due lingue: il title è
+  // in italiano (x-default); nel browser Seo.jsx lo mette nella lingua dell'URL.
+  const title = `${escapeAttr(t.notFound.title)} | GP &amp; Partners`;
   let html = withSiteJsonLd(template, 'it');
   html = html.replace(/<html lang="[^"]*">/, '<html lang="it">');
-  html = html.replace(/<title>.*?<\/title>/, `<title>${escapeAttr(t.notFound.title)} | GP &amp; Partners</title>`);
+  html = html.replace(/<title>.*?<\/title>/, `<title>${title}</title>`);
+  html = setTag(html, /<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${title}" />`);
+  html = setTag(html, /<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${title}" />`);
   html = setTag(html, /<meta name="robots" content="[^"]*" \/>/, '<meta name="robots" content="noindex, follow" />');
   html = setTag(html, /<link rel="canonical" href="[^"]*" \/>/, '');
+  html = setTag(html, /<meta property="og:url" content="[^"]*" \/>/, '');
   html = html.replace('<div id="root"></div>', `<div id="root">
       <main class="seo-static-fallback">
         <h1>${escapeHtml(t.notFound.title)}</h1>

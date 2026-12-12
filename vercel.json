@@ -59,6 +59,413 @@
   ],
   "redirects": [
     {
+      "source": "/usa-market-entry-italian-companies",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/services/canale-di-vendita-usa",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/usa-market-entry-italian-companies",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/en/services/us-sales-channel",
+      "statusCode": 301
+    },
+    {
+      "source": "/business-development-usa",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/services/canale-di-vendita-usa",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/business-development-usa",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/en/services/us-sales-channel",
+      "statusCode": 301
+    },
+    {
+      "source": "/temporary-export-manager-usa",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/services/canale-di-vendita-usa",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/temporary-export-manager-usa",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/en/services/us-sales-channel",
+      "statusCode": 301
+    },
+    {
+      "source": "/vendere-prodotti-italiani-usa",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/services/canale-di-vendita-usa",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/vendere-prodotti-italiani-usa",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/en/services/us-sales-channel",
+      "statusCode": 301
+    },
+    {
+      "source": "/market-research",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/services/canale-di-vendita-usa",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/market-research",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/en/services/us-sales-channel",
+      "statusCode": 301
+    },
+    {
+      "source": "/mercati/miami",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/mercati/florida",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/mercati/miami",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/en/markets/florida",
+      "statusCode": 301
+    },
+    {
+      "source": "/mercati/new-york",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/mercati/tri-state",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/mercati/new-york",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/en/markets/tri-state",
+      "statusCode": 301
+    },
+    {
+      "source": "/mercati/los-angeles",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/mercati/california",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/mercati/los-angeles",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/en/markets/california",
+      "statusCode": 301
+    },
+    {
+      "source": "/mercati/san-diego",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/mercati/california",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/mercati/san-diego",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/en/markets/california",
+      "statusCode": 301
+    },
+    {
+      "source": "/mercati/silicon-valley",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/mercati/california",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/mercati/silicon-valley",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/en/markets/california",
+      "statusCode": 301
+    },
+    {
+      "source": "/mercati/dallas",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/mercati/texas",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/mercati/dallas",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/en/markets/texas",
+      "statusCode": 301
+    },
+    {
+      "source": "/mercati/houston",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/mercati/texas",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/mercati/houston",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/en/markets/texas",
+      "statusCode": 301
+    },
+    {
+      "source": "/mercati/san-antonio",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/mercati/texas",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/mercati/san-antonio",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/en/markets/texas",
+      "statusCode": 301
+    },
+    {
+      "source": "/mercati/las-vegas",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/mercati/nevada",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/mercati/las-vegas",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/en/markets/nevada",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/mercati/caraibi",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/en/markets/caribbean",
+      "statusCode": 301
+    },
+    {
+      "source": "/mercati/chicago",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/mercati/chicago",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/en/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/mercati/boston",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/mercati/boston",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/en/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/contatti",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/contact",
+      "statusCode": 301
+    },
+    {
+      "source": "/images/project-acque-minerali.jpg",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/images/project-mineral-water.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/images/project-teslasuit.png",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/images/project-haptic-suit.png",
+      "permanent": true
+    },
+    {
+      "source": "/images/project-rfi-surveillance.jpg",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/images/project-railway-surveillance.jpg",
+      "permanent": true
+    },
+    {
       "source": "/(.*)",
       "has": [
         {

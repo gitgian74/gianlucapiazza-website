@@ -5,7 +5,8 @@
 // 1. Tabella di title e meta description di ogni pagina: title ≤ 60 caratteri
 //    e description ≤ 155 (proposta, §6 e §4bis.1); title unici; og:title,
 //    og:description, twitter:title e twitter:description uguali; lang della
-//    pagina; un solo <h1> nell'HTML statico.
+//    pagina; un solo <h1> nell'HTML statico. 404.html: title ≤ 60,
+//    «noindex, follow», nessun canonical, hreflang o og:url (blocco 6).
 // 2. Sitemap: 46 URL (§4bis.5), nessun doppione, nessuna sorgente di redirect
 //    di vercel.json, ognuna con il suo file in dist e nessuna pagina in dist
 //    fuori sitemap (404.html a parte); canonical = <loc>; hreflang it, en e
@@ -115,6 +116,7 @@ function readPage(file, urlPath) {
     twitterTitle: attr(html, /<meta name="twitter:title" content="([^"]*)"/),
     twitterDescription: attr(html, /<meta name="twitter:description" content="([^"]*)"/),
     canonical: attr(html, /<link rel="canonical" href="([^"]*)"/),
+    ogUrl: attr(html, /<meta property="og:url" content="([^"]*)"/),
     robots: attr(html, /<meta name="robots" content="([^"]*)"/),
     hreflang: Object.fromEntries(alternates.map((match) => [match[1], match[2]])),
     hreflangCount: alternates.length,
@@ -163,9 +165,13 @@ const notFound = existsSync(notFoundFile) ? readPage(notFoundFile, '/404.html') 
 if (!notFound) {
   fail('404', 'dist/404.html mancante');
 } else {
-  const ok = notFound.title && chars(notFound.title) <= TITLE_MAX && (notFound.robots || '').includes('noindex') && !notFound.canonical;
-  if (!ok) fail('404', 'title oltre il limite, robots senza noindex o canonical presente');
-  console.log(`\n404.html (fuori sitemap): title «${notFound.title}» (${chars(notFound.title || '')}), robots «${notFound.robots}», canonical ${notFound.canonical ? 'presente' : 'assente'}: ${ok ? 'ok' : 'NO'}`);
+  // Blocco 6, punto 7: noindex, follow; niente canonical, hreflang o og:url.
+  const robots = notFound.robots || '';
+  const ok = notFound.title && chars(notFound.title) <= TITLE_MAX
+    && robots.includes('noindex') && robots.includes('follow') && !robots.includes('nofollow')
+    && !notFound.canonical && notFound.hreflangCount === 0 && !notFound.ogUrl;
+  if (!ok) fail('404', 'title oltre il limite, robots diverso da «noindex, follow», oppure canonical, hreflang o og:url presenti');
+  console.log(`\n404.html (fuori sitemap): title «${notFound.title}» (${chars(notFound.title || '')}), robots «${notFound.robots}», canonical ${notFound.canonical ? 'presente' : 'assente'}, hreflang ${notFound.hreflangCount}, og:url ${notFound.ogUrl ? 'presente' : 'assente'}: ${ok ? 'ok' : 'NO'}`);
 }
 
 // 2. Sitemap, canonical, hreflang --------------------------------------------

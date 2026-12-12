@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { CONSENT_EVENT, hasMarketingConsent } from './analyticsConsent';
+import { analyticsPageLocation } from './tracking';
 
 const META_PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID;
 let isMetaPixelInitialized = false;
@@ -68,12 +69,13 @@ export function MetaPixel() {
 
         setupMetaPixel();
 
+        // Blocco 6, punto 2: come per GA4, solo il percorso, senza query string.
         window.fbq('track', 'PageView', {
-            page_path: `${location.pathname}${location.search}`,
+            page_path: location.pathname,
             page_title: document.title,
-            page_location: window.location.href,
+            page_location: analyticsPageLocation(),
         });
-    }, [isAllowed, location.pathname, location.search]);
+    }, [isAllowed, location.pathname]);
 
     return null;
 }

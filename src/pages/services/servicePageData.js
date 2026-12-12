@@ -369,6 +369,21 @@ export function serviceMetaKey(id, lang) {
 }
 
 /**
+ * Voci «Cosa include / What's included» della card del servizio nell'indice
+ * Servizi: 4 per area (proposta §3.5; blocco 6, punto 10). Sono i titoli degli
+ * ultimi quattro passi di «Come lavoriamo» (§3.1–3.4), alla lettera: resta
+ * fuori il passo iniziale di inquadramento (Intake, Ambito, Ruolo
+ * dell'ufficio, Obiettivo e pubblico) e, nel servizio 1, che ha sei passi,
+ * anche «Verifica di readiness». Usato da src/pages/Services.jsx e dall'HTML
+ * statico (scripts/generate_seo_html.mjs).
+ */
+export const SERVICES_INDEX_ITEM_COUNT = 4;
+
+export function servicesIndexItems(id, lang) {
+    return servicePages[id][lang].steps.slice(-SERVICES_INDEX_ITEM_COUNT).map((step) => step.title);
+}
+
+/**
  * JSON-LD della pagina servizio: Service + FAQPage + BreadcrumbList (brief del
  * blocco 2). Usato sia dalla pagina React sia dall'HTML statico
  * (scripts/generate_seo_html.mjs), così i due non divergono.

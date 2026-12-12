@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { splitLangPath } from '../../lib/locale';
 import { CONTACT_ANCHOR } from '../../lib/siteLinks';
 import { ANALYTICS_EVENTS } from './analyticsEvents';
-import { trackSiteEvent } from './tracking';
+import { analyticsPagePath, trackSiteEvent } from './tracking';
 
 // Conversioni per le campagne, in un punto solo.
 //
@@ -93,7 +93,8 @@ export function ConversionTracker() {
                 destination: match.destination,
                 placement: placementOf(link),
                 cta_text: ctaTextOf(link),
-                page_path: window.location.pathname,
+                // Solo il percorso, senza query string (blocco 6, punto 2).
+                page_path: analyticsPagePath(),
             }, { vercel: false });
         };
 

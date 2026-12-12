@@ -10,12 +10,9 @@ import { splitLangPath } from '../lib/locale';
 import { SocialLinks } from './shared/SocialLinks';
 import { trackSiteEvent } from './shared/tracking';
 import { ANALYTICS_EVENTS } from './shared/analyticsEvents';
-import { CONTACT_ANCHOR, CONTACT_EMAIL, GUIDE_PATHS, MARKET_AREAS, serviceAreaPath } from '../lib/siteLinks';
+import { CONTACT_EMAIL, GUIDE_PATHS, MARKET_AREAS, serviceAreaPath } from '../lib/siteLinks';
 
 const footerLinkClass = 'text-muted-foreground hover:text-[var(--us-red)] transition-colors leading-snug inline-block';
-// Bottone CTA della barra: nascosto sotto md (non ci sta accanto a logo e menu).
-const headerCtaClass = 'hidden items-center gap-2 whitespace-nowrap rounded-full bg-[var(--us-red)] px-5 py-2.5 text-sm font-medium text-[var(--us-red-foreground)] shadow-md shadow-[var(--us-red)]/20 transition-all hover:bg-[#9f1539] hover:shadow-lg md:flex';
-const mobileCtaClass = 'mt-4 flex items-center justify-center p-4 rounded-2xl bg-[var(--us-red)] text-[var(--us-red-foreground)] text-lg font-medium';
 
 // Colonna del footer: titolo + elenco di link.
 function FooterColumn({ title, children }) {
@@ -49,15 +46,9 @@ export function Layout({ children }) {
     const isActive = (path) => currentPath === path
         || (path === '/services' && currentPath.startsWith('/services/'));
     // Proposta §2.1 (H0): stesse voci di prima, «Progetti» diventa
-    // «Esperienza» (stesso URL). In più il bottone CTA unico (t.cta.button,
-    // cta-home.md): nella home porta al modulo #contatto, altrove a /contact.
-    const isHome = currentPath === '/';
-    const ctaHref = `#${CONTACT_ANCHOR}`;
-    const trackHeaderCta = (ctaId, placement) => trackSiteEvent(ANALYTICS_EVENTS.CTA_CLICK, {
-        cta_id: ctaId,
-        destination: isHome ? ctaHref : '/contact',
-        placement,
-    });
+    // «Esperienza» (stesso URL). Blocco 6, punto 4 (decisione di Gian): nella
+    // barra e nel menu mobile nessun bottone CTA; la CTA è una sola, quella
+    // della hero. «Contatti» resta una voce di menu come le altre.
     const navLinks = [
         { path: '/', label: t.nav.home },
         { path: '/about', label: t.nav.about },
@@ -102,14 +93,13 @@ export function Layout({ children }) {
                             className="h-9 w-9 rounded-lg object-contain ring-1 ring-white/15 md:h-10 md:w-10"
                         />
                         {/* Il nome compare da xl in su: tra 1024 e 1279 px serve lo
-                            spazio per le cinque voci e il bottone CTA. */}
+                            spazio per le cinque voci. */}
                         <span className="hidden text-sm font-semibold tracking-normal text-white xl:inline">
                             GP &amp; Partners
                         </span>
                     </Link>
 
-                    {/* Desktop Menu: da lg in su (sotto, voci nel menu a comparsa,
-                        perché il testo del bottone CTA è lungo). */}
+                    {/* Desktop Menu: da lg in su (sotto, voci nel menu a comparsa). */}
                     <div className="hidden lg:flex items-center gap-1">
                         {navLinks.map((link) => (
                             <Link
@@ -140,28 +130,6 @@ export function Layout({ children }) {
                         >
                             {language.toUpperCase()}
                         </button>
-
-                        {/* Bottone CTA unico (t.cta.button) nella barra da md in su.
-                            Sotto i 768 px non ci sta: resta nel menu a comparsa. */}
-                        {isHome ? (
-                            <a
-                                href={ctaHref}
-                                onClick={() => trackHeaderCta('header_contact', 'header')}
-                                className={headerCtaClass}
-                            >
-                                {t.cta.button}
-                                <ChevronRight size={14} aria-hidden="true" />
-                            </a>
-                        ) : (
-                            <Link
-                                to="/contact"
-                                onClick={() => trackHeaderCta('header_contact', 'header')}
-                                className={headerCtaClass}
-                            >
-                                {t.cta.button}
-                                <ChevronRight size={14} aria-hidden="true" />
-                            </Link>
-                        )}
 
                         {/* Mobile Menu Toggle */}
                         <button
@@ -209,29 +177,6 @@ export function Layout({ children }) {
                                     <ChevronRight size={20} className="opacity-50" />
                                 </Link>
                             ))}
-                            {isHome ? (
-                                <a
-                                    href={ctaHref}
-                                    onClick={() => {
-                                        trackHeaderCta('mobile_menu_contact', 'mobile_menu');
-                                        setIsMenuOpen(false);
-                                    }}
-                                    className={mobileCtaClass}
-                                >
-                                    {t.cta.button}
-                                </a>
-                            ) : (
-                                <Link
-                                    to="/contact"
-                                    onClick={() => {
-                                        trackHeaderCta('mobile_menu_contact', 'mobile_menu');
-                                        setIsMenuOpen(false);
-                                    }}
-                                    className={mobileCtaClass}
-                                >
-                                    {t.cta.button}
-                                </Link>
-                            )}
                             <div className="mt-4 border-t border-border pt-5">
                                 <p className="mb-3 text-sm font-semibold text-muted-foreground">{t.footer.followSocial}</p>
                                 <SocialLinks showLabels linkClassName="bg-muted/30" />

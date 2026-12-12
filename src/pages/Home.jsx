@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
@@ -9,6 +9,8 @@ import {
     Factory,
     Globe,
     Map as MapIcon,
+    Pause,
+    Play,
     Route,
     Store,
 } from 'lucide-react';
@@ -30,6 +32,13 @@ import { CONTACT_ANCHOR, CONTACT_EMAIL, serviceAreaPath } from '../lib/siteLinks
 
 const HERO_VIDEO = '/videos/miami-downtown-night.mp4';
 const HERO_POSTER = '/videos/miami-downtown-night-poster.jpg';
+
+// useReducedMotion di framer-motion legge la preferenza una volta sola, al
+// montaggio: per il video serve anche il valore aggiornato.
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+const prefersReducedMotion = () => typeof window !== 'undefined'
+    && typeof window.matchMedia === 'function'
+    && window.matchMedia(REDUCED_MOTION_QUERY).matches;
 
 const TRUST_ICONS = [Globe, MapIcon, Route];
 const AREA_ICONS = {
@@ -70,7 +79,10 @@ export function Home() {
         // immagine. L'API non esiste su Safari, quindi in assenza di segnale il
         // video viene caricato come prima.
         if (navigator.connection?.saveData === true) return;
-        const start = () => setShowVideo(true);
+        // Blocco 6, punto 5: la preferenza si ricontrolla al momento di partire.
+        const start = () => {
+            if (!prefersReducedMotion()) setShowVideo(true);
+        };
         if (document.readyState === 'complete') {
             const id = setTimeout(start, 600);
             return () => clearTimeout(id);
@@ -78,6 +90,34 @@ export function Home() {
         window.addEventListener('load', start, { once: true });
         return () => window.removeEventListener('load', start);
     }, [shouldReduceMotion]);
+
+    // Se «riduci movimento» viene attivato con la pagina aperta, il video si
+    // toglie e resta il poster.
+    useEffect(() => {
+        if (typeof window.matchMedia !== 'function') return undefined;
+        const query = window.matchMedia(REDUCED_MOTION_QUERY);
+        const stopVideo = () => {
+            if (query.matches) setShowVideo(false);
+        };
+        query.addEventListener?.('change', stopVideo);
+        return () => query.removeEventListener?.('change', stopVideo);
+    }, []);
+
+    // Bottone pausa/riproduci (WCAG 2.2.2). Parte da «in pausa»: diventa
+    // «in riproduzione» solo quando il video parte davvero, così se il browser
+    // blocca l'autoplay il bottone non mente.
+    const videoRef = useRef(null);
+    const [videoPaused, setVideoPaused] = useState(true);
+    const videoOn = showVideo && !shouldReduceMotion;
+    const toggleVideo = () => {
+        const video = videoRef.current;
+        if (!video) return;
+        if (video.paused) {
+            video.play()?.catch(() => {});
+        } else {
+            video.pause();
+        }
+    };
 
     // Scroll-linked veil: the hero dims gradually as the content scrolls over
     // it, fully solid after ~1.2 viewport heights.
@@ -97,10 +137,12 @@ export function Home() {
                 ci sta sempre; hero-safe-bottom lascia sotto il bottone lo spazio
                 del banner cookie, così la CTA non viene mai coperta. L'hero ha
                 solo titolo, sottotitolo e un bottone: la riga micro sopra il
-                titolo è stata tolta (correzione di Gian, 12/12 13:38). */}
+                titolo è stata tolta (correzione di Gian, 12/12 13:38). In più,
+                solo con il video acceso, il piccolo bottone a icona per mettere
+                in pausa il video (blocco 6, punto 5). */}
             <section className="home-hero z-0">
                 <div className="absolute inset-0" aria-hidden="true">
-                    {(shouldReduceMotion || !showVideo) ? (
+                    {!videoOn ? (
                         <img
                             className="h-full w-full object-cover"
                             src={HERO_POSTER}
@@ -110,6 +152,7 @@ export function Home() {
                         />
                     ) : (
                         <video
+                            ref={videoRef}
                             className="h-full w-full object-cover"
                             src={HERO_VIDEO}
                             poster={HERO_POSTER}
@@ -117,6 +160,8 @@ export function Home() {
                             loop
                             muted
                             playsInline
+                            onPlay={() => setVideoPaused(false)}
+                            onPause={() => setVideoPaused(true)}
                         />
                     )}
                 </div>
@@ -153,6 +198,25 @@ export function Home() {
                         </FadeIn>
                     </div>
                 </motion.div>
+
+                {/* Blocco 6, punto 5: pausa/riproduci del video. Piccolo bottone a
+                    icona in basso a destra, fuori dal gruppo della CTA; c'è solo
+                    quando c'è il video (con «riduci movimento» resta il poster).
+                    Etichetta fissa, lo stato è in aria-pressed (premuto = in pausa). */}
+                {videoOn && (
+                    <motion.button
+                        type="button"
+                        onClick={toggleVideo}
+                        aria-label={hero.videoPause}
+                        aria-pressed={videoPaused}
+                        className="hero-video-toggle flex h-10 w-10 items-center justify-center rounded-full bg-slate-950/55 text-white/90 ring-1 ring-white/25 backdrop-blur-sm hover:bg-slate-950/75 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                        style={{ opacity: heroContentOpacity, pointerEvents: heroPointerEvents }}
+                    >
+                        {videoPaused
+                            ? <Play size={16} aria-hidden="true" />
+                            : <Pause size={16} aria-hidden="true" />}
+                    </motion.button>
+                )}
             </section>
 
             {/* Scroll-linked veil: dims the hero as you scroll down */}

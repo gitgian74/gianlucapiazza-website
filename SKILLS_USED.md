@@ -108,3 +108,19 @@ Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/riposizioname
   - `.cache/verifica-blocco-5/check-blocco-5.mjs` (non nel repo, 780 controlli): title e meta = proposta §6 e §4bis.1, un solo H1 uguale tra DOM e HTML statico (con `aria-label` dell'H1 quando c'è) sulle 46 URL, meta e JSON-LD che la pagina React imposta = HTML statico, llms.txt e llms-full.txt.
 - Skill dei plugin per lo schema (per esempio searchfit-seo:schema-markup): non usate. I dati strutturati vengono dai builder già nel repo e dai testi della proposta, non da un generatore esterno.
 - humanize-copy: non usata. Nessun testo nuovo: title, meta e frase di posizionamento sono copiati alla lettera da proposta.md (§1, §6).
+
+## Riposizionamento, blocco 6 — Correzioni dalla revisione Codex (12/12/2026)
+
+Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/riposizionamento-home-2026-12-12. Skill richieste dal brief comune (regola 11):
+
+- frontend-design: ancora assente da `~/.claude/skills` (ricontrollato: ci sono solo skill Blender, GP e quelle sincronizzate dei documenti). Riletta come riferimento la SKILL.md del plugin ufficiale. Il blocco tocca l'interfaccia in tre punti, e l'ho applicata così:
+  - una sola azione in evidenza: tolto il bottone CTA dalla barra e dal menu mobile, «Contatti» resta una voce come le altre;
+  - soglia minima di qualità: movimento ridotto rispettato (con «riduci movimento» solo il poster), focus visibile sul bottone del video e su «Riprova»;
+  - errori che dicono cosa fare: sotto «Invia» lo stato della verifica e, se fallisce o scade, il bottone «Riprova».
+- web-design-guidelines, react-best-practices, a11y-audit: non presenti né in `~/.claude/skills` né nei plugin con questi nomi, quindi non usate. Ho fatto controlli equivalenti con lo script `.cache/verifica-blocco-6/check-blocco-6.mjs` (non nel repo, 175 controlli, più una prova negativa):
+  - bottone d'invio `disabled` e `aria-disabled="true"` finché Turnstile non dà un token, collegato con `aria-describedby` a una riga di stato `role="status"` `aria-live="polite"`; senza Turnstile configurato il bottone resta attivo;
+  - hero resa lato server con un solo H1, il sottotitolo, un solo link (la CTA) e nessun bottone; il bottone del video ha `type="button"`, `aria-label` e `aria-pressed` e sta fuori dal gruppo della CTA;
+  - barra senza bottone CTA e con la voce «Contatti» in tutte le pagine rese; un solo link CTA nella home;
+  - JSON-LD, title, description, canonical e hreflang uguali tra HTML statico e pagina React sulle 46 URL.
+- Sono nel codice, ma senza un controllo automatico dedicato (la checklist manuale è nel report): il comportamento del widget Turnstile vero (token, scadenza, errore di rete), il bottone del video da tastiera e sopra il banner cookie, il cambio di «riduci movimento» con la pagina aperta.
+- humanize-copy: non usata. Le stringhe nuove sono etichette brevi e neutre (stato della verifica, «Riprova», etichetta del bottone del video), annotate in AMBIGUITA.md (blocco 6, punti 4–8).

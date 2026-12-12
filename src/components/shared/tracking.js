@@ -5,6 +5,59 @@ const ATTRIBUTION_STORAGE_KEY = 'siteAttribution';
 const SESSION_STORAGE_KEY = 'siteSession';
 const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
 
+// Lunghezza massima dei campi di attribuzione: gli stessi limiti dello schema di
+// api/contact.js. Un valore più lungo (per esempio un URL di provenienza con una
+// query enorme) viene tagliato qui e di nuovo sul server, invece di far
+// rifiutare un modulo valido con un 400 (blocco 6, punto 3).
+const ATTRIBUTION_LIMITS = {
+    utm_source: 200,
+    utm_medium: 200,
+    utm_campaign: 200,
+    utm_term: 200,
+    utm_content: 200,
+    first_landing_page: 500,
+    first_referrer: 500,
+    first_seen_at: 50,
+    last_landing_page: 500,
+    last_referrer: 500,
+    last_seen_at: 50,
+    current_page: 500,
+    current_path: 500,
+    session_id: 100,
+};
+
+export function clampAttribution(attribution) {
+    return Object.fromEntries(Object.entries(attribution).map(([key, value]) => [
+        key,
+        typeof value === 'string' && ATTRIBUTION_LIMITS[key] ? value.slice(0, ATTRIBUTION_LIMITS[key]) : value,
+    ]));
+}
+
+// Analytics (GA4, Vercel, Meta) riceve solo il percorso della pagina: niente
+// query string, che può contenere dati personali (per esempio ?email=…), e
+// niente hash (blocco 6, punto 2).
+export function analyticsPagePath() {
+    return typeof window === 'undefined' ? '' : window.location.pathname;
+}
+
+export function analyticsPageLocation() {
+    return typeof window === 'undefined' ? '' : `${window.location.origin}${window.location.pathname}`;
+}
+
+// Difesa in più per i percorsi passati dagli eventi: tutto ciò che segue «?» o «#» va via.
+const withoutQuery = (value) => (typeof value === 'string' ? value.split(/[?#]/)[0] : value);
+
+// Referrer per GA4, anche lui senza query: una pagina del sito aperta con
+// ?email=… e ricaricata finirebbe altrimenti in page_referrer.
+export function analyticsReferrer() {
+    return typeof document === 'undefined' ? '' : withoutQuery(document.referrer || '');
+}
+
+// Vercel Analytics (pageview ed eventi): l'URL esce senza query string né hash.
+export function stripVercelEventUrl(event) {
+    return { ...event, url: withoutQuery(event.url) };
+}
+
 function nowIso() {
     return new Date().toISOString();
 }
@@ -88,11 +141,11 @@ export function rememberAttribution() {
     const attribution = {
         ...(existing || {}),
         ...utm,
-        first_landing_page: existing?.first_landing_page || window.location.href,
-        first_referrer: existing?.first_referrer || safeString(document.referrer, 500),
+        first_landing_page: existing?.first_landing_page || safeString(window.location.href, ATTRIBUTION_LIMITS.first_landing_page),
+        first_referrer: existing?.first_referrer || safeString(document.referrer, ATTRIBUTION_LIMITS.first_referrer),
         first_seen_at: existing?.first_seen_at || nowIso(),
-        last_landing_page: window.location.href,
-        last_referrer: safeString(document.referrer, 500),
+        last_landing_page: safeString(window.location.href, ATTRIBUTION_LIMITS.last_landing_page),
+        last_referrer: safeString(document.referrer, ATTRIBUTION_LIMITS.last_referrer),
         last_seen_at: nowIso(),
         session_id: getSessionId(),
     };
@@ -125,13 +178,15 @@ export function getLeadAttribution() {
     const attribution = rememberAttribution() || {};
     const consent = getStoredConsent();
 
-    return {
+    // Attribuzione per l'email interna del lead (non va ad analytics): ogni campo
+    // entro il limite del server.
+    return clampAttribution({
         ...attribution,
         current_page: window.location.href,
         current_path: `${window.location.pathname}${window.location.search}`,
         consent_analytics: consent.analytics === true,
         consent_marketing: consent.marketing === true,
-    };
+    });
 }
 
 export function trackSiteEvent(name, properties = {}, options = {}) {
@@ -140,8 +195,9 @@ export function trackSiteEvent(name, properties = {}, options = {}) {
     }
 
     const eventProperties = {
-        path: `${window.location.pathname}${window.location.search}`,
         ...properties,
+        path: withoutQuery(properties.path) || analyticsPagePath(),
+        ...('page_path' in properties ? { page_path: withoutQuery(properties.page_path) } : {}),
     };
 
     // Le conversioni per le campagne passano solo da GA4 (options.vercel ===
@@ -151,7 +207,9 @@ export function trackSiteEvent(name, properties = {}, options = {}) {
     }
 
     if (typeof window.gtag === 'function') {
-        window.gtag('event', name, eventProperties);
+        // page_location esplicito: senza, gtag allega l'URL completo della
+        // pagina, query string compresa.
+        window.gtag('event', name, { ...eventProperties, page_location: analyticsPageLocation() });
     }
 
     if (options.metaEvent && hasMarketingConsent() && typeof window.fbq === 'function') {

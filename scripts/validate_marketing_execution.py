@@ -244,35 +244,87 @@ CITY_REDIRECTS = {
 }
 
 
+WWW_HOST = "www.gianlucapiazza.com"
+APEX_HOST = "gianlucapiazza.com"
+APEX_URL = f"https://{APEX_HOST}"
+
+
+def _is_www(rule: dict) -> bool:
+    return any(h.get("type") == "host" and h.get("value") == WWW_HOST for h in rule.get("has", []))
+
+
+def _redirect_target(redirects: list, host: str, path: str) -> str | None:
+    """URL assoluto della prima regola che risponde (ordine di vercel.json), o None."""
+    for rule in redirects:
+        hosts = [h.get("value") for h in rule.get("has", []) if h.get("type") == "host"]
+        if hosts and host not in hosts:
+            continue
+        if rule["source"] == "/(.*)":
+            destination = rule["destination"].replace("$1", path.lstrip("/"))
+        elif rule["source"] == path:
+            destination = rule["destination"]
+        else:
+            continue
+        return destination if destination.startswith("https://") else f"https://{host}{destination}"
+    return None
+
+
 def validate_redirects() -> None:
     config = json.loads(read("vercel.json"))
-    www = [
-        rule for rule in config.get("redirects", [])
-        if any(h.get("type") == "host" and h.get("value") == "www.gianlucapiazza.com" for h in rule.get("has", []))
-    ]
-    assert len(www) == 1, "vercel.json must redirect www.gianlucapiazza.com exactly once"
-    rule = www[0]
+    redirects = config.get("redirects", [])
+    apex = [r for r in redirects if not r.get("has")]
+    www = [r for r in redirects if _is_www(r)]
+    assert len(apex) + len(www) == len(redirects), "every redirect must be an apex rule (no has) or a www host rule"
+    # Blocco 6, punto 6: il www arriva alla destinazione finale in un solo
+    # passaggio. Una regola www per ogni vecchia URL, tutte prima della regola
+    # generica www → apex, che resta una sola.
+    generic = [r for r in www if r.get("source") == "/(.*)"]
+    assert len(generic) == 1, "vercel.json must redirect www.gianlucapiazza.com to the apex with exactly one generic rule"
+    rule = generic[0]
     assert rule.get("statusCode") == 301, "www redirect must be a 301 (not permanent:true, which Vercel sends as 308)"
-    assert rule["destination"] == "https://gianlucapiazza.com/$1" and rule["source"] == "/(.*)"
+    assert rule["destination"] == "https://gianlucapiazza.com/$1"
+    generic_index = redirects.index(rule)
+    www_legacy = [r for r in www if r is not rule]
+    assert all(redirects.index(r) < generic_index for r in www_legacy), "www legacy rules must come before the generic www rule"
+    www_by_source = {r["source"]: r for r in www_legacy}
+    assert len(www_by_source) == len(www_legacy), "one www rule per legacy source"
+    assert set(www_by_source) == {r["source"] for r in apex}, "each legacy source needs its own www rule"
+    for legacy in apex:
+        twin = www_by_source[legacy["source"]]
+        assert twin["destination"] == f"{APEX_URL}{legacy['destination']}", f"www{legacy['source']} must go straight to {APEX_URL}{legacy['destination']}"
+        assert twin.get("statusCode") == legacy.get("statusCode") and twin.get("permanent") == legacy.get("permanent"), f"www{legacy['source']} must keep the status of the apex rule"
+    # Simulazione: ogni vecchia URL, su www e su apex, arriva a una URL apex
+    # che non è a sua volta rediretta (nessuna catena, nessun loop); una
+    # pagina normale su www fa un solo passaggio verso la stessa pagina apex.
+    probes = [(host, r["source"]) for r in apex for host in (WWW_HOST, APEX_HOST)]
+    probes += [(WWW_HOST, path) for path in ("/", "/about", "/en/services", "/mercati/caraibi")]
+    for host, path in probes:
+        target = _redirect_target(redirects, host, path)
+        assert target, f"{host}{path} must redirect"
+        assert target.startswith(f"{APEX_URL}/"), f"{host}{path} must land on {APEX_URL}: {target}"
+        landing = target[len(APEX_URL):]
+        assert _redirect_target(redirects, APEX_HOST, landing) is None, f"{host}{path} → {target} is a chain (second hop)"
+    for path in ("/", "/about", "/mercati/caraibi", "/contact"):
+        assert _redirect_target(redirects, APEX_HOST, path) is None, f"{APEX_HOST}{path} must not redirect"
     for old in MERGED_PAGES:
         for lang, source in (("it", old), ("en", f"/en{old}")):
-            rules = [r for r in config.get("redirects", []) if r.get("source") == source]
+            rules = [r for r in apex if r.get("source") == source]
             assert len(rules) == 1, f"vercel.json must redirect {source} exactly once"
             assert rules[0].get("destination") == SERVICE_1[lang], f"{source} must redirect to {SERVICE_1[lang]}"
             assert rules[0].get("statusCode") == 301, f"{source} redirect must be a 301 (statusCode, not permanent:true)"
     # Blocco 3: 23 redirect città, 301, una sola tappa (la destinazione non è a
     # sua volta rediretta); la pagina IT /mercati/caraibi non è rediretta.
     assert len(CITY_REDIRECTS) == 23
-    sources = {r.get("source") for r in config.get("redirects", [])}
+    sources = {r.get("source") for r in apex}
     for source, destination in CITY_REDIRECTS.items():
-        rules = [r for r in config.get("redirects", []) if r.get("source") == source]
+        rules = [r for r in apex if r.get("source") == source]
         assert len(rules) == 1, f"vercel.json must redirect {source} exactly once"
         assert rules[0].get("destination") == destination, f"{source} must redirect to {destination}"
         assert rules[0].get("statusCode") == 301, f"{source} redirect must be a 301 (statusCode, not permanent:true)"
         assert destination not in sources, f"{source} → {destination} must be a single hop"
     assert "/mercati/caraibi" not in sources, "/mercati/caraibi stays: it is the Italian Caribbean area page"
     # Blocco 4 (proposta §5.1): /contatti → /contact, 301, una sola tappa.
-    rules = [r for r in config.get("redirects", []) if r.get("source") == "/contatti"]
+    rules = [r for r in apex if r.get("source") == "/contatti"]
     assert len(rules) == 1, "vercel.json must redirect /contatti exactly once"
     assert rules[0].get("destination") == "/contact", "/contatti must redirect to /contact"
     assert rules[0].get("statusCode") == 301, "/contatti redirect must be a 301 (statusCode, not permanent:true)"

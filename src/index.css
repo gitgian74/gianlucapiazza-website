@@ -281,6 +281,25 @@ body {
   transition: padding-bottom 0.25s ease-out;
 }
 
+/* Bottone pausa/riproduci del video della hero (blocco 6, punto 5): piccolo,
+   in basso a destra, fuori dal gruppo della CTA e sopra il banner cookie. */
+.hero-video-toggle {
+  position: absolute;
+  right: 1rem;
+  bottom: calc(1rem + var(--cookie-banner-h, 0px));
+  z-index: 20;
+  transition: bottom 0.25s ease-out, background-color 0.15s ease-out, color 0.15s ease-out;
+}
+
+/* Sotto i 640 px il bottone non sta accanto alla CTA: sotto la CTA resta una
+   fascia alta quanto il bottone. La fascia c'è sempre, anche prima che il
+   video parta o con il video spento, così il testo non si sposta (CLS zero). */
+@media (max-width: 639px) {
+  .hero-safe-bottom {
+    padding-bottom: calc(4rem + var(--cookie-banner-h, 0px));
+  }
+}
+
 @media (min-width: 768px) {
   .hero-safe-bottom {
     padding-bottom: calc(3rem + var(--cookie-banner-h, 0px));
@@ -294,7 +313,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-safe-bottom {
+  .hero-safe-bottom,
+  .hero-video-toggle {
     transition: none;
   }
 }
