@@ -74,3 +74,26 @@ Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/riposizioname
   - FAQ con `<details>`/`<summary>`, focus visibile;
   - icone decorative con `aria-hidden`.
 - humanize-copy: non usata, perché nelle pagine area non c'è testo nuovo: H1, title e meta vengono da proposta.md, il resto da frasi già pubblicate nelle pagine città.
+
+## Riposizionamento, blocco 4 — About, Esperienza, Contatti, FAQ, privacy, 404 (12/12/2026)
+
+Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/riposizionamento-home-2026-12-12. Skill richieste dal brief comune (regola 11):
+
+- frontend-design: ancora assente da `~/.claude/skills` (ricontrollato). Riletta come riferimento la SKILL.md del plugin ufficiale. Applicata così:
+  - About: al posto della foto un riquadro tipografico con i fatti (§4.4), senza iniziali né sagome che richiamino un ritratto;
+  - Esperienza: i 3 progetti tecnologici in una fascia blu scuro a tutta larghezza, card grandi con immagine in alto ed etichetta, per distinguerli dai casi retail (§4.2);
+  - FAQ: gruppi a due colonne (titolo con link alla pagina servizio, domande apribili), come le pagine area;
+  - un solo bottone per pagina (CTA unica) e, in About, il secondo invito come link testuale.
+- web-design-guidelines, react-best-practices, a11y-audit: non presenti né in `~/.claude/skills` né nei plugin con questi nomi, quindi non usate. Ho fatto controlli equivalenti con lo script `.cache/verifica-blocco-4/check-blocco-4.mjs` (non nel repo, 289 controlli):
+  - un solo H1 per pagina, con testo identico tra DOM e HTML statico, e `aria-label` dell'H1 quando c'è;
+  - stessi testi nello stesso ordine tra DOM e HTML statico;
+  - un solo bottone CTA nel contenuto (About, Esperienza, FAQ), nessuno in Contatti oltre al pulsante del modulo;
+  - modulo Contatti con campi obbligatori marcati `required` e honeypot;
+  - pagina 404 con link a Servizi, FAQ e Contatti nella lingua giusta.
+- Sono nel codice, ma senza un controllo automatico dedicato:
+  - sezioni con `aria-labelledby` sul proprio titolo;
+  - elenchi veri (`<ul>`) per fatti, principi, competenze, risultati e voci di «Cosa abbiamo coordinato»;
+  - icone e numeri decorativi con `aria-hidden`; immagine di sfondo dell'hero About con `alt=""`;
+  - `autoComplete` sui campi nome, email e azienda; FAQ con `<details>`/`<summary>` e focus visibile;
+  - nessun bottone dentro un link (About, Esperienza, 404).
+- humanize-copy: non usata, perché i testi sono copiati alla lettera da proposta.md o già pubblicati.

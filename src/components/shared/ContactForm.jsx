@@ -5,7 +5,6 @@ import { LangLink as Link } from './LangLink';
 import { Button } from './Button';
 import { getLeadAttribution, trackSiteEvent } from './tracking';
 import { ANALYTICS_EVENTS } from './analyticsEvents';
-import { BOOKING_URL, hasBooking } from '../../lib/bookingLink';
 import { TURNSTILE_SITEKEY, useTurnstile } from './useTurnstile';
 
 // Modulo di contatto, unico per tutto il sito: pagina Contatti e sezione finale
@@ -13,6 +12,9 @@ import { TURNSTILE_SITEKEY, useTurnstile } from './useTurnstile';
 // (/api/contact), stessa validazione, stesso Turnstile, stessa informativa e
 // stessi eventi GA4 (decisione di Gian del 12/12/2026, cta-home.md).
 // Le opzioni servono solo a ciò che cambia tra le due pagine.
+// Blocco 4 (proposta §4.3): niente calendario né prenotazione dopo l'invio
+// («metti email e basta», Gian 12/12/2026); niente segnaposto nei campi (erano
+// in inglese e in prima persona singolare: le etichette bastano).
 
 const messageLengthBucket = (message) =>
     message.length < 250 ? 'short' : message.length < 1000 ? 'medium' : 'long';
@@ -27,11 +29,11 @@ const EMPTY_FORM = { name: '', email: '', company: '', message: '', website: '' 
 /**
  * @param {object} props
  * @param {string} [props.idPrefix] prefisso degli id dei campi (unici nella pagina)
- * @param {string} [props.submitLabel] testo del pulsante; di default t.contact.form.send
+ * @param {string} [props.submitLabel] testo del pulsante; di default t.cta.formSubmit («Invia»)
  * @param {string} [props.placement] aggiunto agli eventi GA4 per sapere da dove arriva il lead
  * @param {boolean} [props.lazyTurnstile] carica Turnstile alla prima interazione con il modulo
  * @param {boolean} [props.showNextStep] mostra la riga t.contact.form.nextStep sotto il pulsante
- * @param {boolean} [props.withBooking] dopo l'invio apre il calendario (solo se VITE_BOOKING_URL)
+ * @param {boolean} [props.companyRequired] campo Azienda obbligatorio (modulo completo, §4.3)
  * @param {string} [props.labelledBy] id del titolo che dà il nome al modulo
  */
 export function ContactForm({
@@ -40,14 +42,13 @@ export function ContactForm({
     placement,
     lazyTurnstile = false,
     showNextStep = true,
-    withBooking = false,
+    companyRequired = false,
     labelledBy,
 }) {
     const { t } = useLanguage();
     const [formData, setFormData] = React.useState(EMPTY_FORM);
     const [status, setStatus] = React.useState('idle'); // idle, sending, success, error
     const hasTrackedFormStart = React.useRef(false);
-    const booking = withBooking && hasBooking;
     const extra = placement ? { placement } : {};
 
     // Turnstile con rendering esplicito (vedi useTurnstile). Nella home parte
@@ -120,18 +121,6 @@ export function ContactForm({
                 }, {
                     metaEvent: 'Lead',
                 });
-                // After the email is sent, start the call-booking flow.
-                if (booking) {
-                    trackSiteEvent(ANALYTICS_EVENTS.BOOK_CALL, {
-                        cta_id: 'contact_form_success',
-                        placement: 'contact_form',
-                        destination: BOOKING_URL,
-                        offer: 'market_readiness_call',
-                    });
-                    // Best-effort auto-open; popup blockers may defer this to the
-                    // fallback button shown in the success message.
-                    window.open(BOOKING_URL, '_blank', 'noopener,noreferrer');
-                }
             } else {
                 const data = await response.json().catch(() => ({}));
                 console.error('Server Error:', data);
@@ -178,8 +167,8 @@ export function ContactForm({
                         required
                         minLength={2}
                         maxLength={120}
-                        className="w-full px-6 py-4 bg-input border border-input rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all text-white placeholder:text-muted-foreground/50"
-                        placeholder="John Doe"
+                        autoComplete="name"
+                        className="w-full px-6 py-4 bg-input border border-input rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all text-white"
                     />
                 </div>
                 <div className="space-y-2">
@@ -191,8 +180,8 @@ export function ContactForm({
                         value={formData.email}
                         onChange={handleChange}
                         required
-                        className="w-full px-6 py-4 bg-input border border-input rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all text-white placeholder:text-muted-foreground/50"
-                        placeholder="john@example.com"
+                        autoComplete="email"
+                        className="w-full px-6 py-4 bg-input border border-input rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all text-white"
                     />
                 </div>
             </div>
@@ -205,8 +194,10 @@ export function ContactForm({
                     name="company"
                     value={formData.company}
                     onChange={handleChange}
-                    className="w-full px-6 py-4 bg-input border border-input rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all text-white placeholder:text-muted-foreground/50"
-                    placeholder="Company Ltd."
+                    required={companyRequired}
+                    maxLength={160}
+                    autoComplete="organization"
+                    className="w-full px-6 py-4 bg-input border border-input rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all text-white"
                 />
             </div>
 
@@ -221,8 +212,7 @@ export function ContactForm({
                     required
                     minLength={10}
                     maxLength={3000}
-                    className="w-full px-6 py-4 bg-input border border-input rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all resize-none text-white placeholder:text-muted-foreground/50"
-                    placeholder="How can I help you?"
+                    className="w-full px-6 py-4 bg-input border border-input rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all resize-none text-white"
                 ></textarea>
             </div>
 
@@ -248,7 +238,7 @@ export function ContactForm({
                 disabled={status === 'sending'}
                 className="w-full py-4 text-lg shadow-lg shadow-blue-500/20 hover:shadow-xl hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
             >
-                {status === 'sending' ? t.contact.form.sending : (submitLabel || t.contact.form.send)}
+                {status === 'sending' ? t.contact.form.sending : (submitLabel || t.cta.formSubmit)}
                 <Send size={20} />
             </Button>
 
@@ -270,16 +260,6 @@ export function ContactForm({
                 {status === 'success' && (
                     <div className="text-center">
                         <p className="text-green-400 font-medium">{t.contact.form.success}</p>
-                        {booking && (
-                            <a
-                                href={BOOKING_URL}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="mt-4 inline-flex items-center gap-2 bg-white text-slate-950 px-6 py-3 rounded-lg font-medium hover:bg-gray-100 transition-colors"
-                            >
-                                {t.home.ctaButton} →
-                            </a>
-                        )}
                     </div>
                 )}
                 {status === 'error' && (

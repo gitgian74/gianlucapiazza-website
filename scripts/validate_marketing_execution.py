@@ -114,6 +114,31 @@ def main() -> None:
     for needle in ("buildMarketAreaJsonLd", "faqNode"):
         assert needle in area_data, f"marketAreaData.js must contain: {needle}"
 
+    # Blocco 4 (proposta §4.3, §4ter.4, §5.1): pagina FAQ nuova (/faq, /en/faq);
+    # Contatti con solo email, «Miami, Florida» e modulo, senza calendario né
+    # social; titolare della privacy senza indirizzo stradale e con mail@.
+    assert_contains("src/App.jsx", "path: '/faq'")
+    assert_contains("scripts/generate_seo_html.mjs", "renderFaqFallback")
+    assert_contains("src/lib/coreMeta.js", "FAQ: aprire una presenza negli USA | GP & Partners")
+    assert_contains("src/lib/coreMeta.js", "FAQ: Opening a Presence in the US | GP & Partners")
+    assert not (ROOT / "src/lib/bookingLink.js").exists(), "booking calendar module must stay removed"
+    for relative in ("src/pages/Contact.jsx", "src/components/shared/ContactForm.jsx", "src/components/shared/ConversionTracker.jsx"):
+        text = read(relative)
+        for needle in ("BOOKING_URL", "withBooking", "SocialLinks", "founderLinkedIn"):
+            assert needle not in text, f"{relative} must not contain {needle} (Contact: email, Miami, form only)"
+    # Controllo generico, senza ripetere qui il vecchio indirizzo: niente
+    # numero civico + via, niente Stato + CAP USA; in tutti questi file una
+    # sola email del dominio, quella di CONTACT_EMAIL (src/lib/siteLinks.js).
+    street_address = re.compile(r"\b\d{2,5} [A-Z][a-z]+ (?:Cir|St|Ave|Blvd|Rd|Dr|Ln|Way|Ct)\b|\b[A-Z]{2} \d{5}\b")
+    domain_emails = set()
+    for relative in ("src/lib/siteLinks.js", "src/translations.js", "src/pages/Contact.jsx", "src/pages/Privacy.jsx",
+                     "scripts/generate_seo_html.mjs", "public/llms.txt"):
+        text = read(relative)
+        match = street_address.search(text)
+        assert not match, f"{relative} must not contain a street address: {match.group(0) if match else ''}"
+        domain_emails |= set(re.findall(r"[\w.+-]+@gianlucapiazza\.com", text))
+    assert len(domain_emails) == 1, f"the site must use one contact email only (CONTACT_EMAIL), found {len(domain_emails)}"
+
     lead_magnet = ROOT / "public/lead-magnets/buyer-distributor-readiness-checklist.md"
     assert lead_magnet.exists(), "lead magnet checklist source must exist"
     checklist = lead_magnet.read_text(encoding="utf-8")
@@ -223,6 +248,12 @@ def validate_redirects() -> None:
         assert rules[0].get("statusCode") == 301, f"{source} redirect must be a 301 (statusCode, not permanent:true)"
         assert destination not in sources, f"{source} → {destination} must be a single hop"
     assert "/mercati/caraibi" not in sources, "/mercati/caraibi stays: it is the Italian Caribbean area page"
+    # Blocco 4 (proposta §5.1): /contatti → /contact, 301, una sola tappa.
+    rules = [r for r in config.get("redirects", []) if r.get("source") == "/contatti"]
+    assert len(rules) == 1, "vercel.json must redirect /contatti exactly once"
+    assert rules[0].get("destination") == "/contact", "/contatti must redirect to /contact"
+    assert rules[0].get("statusCode") == 301, "/contatti redirect must be a 301 (statusCode, not permanent:true)"
+    assert "/contact" not in sources, "/contatti → /contact must be a single hop"
 
 
 def validate_dist_meta() -> None:
@@ -249,8 +280,18 @@ def validate_dist_meta() -> None:
     for name in CLIENT_NAMES:
         pattern = re.compile(rf"\b{re.escape(name)}\b")
         assert not any(pattern.search(text) for text in texts), f"client name must not reappear: {name}"
-    for blocked in ("/blog", "/faq"):
+    # /blog resta un 404 vero (proposta §5.1): nessun link interno.
+    for blocked in ("/blog",):
         assert not any(re.search(rf'href="{blocked}"|href="/en{blocked}"', text) for text in texts), f"no internal link to {blocked} (page does not exist)"
+    # Blocco 4: la FAQ esiste in dist e in sitemap, in entrambe le lingue; la
+    # pagina 404 porta a Servizi, FAQ e Contatti (IT ed EN).
+    sitemap_text = (dist / "sitemap.xml").read_text(encoding="utf-8")
+    for path in ("/faq", "/en/faq"):
+        assert (dist / path.lstrip("/") / "index.html").exists(), f"FAQ page must be built: {path}"
+        assert f"<loc>https://gianlucapiazza.com{path}</loc>" in sitemap_text, f"FAQ page must be in sitemap: {path}"
+    not_found = (dist / "404.html").read_text(encoding="utf-8")
+    for path in ("/services", "/faq", "/contact", "/en/services", "/en/faq", "/en/contact"):
+        assert f'href="{path}"' in not_found, f"404 page must link to {path}"
     # Blocco 2: le pagine unite non esistono più (301) e nessuno le linka; le
     # quattro pagine servizio esistono in dist e in sitemap, in entrambe le lingue.
     sitemap = (dist / "sitemap.xml").read_text(encoding="utf-8")

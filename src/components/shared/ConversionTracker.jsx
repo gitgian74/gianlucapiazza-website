@@ -1,5 +1,4 @@
 import { useEffect } from 'react';
-import { BOOKING_URL, hasBooking } from '../../lib/bookingLink';
 import { splitLangPath } from '../../lib/locale';
 import { CONTACT_ANCHOR } from '../../lib/siteLinks';
 import { ANALYTICS_EVENTS } from './analyticsEvents';
@@ -12,8 +11,8 @@ import { trackSiteEvent } from './tracking';
 //   - link verso /contact (o /en/contact)        -> book_call_click
 //   - link all'ancora #contatto (modulo in fondo
 //     alla home, dove porta la CTA della home)   -> book_call_click
-//   - link verso il calendario di prenotazione   -> book_call_click
 //   - link mailto:                               -> contact_click
+// Il calendario di prenotazione non c'è più (blocco 4, proposta §4.3).
 // trackSiteEvent controlla comunque il consenso analytics: senza consenso non
 // parte nulla. Gli eventi vanno solo a GA4 (vercel: false).
 function placementOf(link) {
@@ -29,8 +28,9 @@ function classifyLink(link, currentPath) {
 
     if (href.startsWith('mailto:')) {
         // Le richieste privacy non sono contatti commerciali: nessun contact_click
-        // sulle pagine privacy (/privacy, /en/privacy) ne' per i mailto privacy@.
-        if (splitLangPath(currentPath).path === '/privacy' || /^mailto:\s*privacy@/i.test(href)) {
+        // sulle pagine privacy (/privacy, /en/privacy). Dal blocco 4 anche la
+        // privacy usa mail@ (proposta §4ter.4), quindi conta solo la pagina.
+        if (splitLangPath(currentPath).path === '/privacy') {
             return null;
         }
         return { event: ANALYTICS_EVENTS.CONTACT_CLICK, destination: 'mailto' };
@@ -47,10 +47,6 @@ function classifyLink(link, currentPath) {
         url = new URL(link.href, window.location.href);
     } catch {
         return null;
-    }
-
-    if (hasBooking && link.href.startsWith(BOOKING_URL)) {
-        return { event: ANALYTICS_EVENTS.BOOK_CALL_CLICK, destination: 'booking_calendar' };
     }
 
     if (url.origin === window.location.origin) {

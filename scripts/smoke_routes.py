@@ -20,6 +20,9 @@ STATIC_ROUTES = [
     "/services",
     "/projects",
     "/contact",
+    # Pagina FAQ (blocco 4): stesso slug nelle due lingue.
+    "/faq",
+    "/en/faq",
     # Pagine servizio (blocco 2): slug diversi per lingua, entrambe le URL.
     "/services/canale-di-vendita-usa",
     "/en/services/us-sales-channel",

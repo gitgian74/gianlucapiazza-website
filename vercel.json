@@ -235,6 +235,11 @@
       "statusCode": 301
     },
     {
+      "source": "/contatti",
+      "destination": "/contact",
+      "statusCode": 301
+    },
+    {
       "source": "/images/project-acque-minerali.jpg",
       "destination": "/images/project-mineral-water.jpg",
       "permanent": true

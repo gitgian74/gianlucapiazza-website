@@ -1,99 +1,63 @@
 import { useLanguage } from '../hooks/use-language';
-import { MapPin, Mail } from 'lucide-react';
 import { PageHeader } from '../components/shared/PageHeader';
 import { Section } from '../components/shared/Section';
 import { Card } from '../components/shared/Card';
-import { SocialLinks } from '../components/shared/SocialLinks';
 import { ContactForm } from '../components/shared/ContactForm';
-import { founderLinkedIn } from '../lib/socialLinks';
+import { LangLink } from '../components/shared/LangLink';
 import { CONTACT_EMAIL } from '../lib/siteLinks';
 
-// Riga della scheda contatti: icona + etichetta + valore. Le etichette sono
-// termini (dt) e i valori le relative definizioni (dd) per i lettori di schermo.
-function InfoRow({ icon: Icon, label, children }) {
-    return (
-        <div className="flex items-start gap-4">
-            <div className="p-3 bg-indigo-900/20 text-indigo-400 rounded-xl">
-                <Icon size={24} aria-hidden="true" />
-            </div>
-            <div className="min-w-0">
-                <dt className="text-sm font-medium text-muted-foreground mb-1">{label}</dt>
-                <dd>{children}</dd>
-            </div>
-        </div>
-    );
-}
-
+// Contatti (riposizionamento, blocco 4; proposta §4.3). Nella pagina solo:
+// H1 e riga sotto, il modulo (lo stesso della home), la riga «Oppure scrivici
+// a mail@gianlucapiazza.com · Miami, Florida» e il link alla FAQ. Niente
+// telefono, indirizzo, calendario o social (decisione di Gian, 12/12/2026).
+// Stesso contenuto nell'HTML statico (scripts/generate_seo_html.mjs,
+// renderContactFallback), modulo escluso.
 export function Contact() {
     const { t } = useLanguage();
 
     return (
         <div className="min-h-screen bg-background pb-20">
-            {/* Header */}
             <PageHeader
                 title={t.contact.title}
                 subtitle={t.contact.subtitle}
                 backgroundImage="/images/heroes/miami.jpg"
             />
 
-            <Section className="max-w-6xl">
-                <div className="grid md:grid-cols-12 gap-8">
+            <Section className="max-w-3xl">
+                <Card
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.2 }}
+                    className="liquid-glass border-white/20 p-8 md:p-10 shadow-xl shadow-black/20"
+                >
+                    {/* §4.3: «Company / Azienda» obbligatorio nel modulo completo. */}
+                    <ContactForm
+                        idPrefix="contact"
+                        submitLabel={t.cta.formSubmit}
+                        placement="contact_page"
+                        companyRequired
+                    />
+                </Card>
 
-                    {/* Contact Info Column */}
-                    <div className="md:col-span-5 space-y-6">
-                        <Card
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 0.2 }}
-                            className="liquid-glass border-white/20 p-8 h-full"
-                        >
-                            <h2 className="text-2xl font-bold text-white mb-8">{t.contact.info.title}</h2>
-
-                            <dl className="space-y-6">
-                                <InfoRow icon={Mail} label={t.contact.info.emailLabel}>
-                                    <a
-                                        href={`mailto:${CONTACT_EMAIL}`}
-                                        className="text-lg font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-white break-all"
-                                    >
-                                        {CONTACT_EMAIL}
-                                    </a>
-                                </InfoRow>
-                                <InfoRow icon={MapPin} label={t.contact.info.locationLabel}>
-                                    <p className="text-lg font-medium text-white">{t.contact.info.location}</p>
-                                </InfoRow>
-                            </dl>
-
-                            <div className="mt-8 border-t border-border pt-8">
-                                <h3 className="mb-4 text-sm font-semibold uppercase tracking-wider text-muted-foreground">{t.contact.info.followSocial}</h3>
-                                <SocialLinks showLabels linkClassName="bg-slate-950/30" />
-                                <p className="mt-4 text-sm">
-                                    <a
-                                        href={founderLinkedIn.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="text-muted-foreground underline underline-offset-4 hover:text-white"
-                                    >
-                                        {t.contact.info.founderLinkedin}
-                                    </a>
-                                </p>
-                            </div>
-
-                        </Card>
-                    </div>
-
-                    {/* Contact Form Column: stesso modulo della sezione finale della home. */}
-                    <div className="md:col-span-7">
-                        <Card
-                            initial={{ opacity: 0, x: 20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: 0.3 }}
-                            className="liquid-glass border-white/20 p-8 md:p-10 shadow-xl shadow-black/20"
-                        >
-                            <ContactForm withBooking />
-                        </Card>
-                    </div>
-                </div>
-
+                <p className="mt-10 text-center text-base leading-relaxed text-muted-foreground md:text-lg">
+                    {t.cta.contactEmailLead}{' '}
+                    <a
+                        href={`mailto:${CONTACT_EMAIL}`}
+                        className="font-medium text-white underline decoration-white/30 underline-offset-4 hover:decoration-white break-all"
+                    >
+                        {CONTACT_EMAIL}
+                    </a>
+                    {' · '}
+                    {t.contact.location}
+                </p>
+                <p className="mt-4 text-center text-base">
+                    <LangLink
+                        to="/faq"
+                        className="inline-flex min-h-11 items-center font-semibold text-red-400 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--us-red)]"
+                    >
+                        {t.faq.title}
+                    </LangLink>
+                </p>
             </Section>
         </div>
     );

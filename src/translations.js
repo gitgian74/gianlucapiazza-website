@@ -7,18 +7,24 @@ export const translations = {
       // Proposta §2.1 (H0): la voce resta su /projects, l'etichetta diventa «Esperienza».
       projects: 'Esperienza',
       insights: 'Insights',
-      contact: 'Contatti'
+      contact: 'Contatti',
+      // Link della pagina 404 (blocco 4, proposta §5.1: link a Servizi, FAQ, Contatti).
+      faq: 'FAQ'
     },
     // CTA unica del sito: decisione finale di Gian (12/12/2026, 12:48 e 12:51),
     // file cta-home.md. Tutti i testi CTA stanno qui e solo qui: bottone (menu,
-    // hero, fascia readiness), titolo della sezione finale #contatto, bottone
-    // del modulo, riga email sotto il modulo.
+    // hero, fascia readiness, About, Esperienza, FAQ, pagine servizio e area),
+    // titolo della sezione finale #contatto, bottone del modulo (home e
+    // Contatti), righe email sotto il modulo.
     cta: {
       button: 'Parliamo del tuo progetto',
       sectionTitle: 'Parliamo del tuo progetto',
       formSubmit: 'Invia',
       // Seguito dall'indirizzo email (link): «Oppure scrivi a mail@gianlucapiazza.com».
-      emailLead: 'Oppure scrivi a'
+      emailLead: 'Oppure scrivi a',
+      // Pagina Contatti, sotto il modulo (proposta §4.3, riga «Email»), seguito
+      // dall'indirizzo (link) e da « · Miami, Florida» (contact.location).
+      contactEmailLead: 'Oppure scrivici a'
     },
     // Home: testi approvati della proposta di riposizionamento, §2.3 (variante A),
     // copiati alla lettera. Ordine dei blocchi in Home.jsx: hero, fascia di
@@ -92,45 +98,78 @@ export const translations = {
         text: 'Partiamo da readiness, canale e materiali; poi costruiamo target list, conversazioni e follow-up commerciale.',
         // Link testuale (12:40/12:48: niente coppie di bottoni); il bottone è cta.button.
         checklistLink: 'Scarica la Buyer Readiness Checklist'
-      },
-      // Usate fuori dalla home: link di prenotazione della pagina Contatti
-      // (ctaButton) e fallback statico di Progetti (contactMe, in
-      // scripts/generate_seo_html.mjs). Pagine del blocco 4.
-      ctaButton: 'Prenota una Market Readiness Call',
-      contactMe: 'Contattaci'
+      }
     },
+    // About (blocco 4, proposta §4.1 e §4.4). Testi nuovi copiati alla lettera
+    // dalla proposta; restano i testi che la proposta tiene («Tengo»): kicker,
+    // titoli dei blocchi 01-03, testo del blocco 02, blocco 03, metodo e i 4
+    // principi di prima. Il bottone dell'hero è la CTA unica (cta.button).
     about: {
       title: 'Chi Siamo',
       heroKicker: 'Profilo operativo',
-      heroHeadline: 'Apriamo il mercato USA alle imprese italiane che devono vendere, negoziare e costruire presenza reale.',
-      heroCard: 'Non consulenza da slide: relazioni commerciali, negoziazione e operatività sul campo.',
-      intro: 'GP & Partners nasce da un percorso vissuto da Gianluca Piazza tra Italia, Londra e Stati Uniti: esperienza diretta in distribuzione, retail, partnership strategiche, apertura mercato e trattative complesse, oggi messa al servizio di un team operativo.',
-      primaryCta: 'Parliamo del tuo ingresso USA',
-      secondaryCta: 'Vedi i casi',
-      proofPoints: [
-        { value: '18+', label: 'anni su mercati internazionali' },
-        { value: '6', label: 'aree USA presidiate' },
-        { value: 'GDO', label: 'retail e partnership strategiche' }
+      // §4.1, «H1» e «Intro».
+      heroHeadline: 'Dopo oltre 18 anni nei mercati internazionali, aiutiamo le aziende italiane ed europee a entrare negli USA.',
+      intro: 'Il nostro percorso tocca Italia, Londra e Stati Uniti, tra distribuzione, retail, partnership strategiche, market entry e negoziazioni commerciali complesse. Oggi usiamo quell\'esperienza per aiutare le aziende italiane, in primo luogo, e poi quelle europee, a entrare nel mercato USA: un canale di vendita, offline e online, una sede produttiva, un ufficio commerciale o un evento di alto livello.',
+      // §4.1, «CTA: Scrivici · Vedi i lavori scelti». «Scrivici» è diventato il
+      // bottone unico (cta-home.md, 12:48); questo è il secondo, un link
+      // testuale verso /projects (niente coppie di bottoni).
+      selectedWorkLink: 'Vedi i lavori scelti',
+      // §4.4: riquadro tipografico al posto di una foto profilo. In testa la
+      // frase «Non consulenza da presentazione: …» di §4.1, poi i tre fatti.
+      heroCard: 'Non consulenza da presentazione: relazioni commerciali, negoziazione ed esecuzione sul campo.',
+      facts: [
+        'Oltre 18 anni nei mercati internazionali',
+        'Italia · Londra · Stati Uniti',
+        'Miami, Florida'
       ],
+      // Immagine accanto al riquadro (§4.4: «una delle immagini già in uso»).
+      imageAlt: 'Scenario di lavoro immersivo con dashboard 3D e interfacce VR',
       experienceTitle: 'Cosa portiamo al tavolo',
-      experience1: 'Un team operativo che unisce business development, negoziazione e presenza sul campo, con l\'esperienza imprenditoriale di Gianluca Piazza come leva e punto di sintesi. Entriamo quando un\'azienda italiana ha un prodotto valido, ma deve trasformarlo in canali, accordi, presidio locale e crescita misurabile negli Stati Uniti.',
-      experience2: 'Il nostro lavoro collega strategia e realtà operativa: analisi del mercato, scelta dei partner, trattativa commerciale, modello distributivo, team locale e gestione delle frizioni che normalmente bloccano l\'espansione. L\'esperienza personale del founder resta al servizio del metodo, non davanti al team.',
+      // §4.1, «Cosa portiamo» (riscrive il blocco 01).
+      experience: 'Coordiniamo i progetti per intero (logistica, personale, forniture ed entertainment, finanza e controllo costi) e lavoriamo con professionisti specializzati per ogni area. Possiamo lavorare come singolo project manager o con un team completo che copre legale, fiscale, finanziario, gestionale e organizzativo. I nostri punti di forza sono gestione, formazione e motivazione.',
       projectsTitle: 'Dove il team ha già giocato la partita',
       projects: 'Nel percorso operativo tra Miami e Stati Uniti abbiamo lavorato sul campo nella distribuzione e nel retail con catene della grande distribuzione nazionale americana, una catena premium di caffetterie, rivenditori di prodotti naturali e biologici e un distributore nazionale di acque. In questi contesti prezzo, margini, logistica, posizionamento e fiducia decidono se un progetto entra davvero nel mercato.',
+      // §4.1, «Esperienza»: aggiunta al blocco 02 (esperienze dichiarate da Gian).
+      projectsMore: 'Progetti di fornitura per grandi catene della GDO americana, dalla submission del prodotto e dalla trattativa sul prezzo al controllo della logistica di distribuzione. Direzione commerciale e formazione, anche per vendere prodotti digitali partendo dalle cold call, e strategia di posizionamento. Uffici commerciali, dal trovare la location alla transizione dei manager dall\'Italia agli USA. Progetti per l\'apertura di unità produttive. Eventi di alto livello organizzati per consorzi del vino e del food. Esperienza con progetti cofinanziati da programmi europei e da SIMEST.',
       backgroundTitle: 'Il tratto distintivo',
       background: 'Il valore non è “conoscere l\'America”. È sapere leggere il punto in cui prodotto, partner, compliance, distribuzione e cultura commerciale si incastrano. Da lì costruiamo percorsi concreti: pochi passaggi chiari, priorità operative, responsabilità definite.',
+      // §4.1, «Trend»: titolo = etichetta della proposta.
+      trendsTitle: 'Trend',
+      trends: 'Individuiamo i trend con analisi di mercato approfondite e con l\'esperienza maturata sul campo.',
       philosophyTitle: 'Metodo',
       philosophyQuote: 'Prima la traiettoria, poi l\'execution.',
       philosophy: 'La visione serve solo se diventa una sequenza di mosse verificabili. Preferiamo una strategia asciutta, leggibile dal board e utile al team commerciale, a documenti lunghi che non cambiano il risultato.',
       principlesTitle: 'Come lavoriamo',
+      // I 4 principi di prima, poi i 2 punti nuovi «come in home, H5» (§4.1):
+      // stesse stringhe di home.method.items[4] e [5].
       principles: [
         'Posizionamento chiaro prima di presentarsi a buyer, partner o investitori.',
         'Network usato con criterio: la relazione giusta vale più di cento contatti generici.',
         'Decisioni operative: next step, owner, rischio, metrica.',
-        'Niente folklore sul Made in Italy: negli USA contano valore, margine, affidabilità e velocità.'
+        'Niente folklore sul Made in Italy: negli USA contano valore, margine, affidabilità e velocità.',
+        'Un solo coordinatore per l\'intero progetto, che lavora con professionisti specializzati per ogni area: legale, fiscale, finanziario, gestionale e organizzativo.',
+        'Trend individuati con analisi di mercato approfondite e con l\'esperienza maturata sul campo.'
       ],
       skillsTitle: 'Competenze Chiave',
-      skills: ['USA Market Entry', 'Strategic Planning', 'Project Management', 'Brand Consulting', 'Marketing Consulting', 'PR & Positioning', 'Retail Negotiation', 'SEM']
+      // §4.1: tolto «SEM»; aggiunte le tre competenze dichiarate da Gian (in
+      // italiano come in «Cosa portiamo»: gestione, formazione e motivazione) e
+      // le 4 aree di servizio (titoli delle card della home, home.areas.items).
+      skills: [
+        'USA Market Entry',
+        'Strategic Planning',
+        'Project Management',
+        'Brand Consulting',
+        'Marketing Consulting',
+        'PR & Positioning',
+        'Retail Negotiation',
+        'Gestione',
+        'Formazione',
+        'Motivazione',
+        'Canale di vendita USA, offline e online',
+        'Sede produttiva negli USA',
+        'Ufficio commerciale USA',
+        'Eventi di alto livello, aziendali e pubblici'
+      ]
     },
     // Indice Servizi (proposta §3.5). H1 e sottotitolo: righe «IT H1» e «Sub»
     // di §3.5. Intro, eyebrow e titolo del blocco modulare: testi di prima (la
@@ -184,9 +223,39 @@ export const translations = {
         sectors: 'Opportunità per Settore'
       }
     },
+    // Esperienza (blocco 4, proposta §4.2): /projects diventa «Esperienza»
+    // (URL invariato). Ordine della pagina: i 4 casi retail (project1-4), il
+    // blocco «Cosa abbiamo coordinato», il blocco «Tecnologia e innovazione»
+    // con i 3 progetti tecnologici (project5-7), poi il bottone unico
+    // (cta.button). I testi dei 7 casi sono quelli già pubblicati.
     projects: {
-      title: 'Progetti e Case Studies',
-      subtitle: 'Alcuni dei progetti e partnership strategiche sul mercato USA che ho guidato con successo.',
+      // §4.2: nome della pagina (= voce di menu nav.projects).
+      title: 'Esperienza',
+      // = meta description di §6 per /projects: la riga di prima era in prima
+      // persona singolare («che ho guidato»), contro la voce «noi».
+      subtitle: 'Progetti scelti di distribuzione retail USA, partnership strategiche e tecnologia, descritti senza nomi di clienti. Guarda come si lavora.',
+      // §4.2: la proposta dà solo la traccia del blocco. Ogni voce è una frase
+      // già approvata: le sei frasi di «Esperienza» di §4.1 (la voce eventi con
+      // la frase di §3.4 sul gruppo di resort e casinò di Las Vegas) e il testo
+      // dell'area Caraibi di §4bis.3.
+      coordinated: {
+        title: 'Cosa abbiamo coordinato',
+        items: [
+          'Progetti di fornitura per grandi catene della GDO americana, dalla submission del prodotto e dalla trattativa sul prezzo al controllo della logistica di distribuzione.',
+          'Direzione commerciale e formazione, anche per vendere prodotti digitali partendo dalle cold call, e strategia di posizionamento.',
+          'Uffici commerciali, dal trovare la location alla transizione dei manager dall\'Italia agli USA.',
+          'Progetti per l\'apertura di unità produttive.',
+          'Eventi di alto livello organizzati per consorzi del vino e del food. Un grande gruppo di resort e casinò di Las Vegas acquistava prodotti ed era anche sede degli eventi che organizzavamo.',
+          'Esperienza con progetti cofinanziati da programmi europei e da SIMEST.',
+          'Lavoriamo nell\'area Caraibi (Repubblica Dominicana, Costa Rica, Porto Rico e Messico: Yucatán, Cancún) con aziende italiane ed europee che vogliono aprire un canale di vendita, un ufficio commerciale o un evento. Abbiamo lavorato lì per clienti specifici.'
+        ]
+      },
+      // §4.2, punti 1 e 4: titolo, riga di introduzione ed etichetta delle card.
+      technology: {
+        title: 'Tecnologia e innovazione',
+        intro: 'Progetti in cui abbiamo lavorato su tecnologie per il posizionamento, la formazione e la sicurezza.',
+        label: 'Tecnologia'
+      },
       project1: {
         title: 'Un birrificio storico lombardo in una catena premium di caffetterie USA',
         client: 'Cliente:',
@@ -320,20 +389,23 @@ export const translations = {
         ],
         skills: 'Competenze Applicate:',
         skillsList: ['AI & Computer Vision', 'Infrastructure security', 'PNRR project management']
-      },
-      ctaText: 'Vuoi discutere un progetto simile per la tua azienda?',
-      ctaButton: 'Contattaci'
+      }
     },
+    // Contatti (blocco 4, proposta §4.3): H1, riga sotto, conferma e riga
+    // email copiati alla lettera. Nella pagina solo modulo, email e «Miami,
+    // Florida» (niente telefono, indirizzo, calendario o social). Il bottone del
+    // modulo è cta.formSubmit («Invia»), la riga email cta.contactEmailLead.
     contact: {
-      title: 'Contatti',
-      subtitle: 'Vuoi entrare nel mercato USA? Parliamone insieme.',
+      title: 'Raccontaci che cosa vuoi aprire negli USA.',
+      subtitle: 'Scrivi due righe. Indica l\'area (canale di vendita, sede produttiva, ufficio commerciale o evento) e a che punto sei.',
+      // §4.3, «Base»: solo città e Stato.
+      location: 'Miami, Florida',
       form: {
         name: 'Nome',
         email: 'Email',
         company: 'Azienda',
         message: 'Messaggio',
         website: 'Sito web',
-        send: 'Richiedi una Market Readiness Call',
         privacyNoticePre: "Inviando il modulo accetti il trattamento dei tuoi dati come descritto nell'",
         privacyNoticeLink: 'Informativa privacy',
         sending: 'Invio in corso...',
@@ -343,16 +415,14 @@ export const translations = {
         fallbackLink: 'Invialo con un clic dalla tua email',
         fallbackSubject: 'Richiesta dal sito gianlucapiazza.com',
         nextStep: 'Descrivi prodotto, canale desiderato e stato attuale: la risposta qualifica priorità, rischi e prossimi passi.'
-      },
-      info: {
-        title: 'Informazioni di Contatto',
-        emailLabel: 'Email',
-        locationLabel: 'Dove',
-        location: 'Miami, Florida',
-        linkedin: 'LinkedIn',
-        founderLinkedin: 'Profilo LinkedIn di Gianluca Piazza',
-        followSocial: 'Seguici sui social'
       }
+    },
+    // FAQ (blocco 4, proposta §5.1 e §6): raccoglie le FAQ delle 4 pagine
+    // servizio (testi in src/pages/services/servicePageData.js). H1 = title di
+    // §6 senza « | GP & Partners»; riga sotto = meta description di §6.
+    faq: {
+      title: 'FAQ: aprire una presenza negli USA',
+      subtitle: 'Risposte su canali di vendita, sedi produttive, uffici commerciali ed eventi negli USA: come funziona, a chi serve, cosa preparare.'
     },
     footer: {
       // Proposta §2.3 (H9): tagline nuova, colonne Servizi / Guide / Aree di mercato.
@@ -404,13 +474,16 @@ export const translations = {
         title: 'Privacy & Cookie Policy',
         lastUpdated: 'Ultimo aggiornamento:',
         intro: 'Questa Informativa descrive come il sito gianlucapiazza.com tratta i dati personali degli utenti che lo consultano o usano i moduli e gli strumenti presenti. È redatta in ottica GDPR/UK GDPR, ePrivacy/cookie, principi FTC statunitensi e principali diritti privacy applicabili nei mercati internazionali, incluse le leggi privacy statali USA quando applicabili.',
+        // Titolare: testo della proposta §4ter.4 (blocco 4). Nome «8Hz LLC»
+        // (00-comune.md, regola 4); niente indirizzo stradale, solo città,
+        // Stato e paese; l'email è l'unico indirizzo del sito, mail@.
         controller: {
           title: 'Titolare del Trattamento',
           text: 'Il Titolare del trattamento dei dati raccolti tramite questo sito, operativo con il brand GP & Partners, è:',
           name: '8Hz LLC',
-          address: '4660 Arboretum Cir Unit 201, Naples FL 34112, Stati Uniti',
+          address: 'Miami, Florida, Stati Uniti',
           vat: '',
-          email: 'privacy@gianlucapiazza.com'
+          email: 'mail@gianlucapiazza.com'
         },
       collection: {
         title: 'Tipologia di Dati Raccolti',
@@ -515,7 +588,9 @@ export const translations = {
       // Proposal §2.1 (H0): the entry stays on /projects, the label becomes "Experience".
       projects: 'Experience',
       insights: 'Insights',
-      contact: 'Contact'
+      contact: 'Contact',
+      // Link on the 404 page (block 4, proposal §5.1: links to Services, FAQ, Contact).
+      faq: 'FAQ'
     },
     // Single site CTA: Gian's final decision (12/12/2026, 12:48 and 12:51),
     // file cta-home.md. Every CTA text lives here and only here.
@@ -524,7 +599,10 @@ export const translations = {
       sectionTitle: "Let's talk about your project",
       formSubmit: 'Send',
       // Followed by the email address (link): "Or write to mail@gianlucapiazza.com".
-      emailLead: 'Or write to'
+      emailLead: 'Or write to',
+      // Contact page, below the form (proposal §4.3, «Email» line), followed by
+      // the address (link) and " · Miami, Florida" (contact.location).
+      contactEmailLead: 'Or write to us at'
     },
     // Home: approved texts from the repositioning proposal, §2.3 (variant A),
     // copied verbatim. Same structure as the Italian block; CTAs are in `cta`.
@@ -595,45 +673,77 @@ export const translations = {
         text: 'We start from readiness, channel and materials; then we build target lists, conversations and commercial follow-up.',
         // Text link (12:40/12:48: no pairs of buttons); the button is cta.button.
         checklistLink: 'Download the Buyer Readiness Checklist'
-      },
-      // Used outside the home: booking link on the Contact page (ctaButton)
-      // and static fallback for Projects (contactMe, in
-      // scripts/generate_seo_html.mjs). Block 4 pages.
-      ctaButton: 'Book a Market Readiness Call',
-      contactMe: 'Contact Us'
+      }
     },
+    // About (block 4, proposal §4.1 and §4.4). New texts copied verbatim from
+    // the proposal; the texts the proposal keeps («Tengo») stay: kicker,
+    // titles of blocks 01-03, text of block 02, block 03, method and the 4
+    // previous principles. The hero button is the single CTA (cta.button).
     about: {
       title: 'About Us',
       heroKicker: 'Operating profile',
-      heroHeadline: 'We open the US market for Italian companies that need to sell, negotiate, and build real local presence.',
-      heroCard: 'Not slide-deck consulting: commercial relationships, negotiation, and field execution.',
-      intro: 'GP & Partners comes from Gianluca Piazza\'s path across Italy, London, and the United States: direct experience in distribution, retail, strategic partnerships, market entry, and complex commercial negotiations, now placed at the service of an operating team.',
-      primaryCta: 'Discuss your US entry',
-      secondaryCta: 'View case studies',
-      proofPoints: [
-        { value: '18+', label: 'years in international markets' },
-        { value: '6', label: 'core US market areas' },
-        { value: 'Retail', label: 'chains and strategic partners' }
+      // §4.1, «H1» and «Intro».
+      heroHeadline: 'After 18+ years in international markets, we help Italian and European companies enter the US.',
+      intro: 'Our path runs across Italy, London and the United States, in distribution, retail, strategic partnerships, market entry and complex commercial negotiations. Today we use that experience to help Italian companies first, and European companies next, enter the US market: a sales channel, offline and online, a production site, a commercial office or a high-level event.',
+      // §4.1, «CTA: Write to us · See selected work». «Write to us» became the
+      // single button (cta-home.md, 12:48); this is the second one, a text
+      // link to /projects (no pairs of buttons).
+      selectedWorkLink: 'See selected work',
+      // §4.4: typographic box instead of a profile photo. First the sentence
+      // «Not slide-deck consulting: …» from §4.1, then the three facts.
+      heroCard: 'Not slide-deck consulting: commercial relationships, negotiation and field execution.',
+      facts: [
+        '18+ years in international markets',
+        'Italy · London · United States',
+        'Miami, Florida'
       ],
+      // Image next to the box (§4.4: «one of the images already in use»).
+      imageAlt: 'Immersive work scenario with 3D dashboards and VR interfaces',
       experienceTitle: 'What we bring to the table',
-      experience1: 'An operating team combining business development, negotiation, and field execution, with Gianluca Piazza\'s entrepreneurial experience as a lever and point of synthesis. We step in when an Italian company has a strong product, but needs to turn it into channels, agreements, local presence, and measurable growth in the United States.',
-      experience2: 'Our work connects strategy with operating reality: market analysis, partner selection, commercial negotiation, distribution model, local team, and the frictions that usually block expansion. The founder\'s personal experience serves the method, not the other way around.',
+      // §4.1, «What we bring» (rewrites block 01).
+      experience: 'We coordinate projects end to end (logistics, staff, supply and entertainment, finance and cost control) and work with specialist professionals for each area. We can work as a single project manager or with a full team covering legal, tax, finance, management and organisation. Our own strengths are management, training and motivation.',
       projectsTitle: 'Where the team has already played the game',
       projects: 'Across Miami and the United States, we have worked on the ground in distribution and retail with national US grocery chains, a premium coffeehouse chain, natural and organic retailers, and a national water distributor. In these settings, price, margins, logistics, positioning, and trust decide whether a project truly enters the market.',
+      // §4.1, «Experience»: added to block 02 (experience stated by Gian).
+      projectsMore: 'Supply projects for large US retail chains, from product submission and price negotiation to control of distribution logistics. Sales direction and training, including selling digital products starting from cold calls, and positioning strategy. Commercial offices, from finding the location to the transition of managers from Italy to the US. Projects for opening production units. High-level events organised for wine and food consortia. Experience with projects co-funded by EU programs and SIMEST.',
       backgroundTitle: 'The differentiator',
       background: 'The value is not “knowing America”. It is knowing where product, partner, compliance, distribution, and commercial culture need to lock together. From there we build concrete paths: clear steps, operating priorities, defined responsibility.',
+      // §4.1, «Trends»: title = the proposal's label.
+      trendsTitle: 'Trends',
+      trends: 'We spot trends through in-depth market analysis and experience gained on the job.',
       philosophyTitle: 'Method',
       philosophyQuote: 'Trajectory first. Execution immediately after.',
       philosophy: 'Vision matters only when it becomes a sequence of verifiable moves. We prefer a sharp strategy that the board can understand and the sales team can use over long documents that do not change the outcome.',
       principlesTitle: 'How we work',
+      // The 4 previous principles, then the 2 new points «as in the home, H5»
+      // (§4.1): same strings as home.method.items[4] and [5].
       principles: [
         'Clear positioning before approaching buyers, partners, or investors.',
         'Network used with discipline: the right relationship is worth more than a hundred generic contacts.',
         'Operating decisions: next step, owner, risk, metric.',
-        'No folklore about Made in Italy: in the US, value, margin, reliability, and speed matter.'
+        'No folklore about Made in Italy: in the US, value, margin, reliability, and speed matter.',
+        'One coordinator for the whole project, working with specialist professionals for each area: legal, tax, finance, management and organisation.',
+        'Trends spotted through in-depth market analysis and experience gained on the job.'
       ],
       skillsTitle: 'Key Skills',
-      skills: ['USA Market Entry', 'Strategic Planning', 'Project Management', 'Brand Consulting', 'Marketing Consulting', 'PR & Positioning', 'Retail Negotiation', 'SEM']
+      // §4.1: «SEM» removed; added Management, Training, Motivation (skills
+      // stated by Gian) and the 4 service areas (home card titles).
+      skills: [
+        'USA Market Entry',
+        'Strategic Planning',
+        'Project Management',
+        'Brand Consulting',
+        'Marketing Consulting',
+        'PR & Positioning',
+        'Retail Negotiation',
+        'Management',
+        'Training',
+        'Motivation',
+        'US sales channel, offline and online',
+        'Production site in the US',
+        'US commercial office',
+        'High-level corporate and public events'
+      ]
     },
     // Services index (proposal §3.5). H1 and subtitle: lines «EN H1» and «Sub»
     // of §3.5. Intro, eyebrow and title of the modular block: previous texts
@@ -687,9 +797,39 @@ export const translations = {
         sectors: 'Opportunities by Sector'
       }
     },
+    // Experience (block 4, proposal §4.2): /projects becomes «Experience»
+    // (same URL). Page order: the 4 retail cases (project1-4), the «What we
+    // have coordinated» block, the «Technology and innovation» block with the
+    // 3 technology projects (project5-7), then the single button (cta.button).
+    // The texts of the 7 cases are the ones already published.
     projects: {
-      title: 'Projects and Case Studies',
-      subtitle: 'Some of the internationalization and strategic partnership projects I have successfully led.',
+      // §4.2: page name (= menu label nav.projects).
+      title: 'Experience',
+      // = §6 meta description for /projects: the previous line was first
+      // person singular («I have successfully led»), against the «we» voice.
+      subtitle: 'Selected projects in US retail distribution, strategic partnerships and technology, described without client names. See how the work is done.',
+      // §4.2 gives only the outline of this block. Every item is an approved
+      // sentence: the six «Experience» sentences of §4.1 (the events item with
+      // the §3.4 sentence on the Las Vegas resort and casino group) and the
+      // Caribbean area text of §4bis.3.
+      coordinated: {
+        title: 'What we have coordinated',
+        items: [
+          'Supply projects for large US retail chains, from product submission and price negotiation to control of distribution logistics.',
+          'Sales direction and training, including selling digital products starting from cold calls, and positioning strategy.',
+          'Commercial offices, from finding the location to the transition of managers from Italy to the US.',
+          'Projects for opening production units.',
+          'High-level events organised for wine and food consortia. A major Las Vegas resort and casino group bought products and also hosted events we organised.',
+          'Experience with projects co-funded by EU programs and SIMEST.',
+          'We work in the Caribbean area (Dominican Republic, Costa Rica, Puerto Rico and Mexico: Yucatán, Cancún) with Italian and European companies that want to open a sales channel, a commercial office or an event. We have worked there for specific clients.'
+        ]
+      },
+      // §4.2, points 1 and 4: title, intro line and card label.
+      technology: {
+        title: 'Technology and innovation',
+        intro: 'Projects where we worked on technology for positioning, training and security.',
+        label: 'Technology'
+      },
       project1: {
         title: 'A historic Lombardy brewery in a premium US coffeehouse chain',
         client: 'Client:',
@@ -823,39 +963,41 @@ export const translations = {
         ],
         skills: 'Applied Skills:',
         skillsList: ['AI & Computer Vision', 'Infrastructure security', 'PNRR project management']
-      },
-      ctaText: 'Want to discuss a similar project for your company?',
-      ctaButton: 'Contact Us'
+      }
     },
+    // Contact (block 4, proposal §4.3): H1, line below, confirmation and email
+    // line copied verbatim. The page holds only the form, the email and
+    // "Miami, Florida" (no phone, address, calendar or social links). The form
+    // button is cta.formSubmit ("Send"), the email line cta.contactEmailLead.
     contact: {
-      title: 'Contact',
-      subtitle: 'Have an internationalization project? Let\'s talk about it.',
+      title: 'Tell us what you want to open in the US.',
+      subtitle: 'Send a few lines. Say which area it is (sales channel, production site, commercial office or event) and where you are today.',
+      // §4.3, «Base»: city and State only.
+      location: 'Miami, Florida',
       form: {
         name: 'Name',
         email: 'Email',
         company: 'Company',
         message: 'Message',
         website: 'Website',
-        send: 'Request a Market Readiness Call',
         privacyNoticePre: "By submitting this form you accept the processing of your data as described in the ",
         privacyNoticeLink: 'Privacy Policy',
         sending: 'Sending...',
         // Approved confirmation (proposal §4.3); the form is shared with the home.
         success: 'Thank you. We have your message and will reply by email.',
-        error: 'The message could not be sent. Please try again or email me directly.',
+        // «we» voice (00-comune.md, rule 7): «email me» → «email us».
+        error: 'The message could not be sent. Please try again or email us directly.',
         fallbackLink: 'Send it in one click from your email',
         fallbackSubject: 'Enquiry from gianlucapiazza.com',
         nextStep: 'Share product, target channel, and current stage: the reply qualifies priorities, risks, and next steps.'
-      },
-      info: {
-        title: 'Contact Information',
-        emailLabel: 'Email',
-        locationLabel: 'Where',
-        location: 'Miami, Florida',
-        linkedin: 'LinkedIn',
-        founderLinkedin: 'Gianluca Piazza on LinkedIn',
-        followSocial: 'Follow us on social'
       }
+    },
+    // FAQ (block 4, proposal §5.1 and §6): collects the FAQ of the 4 service
+    // pages (texts in src/pages/services/servicePageData.js). H1 = §6 title
+    // without " | GP & Partners"; line below = §6 meta description.
+    faq: {
+      title: 'FAQ: Opening a Presence in the US',
+      subtitle: 'Answers on US sales channels, production sites, commercial offices and events: how it works, who it is for, what to prepare.'
     },
     footer: {
       // Proposal §2.3 (H9): new tagline, columns Services / Guides / Market areas.
@@ -905,13 +1047,16 @@ export const translations = {
         title: 'Privacy & Cookie Policy',
         lastUpdated: 'Last Updated:',
         intro: 'This notice explains how gianlucapiazza.com processes personal data when users browse the site or use its forms and tools. It is drafted with GDPR/UK GDPR, ePrivacy/cookie rules, US FTC privacy principles and major international privacy rights in mind, including US state privacy laws where applicable.',
+        // Controller: text of proposal §4ter.4 (block 4). Name «8Hz LLC»
+        // (00-comune.md, rule 4); no street address, only city, State and
+        // country; the email is the site's only address, mail@.
         controller: {
           title: 'Data Controller',
           text: 'The Controller of the data collected through this website, which operates under the GP & Partners brand, is:',
           name: '8Hz LLC',
-          address: '4660 Arboretum Cir Unit 201, Naples FL 34112, United States',
+          address: 'Miami, Florida, United States',
           vat: '',
-          email: 'privacy@gianlucapiazza.com'
+          email: 'mail@gianlucapiazza.com'
         },
       collection: {
         title: 'Types of Data Collected',

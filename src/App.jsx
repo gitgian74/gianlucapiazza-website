@@ -25,6 +25,7 @@ const About = lazy(() => import('./pages/About').then(module => ({ default: modu
 const Services = lazy(() => import('./pages/Services').then(module => ({ default: module.Services })));
 const Contact = lazy(() => import('./pages/Contact').then(module => ({ default: module.Contact })));
 const Privacy = lazy(() => import('./pages/Privacy').then(module => ({ default: module.Privacy })));
+const FaqPage = lazy(() => import('./pages/faq/FaqPage').then(module => ({ default: module.FaqPage })));
 const NotFound = lazy(() => import('./pages/NotFound').then(module => ({ default: module.NotFound })));
 const MarketAreaPage = lazy(() => import('./pages/markets/MarketAreaPage').then(module => ({ default: module.MarketAreaPage })));
 const ServicePage = lazy(() => import('./pages/services/ServicePage').then(module => ({ default: module.ServicePage })));
@@ -140,6 +141,9 @@ const PAGES = [
   { path: '/services', element: <Services /> },
   { path: '/projects', element: <Projects /> },
   { path: '/contact', element: <Contact /> },
+  // Blocco 4 (proposta §5.1): FAQ delle quattro pagine servizio, stesso slug
+  // nelle due lingue (/faq, /en/faq).
+  { path: '/faq', element: <FaqPage /> },
   { path: '/privacy', element: <Privacy /> },
   { path: '/ricerca-distributori-usa', element: <RicercaDistributoriUsa /> },
   { path: '/us-retail-partnerships', element: <UsRetailPartnerships /> },

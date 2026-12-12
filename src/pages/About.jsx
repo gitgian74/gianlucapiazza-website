@@ -1,35 +1,51 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useLanguage } from '../hooks/use-language';
-import { ArrowRight, Award, Briefcase, CheckCircle2, MapPin, Target } from 'lucide-react';
-import { LangLink as Link } from '../components/shared/LangLink';
+import { ArrowRight, Award, Briefcase, CheckCircle2, MapPin, Target, TrendingUp } from 'lucide-react';
+import { LangLink } from '../components/shared/LangLink';
 import { Section } from '../components/shared/Section';
 import { trackSiteEvent } from '../components/shared/tracking';
 import { ANALYTICS_EVENTS } from '../components/shared/analyticsEvents';
 import { FadeIn } from '../components/vex/FadeIn';
+import { servicePages } from './services/servicePageData';
+
+// About (riposizionamento, blocco 4; proposta §4.1 e §4.4). Ordine:
+// hero (H1, intro, bottone unico, link «Vedi i lavori scelti», riquadro
+// tipografico al posto di una foto) → immagine → blocchi 01-04 (cosa portiamo,
+// esperienza, tratto distintivo, trend) con metodo, «Come lavoriamo» e
+// competenze → le quattro aree con link alle pagine servizio.
+// Nessuna foto di persone e nessun segnaposto per un volto (§4.4).
+// Stesso contenuto, nello stesso ordine, nell'HTML statico
+// (scripts/generate_seo_html.mjs, renderAboutFallback).
 
 export function About() {
-    const { t } = useLanguage();
-    const proofPoints = t.about.proofPoints || [];
-    const principles = t.about.principles || [];
+    const { language, t } = useLanguage();
+    const about = t.about;
     const profileCards = [
         {
             icon: Briefcase,
-            title: t.about.experienceTitle,
-            body: [t.about.experience1, t.about.experience2],
+            title: about.experienceTitle,
+            body: [about.experience],
             accent: 'blue',
         },
         {
             icon: Award,
-            title: t.about.projectsTitle,
-            body: [t.about.projects],
+            title: about.projectsTitle,
+            body: [about.projects, about.projectsMore],
             accent: 'red',
         },
         {
             icon: Target,
-            title: t.about.backgroundTitle,
-            body: [t.about.background],
+            title: about.backgroundTitle,
+            body: [about.background],
             accent: 'green',
+        },
+        {
+            icon: TrendingUp,
+            title: about.trendsTitle,
+            body: [about.trends],
+            accent: 'blue',
         },
     ];
 
@@ -39,7 +55,7 @@ export function About() {
                 <div className="absolute inset-0 z-0">
                     <img
                         src="/images/heroes/new-york.jpg"
-                        alt="New York Skyline"
+                        alt=""
                         className="h-full w-full object-cover object-[58%_center]"
                         loading="eager"
                         fetchPriority="high"
@@ -54,68 +70,64 @@ export function About() {
                         <div className="max-w-4xl">
                             <FadeIn>
                                 <p className="mb-5 text-xs font-semibold uppercase tracking-[0.28em] text-blue-300">
-                                    {t.about.heroKicker}
+                                    {about.heroKicker}
                                 </p>
                                 <h1 className="max-w-4xl text-[2.35rem] font-bold leading-[1.04] tracking-tight text-white [overflow-wrap:break-word] sm:text-5xl md:text-6xl md:leading-[0.98] lg:text-7xl">
-                                    {t.about.heroHeadline}
+                                    {about.heroHeadline}
                                 </h1>
                             </FadeIn>
                             <FadeIn delay={800}>
                                 <p className="mt-8 max-w-2xl text-lg leading-relaxed text-slate-200 md:text-xl">
-                                    {t.about.intro}
+                                    {about.intro}
                                 </p>
                             </FadeIn>
-                            <FadeIn delay={1200} className="mt-10 flex flex-col gap-4 sm:flex-row">
-                                <Link
+                            {/* Un solo bottone (CTA unica del sito, cta-home.md); il secondo
+                                invito di §4.1 è un link testuale verso /projects. */}
+                            <FadeIn delay={1200} className="mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
+                                <LangLink
                                     to="/contact"
                                     onClick={() => trackSiteEvent(ANALYTICS_EVENTS.CTA_CLICK, {
                                         cta_id: 'about_hero_contact',
                                         destination: '/contact',
                                         placement: 'about_hero',
                                     })}
-                                    className="inline-flex w-full items-center justify-center gap-2 bg-white text-slate-950 px-8 py-3 rounded-lg font-medium hover:bg-gray-100 transition-colors sm:w-auto"
+                                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-8 py-3 font-semibold text-slate-950 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
                                 >
-                                    {t.about.primaryCta}
-                                    <ArrowRight size={16} />
-                                </Link>
-                                <Link
+                                    {t.cta.button}
+                                    <ArrowRight size={18} aria-hidden="true" />
+                                </LangLink>
+                                <LangLink
                                     to="/projects"
                                     onClick={() => trackSiteEvent(ANALYTICS_EVENTS.CTA_CLICK, {
                                         cta_id: 'about_hero_projects',
                                         destination: '/projects',
                                         placement: 'about_hero',
                                     })}
-                                    className="liquid-glass inline-flex w-full items-center justify-center gap-2 border border-white/20 text-white px-8 py-3 rounded-lg font-medium hover:bg-white hover:text-slate-950 transition-colors sm:w-auto"
+                                    className="inline-flex min-h-11 items-center font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                                 >
-                                    {t.about.secondaryCta}
-                                </Link>
+                                    {about.selectedWorkLink}
+                                </LangLink>
                             </FadeIn>
                         </div>
 
+                        {/* Riquadro tipografico (§4.4): fatti già pubblicati, nessun ritratto. */}
                         <motion.div
                             initial={{ opacity: 0, y: 18 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.12, duration: 0.55 }}
-                            className="liquid-glass relative overflow-hidden rounded-[1.35rem] border border-white/20 p-5 shadow-2xl shadow-slate-950/30 sm:p-6"
+                            className="liquid-glass relative overflow-hidden rounded-[1.35rem] border border-white/20 p-6 shadow-2xl shadow-slate-950/30 sm:p-7"
                         >
                             <div className="absolute inset-x-0 top-0 h-px us-red-rule"></div>
-                            <div className="mb-7 flex items-center justify-between gap-4">
-                                <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-lg font-bold text-white">
-                                    GP
-                                </div>
-                                <div className="h-px flex-1 bg-white/12"></div>
-                            </div>
                             <p className="text-xl font-semibold leading-tight text-white sm:text-2xl">
-                                {t.about.heroCard}
+                                {about.heroCard}
                             </p>
-                            <dl className="mt-8 divide-y divide-white/10 border-y border-white/10">
-                                {proofPoints.map((point) => (
-                                    <div key={point.label} className="grid grid-cols-[4.5rem_1fr] items-baseline gap-4 py-3">
-                                        <dt className="text-2xl font-bold text-white">{point.value}</dt>
-                                        <dd className="text-sm leading-snug text-slate-300">{point.label}</dd>
-                                    </div>
+                            <ul className="mt-8 divide-y divide-white/10 border-y border-white/10">
+                                {about.facts.map((fact) => (
+                                    <li key={fact} className="py-3.5 text-lg font-semibold leading-snug text-white">
+                                        {fact}
+                                    </li>
                                 ))}
-                            </dl>
+                            </ul>
                         </motion.div>
                     </div>
                 </div>
@@ -131,7 +143,7 @@ export function About() {
                 >
                     <img
                         src="/images/vr-work-strategy-room.webp"
-                        alt="Scenario di lavoro immersivo con dashboard 3D e interfacce VR"
+                        alt={about.imageAlt}
                         className="aspect-[16/9] w-full object-cover"
                         loading="lazy"
                     />
@@ -143,7 +155,7 @@ export function About() {
             <Section className="relative z-10 max-w-6xl">
                 <div className="grid gap-8 lg:grid-cols-12">
 
-                    {/* Left Column - Main Content */}
+                    {/* Colonna principale: blocchi 01-04 */}
                     <div className="space-y-5 lg:col-span-8">
                         {profileCards.map((card, index) => {
                             const Icon = card.icon;
@@ -167,9 +179,9 @@ export function About() {
                                     <div className="grid gap-5 md:grid-cols-[8rem_1fr] md:gap-8">
                                         <div className="flex items-start justify-between gap-4 md:block">
                                             <div className={`mb-4 flex h-11 w-11 items-center justify-center rounded-xl border ${accentClasses}`}>
-                                                <Icon size={21} strokeWidth={1.8} />
+                                                <Icon size={21} strokeWidth={1.8} aria-hidden="true" />
                                             </div>
-                                            <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-slate-500 md:block">
+                                            <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-slate-500 md:block" aria-hidden="true">
                                                 0{index + 1}
                                             </span>
                                         </div>
@@ -189,23 +201,22 @@ export function About() {
                         })}
                     </div>
 
-                    {/* Right Column - Sidebar */}
+                    {/* Colonna laterale: metodo, come lavoriamo, competenze */}
                     <div className="space-y-8 lg:col-span-4">
 
-                        {/* Philosophy Card */}
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className="relative overflow-hidden rounded-[1.35rem] border border-blue-300/18 bg-gradient-to-br from-blue-600 to-slate-950 p-7 text-white shadow-xl shadow-blue-950/20 lg:sticky lg:top-28"
+                            className="relative overflow-hidden rounded-[1.35rem] border border-blue-300/18 bg-gradient-to-br from-blue-600 to-slate-950 p-7 text-white shadow-xl shadow-blue-950/20"
                         >
                             <div className="absolute inset-x-0 top-0 h-px us-red-rule opacity-90"></div>
-                            <h3 className="mb-5 text-sm font-semibold uppercase tracking-[0.22em] text-blue-100/85">{t.about.philosophyTitle}</h3>
+                            <h3 className="mb-5 text-sm font-semibold uppercase tracking-[0.22em] text-blue-100/85">{about.philosophyTitle}</h3>
                             <blockquote className="mb-6 text-2xl font-semibold leading-tight sm:text-3xl">
-                                {t.about.philosophyQuote}
+                                {about.philosophyQuote}
                             </blockquote>
                             <p className="text-sm leading-relaxed text-blue-100/90">
-                                {t.about.philosophy}
+                                {about.philosophy}
                             </p>
                         </motion.div>
 
@@ -216,17 +227,17 @@ export function About() {
                             className="liquid-glass rounded-[1.35rem] border border-white/20 p-6 shadow-xl shadow-slate-950/10 md:p-7"
                         >
                             <h2 className="mb-6 flex items-center gap-3 text-xl font-semibold text-white">
-                                <MapPin className="h-5 w-5 text-blue-300" />
-                                {t.about.principlesTitle}
+                                <MapPin className="h-5 w-5 text-blue-300" aria-hidden="true" />
+                                {about.principlesTitle}
                             </h2>
-                            <div className="space-y-4">
-                                {principles.map((principle) => (
-                                    <div key={principle} className="flex gap-3 text-sm leading-relaxed text-slate-300">
-                                        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-blue-300" />
+                            <ul className="space-y-4">
+                                {about.principles.map((principle) => (
+                                    <li key={principle} className="flex gap-3 text-sm leading-relaxed text-slate-300">
+                                        <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-blue-300" aria-hidden="true" />
                                         <span>{principle}</span>
-                                    </div>
+                                    </li>
                                 ))}
-                            </div>
+                            </ul>
                         </motion.article>
 
                         <motion.article
@@ -235,19 +246,64 @@ export function About() {
                             viewport={{ once: true }}
                             className="liquid-glass rounded-[1.35rem] border border-white/20 p-6 shadow-xl shadow-slate-950/10 md:p-7"
                         >
-                            <h2 className="mb-6 text-xl font-semibold text-white">{t.about.skillsTitle}</h2>
-                            <div className="flex flex-wrap gap-2">
-                                {t.about.skills.map((skill) => (
-                                    <span key={skill} className="rounded-full border border-white/10 bg-white/[0.06] px-3.5 py-2 text-sm font-medium text-slate-200">
+                            <h2 className="mb-6 text-xl font-semibold text-white">{about.skillsTitle}</h2>
+                            <ul className="flex flex-wrap gap-2">
+                                {about.skills.map((skill) => (
+                                    <li key={skill} className="rounded-full border border-white/10 bg-white/[0.06] px-3.5 py-2 text-sm font-medium text-slate-200">
                                         {skill}
-                                    </span>
+                                    </li>
                                 ))}
-                            </div>
+                            </ul>
                         </motion.article>
 
                     </div>
                 </div>
             </Section>
+
+            {/* §4.1: sezione nuova «Le quattro aree», un link per pagina servizio.
+                Titolo e titoli delle card della home, riga breve della pagina servizio. */}
+            <section aria-labelledby="about-areas" className="px-4 pt-10 md:px-6 md:pt-16">
+                <div className="mx-auto max-w-6xl">
+                    <h2 id="about-areas" className="mb-8 text-2xl font-bold tracking-tight text-foreground md:text-4xl">
+                        {t.home.areas.title}
+                    </h2>
+                    <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                        {t.home.areas.items.map((item) => {
+                            const service = servicePages[item.id];
+                            const to = service.paths[language];
+                            return (
+                                <li
+                                    key={item.id}
+                                    className="group relative flex flex-col rounded-[1.5rem] border border-border/60 bg-card p-6 shadow-sm transition-colors focus-within:border-[var(--us-red)]/70 hover:border-[var(--us-red)]/70"
+                                >
+                                    <h3 className="text-lg font-bold leading-tight text-foreground">
+                                        {/* Un solo link per card, esteso a tutta la card. Percorso
+                                            completo per lingua (slug tradotti): Link, non LangLink. */}
+                                        <Link
+                                            to={to}
+                                            onClick={() => trackSiteEvent(ANALYTICS_EVENTS.SERVICE_CARD_CLICK, {
+                                                service_id: service.trackingId,
+                                                destination: to,
+                                                placement: 'about_page',
+                                            })}
+                                            className="after:absolute after:inset-0 after:rounded-[1.5rem] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-[var(--us-red)]"
+                                        >
+                                            {item.title}
+                                        </Link>
+                                    </h3>
+                                    <p className="mt-3 flex-1 text-base leading-relaxed text-muted-foreground">
+                                        {service[language].sub}
+                                    </p>
+                                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-red-400" aria-hidden="true">
+                                        {t.home.areas.learnMore}
+                                        <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+                                    </span>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </div>
+            </section>
         </div>
     );
 }

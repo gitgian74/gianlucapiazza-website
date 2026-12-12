@@ -8,6 +8,7 @@ import { coreMetaByLang } from '../src/lib/coreMeta.js';
 import { alternatePath, langPath, LANGS } from '../src/lib/locale.js';
 import { CONTACT_ANCHOR, CONTACT_EMAIL, GUIDE_PATHS, MARKET_AREAS, serviceAreaPath } from '../src/lib/siteLinks.js';
 import { SERVICE_IDS, buildServicePageJsonLd, servicePages } from '../src/pages/services/servicePageData.js';
+import { FAQ_PATH, buildFaqPageJsonLd, faqGroups } from '../src/pages/faq/faqPageData.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -326,24 +327,44 @@ function renderHomeFallback(t, lang) {
     `;
 }
 
+// About (blocco 4, proposta §4.1 e §4.4): stessi testi e stesso ordine di
+// src/pages/About.jsx. Il link CTA è il bottone unico; «Vedi i lavori scelti»
+// porta a /projects; poi riquadro tipografico, blocchi 01-04, metodo,
+// competenze e le quattro aree con link alle pagine servizio.
 function renderAboutFallback(t, lang) {
+  const a = t.about;
+  const areas = t.home.areas.items
+    .map((item) => `<li><h3><a href="${escapeAttr(servicePages[item.id].paths[lang])}">${escapeHtml(item.title)}</a></h3><p>${escapeHtml(servicePages[item.id][lang].sub)}</p></li>`)
+    .join('');
+
   return `
       <main class="seo-static-fallback">
-        <nav aria-label="Breadcrumb"><a href="${escapeAttr(langPath('/', lang))}">Home</a> / <span>${escapeHtml(t.about.title)}</span></nav>
-        <h1>${escapeHtml(t.about.heroHeadline)}</h1>
-        <p>${escapeHtml(t.about.intro)}</p>
-        <h2>${escapeHtml(t.about.experienceTitle)}</h2>
-        <p>${escapeHtml(t.about.experience1)}</p>
-        <p>${escapeHtml(t.about.experience2)}</p>
-        <h2>${escapeHtml(t.about.projectsTitle)}</h2>
-        <p>${escapeHtml(t.about.projects)}</p>
-        <h2>${escapeHtml(t.about.backgroundTitle)}</h2>
-        <p>${escapeHtml(t.about.background)}</p>
-        <h2>${escapeHtml(t.about.principlesTitle)}</h2>
-        <ul>${listItems(t.about.principles)}</ul>
-        <h2>${escapeHtml(t.about.skillsTitle)}</h2>
-        <ul>${listItems(t.about.skills)}</ul>
-        <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.about.primaryCta)}</a></p>
+        <nav aria-label="Breadcrumb"><a href="${escapeAttr(langPath('/', lang))}">${escapeHtml(t.nav.home)}</a> / <span>${escapeHtml(a.title)}</span></nav>
+        <p>${escapeHtml(a.heroKicker)}</p>
+        <h1>${escapeHtml(a.heroHeadline)}</h1>
+        <p>${escapeHtml(a.intro)}</p>
+        <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.cta.button)}</a></p>
+        <p><a href="${escapeAttr(langPath('/projects', lang))}">${escapeHtml(a.selectedWorkLink)}</a></p>
+        <p>${escapeHtml(a.heroCard)}</p>
+        <ul>${listItems(a.facts)}</ul>
+        <h2>${escapeHtml(a.experienceTitle)}</h2>
+        <p>${escapeHtml(a.experience)}</p>
+        <h2>${escapeHtml(a.projectsTitle)}</h2>
+        <p>${escapeHtml(a.projects)}</p>
+        <p>${escapeHtml(a.projectsMore)}</p>
+        <h2>${escapeHtml(a.backgroundTitle)}</h2>
+        <p>${escapeHtml(a.background)}</p>
+        <h2>${escapeHtml(a.trendsTitle)}</h2>
+        <p>${escapeHtml(a.trends)}</p>
+        <h3>${escapeHtml(a.philosophyTitle)}</h3>
+        <p>${escapeHtml(a.philosophyQuote)}</p>
+        <p>${escapeHtml(a.philosophy)}</p>
+        <h2>${escapeHtml(a.principlesTitle)}</h2>
+        <ul>${listItems(a.principles)}</ul>
+        <h2>${escapeHtml(a.skillsTitle)}</h2>
+        <ul>${listItems(a.skills)}</ul>
+        <h2>${escapeHtml(t.home.areas.title)}</h2>
+        <ul>${areas}</ul>
       </main>
     `;
 }
@@ -452,43 +473,72 @@ function buildServicePageHtml(template, id, lang) {
   });
 }
 
+// Esperienza (blocco 4, proposta §4.2): stesso ordine di src/pages/Projects.jsx.
+// I 4 casi retail, «Cosa abbiamo coordinato», il blocco «Tecnologia e
+// innovazione» con i 3 progetti tecnologici, poi il bottone unico.
+const RETAIL_PROJECTS = ['project1', 'project2', 'project3', 'project4'];
+const TECHNOLOGY_PROJECTS = ['project5', 'project6', 'project7'];
+
 function renderProjectsFallback(t, lang) {
-  const projects = Object.keys(t.projects)
-    .filter((key) => /^project\d+$/.test(key))
-    .map((key) => t.projects[key])
-    .map((p) => `<article><h2>${escapeHtml(p.title)}</h2><p>${escapeHtml(p.objectiveText)} (${escapeHtml(p.marketName)})</p><ul>${listItems(p.resultsList)}</ul></article>`)
+  const p = t.projects;
+  const retail = RETAIL_PROJECTS
+    .map((key) => p[key])
+    // Il mercato sta prima del titolo, come nella card React (è sull'immagine).
+    .map((c) => `<article><p>${escapeHtml(c.market)} ${escapeHtml(c.marketName)}</p><h2>${escapeHtml(c.title)}</h2><h3>${escapeHtml(c.objective)}</h3><p>${escapeHtml(c.objectiveText)}</p><h3>${escapeHtml(c.results)}</h3><ul>${listItems(c.resultsList)}</ul><ul>${listItems(c.skillsList)}</ul></article>`)
+    .join('');
+  const technology = TECHNOLOGY_PROJECTS
+    .map((key) => p[key])
+    .map((c) => `<article><p>${escapeHtml(p.technology.label)}</p><h3>${escapeHtml(c.title)}</h3><p>${escapeHtml(c.objectiveText)}</p><p>${escapeHtml(c.market)} ${escapeHtml(c.marketName)}</p><h4>${escapeHtml(c.results)}</h4><ul>${listItems(c.resultsList)}</ul><ul>${listItems(c.skillsList)}</ul></article>`)
     .join('');
 
   return `
       <main class="seo-static-fallback">
-        <nav aria-label="Breadcrumb"><a href="${escapeAttr(langPath('/', lang))}">Home</a> / <span>${escapeHtml(t.projects.title)}</span></nav>
-        <h1>${escapeHtml(t.projects.title)}</h1>
-        <p>${escapeHtml(t.projects.subtitle)}</p>
-        ${projects}
-        <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.home.contactMe)}</a></p>
+        <nav aria-label="Breadcrumb"><a href="${escapeAttr(langPath('/', lang))}">${escapeHtml(t.nav.home)}</a> / <span>${escapeHtml(p.title)}</span></nav>
+        <h1>${escapeHtml(p.title)}</h1>
+        <p>${escapeHtml(p.subtitle)}</p>
+        ${retail}
+        <h2>${escapeHtml(p.coordinated.title)}</h2>
+        <ul>${listItems(p.coordinated.items)}</ul>
+        <h2>${escapeHtml(p.technology.title)}</h2>
+        <p>${escapeHtml(p.technology.intro)}</p>
+        ${technology}
+        <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.cta.button)}</a></p>
       </main>
     `;
 }
 
+// Contatti (blocco 4, proposta §4.3): H1 e riga sotto, la riga del modulo sul
+// passo successivo, la riga email con «Miami, Florida» e il link alla FAQ.
+// Niente telefono, indirizzo, calendario o social. Il modulo vive solo nella
+// pagina React.
 function renderContactFallback(t, lang) {
-  const info = t.contact.info;
-  const contactEmail = 'mail@gianlucapiazza.com';
+  return `
+      <main class="seo-static-fallback">
+        <nav aria-label="Breadcrumb"><a href="${escapeAttr(langPath('/', lang))}">${escapeHtml(t.nav.home)}</a> / <span>${escapeHtml(t.nav.contact)}</span></nav>
+        <h1>${escapeHtml(t.contact.title)}</h1>
+        <p>${escapeHtml(t.contact.subtitle)}</p>
+        <p>${escapeHtml(t.contact.form.nextStep)}</p>
+        <p>${escapeHtml(t.cta.contactEmailLead)} <a href="mailto:${escapeAttr(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a> · ${escapeHtml(t.contact.location)}</p>
+        <p><a href="${escapeAttr(langPath(FAQ_PATH, lang))}">${escapeHtml(t.faq.title)}</a></p>
+      </main>
+    `;
+}
+
+// FAQ (blocco 4, proposta §5.1): stesso ordine di src/pages/faq/FaqPage.jsx.
+// Un gruppo per pagina servizio, con il titolo che porta alla pagina servizio.
+function renderFaqFallback(t, lang) {
+  const groups = faqGroups(lang, t)
+    .map((group) => `<h2><a href="${escapeAttr(group.path)}">${escapeHtml(group.title)}</a></h2>
+        ${group.faqs.map(([question, answer]) => `<article><h3>${escapeHtml(question)}</h3><p>${escapeHtml(answer)}</p></article>`).join('')}`)
+    .join('\n        ');
 
   return `
       <main class="seo-static-fallback">
-        <nav aria-label="Breadcrumb"><a href="${escapeAttr(langPath('/', lang))}">Home</a> / <span>${escapeHtml(t.contact.title)}</span></nav>
-        <h1>${escapeHtml(t.contact.title)}</h1>
-        <p>${escapeHtml(t.contact.subtitle)}</p>
-        <h2>${escapeHtml(info.title)}</h2>
-        <ul>
-          <li>${escapeHtml(info.emailLabel)}: <a href="mailto:${escapeAttr(contactEmail)}">${escapeHtml(contactEmail)}</a></li>
-          <li>${escapeHtml(info.locationLabel)}: ${escapeHtml(info.location)}</li>
-          <li><a href="https://www.linkedin.com/company/gp-and-partners/">LinkedIn — GP &amp; Partners</a></li>
-          <li><a href="https://www.instagram.com/gpandpartners/">Instagram — gpandpartners</a></li>
-          <li><a href="https://www.facebook.com/1187612164429372">Facebook — GP &amp; Partners</a></li>
-          <li><a href="https://www.linkedin.com/in/gianlucapiazza/">${escapeHtml(info.founderLinkedin)}</a></li>
-        </ul>
-        <p>${escapeHtml(t.contact.form.nextStep)}</p>
+        <nav aria-label="Breadcrumb"><a href="${escapeAttr(langPath('/', lang))}">${escapeHtml(t.nav.home)}</a> / <span>${escapeHtml(t.nav.faq)}</span></nav>
+        <h1>${escapeHtml(t.faq.title)}</h1>
+        <p>${escapeHtml(t.faq.subtitle)}</p>
+        ${groups}
+        <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.cta.button)}</a></p>
       </main>
     `;
 }
@@ -508,7 +558,7 @@ function renderPrivacyFallback(t, lang) {
         <h1>${escapeHtml(p.title)}</h1>
         <p>${escapeHtml(p.intro)}</p>
         <h2>${escapeHtml(p.controller.title)}</h2>
-        <p>${escapeHtml(p.controller.text)} ${escapeHtml(p.controller.name)}, ${escapeHtml(p.controller.address)} — ${escapeHtml(p.controller.email)}</p>
+        <p>${escapeHtml(p.controller.text)} ${escapeHtml(p.controller.name)}, ${escapeHtml(p.controller.address)} — Email: <a href="mailto:${escapeAttr(p.controller.email)}">${escapeHtml(p.controller.email)}</a></p>
         ${section(p.collection)}
         ${section(p.cookies)}
         ${section(p.sharing)}
@@ -524,7 +574,14 @@ const CORE_FALLBACKS = {
   '/services': renderServicesFallback,
   '/projects': renderProjectsFallback,
   '/contact': renderContactFallback,
+  [FAQ_PATH]: renderFaqFallback,
   '/privacy': renderPrivacyFallback,
+};
+
+// Pagine core con JSON-LD proprio, uguale a quello della pagina React
+// (stesso builder): la FAQ (FAQPage + BreadcrumbList). Le altre: WebPage.
+const CORE_JSON_LD = {
+  [FAQ_PATH]: (lang) => buildFaqPageJsonLd(lang, translations[lang]),
 };
 
 function buildCorePageHtml(template, pagePath, lang) {
@@ -536,7 +593,7 @@ function buildCorePageHtml(template, pagePath, lang) {
     description: escapeAttr(meta.description),
     pageUrl,
     image: defaultImage,
-    jsonLd: JSON.stringify({
+    jsonLd: JSON.stringify(CORE_JSON_LD[pagePath] ? CORE_JSON_LD[pagePath](lang) : {
       '@context': 'https://schema.org',
       '@type': 'WebPage',
       '@id': pageUrl,
@@ -584,12 +641,15 @@ function buildHomeHtml(template, lang) {
 // Bump the lastmod constants when the related content changes.
 // Blocco 3: le 12 pagine città (24 URL) escono dalla sitemap; restano le 6
 // aree (12 URL). Le URL città hanno un 301 in vercel.json (§4bis.4).
+// Blocco 4: About, Esperienza, Contatti e privacy riviste; FAQ nuova (2 URL),
+// quindi 46 URL in tutto (§4bis.5).
 const CORE_SITEMAP_URLS = [
   { path: '/', lastmod: '2026-12-12', changefreq: 'monthly', priority: '1.0' },
   { path: '/services', lastmod: '2026-12-12', changefreq: 'monthly', priority: '0.9' },
-  { path: '/projects', lastmod: '2026-12-07', changefreq: 'monthly', priority: '0.8' },
-  { path: '/about', lastmod: '2026-12-07', changefreq: 'monthly', priority: '0.7' },
-  { path: '/contact', lastmod: '2026-06-03', changefreq: 'monthly', priority: '0.8' },
+  { path: '/projects', lastmod: '2026-12-12', changefreq: 'monthly', priority: '0.8' },
+  { path: '/about', lastmod: '2026-12-12', changefreq: 'monthly', priority: '0.7' },
+  { path: '/contact', lastmod: '2026-12-12', changefreq: 'monthly', priority: '0.8' },
+  { path: FAQ_PATH, lastmod: '2026-12-12', changefreq: 'monthly', priority: '0.7' },
 ];
 // Pagine servizio (blocco 2): slug diversi per lingua, quindi `paths` al
 // posto di `path`.
@@ -625,7 +685,7 @@ function renderSitemap() {
       changefreq: 'monthly',
       priority: '0.9',
     })),
-    { path: '/privacy', lastmod: '2026-06-03', changefreq: 'yearly', priority: '0.2' },
+    { path: '/privacy', lastmod: '2026-12-12', changefreq: 'yearly', priority: '0.2' },
   ];
 
   // Ogni pagina compare due volte, una per lingua, e ciascuna dichiara
@@ -747,9 +807,16 @@ function renderLlmsFull(entries) {
 // corrispondono ad alcun file, ora che il rewrite catch-all e' stato rimosso.
 // Prima ogni indirizzo sbagliato restituiva 200 con la homepage: per Google
 // erano soft 404, contenuto duplicato e budget di scansione sprecato.
+// Blocco 4 (proposta §5.1, /blog): pagina d'errore utile, con i link a
+// Servizi, FAQ e Contatti nelle due lingue, come src/pages/NotFound.jsx.
+const NOT_FOUND_LINKS = [['/services', 'services'], [FAQ_PATH, 'faq'], ['/contact', 'contact']];
+
 function build404Html(template) {
   const t = translations.it;
   const en = translations.en;
+  const usefulLinks = (dict, lang) => `<ul>${NOT_FOUND_LINKS
+    .map(([pagePath, navKey]) => `<li><a href="${escapeAttr(langPath(pagePath, lang))}">${escapeHtml(dict.nav[navKey])}</a></li>`)
+    .join('')}</ul>`;
   let html = template;
   html = html.replace(/<html lang="[^"]*">/, '<html lang="it">');
   html = html.replace(/<title>.*?<\/title>/, `<title>${escapeAttr(t.notFound.title)} | GP &amp; Partners</title>`);
@@ -759,10 +826,12 @@ function build404Html(template) {
       <main class="seo-static-fallback">
         <h1>${escapeHtml(t.notFound.title)}</h1>
         <p>${escapeHtml(t.notFound.subtitle)}</p>
+        ${usefulLinks(t, 'it')}
         <p><a href="/">${escapeHtml(t.notFound.cta)}</a></p>
         <hr />
         <h2>${escapeHtml(en.notFound.title)}</h2>
         <p>${escapeHtml(en.notFound.subtitle)}</p>
+        ${usefulLinks(en, 'en')}
         <p><a href="/en">${escapeHtml(en.notFound.cta)}</a></p>
       </main>
     </div>`);
