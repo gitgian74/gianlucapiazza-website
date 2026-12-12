@@ -23,3 +23,12 @@ Lavoro svolto da Coder (agente Grok Bot). Skill consultate:
 - verification-before-completion (plugin): nessuna dichiarazione di "fatto" senza output dei controlli (lint, build, validatore, 58 URL della preview, Lighthouse).
 
 Non usate: humanize-copy (sta solo sul Mac, non raggiungibile dal box in questo lavoro: le etichette nuove sono minime e senza testi promozionali) e new-branch-and-pr / deployments-cicd (non caricate; branch e PR fatti con git e gh).
+
+## Riposizionamento, blocco 1 — Home (12/12/2026)
+
+Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/riposizionamento-home-2026-12-12. Skill richieste dal brief comune (regola 11):
+
+- frontend-design: non presente in `~/.claude/skills`. Letta come riferimento la SKILL.md del plugin ufficiale (`~/.claude/plugins/marketplaces/claude-plugins-official/plugins/frontend-design/skills/frontend-design/SKILL.md`): gerarchia chiara, un solo punto d'azione per schermata, nessuna decorazione superflua.
+- web-design-guidelines, react-best-practices, a11y-audit: non presenti né in `~/.claude/skills` né nei plugin, quindi non usate. Controlli equivalenti fatti con script (`.cache/verifica-blocco-1/`, non nel repo): un solo H1 e testo identico tra DOM e HTML statico, etichette dei campi, `aria-labelledby` del modulo, `aria-expanded`/`aria-controls` sul banner cookie, focus visibile sui link a forma di bottone.
+- built-in-browser (anthropic-skills): caricata per misurare banner cookie e hero, ma in questa sessione non c'erano strumenti browser. Misure non fatte: checklist manuale nel report del blocco.
+- humanize-copy: non usata, perché i testi sono copiati alla lettera da proposta.md e cta-home.md.

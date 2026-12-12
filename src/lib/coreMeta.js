@@ -7,9 +7,10 @@
 // non competerebbero su nessuna query nella lingua del mercato di sbocco.
 export const coreMetaByLang = {
   it: {
+    // Home: title e description dalla proposta di riposizionamento, §6.
     '/': {
-      title: 'GP & Partners | USA Market Entry Partner operativo',
-      description: 'GP & Partners costruisce pipeline commerciale reale per aziende italiane ed europee negli USA: readiness, distributori, buyer, retail partner e presenza locale.',
+      title: 'Canali di vendita, sedi ed eventi USA | GP & Partners',
+      description: 'Aiutiamo le aziende italiane ed europee a entrare nel mercato USA: canale di vendita, sede produttiva, ufficio commerciale o evento. Scrivici.',
       keywords: 'USA market entry partner operativo, ricerca distributori USA, buyer readiness USA, temporary export manager USA, GP & Partners',
     },
     '/services': {
@@ -38,9 +39,10 @@ export const coreMetaByLang = {
     },
   },
   en: {
+    // Home: title and description from the repositioning proposal, §6.
     '/': {
-      title: 'GP & Partners | Hands-on USA Market Entry Partner',
-      description: 'GP & Partners builds a real commercial pipeline in the US for Italian and European firms: readiness, distributors, buyers, retail partners and local presence.',
+      title: 'US Sales Channels, Sites, Offices & Events | GP & Partners',
+      description: 'We help Italian and European companies enter the US market: sales channel, production site, commercial office or high-level event. Write to us.',
       keywords: 'USA market entry partner, US distributor search, buyer readiness USA, temporary export manager USA, GP & Partners',
     },
     '/services': {

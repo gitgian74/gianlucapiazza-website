@@ -53,7 +53,7 @@
 
 :root {
   --radius: 1rem;
-  /* Apple-like rounded corners */
+  /* Generously rounded corners */
 
   /* Modern Palette - Dark Mode Default (Deep Blue/Gray base) */
   --background: #0f172a;
@@ -109,7 +109,7 @@
 }
 
 .light {
-  /* Modern Palette - Light Mode (Clean, Airy, Apple-like) */
+  /* Modern Palette - Light Mode (Clean, Airy) */
   --background: #ffffff;
   /* Pure White */
   --foreground: #0f172a;
@@ -249,13 +249,42 @@ body {
   padding-bottom: var(--cookie-banner-h, 0px);
 }
 
+/* Hero della home. Dove lo schermo è abbastanza grande (almeno 768 x 700 px)
+   resta bloccata (sticky) e le sezioni successive scorrono sopra; altrove scorre
+   normalmente e cresce se il testo non ci sta, così titolo e pulsanti non
+   vengono mai tagliati sui telefoni piccoli o in orizzontale. */
+.home-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+
+@media (min-width: 768px) and (min-height: 700px) {
+  .home-hero {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+  }
+}
+
 /* Hero della home: i pulsanti principali stanno sopra il banner cookie.
    Lo spazio e' riservato fin dal primo paint (stima in index.html) e poi
    allineato all'altezza reale del banner: cosi' quando il banner compare, dopo
    1 secondo, la hero non si sposta e il CLS resta a zero. */
 .hero-safe-bottom {
-  padding-bottom: calc(3rem + var(--cookie-banner-h, 0px));
+  /* Sui telefoni il margine è minimo: lo spazio serve al testo dell'hero. */
+  padding-bottom: calc(1.25rem + var(--cookie-banner-h, 0px));
   transition: padding-bottom 0.25s ease-out;
+}
+
+@media (min-width: 768px) {
+  .hero-safe-bottom {
+    padding-bottom: calc(3rem + var(--cookie-banner-h, 0px));
+  }
 }
 
 @media (min-width: 1024px) {

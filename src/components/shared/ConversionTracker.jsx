@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { BOOKING_URL, hasBooking } from '../../lib/bookingLink';
 import { splitLangPath } from '../../lib/locale';
+import { CONTACT_ANCHOR } from '../../lib/siteLinks';
 import { ANALYTICS_EVENTS } from './analyticsEvents';
 import { trackSiteEvent } from './tracking';
 
@@ -9,6 +10,8 @@ import { trackSiteEvent } from './tracking';
 // Ascolta i clic sui link dell'intero sito, quindi copre anche i pulsanti
 // aggiunti in futuro senza doverli collegare uno per uno:
 //   - link verso /contact (o /en/contact)        -> book_call_click
+//   - link all'ancora #contatto (modulo in fondo
+//     alla home, dove porta la CTA della home)   -> book_call_click
 //   - link verso il calendario di prenotazione   -> book_call_click
 //   - link mailto:                               -> contact_click
 // trackSiteEvent controlla comunque il consenso analytics: senza consenso non
@@ -31,6 +34,12 @@ function classifyLink(link, currentPath) {
             return null;
         }
         return { event: ANALYTICS_EVENTS.CONTACT_CLICK, destination: 'mailto' };
+    }
+
+    // La CTA della home porta al modulo nella stessa pagina: vale come un
+    // link a /contact, altrimenti la conversione principale della home sparisce.
+    if (href === `#${CONTACT_ANCHOR}`) {
+        return { event: ANALYTICS_EVENTS.BOOK_CALL_CLICK, destination: href };
     }
 
     let url;

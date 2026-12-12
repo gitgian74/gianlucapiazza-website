@@ -4,40 +4,100 @@ export const translations = {
       home: 'Home',
       about: 'Chi Siamo',
       services: 'Servizi',
-      projects: 'Progetti',
+      // Proposta §2.1 (H0): la voce resta su /projects, l'etichetta diventa «Esperienza».
+      projects: 'Esperienza',
       insights: 'Insights',
       contact: 'Contatti'
     },
+    // CTA unica del sito: decisione finale di Gian (12/12/2026, 12:48 e 12:51),
+    // file cta-home.md. Tutti i testi CTA stanno qui e solo qui: bottone (menu,
+    // hero, fascia readiness), titolo della sezione finale #contatto, bottone
+    // del modulo, riga email sotto il modulo.
+    cta: {
+      button: 'Parliamo del tuo progetto',
+      sectionTitle: 'Parliamo del tuo progetto',
+      formSubmit: 'Invia',
+      // Seguito dall'indirizzo email (link): «Oppure scrivi a mail@gianlucapiazza.com».
+      emailLead: 'Oppure scrivi a'
+    },
+    // Home: testi approvati della proposta di riposizionamento, §2.3 (variante A),
+    // copiati alla lettera. Ordine dei blocchi in Home.jsx: hero, fascia di
+    // fiducia, chi siamo, quattro aree, come lavoriamo, esperienza, readiness,
+    // sezione finale #contatto. Le CTA sono in `cta` (sopra).
     home: {
-      title: 'GP & Partners',
-      heroHeadline: 'GP & Partners',
-      heroClaim: 'Shaping tomorrow\nwith vision and action.',
-      heroTag: 'Strategy. Growth. Partnership.',
-      subtitle: 'USA Market Entry | Business Builder | Strategic Partner',
-      tagline: 'Apriamo le porte del mercato USA per le imprese italiane.',
-      fallbackHeading: "GP & Partners — USA Market Entry Partner operativo",
-      landingSectionTitle: 'Servizi e mercati USA',
-      taglineSub: 'Dalla strategia all\'esecuzione — copertura nazionale negli Stati Uniti, con Miami come base operativa e i Caraibi come mercato contiguo.',
-      taglineUsa: 'Stati Uniti · Miami · Caraibi',
-      futureTrading: 'The future of your trading',
-      intro: 'Con oltre 18 anni di esperienza nei mercati internazionali, supportiamo aziende italiane ed europee nella crescita oltreconfine, con copertura su tutti gli Stati Uniti e sui Caraibi, operando dalla base di Miami.',
-      discoverServices: 'Scopri i Servizi',
-      learnMore: 'Scopri di più',
-      contactMe: 'Contattaci',
-      stats: {
-        experience: 'Anni di Esperienza',
-        experienceValue: '18+',
-        markets: 'Aree di Copertura',
-        marketsValue: '3',
-        partnerships: 'Partnership Strategiche',
-        ceo: 'Global Consultant'
+      hero: {
+        title: 'Entrare negli USA è un progetto, non una missione commerciale.',
+        subtitle: 'Aiutiamo le aziende italiane ed europee ad aprire un canale di vendita USA, offline e online, e gestiamo la transizione verso una sede produttiva, un ufficio commerciale o un evento di alto livello.',
+        microLine: 'Miami, la nostra base · Florida, Texas, California, Tri-State, Nevada e area Caraibi'
       },
-      servicesTitle: 'Aree di Competenza',
-      servicesSubtitle: 'Dal singolo professionista al team dedicato: servizi modulari per entrare e crescere nel mercato USA',
-      ctaTitle: 'Prima di cercare buyer USA, rendi la tua azienda buyer-ready.',
-      ctaText: 'Partiamo da readiness, canale e materiali: poi costruiamo target list, conversazioni e follow-up commerciale.',
+      trust: [
+        'Oltre 18 anni nei mercati internazionali',
+        'Sei aree di mercato: Florida, Texas, California, Tri-State, Nevada, Caraibi',
+        'Un percorso tra Italia, Londra e Stati Uniti'
+      ],
+      intro: 'Dopo oltre 18 anni nei mercati internazionali, lavoriamo con aziende italiane ed europee che vogliono entrare nel mercato USA: vendere attraverso il canale giusto, produrre sul suolo americano, aprire un ufficio commerciale, oppure raggiungere le persone giuste in un evento di alto livello. Coordiniamo il progetto per intero (logistica, personale, forniture, finanza e controllo costi) e lavoriamo con professionisti specializzati per ogni area. Da un singolo project manager a un team completo, secondo ciò che serve al progetto.',
+      areas: {
+        // Ancora della sezione: la CTA secondaria dell'hero porta qui.
+        anchor: 'aree',
+        title: 'Come possiamo aiutarti',
+        intro: 'Quattro modi per aprire una presenza negli USA. Parti da uno, o combinali.',
+        learnMore: 'Scopri di più',
+        items: [
+          {
+            id: 'salesChannel',
+            title: 'Canale di vendita USA, offline e online',
+            text: 'Scegli il canale giusto, prepara la submission del prodotto, tratta il prezzo e segui la logistica di distribuzione verso le grandi catene della GDO americana. Online: direzione commerciale, strategia di posizionamento e formazione dei venditori, anche per vendere prodotti digitali partendo dalle cold call.'
+          },
+          {
+            id: 'productionSite',
+            title: 'Sede produttiva negli USA',
+            text: 'Sviluppiamo progetti per l\'apertura di unità produttive e li coordiniamo per intero, lavorando con professionisti specializzati per ogni area: logistica, personale, forniture, finanza e controllo costi.'
+          },
+          {
+            id: 'commercialOffice',
+            title: 'Ufficio commerciale USA',
+            text: 'Dal trovare la location al trasferimento dei manager dall\'Italia agli USA e al loro adattamento al modo di lavorare americano, con specialisti legali, fiscali e organizzativi della nostra rete quando servono.'
+          },
+          {
+            id: 'events',
+            title: 'Eventi di alto livello, aziendali e pubblici',
+            text: 'Eventi di alto livello organizzati per consorzi del vino e del food, con coordinamento di logistica, personale, forniture ed entertainment.'
+          }
+        ]
+      },
+      method: {
+        title: 'Come lavoriamo',
+        items: [
+          'Posizionamento chiaro prima di avvicinare buyer, partner o investitori.',
+          'Rete usata con disciplina: la relazione giusta vale più di cento contatti generici.',
+          'Decisioni operative: prossimo passo, responsabile, rischio, metrica.',
+          'Niente folklore sul Made in Italy: negli USA contano valore, margine, affidabilità e velocità.',
+          'Un solo coordinatore per l\'intero progetto, che lavora con professionisti specializzati per ogni area: legale, fiscale, finanziario, gestionale e organizzativo.',
+          'Trend individuati con analisi di mercato approfondite e con l\'esperienza maturata sul campo.'
+        ]
+      },
+      experience: {
+        title: 'Esperienza scelta',
+        items: [
+          'Una partnership strategica tra una catena premium di caffetterie USA e un birrificio italiano.',
+          'Un accordo di distribuzione che porta un\'acqua minerale italiana nelle catene di supermercati nazionali USA e nei retailer naturali e biologici.',
+          'Un lancio nazionale di vino bag-in-box, seguendo il manuale logistico di una grande catena di supermercati.',
+          'Progetti di fornitura per grandi catene della GDO americana: submission del prodotto, trattativa sul prezzo e controllo della logistica di distribuzione.',
+          'Eventi di alto livello organizzati per consorzi del vino e del food.',
+          'Esperienza con progetti cofinanziati da programmi europei e da SIMEST.'
+        ],
+        cta: 'Vedi tutti i lavori'
+      },
+      readiness: {
+        title: 'Prima di cercare buyer USA, rendi la tua azienda buyer-ready.',
+        text: 'Partiamo da readiness, canale e materiali; poi costruiamo target list, conversazioni e follow-up commerciale.',
+        // Link testuale (12:40/12:48: niente coppie di bottoni); il bottone è cta.button.
+        checklistLink: 'Scarica la Buyer Readiness Checklist'
+      },
+      // Usate fuori dalla home: link di prenotazione della pagina Contatti e
+      // fallback statici di Servizi e Progetti (scripts/generate_seo_html.mjs).
       ctaButton: 'Prenota una Market Readiness Call',
-      downloadChecklist: 'Scarica la Buyer Readiness Checklist'
+      contactMe: 'Contattaci'
     },
     about: {
       title: 'Chi Siamo',
@@ -303,7 +363,8 @@ export const translations = {
         privacyNoticePre: "Inviando il modulo accetti il trattamento dei tuoi dati come descritto nell'",
         privacyNoticeLink: 'Informativa privacy',
         sending: 'Invio in corso...',
-        success: 'Messaggio inviato. Ti risponderò il prima possibile.',
+        // Conferma approvata (proposta §4.3); il modulo è condiviso con la home.
+        success: 'Grazie. Abbiamo ricevuto il messaggio e ti rispondiamo via email.',
         error: 'Non è stato possibile inviare il messaggio. Riprova o scrivi direttamente via email.',
         fallbackLink: 'Invialo con un clic dalla tua email',
         fallbackSubject: 'Richiesta dal sito gianlucapiazza.com',
@@ -334,11 +395,34 @@ export const translations = {
       disclaimer: "L'IA può commettere errori. Verifica le informazioni importanti e non inviare dati personali o confidenziali."
     },
     footer: {
-      about: 'USA Market Entry Partner operativo per aziende italiane ed europee',
+      // Proposta §2.3 (H9): tagline nuova, colonne Servizi / Guide / Aree di mercato.
+      tagline: 'Gianluca Piazza · Canali di vendita, sedi produttive, uffici commerciali ed eventi negli USA',
+      location: 'Miami, Florida',
       contactTitle: 'Contatti',
       quickLinks: 'Link Rapidi',
-      markets: 'Mercati USA',
-      landings: 'Servizi & Landing USA',
+      services: 'Servizi',
+      // La proposta indica solo l'etichetta inglese «Guides»: vedi AMBIGUITA.md.
+      guides: 'Guide',
+      marketAreas: 'Aree di mercato',
+      // Etichette delle 6 aree (proposta §2.3 H9 e §4bis.1).
+      areaLabels: {
+        florida: 'Florida',
+        texas: 'Texas',
+        california: 'California',
+        'tri-state': 'Tri-State (NY/NJ/CT)',
+        nevada: 'Nevada',
+        caribbean: 'Area Caraibi'
+      },
+      // Etichette italiane delle guide: titoli attuali delle pagine (la
+      // proposta le dà solo in inglese), vedi AMBIGUITA.md.
+      guideLabels: {
+        '/ricerca-distributori-usa': 'Ricerca distributori USA',
+        '/us-retail-partnerships': 'Retail Partnerships USA',
+        '/buyer-readiness-usa': 'Buyer Readiness USA',
+        '/agente-vs-distributore-usa': 'Agente vs Distributore USA',
+        '/food-beverage-usa': 'Food, Beverage & Wine USA per Prodotti Italiani',
+        '/moda-design-usa': 'Moda e Design USA per Brand Italiani'
+      },
       followSocial: 'Seguici sui social',
       rights: 'Tutti i diritti riservati.',
       privacy: 'Privacy Policy',
@@ -352,7 +436,9 @@ export const translations = {
       acceptAll: 'Accetta tutto',
       acceptAnalytics: 'Solo analytics',
       decline: 'Rifiuta',
-      learnMore: 'Cookie Policy'
+      learnMore: 'Cookie Policy',
+      // Pulsante che apre e chiude il testo del banner su mobile (§2.3, nota H1).
+      details: 'Dettagli'
     },
       privacy: {
         title: 'Privacy & Cookie Policy',
@@ -466,40 +552,95 @@ export const translations = {
       home: 'Home',
       about: 'About',
       services: 'Services',
-      projects: 'Projects',
+      // Proposal §2.1 (H0): the entry stays on /projects, the label becomes "Experience".
+      projects: 'Experience',
       insights: 'Insights',
       contact: 'Contact'
     },
+    // Single site CTA: Gian's final decision (12/12/2026, 12:48 and 12:51),
+    // file cta-home.md. Every CTA text lives here and only here.
+    cta: {
+      button: "Let's talk about your project",
+      sectionTitle: "Let's talk about your project",
+      formSubmit: 'Send',
+      // Followed by the email address (link): "Or write to mail@gianlucapiazza.com".
+      emailLead: 'Or write to'
+    },
+    // Home: approved texts from the repositioning proposal, §2.3 (variant A),
+    // copied verbatim. Same structure as the Italian block; CTAs are in `cta`.
     home: {
-      title: 'GP & Partners',
-      heroHeadline: 'GP & Partners',
-      heroClaim: 'Shaping tomorrow\nwith vision and action.',
-      heroTag: 'Strategy. Growth. Partnership.',
-      subtitle: 'USA Market Entry | Business Builder | Strategic Partner',
-      tagline: 'We open the US market for Italian businesses.',
-      fallbackHeading: "GP & Partners — Hands-on USA Market Entry Partner",
-      landingSectionTitle: 'US services and markets',
-      taglineSub: 'From strategy to execution — nationwide coverage across the United States, run from a Miami base, with the Caribbean as the adjacent market.',
-      taglineUsa: 'United States · Miami · Caribbean',
-      futureTrading: 'The future of your trading',
-      intro: 'With over 18 years of experience in international markets, we support Italian and European companies in cross-border growth, covering the United States nationwide and the Caribbean, operating from a Miami base.',
-      discoverServices: 'Discover Services',
-      learnMore: 'Learn more',
-      contactMe: 'Contact Us',
-      stats: {
-        experience: 'Years of Experience',
-        experienceValue: '18+',
-        markets: 'Coverage Areas',
-        marketsValue: '3',
-        partnerships: 'Strategic Partnerships',
-        ceo: 'Global Consultant'
+      hero: {
+        title: 'Entering the US is a project, not a trade mission.',
+        subtitle: 'We help Italian and European companies open a US sales channel, offline and online, and manage the move to a US production site, a commercial office or a high-level event.',
+        microLine: 'Miami, our base · Florida, Texas, California, Tri-State, Nevada and the Caribbean area'
       },
-      servicesTitle: 'Areas of Expertise',
-      servicesSubtitle: 'From a single specialist to a dedicated team: modular services to enter and grow in the US market',
-      ctaTitle: 'Before looking for US buyers, make the company buyer-ready.',
-      ctaText: 'We start from readiness, channel, and materials: then build target lists, conversations, and commercial follow-up.',
+      trust: [
+        '18+ years in international markets',
+        'Six market areas: Florida, Texas, California, Tri-State, Nevada, Caribbean',
+        'A career across Italy, London and the United States'
+      ],
+      intro: 'After 18+ years in international markets, we work with Italian and European companies that want to enter the US market: selling through the right channel, producing on US soil, opening a commercial office, or reaching the right people at a high-level event. We coordinate the project end to end (logistics, staff, supply, finance and cost control) and work with specialist professionals for each area. From a single project manager to a full team, depending on what the project needs.',
+      areas: {
+        anchor: 'areas',
+        title: 'How we can help',
+        intro: 'Four ways to open a presence in the US. Start with one, or combine them.',
+        learnMore: 'Learn more',
+        items: [
+          {
+            id: 'salesChannel',
+            title: 'US sales channel, offline and online',
+            text: 'Choose the right channel, prepare the product submission, negotiate the price and follow distribution logistics to large US retail chains. Online: sales direction, positioning strategy and training of salespeople, including selling digital products starting from cold calls.'
+          },
+          {
+            id: 'productionSite',
+            title: 'Production site in the US',
+            text: 'We develop projects for opening production units and coordinate them end to end, working with specialist professionals for each area: logistics, staff, supply, finance and cost control.'
+          },
+          {
+            id: 'commercialOffice',
+            title: 'US commercial office',
+            text: 'From finding the location to moving managers from Italy to the US and helping them adapt to the US way of working, with legal, tax and organisational specialists from our network when needed.'
+          },
+          {
+            id: 'events',
+            title: 'High-level corporate and public events',
+            text: 'High-level events organised for wine and food consortia, with coordination of logistics, staff, supply and entertainment.'
+          }
+        ]
+      },
+      method: {
+        title: 'How we work',
+        items: [
+          'Clear positioning before we approach buyers, partners or investors.',
+          'Network used with discipline: the right relationship is worth more than a hundred generic contacts.',
+          'Operating decisions: next step, owner, risk, metric.',
+          'No folklore about Made in Italy: in the US, value, margin, reliability and speed are what count.',
+          'One coordinator for the whole project, working with specialist professionals for each area: legal, tax, finance, management and organisation.',
+          'Trends spotted through in-depth market analysis and experience gained on the job.'
+        ]
+      },
+      experience: {
+        title: 'Selected experience',
+        items: [
+          'A strategic partnership between a premium US coffeehouse chain and an Italian brewery.',
+          'A distribution agreement taking an Italian mineral water to national US grocery chains and natural and organic retailers.',
+          'A national roll-out of bag-in-box wines, following a major grocery chain\'s logistics manual.',
+          'Supply projects for large US retail chains: product submission, price negotiation and control of distribution logistics to the retailer.',
+          'High-level events organised for wine and food consortia.',
+          'Experience with projects co-funded by EU programs and SIMEST.'
+        ],
+        cta: 'See all work'
+      },
+      readiness: {
+        title: 'Before looking for US buyers, make the company buyer-ready.',
+        text: 'We start from readiness, channel and materials; then we build target lists, conversations and commercial follow-up.',
+        // Text link (12:40/12:48: no pairs of buttons); the button is cta.button.
+        checklistLink: 'Download the Buyer Readiness Checklist'
+      },
+      // Used outside the home: booking link on the Contact page and static
+      // fallbacks for Services and Projects (scripts/generate_seo_html.mjs).
       ctaButton: 'Book a Market Readiness Call',
-      downloadChecklist: 'Download the Buyer Readiness Checklist'
+      contactMe: 'Contact Us'
     },
     about: {
       title: 'About Us',
@@ -765,7 +906,8 @@ export const translations = {
         privacyNoticePre: "By submitting this form you accept the processing of your data as described in the ",
         privacyNoticeLink: 'Privacy Policy',
         sending: 'Sending...',
-        success: 'Message sent. I will get back to you as soon as possible.',
+        // Approved confirmation (proposal §4.3); the form is shared with the home.
+        success: 'Thank you. We have your message and will reply by email.',
         error: 'The message could not be sent. Please try again or email me directly.',
         fallbackLink: 'Send it in one click from your email',
         fallbackSubject: 'Enquiry from gianlucapiazza.com',
@@ -796,11 +938,32 @@ export const translations = {
       disclaimer: "AI can make mistakes. Verify important information and do not submit personal or confidential data."
     },
     footer: {
-      about: 'USA Market Entry | Business Builder | Strategic Partner',
+      // Proposal §2.3 (H9): new tagline, columns Services / Guides / Market areas.
+      tagline: 'Gianluca Piazza · US sales channels, production sites, commercial offices and events',
+      location: 'Miami, Florida',
       contactTitle: 'Contact',
       quickLinks: 'Quick Links',
-      markets: 'US Markets',
-      landings: 'Services & US Landing',
+      services: 'Services',
+      guides: 'Guides',
+      marketAreas: 'Market areas',
+      // Labels of the 6 areas (proposal §2.3 H9 and §4bis.1).
+      areaLabels: {
+        florida: 'Florida',
+        texas: 'Texas',
+        california: 'California',
+        'tri-state': 'Tri-State (NY/NJ/CT)',
+        nevada: 'Nevada',
+        caribbean: 'Caribbean area'
+      },
+      // Guide labels from proposal §2.3 (H9).
+      guideLabels: {
+        '/ricerca-distributori-usa': 'Distributor search',
+        '/us-retail-partnerships': 'Retail partnerships',
+        '/buyer-readiness-usa': 'Buyer readiness',
+        '/agente-vs-distributore-usa': 'Agent vs distributor',
+        '/food-beverage-usa': 'Food, Beverage & Wine',
+        '/moda-design-usa': 'Fashion & Design'
+      },
       followSocial: 'Follow us on social',
       rights: 'All rights reserved.',
       privacy: 'Privacy Policy',
@@ -814,7 +977,9 @@ export const translations = {
       acceptAll: 'Accept all',
       acceptAnalytics: 'Analytics only',
       decline: 'Reject',
-      learnMore: 'Cookie Policy'
+      learnMore: 'Cookie Policy',
+      // Toggle that shows/hides the banner text on mobile (§2.3, note to H1).
+      details: 'Details'
     },
       privacy: {
         title: 'Privacy & Cookie Policy',

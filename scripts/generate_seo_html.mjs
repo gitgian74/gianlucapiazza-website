@@ -7,6 +7,7 @@ import { marketPath, marketRoutes } from '../src/pages/markets/marketRoutes.js';
 import { translations } from '../src/translations.js';
 import { coreMetaByLang } from '../src/lib/coreMeta.js';
 import { langPath, LANGS } from '../src/lib/locale.js';
+import { CONTACT_ANCHOR, CONTACT_EMAIL, GUIDE_PATHS, MARKET_AREAS, serviceAreaPath } from '../src/lib/siteLinks.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -335,28 +336,54 @@ function coreServices(t) {
     .map((key) => t.services[key]);
 }
 
+// Home (proposta di riposizionamento, §2): stessi testi e stesso ordine della
+// pagina React (src/pages/Home.jsx). L'H1 è la stessa stringa che il browser
+// mostra dopo il caricamento (t.home.hero.title).
 function renderHomeFallback(t, lang) {
-  const services = coreServices(t)
-    .map((s) => `<li><strong>${escapeHtml(s.title)}</strong>: ${escapeHtml(s.description)}</li>`)
+  const home = t.home;
+  const contactPath = langPath('/contact', lang);
+  // Percorsi completi per lingua: gli slug di servizi e aree cambiano tra IT ed EN.
+  const areaItems = home.areas.items
+    .map((item) => `<li><h3><a href="${escapeAttr(serviceAreaPath(item.id, lang))}">${escapeHtml(item.title)}</a></h3><p>${escapeHtml(item.text)}</p></li>`)
     .join('');
-  const landingLinks = [
-    ...Object.values(seoPages).map((page) => `<li><a href="${escapeAttr(langPath(page.path, lang))}">${escapeHtml(page[lang].hero)}</a></li>`),
-    ...marketRoutes.map(({ slug }) => `<li><a href="${escapeAttr(langPath(marketPath(slug), lang))}">${escapeHtml(marketLandingData[slug][lang].hero)}</a></li>`),
-  ].join('');
+  const guideLinks = GUIDE_PATHS
+    .map((guidePath) => `<li><a href="${escapeAttr(langPath(guidePath, lang))}">${escapeHtml(t.footer.guideLabels[guidePath])}</a></li>`)
+    .join('');
+  const marketAreaLinks = MARKET_AREAS
+    .map((area) => `<li><a href="${escapeAttr(area[lang])}">${escapeHtml(t.footer.areaLabels[area.id])}</a></li>`)
+    .join('');
 
+  // CTA unica (cta-home.md): un solo bottone, verso la sezione finale #contatto.
   return `
       <main class="seo-static-fallback">
-        <h1>${escapeHtml(t.home.fallbackHeading)}</h1>
-        <p>${escapeHtml(t.home.tagline)}</p>
-        <p>${escapeHtml(t.home.taglineSub)}</p>
-        <p>${escapeHtml(t.home.intro)}</p>
-        <h2>${escapeHtml(t.home.servicesTitle)}</h2>
-        <ul>${services}</ul>
-        <h2>${escapeHtml(t.home.ctaTitle)}</h2>
-        <p>${escapeHtml(t.home.ctaText)}</p>
-        <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.home.ctaButton)}</a></p>
-        <h2>${escapeHtml(t.home.landingSectionTitle)}</h2>
-        <ul>${landingLinks}</ul>
+        <p>${escapeHtml(home.hero.microLine)}</p>
+        <h1>${escapeHtml(home.hero.title)}</h1>
+        <p>${escapeHtml(home.hero.subtitle)}</p>
+        <p><a href="#${escapeAttr(CONTACT_ANCHOR)}">${escapeHtml(t.cta.button)}</a></p>
+        <ul>${listItems(home.trust)}</ul>
+        <p>${escapeHtml(home.intro)}</p>
+        <section id="${escapeAttr(home.areas.anchor)}">
+          <h2>${escapeHtml(home.areas.title)}</h2>
+          <p>${escapeHtml(home.areas.intro)}</p>
+          <ul>${areaItems}</ul>
+        </section>
+        <h2>${escapeHtml(home.method.title)}</h2>
+        <ul>${listItems(home.method.items)}</ul>
+        <h2>${escapeHtml(home.experience.title)}</h2>
+        <ul>${listItems(home.experience.items)}</ul>
+        <p><a href="${escapeAttr(langPath('/projects', lang))}">${escapeHtml(home.experience.cta)}</a></p>
+        <h2>${escapeHtml(home.readiness.title)}</h2>
+        <p>${escapeHtml(home.readiness.text)}</p>
+        <p><a href="${escapeAttr(langPath('/buyer-readiness-usa', lang))}">${escapeHtml(home.readiness.checklistLink)}</a></p>
+        <section id="${escapeAttr(CONTACT_ANCHOR)}">
+          <h2>${escapeHtml(t.cta.sectionTitle)}</h2>
+          <p><a href="${escapeAttr(contactPath)}">${escapeHtml(t.nav.contact)}</a></p>
+          <p>${escapeHtml(t.cta.emailLead)} <a href="mailto:${escapeAttr(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a></p>
+        </section>
+        <h2>${escapeHtml(t.footer.guides)}</h2>
+        <ul>${guideLinks}</ul>
+        <h2>${escapeHtml(t.footer.marketAreas)}</h2>
+        <ul>${marketAreaLinks}</ul>
       </main>
     `;
 }
@@ -547,7 +574,7 @@ function buildHomeHtml(template, lang) {
 // routes can never drift from marketRoutes.js / seoPageData.js. Bump the
 // lastmod constants when the related content changes.
 const CORE_SITEMAP_URLS = [
-  { path: '/', lastmod: '2026-12-07', changefreq: 'monthly', priority: '1.0' },
+  { path: '/', lastmod: '2026-12-12', changefreq: 'monthly', priority: '1.0' },
   { path: '/services', lastmod: '2026-12-07', changefreq: 'monthly', priority: '0.9' },
   { path: '/projects', lastmod: '2026-12-07', changefreq: 'monthly', priority: '0.8' },
   { path: '/about', lastmod: '2026-12-07', changefreq: 'monthly', priority: '0.7' },

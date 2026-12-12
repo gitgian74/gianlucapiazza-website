@@ -14,7 +14,8 @@
         try { current = Boolean(raw) && JSON.parse(raw).version === 2; } catch (e) { current = false; }
         if (!current) {
           var w = window.innerWidth;
-          document.documentElement.style.setProperty('--cookie-banner-h', (w >= 1024 ? 110 : w >= 768 ? 160 : 172) + 'px');
+          // Stime della barra compatta (blocco 1, 12/12/2026): 2-3 righe da 1024 px, testo aperto sotto.
+          document.documentElement.style.setProperty('--cookie-banner-h', (w >= 1440 ? 46 : w >= 1024 ? 56 : w >= 640 ? 130 : 180) + 'px');
         }
       } catch (e) { /* storage non disponibile: nessuna stima */ }
     </script>

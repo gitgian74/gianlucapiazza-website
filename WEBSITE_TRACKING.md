@@ -38,7 +38,7 @@ Meta receives the mapped `Lead` event only after marketing consent.
 | `contact_form_success` | Contact form accepted by the backend | Yes |
 | `generate_lead` | GA4 recommended lead event after successful contact form submission | Yes |
 | `contact_form_error` | Contact form server/network error | No |
-| `book_call_click` | Click on any link to /contact (header, footer, hero, service pages) or to the booking calendar. Sent by `ConversionTracker.jsx`, GA4 only | **Yes** |
+| `book_call_click` | Click on any link to /contact (header, footer, service pages), on a link to the `#contatto` anchor (the single home CTA, which scrolls to the contact form at the bottom of the home), or to the booking calendar. Sent by `ConversionTracker.jsx`, GA4 only | **Yes** |
 | `contact_click` | Click on a `mailto:` link (contact email or privacy email), GA4 only | Yes, optional |
 | `book_call` | Legacy event: also fires after a successful form submit when a booking URL exists, so it is **not** a clean conversion | No |
 | `cta_click` | Contact/service CTA click | No |
@@ -50,6 +50,8 @@ Meta receives the mapped `Lead` event only after marketing consent.
 | `market_research_success` | AI Market Research response returned | Yes, optional |
 | `market_research_error` | AI Market Research rate limit, timeout, or server error | No |
 | `language_switch` | Language toggle | No |
+
+The contact form is one component (`src/components/shared/ContactForm.jsx`) used both on /contact and in the `#contatto` section at the bottom of the home: same endpoint, same events and parameters. The home copy adds `placement: home_contact` to the form events, so GA4 can tell the two apart.
 
 Recommended GA4 key events for first reporting cycle (to be marked by the GA4 property owner, not by code):
 

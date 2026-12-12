@@ -24,7 +24,9 @@ def main() -> None:
     assert_contains("index.html", "GP & Partners - USA Market Entry Partner operativo")
     assert_contains("index.html", "pipeline commerciale reale")
 
-    assert_contains("src/lib/coreMeta.js", "USA Market Entry Partner operativo")
+    # Home riposizionata (blocco 1, proposta §6): title approvato.
+    assert_contains("src/lib/coreMeta.js", "Canali di vendita, sedi ed eventi USA | GP & Partners")
+    assert_contains("src/lib/coreMeta.js", "US Sales Channels, Sites, Offices & Events | GP & Partners")
     assert_contains("index.html", "structured-data-site")
     assert_contains("index.html", "classList.add('js')")
     assert_contains("src/index.css", "html.js .seo-static-fallback")
@@ -56,14 +58,25 @@ def main() -> None:
     assert_contains("src/pages/seo/SeoLandingPage.jsx", "ANALYTICS_EVENTS.BOOK_CALL")
     assert_contains("src/pages/seo/SeoLandingPage.jsx", "ANALYTICS_EVENTS.LANDING_CTA_CLICK")
     assert_contains("src/App.jsx", "ANALYTICS_EVENTS.LANDING_SCROLL_75")
-    assert_contains("src/pages/Contact.jsx", "ANALYTICS_EVENTS.FORM_SUBMIT")
-    phone_haystack = read("src/translations.js") + read("src/pages/Contact.jsx") + read("scripts/generate_seo_html.mjs")
+    # Il modulo contatti è un componente unico, usato da /contact e dalla
+    # sezione #contatto della home (blocco 1, cta-home.md): gli eventi stanno lì.
+    assert_contains("src/components/shared/ContactForm.jsx", "ANALYTICS_EVENTS.FORM_SUBMIT")
+    for page in ("src/pages/Contact.jsx", "src/pages/Home.jsx"):
+        assert_contains(page, "<ContactForm")
+    phone_haystack = (
+        read("src/translations.js")
+        + read("src/pages/Contact.jsx")
+        + read("src/components/shared/ContactForm.jsx")
+        + read("scripts/generate_seo_html.mjs")
+    )
     for phone in ("337 303431", "548-0002", "tel:"):
         assert phone not in phone_haystack, f"phone reference must stay removed: {phone}"
     assert_contains("src/components/shared/SocialLinks.jsx", "ANALYTICS_EVENTS.CLICK_LINKEDIN")
 
-    for module in ("src/App.jsx", "src/components/Layout.jsx", "scripts/generate_seo_html.mjs"):
+    for module in ("src/App.jsx", "scripts/generate_seo_html.mjs"):
         assert_contains(module, "marketRoutes")
+    # Il footer elenca le 6 aree di mercato al posto delle 12 città (blocco 1, proposta §2.3 H9).
+    assert_contains("src/components/Layout.jsx", "MARKET_AREAS")
     market_data = read("src/pages/markets/marketLandingData.js")
     routes_module = read("src/pages/markets/marketRoutes.js")
     for slug in ("miami", "new-york", "chicago", "boston", "las-vegas", "caraibi"):
