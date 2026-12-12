@@ -3,6 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../../hooks/use-language';
 import { seoPages } from '../../pages/seo/seoPageData';
 import { SERVICE_IDS, servicePages, serviceMetaKey } from '../../pages/services/servicePageData';
+import { MARKET_AREA_IDS, marketAreaMeta, marketAreaMetaKey } from '../../pages/markets/marketAreaMeta';
 import { coreMetaByLang } from '../../lib/coreMeta';
 import { alternatePath, langPath, splitLangPath } from '../../lib/locale';
 
@@ -32,11 +33,23 @@ const serviceMeta = (lang) => SERVICE_IDS.reduce((acc, id) => {
     return acc;
 }, {});
 
+// Pagine area (blocco 3): come i servizi, chiave = percorso della lingua senza
+// prefisso (/markets/florida in inglese, /mercati/florida in italiano).
+const marketAreaMetaByPath = (lang) => MARKET_AREA_IDS.reduce((acc, id) => {
+    acc[marketAreaMetaKey(id, lang)] = {
+        title: marketAreaMeta[id][lang].title,
+        description: marketAreaMeta[id][lang].description,
+        hasPageJsonLd: true,
+    };
+
+    return acc;
+}, {});
+
 // Le pagine core hanno meta solo in italiano: in inglese si ricade su quelle,
 // meglio di una descrizione mancante. Le landing invece sono gia' bilingui.
 const META_BY_PATH = {
-    it: { ...coreMetaByLang.it, ...seoLandingMeta('it'), ...serviceMeta('it') },
-    en: { ...coreMetaByLang.en, ...seoLandingMeta('en'), ...serviceMeta('en') },
+    it: { ...coreMetaByLang.it, ...seoLandingMeta('it'), ...serviceMeta('it'), ...marketAreaMetaByPath('it') },
+    en: { ...coreMetaByLang.en, ...seoLandingMeta('en'), ...serviceMeta('en'), ...marketAreaMetaByPath('en') },
 };
 
 function upsertMeta(selector, attributes) {
@@ -143,7 +156,7 @@ export function Seo({ title, description, keywords, jsonLd } = {}) {
 
         // Ogni pagina dichiara la propria controparte nell'altra lingua.
         // x-default va all'italiano, che vive alla radice. alternatePath
-        // conosce anche le pagine con slug tradotto (servizi).
+        // conosce anche le pagine con slug tradotto (servizi e aree).
         const itHref = `${SITE_URL}${alternatePath(raw, 'it')}`;
         const enHref = `${SITE_URL}${alternatePath(raw, 'en')}`;
         upsertAlternate('it', itHref);
@@ -153,7 +166,7 @@ export function Seo({ title, description, keywords, jsonLd } = {}) {
         // Organization/Person/WebSite JSON-LD is static in index.html
         // (structured-data-site) so no-JS crawlers see it; only the
         // route-dependent blocks are managed client-side.
-        // Le pagine con JSON-LD proprio (guide e servizi) hanno già una
+        // Le pagine con JSON-LD proprio (guide, servizi e aree) hanno già una
         // BreadcrumbList completa (Home → Servizi → pagina): la generica a due
         // livelli sarebbe un secondo breadcrumb diverso sulla stessa pagina.
         if (jsonLd || pathMeta?.hasPageJsonLd) {

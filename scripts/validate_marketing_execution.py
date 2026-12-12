@@ -37,9 +37,14 @@ def main() -> None:
         assert f"User-agent: {agent}\nAllow: /" in robots, f"robots.txt must allow AI crawler: {agent}"
     assert "Disallow: /" not in robots, "robots.txt must not disallow any crawler (GEO policy 2026-07-03)"
 
+    # Blocco 3 (proposta §4bis.4): llms.txt elenca le 6 aree (URL IT ed EN) e
+    # nessuna delle URL città rediretta.
     llms = read("public/llms.txt")
-    for slug in ("miami", "new-york", "chicago", "caraibi", "silicon-valley"):
-        assert f"https://gianlucapiazza.com/mercati/{slug}" in llms, f"llms.txt must list market page: {slug}"
+    for it_path, en_path in AREA_URLS:
+        for path in (it_path, en_path):
+            assert re.search(rf"https://gianlucapiazza\.com{re.escape(path)}(?![\w/-])", llms), f"llms.txt must list market area page: {path}"
+    for source in CITY_REDIRECTS:
+        assert not re.search(rf"https://gianlucapiazza\.com{re.escape(source)}(?![\w/-])", llms), f"llms.txt must not list redirected city page: {source}"
 
     for needle in ("renderHomeFallback", "buildCorePageHtml"):
         assert_contains("scripts/generate_seo_html.mjs", needle)
@@ -91,18 +96,23 @@ def main() -> None:
         assert phone not in phone_haystack, f"phone reference must stay removed: {phone}"
     assert_contains("src/components/shared/SocialLinks.jsx", "ANALYTICS_EVENTS.CLICK_LINKEDIN")
 
-    for module in ("src/App.jsx", "scripts/generate_seo_html.mjs"):
-        assert_contains(module, "marketRoutes")
     # Il footer elenca le 6 aree di mercato al posto delle 12 città (blocco 1, proposta §2.3 H9).
     assert_contains("src/components/Layout.jsx", "MARKET_AREAS")
-    market_data = read("src/pages/markets/marketLandingData.js")
-    routes_module = read("src/pages/markets/marketRoutes.js")
-    for slug in ("miami", "new-york", "chicago", "boston", "las-vegas", "caraibi"):
-        assert f'"{slug}": {{' in market_data, f"marketLandingData must define: {slug}"
-        assert f"slug: '{slug}'" in routes_module, f"marketRoutes must define: {slug}"
-    assert market_data.count('"faqs"') >= 24, "every market landing must have IT+EN faqs"
-    assert_contains("src/pages/markets/MarketLandingPage.jsx", "FAQ_TITLE")
-    assert_contains("scripts/generate_seo_html.mjs", "faqNode")
+    # Blocco 3 (proposta §4bis): 6 pagine area con slug per lingua al posto
+    # delle 12 pagine città, che non esistono più (301 in vercel.json).
+    assert_contains("src/App.jsx", "AREA_ROUTES")
+    assert_contains("scripts/generate_seo_html.mjs", "buildMarketAreaPageHtml")
+    for removed in ("MarketLandingPage.jsx", "marketLandingData.js", "marketRoutes.js"):
+        assert not (ROOT / "src/pages/markets" / removed).exists(), f"city page file must be removed: {removed}"
+    site_links = read("src/lib/siteLinks.js")
+    for it_path, en_path in AREA_URLS:
+        assert f"it: '{it_path}', en: '{en_path}'" in site_links, f"MARKET_AREAS must pair {it_path} with {en_path}"
+    assert "...MARKET_AREAS" in site_links, "LOCALIZED_PAGES must include MARKET_AREAS (hreflang and language switch)"
+    area_data = read("src/pages/markets/marketAreaData.js")
+    for h1 in AREA_H1:
+        assert f'h1: "{h1}"' in area_data, f"marketAreaData.js must contain the approved H1: {h1}"
+    for needle in ("buildMarketAreaJsonLd", "faqNode"):
+        assert needle in area_data, f"marketAreaData.js must contain: {needle}"
 
     lead_magnet = ROOT / "public/lead-magnets/buyer-distributor-readiness-checklist.md"
     assert lead_magnet.exists(), "lead magnet checklist source must exist"
@@ -150,6 +160,41 @@ SERVICE_URLS = (
     "/services/eventi-usa", "/en/services/us-events",
 )
 
+# Blocco 3 (proposta §4bis.1): le 6 aree, coppie IT/EN, e gli H1 approvati.
+AREA_URLS = (
+    ("/mercati/florida", "/en/markets/florida"),
+    ("/mercati/texas", "/en/markets/texas"),
+    ("/mercati/california", "/en/markets/california"),
+    ("/mercati/tri-state", "/en/markets/tri-state"),
+    ("/mercati/nevada", "/en/markets/nevada"),
+    ("/mercati/caraibi", "/en/markets/caribbean"),
+)
+AREA_H1 = (
+    "Aprire in Florida", "Opening in Florida",
+    "Aprire in Texas", "Opening in Texas",
+    "Aprire in California", "Opening in California",
+    "Aprire nella Tri-State area", "Opening in the Tri-State area",
+    "Aprire in Nevada", "Opening in Nevada",
+    "Area Caraibi: Repubblica Dominicana, Costa Rica, Porto Rico e Messico",
+    "Caribbean area: Dominican Republic, Costa Rica, Puerto Rico and Mexico",
+)
+# Blocco 3 (proposta §4bis.4): 23 redirect 301 delle pagine città, una sola
+# tappa. /mercati/caraibi resta (pagina IT dell'area Caraibi).
+CITY_REDIRECTS = {
+    "/mercati/miami": "/mercati/florida", "/en/mercati/miami": "/en/markets/florida",
+    "/mercati/new-york": "/mercati/tri-state", "/en/mercati/new-york": "/en/markets/tri-state",
+    "/mercati/los-angeles": "/mercati/california", "/en/mercati/los-angeles": "/en/markets/california",
+    "/mercati/san-diego": "/mercati/california", "/en/mercati/san-diego": "/en/markets/california",
+    "/mercati/silicon-valley": "/mercati/california", "/en/mercati/silicon-valley": "/en/markets/california",
+    "/mercati/dallas": "/mercati/texas", "/en/mercati/dallas": "/en/markets/texas",
+    "/mercati/houston": "/mercati/texas", "/en/mercati/houston": "/en/markets/texas",
+    "/mercati/san-antonio": "/mercati/texas", "/en/mercati/san-antonio": "/en/markets/texas",
+    "/mercati/las-vegas": "/mercati/nevada", "/en/mercati/las-vegas": "/en/markets/nevada",
+    "/en/mercati/caraibi": "/en/markets/caribbean",
+    "/mercati/chicago": "/services", "/en/mercati/chicago": "/en/services",
+    "/mercati/boston": "/services", "/en/mercati/boston": "/en/services",
+}
+
 
 def validate_redirects() -> None:
     config = json.loads(read("vercel.json"))
@@ -167,6 +212,17 @@ def validate_redirects() -> None:
             assert len(rules) == 1, f"vercel.json must redirect {source} exactly once"
             assert rules[0].get("destination") == SERVICE_1[lang], f"{source} must redirect to {SERVICE_1[lang]}"
             assert rules[0].get("statusCode") == 301, f"{source} redirect must be a 301 (statusCode, not permanent:true)"
+    # Blocco 3: 23 redirect città, 301, una sola tappa (la destinazione non è a
+    # sua volta rediretta); la pagina IT /mercati/caraibi non è rediretta.
+    assert len(CITY_REDIRECTS) == 23
+    sources = {r.get("source") for r in config.get("redirects", [])}
+    for source, destination in CITY_REDIRECTS.items():
+        rules = [r for r in config.get("redirects", []) if r.get("source") == source]
+        assert len(rules) == 1, f"vercel.json must redirect {source} exactly once"
+        assert rules[0].get("destination") == destination, f"{source} must redirect to {destination}"
+        assert rules[0].get("statusCode") == 301, f"{source} redirect must be a 301 (statusCode, not permanent:true)"
+        assert destination not in sources, f"{source} → {destination} must be a single hop"
+    assert "/mercati/caraibi" not in sources, "/mercati/caraibi stays: it is the Italian Caribbean area page"
 
 
 def validate_dist_meta() -> None:
@@ -207,6 +263,19 @@ def validate_dist_meta() -> None:
     for path in SERVICE_URLS:
         assert (dist / path.lstrip("/") / "index.html").exists(), f"service page must be built: {path}"
         assert f"<loc>https://gianlucapiazza.com{path}</loc>" in sitemap, f"service page must be in sitemap: {path}"
+    # Blocco 3: le URL città rediritte non sono costruite, non sono in sitemap
+    # né in llms.txt / llms-full.txt, e nessuna pagina le linka; le 6 aree
+    # esistono in dist e in sitemap, in entrambe le lingue.
+    for path in CITY_REDIRECTS:
+        url = re.escape(f"https://gianlucapiazza.com{path}")
+        assert not (dist / path.lstrip("/") / "index.html").exists(), f"city page must not be built: {path}"
+        assert not re.search(rf"{url}(?![\w/-])", sitemap), f"city page must not be in sitemap: {path}"
+        assert not any(re.search(rf'href="(https://gianlucapiazza\.com)?{re.escape(path)}"', text) for text in texts), f"no internal link to city page {path} (301)"
+        assert not any(re.search(rf"{url}(?![\w/-])", text) for text in texts), f"city URL must not appear in built pages, llms.txt or llms-full.txt: {path}"
+    for it_path, en_path in AREA_URLS:
+        for path in (it_path, en_path):
+            assert (dist / path.lstrip("/") / "index.html").exists(), f"market area page must be built: {path}"
+            assert f"<loc>https://gianlucapiazza.com{path}</loc>" in sitemap, f"market area page must be in sitemap: {path}"
 
 
 if __name__ == "__main__":

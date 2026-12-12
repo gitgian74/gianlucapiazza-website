@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowRight, ChevronDown } from 'lucide-react';
 import { useLanguage } from '../../hooks/use-language';
 import { LangLink } from '../../components/shared/LangLink';
@@ -6,11 +7,13 @@ import { PageHeader } from '../../components/shared/PageHeader';
 import { Seo } from '../../components/shared/Seo';
 import { trackSiteEvent } from '../../components/shared/tracking';
 import { ANALYTICS_EVENTS } from '../../components/shared/analyticsEvents';
+import { MARKET_AREAS } from '../../lib/siteLinks';
 import { buildServicePageJsonLd, servicePages } from './servicePageData';
 
 // Pagina servizio (blocco 2, proposta §3). Ordine fisso per le quattro pagine:
 // H1 + sottotitolo → il problema → esperienza → come lavoriamo (passi) → a chi
-// serve → bottone CTA → FAQ; nel servizio 1 in fondo le guide collegate (§5.1).
+// serve → bottone CTA → FAQ; nel servizio 1 in fondo le guide collegate (§5.1),
+// nel servizio 2 le pagine area California e Texas (§4bis.6, blocco 3).
 // Testi in servicePageData.js (proposta, alla lettera); etichette in
 // t.services.page; il bottone è la CTA unica del sito (t.cta.button →
 // /contact, cta-home.md), senza righe introduttive.
@@ -148,6 +151,33 @@ export function ServicePage({ id }) {
                                     </LangLink>
                                 </li>
                             ))}
+                        </ul>
+                    </ServiceSection>
+                )}
+
+                {page.relatedAreas.length > 0 && (
+                    <ServiceSection id="service-areas" title={t.footer.marketAreas} muted>
+                        <ul className="flex flex-wrap gap-3">
+                            {page.relatedAreas.map((areaId) => {
+                                // Percorso completo per lingua (slug tradotti): Link, non LangLink.
+                                const to = MARKET_AREAS.find((area) => area.id === areaId)[language];
+                                return (
+                                    <li key={areaId}>
+                                        <Link
+                                            to={to}
+                                            onClick={() => trackSiteEvent(ANALYTICS_EVENTS.SEO_PATH_CLICK, {
+                                                destination: to,
+                                                source_page: page.paths[language],
+                                                placement: 'service_page_areas',
+                                            })}
+                                            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border/70 bg-background px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-[var(--us-red)] hover:text-[var(--us-red)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--us-red)]"
+                                        >
+                                            {t.footer.areaLabels[areaId]}
+                                            <ArrowRight size={15} aria-hidden="true" />
+                                        </Link>
+                                    </li>
+                                );
+                            })}
                         </ul>
                     </ServiceSection>
                 )}

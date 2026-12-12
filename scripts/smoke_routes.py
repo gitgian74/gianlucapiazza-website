@@ -41,17 +41,21 @@ STATIC_ROUTES = [
 
 
 def market_routes() -> list[str]:
-    """Derive /mercati/* routes from the marketRoutes.js single source of truth."""
-    module_url = (ROOT / "src/pages/markets/marketRoutes.js").as_uri()
+    """Derive the market area routes (blocco 3) from MARKET_AREAS in siteLinks.js.
+
+    Slug diversi per lingua (/mercati/florida ↔ /en/markets/florida): si
+    provano entrambe le URL di ogni area.
+    """
+    module_url = (ROOT / "src/lib/siteLinks.js").as_uri()
     script = (
         f"import('{module_url}').then(m => "
-        "console.log(JSON.stringify(m.marketRoutes.map(r => m.marketPath(r.slug)))))"
+        "console.log(JSON.stringify(m.MARKET_AREAS.flatMap(a => [a.it, a.en]))))"
     )
     result = subprocess.run(
         ["node", "-e", script], cwd=ROOT, capture_output=True, text=True, check=True
     )
     routes = json.loads(result.stdout.strip())
-    assert routes, "marketRoutes.js produced no routes"
+    assert len(routes) == 12, "MARKET_AREAS must produce 6 areas x 2 languages"
     return routes
 
 

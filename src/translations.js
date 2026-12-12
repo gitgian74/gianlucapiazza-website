@@ -172,6 +172,18 @@ export const translations = {
         faqs: 'FAQ'
       }
     },
+    // Pagine area (blocco 3, proposta §4bis.2). «Perché quest'area» è il
+    // titolo della traccia §4bis.2; «Aree di Intervento» e «Opportunità per
+    // Settore» sono i titoli già pubblicati negli elenchi delle pagine città
+    // (il secondo nella pagina Las Vegas, elenco per settori). La sezione
+    // servizi usa home.areas.title e le FAQ services.page.faqs.
+    markets: {
+      page: {
+        why: 'Perché quest\'area',
+        zones: 'Aree di Intervento',
+        sectors: 'Opportunità per Settore'
+      }
+    },
     projects: {
       title: 'Progetti e Case Studies',
       subtitle: 'Alcuni dei progetti e partnership strategiche sul mercato USA che ho guidato con successo.',
@@ -661,6 +673,18 @@ export const translations = {
         steps: 'How we work',
         audience: 'Who it is for',
         faqs: 'FAQ'
+      }
+    },
+    // Market area pages (block 3, proposal §4bis.2). «Why this area»
+    // translates the §4bis.2 outline title; «Areas of Operation» and
+    // «Opportunities by Sector» are the titles already published on the city
+    // pages (the second on the Las Vegas page, a list by sector). The services
+    // section uses home.areas.title and the FAQ services.page.faqs.
+    markets: {
+      page: {
+        why: 'Why this area',
+        zones: 'Areas of Operation',
+        sectors: 'Opportunities by Sector'
       }
     },
     projects: {

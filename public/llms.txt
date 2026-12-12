@@ -14,8 +14,9 @@
 Italian is served at the root; English lives under /en with the same paths — for example
 https://gianlucapiazza.com/services and https://gianlucapiazza.com/en/services. Every page
 declares reciprocal hreflang and both are listed in the sitemap. The URLs below are the
-Italian ones; prefix any of them with /en for the English version. The exception is the
-four service pages, whose English URLs have English slugs: both URLs are listed below.
+Italian ones; prefix any of them with /en for the English version. The exceptions are the
+four service pages and the six market area pages, whose English URLs have English slugs:
+both URLs are listed below.
 
 ## Core Pages
 
@@ -38,20 +39,14 @@ four service pages, whose English URLs have English slugs: both URLs are listed 
 - [Moda e Design USA](https://gianlucapiazza.com/moda-design-usa): market entry guidance for Italian fashion, design, furniture, lifestyle, and premium brands approaching US showrooms, retailers, buyers, and hospitality partners.
 - [Agente vs Distributore USA](https://gianlucapiazza.com/agente-vs-distributore-usa): practical comparison of agents, distributors, importers, brokers, showrooms, and retail partners for Italian companies entering the US market.
 
-## US City & Regional Pages
+## Market Areas
 
-- [Miami and South Florida](https://gianlucapiazza.com/mercati/miami): US entry point and gateway to Latin America — distributors, partners, and local presence for Italian companies.
-- [New York](https://gianlucapiazza.com/mercati/new-york): market entry strategy, local distributors and buyers, Italy-America Chamber access, and trade-show support.
-- [Los Angeles and Southern California](https://gianlucapiazza.com/mercati/los-angeles): market entry, distributors, partnerships, and business development for Italian SMEs.
-- [San Diego](https://gianlucapiazza.com/mercati/san-diego): biotech, defense, cross-border manufacturing with Tijuana, and the largest Little Italy in the US.
-- [Silicon Valley](https://gianlucapiazza.com/mercati/silicon-valley): entry strategy, local partners, and access to Italian-American chambers and networks in the Bay Area.
-- [Dallas–Fort Worth](https://gianlucapiazza.com/mercati/dallas): entry strategy, distributors, partnerships, and business development in the heart of Texas.
-- [Houston](https://gianlucapiazza.com/mercati/houston): America's energy capital, the No.1 US port for imports, and the Texas Medical Center.
-- [San Antonio](https://gianlucapiazza.com/mercati/san-antonio): gateway on the USMCA corridor across defense, healthcare, automotive, and Mexico nearshoring.
-- [Chicago and Midwest](https://gianlucapiazza.com/mercati/chicago): market entry and business development for Italian companies in Chicago and the Midwest.
-- [Boston and New England](https://gianlucapiazza.com/mercati/boston): market entry for tech, biotech, university, food, and premium European products.
-- [Las Vegas and Nevada](https://gianlucapiazza.com/mercati/las-vegas): hospitality, food and beverage, luxury, retail, and trade show support.
-- [Caribbean](https://gianlucapiazza.com/mercati/caraibi): business development, distributor search, and commercial partnerships across Caribbean markets.
+- [Opening in Florida](https://gianlucapiazza.com/mercati/florida) (English: https://gianlucapiazza.com/en/markets/florida): Open a US sales channel, production site, commercial office or event in Florida. Miami, South Florida and the state. Write to us.
+- [Opening in Texas](https://gianlucapiazza.com/mercati/texas) (English: https://gianlucapiazza.com/en/markets/texas): Open a US sales channel, production site, commercial office or event in Texas: Dallas-Fort Worth, Houston, San Antonio. Write to us.
+- [Opening in California](https://gianlucapiazza.com/mercati/california) (English: https://gianlucapiazza.com/en/markets/california): Open a US sales channel, production site, commercial office or event in California: Los Angeles, San Diego, Silicon Valley. Write to us.
+- [Opening in the Tri-State area](https://gianlucapiazza.com/mercati/tri-state) (English: https://gianlucapiazza.com/en/markets/tri-state): Open a US sales channel, production site, commercial office or event in the Tri-State area: New York, New Jersey and Connecticut. Write to us.
+- [Opening in Nevada](https://gianlucapiazza.com/mercati/nevada) (English: https://gianlucapiazza.com/en/markets/nevada): Open a US sales channel, production site, commercial office or event in Nevada: Las Vegas, hospitality, food and beverage, trade shows. Write to us.
+- [Caribbean area: Dominican Republic, Costa Rica, Puerto Rico and Mexico](https://gianlucapiazza.com/mercati/caraibi) (English: https://gianlucapiazza.com/en/markets/caribbean): Caribbean area: Dominican Republic, Costa Rica, Puerto Rico and Mexico (Yucatán, Cancún). Sales channels, offices and events.
 
 ## Priority Topics
 

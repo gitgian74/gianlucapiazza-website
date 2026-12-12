@@ -31,6 +31,7 @@ export const servicePages = {
             '/us-retail-partnerships',
             '/buyer-readiness-usa',
         ],
+        relatedAreas: [],
         it: {
             // §6
             title: 'Canale di vendita USA, offline e online | GP & Partners',
@@ -121,6 +122,10 @@ export const servicePages = {
         trackingId: 'us_production_site',
         heroImage: '/images/heroes/washington-dc.jpg',
         relatedGuides: [],
+        // Proposta §4bis.6 (blocco 3): le pagine città che parlavano di
+        // manifattura non esistono più, «link alle pagine area California e
+        // Texas» (id di MARKET_AREAS, etichette del footer).
+        relatedAreas: ['california', 'texas'],
         it: {
             // §6
             title: 'Aprire una sede produttiva negli USA | GP & Partners',
@@ -201,6 +206,7 @@ export const servicePages = {
         trackingId: 'us_commercial_office',
         heroImage: '/images/heroes/new-york.jpg',
         relatedGuides: [],
+        relatedAreas: [],
         it: {
             // §6
             title: 'Aprire un ufficio commerciale negli USA | GP & Partners',
@@ -281,6 +287,7 @@ export const servicePages = {
         trackingId: 'us_events',
         heroImage: '/images/heroes/miami.jpg',
         relatedGuides: [],
+        relatedAreas: [],
         it: {
             // §6
             title: 'Eventi aziendali e pubblici negli USA | GP & Partners',

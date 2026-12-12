@@ -120,6 +120,121 @@
       "statusCode": 301
     },
     {
+      "source": "/mercati/miami",
+      "destination": "/mercati/florida",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/mercati/miami",
+      "destination": "/en/markets/florida",
+      "statusCode": 301
+    },
+    {
+      "source": "/mercati/new-york",
+      "destination": "/mercati/tri-state",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/mercati/new-york",
+      "destination": "/en/markets/tri-state",
+      "statusCode": 301
+    },
+    {
+      "source": "/mercati/los-angeles",
+      "destination": "/mercati/california",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/mercati/los-angeles",
+      "destination": "/en/markets/california",
+      "statusCode": 301
+    },
+    {
+      "source": "/mercati/san-diego",
+      "destination": "/mercati/california",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/mercati/san-diego",
+      "destination": "/en/markets/california",
+      "statusCode": 301
+    },
+    {
+      "source": "/mercati/silicon-valley",
+      "destination": "/mercati/california",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/mercati/silicon-valley",
+      "destination": "/en/markets/california",
+      "statusCode": 301
+    },
+    {
+      "source": "/mercati/dallas",
+      "destination": "/mercati/texas",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/mercati/dallas",
+      "destination": "/en/markets/texas",
+      "statusCode": 301
+    },
+    {
+      "source": "/mercati/houston",
+      "destination": "/mercati/texas",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/mercati/houston",
+      "destination": "/en/markets/texas",
+      "statusCode": 301
+    },
+    {
+      "source": "/mercati/san-antonio",
+      "destination": "/mercati/texas",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/mercati/san-antonio",
+      "destination": "/en/markets/texas",
+      "statusCode": 301
+    },
+    {
+      "source": "/mercati/las-vegas",
+      "destination": "/mercati/nevada",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/mercati/las-vegas",
+      "destination": "/en/markets/nevada",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/mercati/caraibi",
+      "destination": "/en/markets/caribbean",
+      "statusCode": 301
+    },
+    {
+      "source": "/mercati/chicago",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/mercati/chicago",
+      "destination": "/en/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/mercati/boston",
+      "destination": "/services",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/mercati/boston",
+      "destination": "/en/services",
+      "statusCode": 301
+    },
+    {
       "source": "/images/project-acque-minerali.jpg",
       "destination": "/images/project-mineral-water.jpg",
       "permanent": true

@@ -8,9 +8,10 @@
 // preferenza salvata la sovrascrive, altrimenti lo stesso indirizzo
 // restituirebbe contenuti diversi a persone diverse — e a un crawler.
 //
-// Eccezione: le pagine con slug tradotto (servizi, blocco 2) non sono
-// «stesso percorso + /en». Le coppie stanno in LOCALIZED_PAGES (siteLinks.js)
-// e alternatePath le consulta prima di applicare la regola del prefisso.
+// Eccezione: le pagine con slug tradotto (servizi, blocco 2; aree di mercato,
+// blocco 3) non sono «stesso percorso + /en». Le coppie stanno in
+// LOCALIZED_PAGES (siteLinks.js) e alternatePath le consulta prima di
+// applicare la regola del prefisso.
 import { LOCALIZED_PAGES } from './siteLinks.js';
 
 export const DEFAULT_LANG = 'it';

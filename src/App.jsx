@@ -12,9 +12,9 @@ import { ErrorBoundary } from './components/shared/ErrorBoundary';
 import { CONSENT_EVENT, hasAnalyticsConsent } from './components/shared/analyticsConsent';
 import { rememberAttribution, trackSiteEvent } from './components/shared/tracking';
 import { ANALYTICS_EVENTS } from './components/shared/analyticsEvents';
-import { MARKETS_BASE, marketPath, marketRoutes } from './pages/markets/marketRoutes';
 import { seoPages } from './pages/seo/seoPageData';
 import { SERVICE_IDS, servicePages } from './pages/services/servicePageData';
+import { MARKET_AREAS } from './lib/siteLinks';
 import { LANGS, langPath, splitLangPath } from './lib/locale';
 import './index.css';
 
@@ -26,7 +26,7 @@ const Services = lazy(() => import('./pages/Services').then(module => ({ default
 const Contact = lazy(() => import('./pages/Contact').then(module => ({ default: module.Contact })));
 const Privacy = lazy(() => import('./pages/Privacy').then(module => ({ default: module.Privacy })));
 const NotFound = lazy(() => import('./pages/NotFound').then(module => ({ default: module.NotFound })));
-const MarketLandingPage = lazy(() => import('./pages/markets/MarketLandingPage').then(module => ({ default: module.MarketLandingPage })));
+const MarketAreaPage = lazy(() => import('./pages/markets/MarketAreaPage').then(module => ({ default: module.MarketAreaPage })));
 const ServicePage = lazy(() => import('./pages/services/ServicePage').then(module => ({ default: module.ServicePage })));
 const RicercaDistributoriUsa = lazy(() => import('./pages/seo/RicercaDistributoriUsa').then(module => ({ default: module.RicercaDistributoriUsa })));
 const UsRetailPartnerships = lazy(() => import('./pages/seo/UsRetailPartnerships').then(module => ({ default: module.UsRetailPartnerships })));
@@ -36,12 +36,16 @@ const ModaDesignUsa = lazy(() => import('./pages/seo/ModaDesignUsa').then(module
 const AgenteVsDistributoreUsa = lazy(() => import('./pages/seo/AgenteVsDistributoreUsa').then(module => ({ default: module.AgenteVsDistributoreUsa })));
 
 const SEO_LANDING_PATHS = new Set(Object.values(seoPages).map((page) => page.path));
+// Pagine area (blocco 3): slug diversi per lingua, quindi percorsi completi.
+const MARKET_AREA_PATHS = new Set(MARKET_AREAS.flatMap((area) => [area.it, area.en]));
 
-// Il confronto va fatto sul percorso senza prefisso di lingua, altrimenti
-// ogni landing sotto /en verrebbe classificata come 'site'.
+// Le guide si confrontano sul percorso senza prefisso di lingua, altrimenti
+// ogni landing sotto /en verrebbe classificata come 'site'; le aree sul
+// percorso completo (/mercati/florida, /en/markets/florida).
 const getPageGroup = (pathname) => {
   const { path } = splitLangPath(pathname);
-  return path.startsWith(`${MARKETS_BASE}/`) || SEO_LANDING_PATHS.has(path)
+  const clean = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  return MARKET_AREA_PATHS.has(clean) || SEO_LANDING_PATHS.has(path)
     ? 'market_landing'
     : 'site';
 };
@@ -137,10 +141,6 @@ const PAGES = [
   { path: '/projects', element: <Projects /> },
   { path: '/contact', element: <Contact /> },
   { path: '/privacy', element: <Privacy /> },
-  ...marketRoutes.map(({ slug }) => ({
-    path: marketPath(slug),
-    element: <MarketLandingPage city={slug} />,
-  })),
   { path: '/ricerca-distributori-usa', element: <RicercaDistributoriUsa /> },
   { path: '/us-retail-partnerships', element: <UsRetailPartnerships /> },
   { path: '/buyer-readiness-usa', element: <BuyerReadinessUsa /> },
@@ -158,6 +158,15 @@ const PAGES = [
 const SERVICE_ROUTES = SERVICE_IDS.flatMap((id) => LANGS.map((lang) => ({
   path: servicePages[id].paths[lang],
   element: <ServicePage id={id} />,
+})));
+
+// Le sei pagine area (blocco 3, proposta §4bis): stesso schema dei servizi,
+// /mercati/florida ↔ /en/markets/florida. Le 12 vecchie pagine città
+// (24 URL) non hanno più route: 23 vanno in 301 in vercel.json (§4bis.4),
+// /mercati/caraibi resta ed è la pagina IT dell'area Caraibi.
+const AREA_ROUTES = MARKET_AREAS.flatMap((area) => LANGS.map((lang) => ({
+  path: area[lang],
+  element: <MarketAreaPage id={area.id} />,
 })));
 
 function App() {
@@ -179,6 +188,9 @@ function App() {
                 <Route key={`en${path}`} path={langPath(path, 'en')} element={element} />,
               ])}
               {SERVICE_ROUTES.map(({ path, element }) => (
+                <Route key={path} path={path} element={element} />
+              ))}
+              {AREA_ROUTES.map(({ path, element }) => (
                 <Route key={path} path={path} element={element} />
               ))}
               <Route path="*" element={<NotFound />} />

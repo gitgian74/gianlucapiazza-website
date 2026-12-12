@@ -52,3 +52,25 @@ Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/riposizioname
   - FAQ con `<details>`/`<summary>`, usabili da tastiera e con focus visibile;
   - icone decorative con `aria-hidden`.
 - humanize-copy: non usata, perché i testi sono copiati alla lettera da proposta.md (generati da script a partire dal file).
+
+## Riposizionamento, blocco 3 — Aree di mercato (12/12/2026)
+
+Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/riposizionamento-home-2026-12-12. Skill richieste dal brief comune (regola 11):
+
+- frontend-design: ancora assente da `~/.claude/skills` (ricontrollato: ci sono solo skill Blender e GP). Riletta come riferimento la SKILL.md del plugin ufficiale. Applicata così alla pagina area:
+  - struttura che porta informazione: i punti «Perché quest'area» sono un elenco puntato, non numerato, perché non sono una sequenza;
+  - un solo bottone per pagina (la CTA unica) e nessuna etichetta in maiuscolo sopra i titoli;
+  - zone e settori come elenco con filo rosso a sinistra, non come altre card, così le uniche card sono i link alle pagine servizio (come nell'indice Servizi);
+  - nessuna immagine nuova: per il Nevada nessuna foto, perché quella di Las Vegas mostra insegne leggibili.
+- web-design-guidelines, react-best-practices, a11y-audit: non presenti né in `~/.claude/skills` né nei plugin con questi nomi, quindi non usate (nei plugin c'è `design:accessibility-review`, che non è tra quelle richieste: non usata). Ho fatto controlli equivalenti con lo script `.cache/verifica-blocco-3/check-blocco-3.mjs` (non nel repo, 530 controlli):
+  - un solo H1, con testo identico tra DOM e HTML statico, e `aria-label` dell'H1 quando c'è;
+  - stessi testi nello stesso ordine tra DOM e HTML statico;
+  - breadcrumb visibile Home → pagina;
+  - un solo link per card servizio, verso la pagina della lingua giusta;
+  - un solo bottone CTA nel contenuto, verso /contact o /en/contact.
+- Sono nel codice, ma senza un controllo automatico dedicato:
+  - sezioni con `aria-labelledby` sul proprio titolo;
+  - `aria-current="page"` sull'ultima voce del breadcrumb;
+  - FAQ con `<details>`/`<summary>`, focus visibile;
+  - icone decorative con `aria-hidden`.
+- humanize-copy: non usata, perché nelle pagine area non c'è testo nuovo: H1, title e meta vengono da proposta.md, il resto da frasi già pubblicate nelle pagine città.

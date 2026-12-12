@@ -32,8 +32,7 @@ in `_Software/Portfolio/` è deprecato (ha causato la divergenza di giugno 2026)
 | Cosa | Dove |
 |---|---|
 | Route | `src/App.jsx` |
-| Landing mercati (8 città data-driven) | `src/pages/markets/MarketLandingPage.jsx` + `marketLandingData.js` |
-| 4 città legacy (JSX duplicato, da migrare) | `src/pages/markets/{Chicago,Boston,LasVegas,Caribbean}.jsx` |
+| Pagine area di mercato (6 aree, slug IT/EN, dicembre 2026; le 12 città hanno un 301 in `vercel.json`) | `src/pages/markets/MarketAreaPage.jsx` + `marketAreaData.js` + `marketAreaMeta.js`; percorsi in `MARKET_AREAS` (`src/lib/siteLinks.js`) |
 | Landing SEO servizi (10) | `src/pages/seo/SeoLandingPage.jsx` + `seoPageData.js` |
 | Copy condivisa IT/EN | `src/translations.js` |
 | Meta/JSON-LD runtime | `src/components/shared/Seo.jsx` |
