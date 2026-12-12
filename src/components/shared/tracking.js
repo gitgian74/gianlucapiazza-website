@@ -1,6 +1,12 @@
 import { track } from '@vercel/analytics/react';
 import { hasAnalyticsConsent, hasMarketingConsent, getStoredConsent } from './analyticsConsent';
 import { analyticsPathFor, knownRoutePath } from '../../lib/analyticsPath';
+import { OWN_EVENT_PARAM, OWN_EVENT_VALUE, reduceReferrer } from '../../lib/analyticsGuard';
+
+export const META_PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID;
+// Pixel di Meta a immagine (blocco 8, punto 1): la richiesta la compone il
+// sito, con i soli parametri scelti qui.
+export const META_PIXEL_ENDPOINT = 'https://www.facebook.com/tr';
 
 const ATTRIBUTION_STORAGE_KEY = 'siteAttribution';
 const SESSION_STORAGE_KEY = 'siteSession';
@@ -51,21 +57,12 @@ export function isKnownAnalyticsPage() {
     return typeof window !== 'undefined' && knownRoutePath(window.location.pathname) !== null;
 }
 
-// Referrer per GA4 (blocco 7, punto 2): da un altro sito solo l'origine
-// (schema e host); dal sito stesso solo il percorso della route nota («/404»
-// se sconosciuta). Mai query, hash o percorsi di altri siti.
+// Referrer per GA4 e Meta: solo l'origine (schema e host), anche quando viene
+// dal sito stesso (blocco 8, punto 2: «dr solo origine»; nel blocco 7 il
+// referrer interno era il percorso). Mai percorsi, query o hash.
 export function analyticsReferrer() {
-    if (typeof document === 'undefined' || !document.referrer) return '';
-    let url;
-    try {
-        url = new URL(document.referrer);
-    } catch {
-        return '';
-    }
-    if (typeof window !== 'undefined' && url.origin === window.location.origin) {
-        return analyticsPathFor(url.pathname);
-    }
-    return url.host ? `${url.protocol}//${url.host}` : '';
+    if (typeof document === 'undefined') return '';
+    return reduceReferrer(document.referrer);
 }
 
 // Vercel Analytics (pageview ed eventi): l'URL esce come origine + route nota
@@ -234,12 +231,77 @@ export function trackSiteEvent(name, properties = {}, options = {}) {
     }
 
     if (typeof window.gtag === 'function') {
-        // page_location esplicito: senza, gtag allega l'URL completo della
-        // pagina, query string compresa.
-        window.gtag('event', name, { ...eventProperties, page_location: analyticsPageLocation() });
+        // page_location e page_referrer espliciti: senza, gtag allega l'URL
+        // completo della pagina e il referrer completo. Il marcatore dice al
+        // guardiano (lib/analyticsGuard.js) che l'evento è del sito.
+        window.gtag('event', name, {
+            ...eventProperties,
+            page_location: analyticsPageLocation(),
+            page_referrer: analyticsReferrer(),
+            [OWN_EVENT_PARAM]: OWN_EVENT_VALUE,
+        });
     }
 
-    if (options.metaEvent && hasMarketingConsent() && typeof window.fbq === 'function') {
-        window.fbq('track', options.metaEvent, eventProperties);
+    // Meta: solo gli eventi indicati da chi chiama (Lead). options.actionPath è
+    // la route nel momento dell'azione: se nel frattempo è cambiata, non parte.
+    if (options.metaEvent) {
+        sendMetaEvent(options.metaEvent, eventProperties, { actionPath: options.actionPath });
     }
+}
+
+/**
+ * URL della richiesta del pixel di Meta, con i soli parametri scelti dal sito:
+ * id, ev, dl (origine + route nota), rl (solo origine, se c'è), ts e i dati
+ * dell'evento come cd[…] (solo stringhe, numeri e booleani).
+ */
+export function metaPixelUrl({ pixelId, event, pageLocation, referrer, timestamp, params = {} }) {
+    const query = new URLSearchParams({ id: pixelId, ev: event, dl: pageLocation });
+    if (referrer) query.set('rl', referrer);
+    query.set('ts', String(timestamp));
+    for (const [key, value] of Object.entries(params)) {
+        if (['string', 'number', 'boolean'].includes(typeof value)) query.append(`cd[${key}]`, String(value));
+    }
+    return `${META_PIXEL_ENDPOINT}?${query.toString()}`;
+}
+
+// Immagini del pixel in volo: un riferimento finché la richiesta non finisce.
+const pendingMetaPixels = new Set();
+
+/**
+ * Pixel di Meta (blocco 8, punto 1). fbevents.js non si carica: allegava da
+ * solo URL e referrer completi (dl, rl), senza un modo per sceglierli. Qui la
+ * richiesta è il pixel a immagine documentato da Meta, composto dal sito.
+ * Parte solo con ID configurato e consenso marketing, e solo se la route
+ * corrente, nel momento dell'invio, è nota e (se indicata) è ancora quella
+ * dell'azione: niente eventi sulle 404, niente Lead arrivati dopo un cambio
+ * di pagina. Restituisce true se la richiesta è partita.
+ * @param {string} event PageView, Lead…
+ * @param {object} [params] dati dell'evento (cd[…])
+ * @param {{ actionPath?: string | null }} [options]
+ */
+export function sendMetaEvent(event, params = {}, { actionPath } = {}) {
+    if (typeof window === 'undefined' || !META_PIXEL_ID || !hasMarketingConsent()) {
+        return false;
+    }
+    const route = knownRoutePath(window.location.pathname);
+    if (!route || (actionPath !== undefined && actionPath !== route)) {
+        return false;
+    }
+
+    const image = new Image(1, 1);
+    // Nessun header Referer: la pagina la dice solo dl, ripulito.
+    image.referrerPolicy = 'no-referrer';
+    const done = () => pendingMetaPixels.delete(image);
+    image.onload = done;
+    image.onerror = done;
+    pendingMetaPixels.add(image);
+    image.src = metaPixelUrl({
+        pixelId: META_PIXEL_ID,
+        event,
+        pageLocation: `${window.location.origin}${route}`,
+        referrer: analyticsReferrer(),
+        timestamp: Date.now(),
+        params,
+    });
+    return true;
 }

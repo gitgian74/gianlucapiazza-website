@@ -10,9 +10,8 @@
 - [ ] **Rate-limit durevole**: sostituire `Map` in-memory con Vercel KV/Upstash (INCR+EXPIRE atomico). `api/_security.js:16`. (M) — la WAF CF resta primo strato.
 - [ ] **Confirmation email**: valutare double opt-in OPPURE non ri-echeggiare il `message` del submitter. (Decisione: doppio opt-in = anti-relay ma attrito lead). (M)
 
-### A1 — Chat AI cost/abuse (HIGH financial) — `api/chat.js`
-- [ ] `generationConfig.maxOutputTokens` (~512) + `safetySettings`; cap fallback a 2 modelli; budget/day globale in KV. (S/M)
-- [ ] Persona in `systemInstruction` (SDK) invece che concatenata → riduce prompt-injection. (S)
+### A1 — Chat AI cost/abuse — chiuso (12/12/2026)
+- [x] Endpoint della chat e sua dipendenza rimossi dal repo (riposizionamento, blocco 7): niente più costi né abusi da limitare.
 
 ### A2 — Anti-phishing DNS (importante, esterno)
 - [ ] **DKIM**: generare chiave in Workspace Admin (Gmail → Authenticate email) e pubblicare il TXT su Cloudflare DNS. Oggi DKIM ASSENTE. (S, via browser+API)

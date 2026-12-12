@@ -160,6 +160,13 @@ export function turnstileCanSubmit(status) {
 /**
  * Un widget Turnstile nel contenitore, con caricamento, «Riprova» e reset.
  * Senza React, così la logica si prova anche fuori dal browser.
+ *
+ * Blocco 8, punto 3: ogni tentativo ha un identificatore (attempt). Lo
+ * ricevono le callback del suo widget e la sua attesa dello script; cambia a
+ * ogni avvio, a ogni «Riprova» (widget tolto) e alla chiusura. Una callback
+ * arrivata in ritardo da un widget già tolto (token, scadenza, timeout,
+ * errore) ha un identificatore vecchio e non cambia né lo stato né il token
+ * del tentativo nuovo.
  * @param {{ container: HTMLElement, sitekey: string, theme?: string,
  *   onAction: (action: string) => void, limitMs?: number }} options
  */
@@ -169,13 +176,18 @@ export function createTurnstileSession({ container, sitekey, theme = 'dark', onA
     let closed = false;
     let attempt = 0;
 
-    const emit = (action, value = '') => {
-        if (closed) return;
+    const isCurrent = (id) => !closed && id === attempt;
+
+    // Azione del tentativo id: ignorata se il tentativo non è più quello corrente.
+    const emit = (id, action, value = '') => {
+        if (!isCurrent(id)) return;
         token = action === 'token' ? value : '';
         onAction(action);
     };
 
+    // Toglie il widget e invalida le sue callback.
     const removeWidget = () => {
+        attempt += 1;
         if (widgetId !== null && window.turnstile) {
             try { window.turnstile.remove(widgetId); } catch { /* noop */ }
         }
@@ -183,38 +195,39 @@ export function createTurnstileSession({ container, sitekey, theme = 'dark', onA
         token = '';
     };
 
-    const render = () => {
-        if (closed || widgetId !== null || !window.turnstile) return;
+    const render = (id) => {
+        if (!isCurrent(id) || widgetId !== null || !window.turnstile) return;
         try {
             widgetId = window.turnstile.render(container, {
                 sitekey,
                 theme,
-                callback: (value) => emit('token', value),
-                'expired-callback': () => emit('expired'),
-                'timeout-callback': () => emit('timeout'),
-                'error-callback': () => emit('error'),
+                callback: (value) => emit(id, 'token', value),
+                'expired-callback': () => emit(id, 'expired'),
+                'timeout-callback': () => emit(id, 'timeout'),
+                'error-callback': () => emit(id, 'error'),
             });
         } catch {
             widgetId = null;
-            emit('error');
+            emit(id, 'error');
         }
     };
 
     const start = () => {
         if (closed) return;
         attempt += 1;
-        const current = attempt;
+        const id = attempt;
         // 'loading' (e «Verifica in corso…») solo da qui: il caricamento è partito.
-        emit('start');
+        emit(id, 'start');
         loadTurnstileScript({ limitMs }).then(
-            () => { if (current === attempt) render(); },
-            () => { if (current === attempt) emit('error'); },
+            () => render(id),
+            () => emit(id, 'error'),
         );
     };
 
     // «Riprova» dopo un errore, un timeout o un token scaduto: il widget si
-    // toglie e si ridisegna; se lo script non è mai arrivato, si toglie il tag
-    // in sospeso, si azzera il caricatore e lo si richiede.
+    // toglie (con le sue callback) e si ridisegna; se lo script non è mai
+    // arrivato, si toglie il tag in sospeso, si azzera il caricatore e lo si
+    // richiede.
     const retry = () => {
         if (closed) return;
         removeWidget();
@@ -223,12 +236,13 @@ export function createTurnstileSession({ container, sitekey, theme = 'dark', onA
     };
 
     // Dopo un invio il token è già stato usato: il widget rifà la verifica e
-    // il bottone resta disattivato fino al token nuovo.
+    // il bottone resta disattivato fino al token nuovo. Stesso widget, quindi
+    // stesso tentativo: le sue callback restano valide.
     const reset = () => {
         if (closed || widgetId === null || !window.turnstile) return;
         try {
             window.turnstile.reset(widgetId);
-            emit('reset');
+            emit(attempt, 'reset');
         } catch {
             retry();
         }
@@ -242,7 +256,6 @@ export function createTurnstileSession({ container, sitekey, theme = 'dark', onA
         destroy: () => {
             removeWidget();
             closed = true;
-            attempt += 1;
         },
     };
 }

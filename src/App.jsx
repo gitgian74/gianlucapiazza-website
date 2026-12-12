@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useEffect, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useLayoutEffect, useState } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
 import { LanguageProvider } from './hooks/use-language';
@@ -12,6 +12,7 @@ import { ErrorBoundary } from './components/shared/ErrorBoundary';
 import { CONSENT_EVENT, hasAnalyticsConsent } from './components/shared/analyticsConsent';
 import { rememberAttribution, stripVercelEventUrl, trackSiteEvent } from './components/shared/tracking';
 import { ANALYTICS_EVENTS } from './components/shared/analyticsEvents';
+import { installAnalyticsGuard } from './lib/analyticsGuard';
 import { seoPages } from './pages/seo/seoPageData';
 import { SERVICE_IDS, servicePages } from './pages/services/servicePageData';
 import { MARKET_AREAS } from './lib/siteLinks';
@@ -74,6 +75,15 @@ function VercelAnalyticsWithConsent() {
       window.removeEventListener('storage', handleConsentChange);
     };
   }, []);
+
+  // Blocco 8, punto 2: lo script di Vercel manda il referrer che legge da
+  // document.referrer, e beforeSend non lo può cambiare. Il guardiano
+  // (lib/analyticsGuard.js) lo riduce all'origine nella richiesta. Effetto di
+  // layout: React lo esegue prima degli effetti normali, quindi prima che
+  // <Analytics> aggiunga lo script.
+  useLayoutEffect(() => {
+    if (isAllowed) installAnalyticsGuard();
+  }, [isAllowed]);
 
   if (!isAllowed) {
     return null;

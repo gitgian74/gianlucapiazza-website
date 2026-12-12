@@ -293,8 +293,10 @@ body {
 
 /* Blocco 7, punto 3: con la hero sfumata il bottone ha inert (Home.jsx).
    visibility: hidden lo toglie da Tab e dall'albero di accessibilità anche nei
-   browser che non conoscono inert; a quell'opacità non si vede già più. */
-.hero-video-toggle[inert] {
+   browser che non conoscono inert; a quell'opacità non si vede già più.
+   Blocco 8, punto 4: lo stesso per la CTA dell'hero. */
+.hero-video-toggle[inert],
+.hero-cta[inert] {
   visibility: hidden;
 }
 

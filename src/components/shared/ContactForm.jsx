@@ -6,6 +6,7 @@ import { Button } from './Button';
 import { getLeadAttribution, trackSiteEvent } from './tracking';
 import { ANALYTICS_EVENTS } from './analyticsEvents';
 import { TURNSTILE_SITEKEY, turnstileCanSubmit, useTurnstile } from './useTurnstile';
+import { knownRoutePath } from '../../lib/analyticsPath';
 
 // Modulo di contatto, unico per tutto il sito: pagina Contatti e sezione finale
 // della home (#contatto) usano questo stesso componente, quindi stesso endpoint
@@ -94,6 +95,9 @@ export function ContactForm({
         const turnstileToken = TURNSTILE_SITEKEY
             ? (getTurnstileToken() || String(new FormData(e.currentTarget).get('cf-turnstile-response') || ''))
             : '';
+        // Route dell'invio (blocco 8, punto 1): il Lead per Meta parte solo se,
+        // quando arriva la risposta del server, la pagina è ancora questa.
+        const actionPath = knownRoutePath(window.location.pathname);
         setStatus('sending');
         const formTrackingPayload = {
             form_id: 'market_readiness_contact',
@@ -127,6 +131,7 @@ export function ContactForm({
                     ...extra,
                 }, {
                     metaEvent: 'Lead',
+                    actionPath,
                 });
                 trackSiteEvent(ANALYTICS_EVENTS.GENERATE_LEAD, {
                     source: 'contact_form',
@@ -134,6 +139,7 @@ export function ContactForm({
                     ...extra,
                 }, {
                     metaEvent: 'Lead',
+                    actionPath,
                 });
             } else {
                 const data = await response.json().catch(() => ({}));

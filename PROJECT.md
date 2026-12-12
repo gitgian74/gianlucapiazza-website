@@ -42,7 +42,7 @@ in `_Software/Portfolio/` è deprecato (ha causato la divergenza di giugno 2026)
 
 - Remediation debito tecnico a fasi (audit 2026-07-02): Fase 0 guardrail ✔ → Fase 1
   media/lead quick wins → Fase 2 consolidamento landing (chip task dedicato) → Fase 3 pulizia
-  (dead shadcn/ui + ~40 deps, SDK Gemini, doc)
+  (dead shadcn/ui + ~40 deps, doc)
 - Decisione aperta di business: **EN con URL `/en/` + hreflang oppure freeze EN**
 
 ## Test

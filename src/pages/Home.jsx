@@ -40,8 +40,8 @@ const prefersReducedMotion = () => typeof window !== 'undefined'
     && typeof window.matchMedia === 'function'
     && window.matchMedia(REDUCED_MOTION_QUERY).matches;
 
-// Sotto questa opacità il testo dell'hero e il bottone del video sono
-// considerati invisibili: niente clic e (per il bottone) niente Tab.
+// Sotto questa opacità il testo dell'hero, la CTA e il bottone del video sono
+// considerati invisibili: niente clic e (per CTA e bottone) niente Tab.
 const HERO_HIDDEN_OPACITY = 0.05;
 
 const TRUST_ICONS = [Globe, MapIcon, Route];
@@ -136,12 +136,13 @@ export function Home() {
     // Blocco 7, punto 3: quando la hero è sfumata (scroll oltre ~35% del
     // viewport) il bottone del video è invisibile, quindi esce dall'ordine di
     // tabulazione e dall'albero di accessibilità; tornando su torna focusabile.
-    // Stessa soglia dei pointer-events, dallo stesso MotionValue.
-    const [videoToggleHidden, setVideoToggleHidden] = useState(
+    // Blocco 8, punto 4: lo stesso per la CTA dell'hero. Stessa soglia dei
+    // pointer-events, dallo stesso MotionValue.
+    const [heroHidden, setHeroHidden] = useState(
         () => heroContentOpacity.get() < HERO_HIDDEN_OPACITY
     );
     useMotionValueEvent(heroContentOpacity, 'change', (o) => {
-        setVideoToggleHidden(o < HERO_HIDDEN_OPACITY);
+        setHeroHidden(o < HERO_HIDDEN_OPACITY);
     });
 
     return (
@@ -200,11 +201,17 @@ export function Home() {
                             </p>
                         </FadeIn>
                         <FadeIn delay={1000} duration={900}>
-                            {/* Unica CTA della home: porta al modulo in fondo alla pagina. */}
+                            {/* Unica CTA della home: porta al modulo in fondo alla pagina.
+                                Blocco 8, punto 4: con la hero sfumata è invisibile, quindi
+                                come il bottone del video ha inert, tabIndex -1 e
+                                aria-hidden (più visibility: hidden in index.css). */}
                             <a
                                 href={`#${CONTACT_ANCHOR}`}
                                 onClick={trackHeroCta}
-                                className="inline-flex min-h-12 items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 sm:px-8 sm:text-base"
+                                inert={heroHidden}
+                                tabIndex={heroHidden ? -1 : undefined}
+                                aria-hidden={heroHidden ? 'true' : undefined}
+                                className="hero-cta inline-flex min-h-12 items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 sm:px-8 sm:text-base"
                             >
                                 {t.cta.button}
                                 <ArrowRight size={18} aria-hidden="true" />
@@ -225,9 +232,9 @@ export function Home() {
                         onClick={toggleVideo}
                         aria-label={hero.videoPause}
                         aria-pressed={videoPaused}
-                        inert={videoToggleHidden}
-                        tabIndex={videoToggleHidden ? -1 : undefined}
-                        aria-hidden={videoToggleHidden ? 'true' : undefined}
+                        inert={heroHidden}
+                        tabIndex={heroHidden ? -1 : undefined}
+                        aria-hidden={heroHidden ? 'true' : undefined}
                         className="hero-video-toggle flex h-10 w-10 items-center justify-center rounded-full bg-slate-950/55 text-white/90 ring-1 ring-white/25 backdrop-blur-sm hover:bg-slate-950/75 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                         style={{ opacity: heroContentOpacity, pointerEvents: heroPointerEvents }}
                     >

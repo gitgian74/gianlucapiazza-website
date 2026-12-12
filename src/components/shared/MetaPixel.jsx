@@ -1,48 +1,17 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { CONSENT_EVENT, hasMarketingConsent } from './analyticsConsent';
-import { analyticsPageLocation, analyticsPagePath, isKnownAnalyticsPage } from './tracking';
+import { META_PIXEL_ID, sendMetaEvent } from './tracking';
+import { knownRoutePath } from '../../lib/analyticsPath';
 
-const META_PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID;
-let isMetaPixelInitialized = false;
-
-function setupMetaPixel() {
-    if (!META_PIXEL_ID || isMetaPixelInitialized) {
-        return;
-    }
-
-    window.fbq = window.fbq || function fbq() {
-        if (window.fbq.callMethod) {
-            window.fbq.callMethod.apply(window.fbq, arguments);
-            return;
-        }
-
-        window.fbq.queue.push(arguments);
-    };
-
-    if (!window._fbq) {
-        window._fbq = window.fbq;
-    }
-
-    window.fbq.push = window.fbq;
-    window.fbq.loaded = true;
-    window.fbq.version = '2.0';
-    window.fbq.queue = window.fbq.queue || [];
-    // Blocco 7, punto 2: niente PageView automatici del pixel ai cambi di
-    // cronologia della SPA (pushState, «Indietro»): userebbero l'URL completo,
-    // anche quello di una 404. I PageView li manda solo l'effetto qui sotto,
-    // e solo sulle route note.
-    window.fbq.disablePushState = true;
-    window.fbq('init', META_PIXEL_ID);
-
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://connect.facebook.net/en_US/fbevents.js';
-    document.head.appendChild(script);
-
-    isMetaPixelInitialized = true;
-}
-
+// Meta Pixel, solo con il consenso marketing.
+// Blocco 8, punto 1: lo script fbevents.js non si carica più. Allegava da solo
+// a ogni evento l'URL e il referrer completi della pagina (dl, rl), e non c'è
+// un modo documentato per sceglierli. I PageView li manda sendMetaEvent
+// (tracking.js) come pixel a immagine con soli parametri controllati: route
+// nota, referrer ridotto all'origine, niente sulle 404 (blocco 7, punto 2).
+// Senza fbevents.js non ci sono nemmeno PageView automatici ai cambi di
+// cronologia, né altri eventi automatici del pixel.
 export function MetaPixel() {
     const location = useLocation();
     const [isAllowed, setIsAllowed] = useState(() => {
@@ -72,22 +41,9 @@ export function MetaPixel() {
             return;
         }
 
-        // Blocco 7, punto 2: sulle pagine 404 nessun PageView, e il pixel non
-        // si carica se non c'è già. Il pixel allega da solo l'URL completo
-        // della pagina, quindi «/404» nei parametri non basterebbe: il percorso
-        // richiesto, che può contenere dati personali, non deve uscire.
-        if (!isKnownAnalyticsPage()) {
-            return;
-        }
-
-        setupMetaPixel();
-
-        // Blocco 6, punto 2: come per GA4, solo il percorso, senza query string.
-        window.fbq('track', 'PageView', {
-            page_path: analyticsPagePath(),
-            page_title: document.title,
-            page_location: analyticsPageLocation(),
-        });
+        // Un PageView per pagina nota. La route di questa pagina deve essere
+        // ancora quella corrente quando la richiesta parte (sendMetaEvent).
+        sendMetaEvent('PageView', {}, { actionPath: knownRoutePath(location.pathname) });
     }, [isAllowed, location.pathname]);
 
     return null;

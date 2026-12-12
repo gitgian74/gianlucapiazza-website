@@ -204,6 +204,15 @@ PDF_FORBIDDEN_WORDS = tuple(_FORBIDDEN["manualReview"])
 # Frasi che il testo estratto deve contenere: se mancano, l'estrazione non ha
 # funzionato e l'assenza dei termini vietati non dimostrerebbe nulla.
 PDF_ANCHORS = ("Buyer/Distributor", "Readiness Checklist", "gianlucapiazza.com")
+# Blocco 8, punto 5: ogni pagina. Il piè di pagina del generatore
+# (scripts/generate_lead_magnet_pdf.py) scrive «gianlucapiazza.com · n/N»:
+# N è il numero di pagine atteso, stampato dal PDF stesso quando è stato
+# generato. Una copia con la sola prima pagina dice ancora «1/3».
+PDF_FOOTER = re.compile(r"gianlucapiazza\.com\s*·\s*(\d+)\s*/\s*(\d+)")
+PDF_RUNNING_TITLE = "GP & Partners — Buyer/Distributor Readiness Checklist"
+# Lettere minime di una pagina, piè di pagina escluso (la pagina più corta del
+# PDF ne ha circa 500): sotto, la pagina è vuota o illeggibile.
+PDF_MIN_PAGE_LETTERS = 100
 
 
 # ── Testo del PDF (blocco 7, punto 6) ────────────────────────────────────────
@@ -552,6 +561,47 @@ def pdf_text_python(data: bytes) -> str:
     return "".join(out)
 
 
+def pdf_page_count(data: bytes) -> int:
+    """Pagine dichiarate dal PDF: foglie dell'albero delle pagine, che deve
+    coincidere con il /Count della radice. AssertionError se non si legge."""
+    if not data.startswith(b"%PDF-"):
+        raise AssertionError("not a PDF file")
+    objects = _pdf_objects(data)
+
+    def resolve(value):
+        seen = 0
+        while isinstance(value, _PdfRef) and seen < 32:
+            value = objects.get(value[0], (None, None))[0]
+            seen += 1
+        return value
+
+    catalogs = [head for head, _ in objects.values() if isinstance(head, dict) and head.get("Type") == "Catalog"]
+    assert catalogs, "no document catalog found"
+    root = resolve(catalogs[0].get("Pages"))
+    assert isinstance(root, dict), "no page tree found"
+
+    def leaves(node, depth=0) -> int:
+        node = resolve(node)
+        assert isinstance(node, dict) and depth <= 32, "unreadable page tree"
+        if node.get("Type") == "Pages" or "Kids" in node:
+            return sum(leaves(kid, depth + 1) for kid in resolve(node.get("Kids")) or [])
+        return 1
+
+    found = leaves(root)
+    declared = root.get("Count")
+    assert declared == found, f"page tree inconsistent: /Count {declared}, {found} pages found"
+    return found
+
+
+def pdf_pages(text: str) -> list[str]:
+    """Testo di ogni pagina: pdftotext e la lettura in Python chiudono ogni
+    pagina con un form feed; una pagina vuota resta una stringa vuota."""
+    body = text.rstrip(" \t\r\n")
+    if body.endswith("\f"):
+        body = body[:-1]
+    return body.split("\f") if body else []
+
+
 def pdf_text(pdf: Path) -> tuple[str, str]:
     """(testo, strumento): pdftotext se c'è, altrimenti la lettura in Python."""
     problems = []
@@ -575,8 +625,34 @@ def pdf_text(pdf: Path) -> tuple[str, str]:
 
 def validate_lead_magnet_pdf(pdf: Path, text_source=pdf_text) -> str:
     """Blocco 7, punto 6: nel testo del PDF nessun termine vietato (scripts/forbidden-terms.json),
-    compresa la vecchia CTA della checklist. Restituisce lo strumento usato."""
+    compresa la vecchia CTA della checklist. Blocco 8, punto 5: prima, ogni
+    pagina: tutte estratte, nell'ordine, ciascuna con testo leggibile, e tante
+    quante ne dice il piè di pagina. Restituisce lo strumento usato."""
     text, tool = text_source(pdf)
+    try:
+        declared = pdf_page_count(pdf.read_bytes())
+    except Exception as error:  # struttura illeggibile: il PDF non si può controllare
+        raise AssertionError(f"{pdf.name}: cannot read the page tree ({error}), so the pages cannot be checked") from error
+    pages = pdf_pages(text)
+    assert len(pages) == declared, (
+        f"{pdf.name}: text extracted with {tool} has {len(pages)} pages, the PDF declares {declared}: "
+        f"some pages were not extracted"
+    )
+    for number, page in enumerate(pages, start=1):
+        footers = PDF_FOOTER.findall(page)
+        assert footers, f"{pdf.name}: page {number} has no footer «gianlucapiazza.com · n/N» (text extracted with {tool})"
+        expected = int(footers[-1][1])
+        assert (int(footers[-1][0]), expected) == (number, declared), (
+            f"{pdf.name}: page {number} of {declared} says {footers[-1][0]}/{expected}: "
+            f"the PDF is truncated, padded or out of order (expected {expected} pages)"
+        )
+        content = PDF_FOOTER.sub(" ", page).replace(PDF_RUNNING_TITLE, " ")
+        letters = sum(ch.isalpha() for ch in content)
+        unreadable = page.count("�")
+        assert letters >= PDF_MIN_PAGE_LETTERS and unreadable == 0, (
+            f"{pdf.name}: page {number} is empty or unreadable with {tool} "
+            f"({letters} letters besides the footer, {unreadable} undecoded glyphs)"
+        )
     flat = " ".join(text.split())
     missing = [anchor for anchor in PDF_ANCHORS if anchor not in flat]
     assert not missing, (
