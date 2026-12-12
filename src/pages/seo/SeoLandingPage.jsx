@@ -21,26 +21,14 @@ function heroImageFor(slug) {
   return `/images/heroes/${HERO_CITIES[sum % HERO_CITIES.length]}.jpg`;
 }
 
+// Le pagine unite nel servizio 1 (blocco 2: /usa-market-entry-italian-companies,
+// /temporary-export-manager-usa, /business-development-usa,
+// /vendere-prodotti-italiani-usa) non sono più qui: hanno un 301 in vercel.json.
 const relatedPages = [
-  {
-    path: '/usa-market-entry-italian-companies',
-    it: 'USA Market Entry per aziende italiane',
-    en: 'USA Market Entry for Italian Companies',
-  },
-  {
-    path: '/temporary-export-manager-usa',
-    it: 'Temporary Export Manager USA',
-    en: 'Temporary Export Manager USA',
-  },
   {
     path: '/ricerca-distributori-usa',
     it: 'Ricerca distributori USA',
     en: 'US Distributor Search',
-  },
-  {
-    path: '/business-development-usa',
-    it: 'Business Development USA',
-    en: 'Business Development USA',
   },
   {
     path: '/us-retail-partnerships',
@@ -51,11 +39,6 @@ const relatedPages = [
     path: '/buyer-readiness-usa',
     it: 'Buyer Readiness USA',
     en: 'Buyer Readiness USA',
-  },
-  {
-    path: '/vendere-prodotti-italiani-usa',
-    it: 'Vendere prodotti italiani negli USA',
-    en: 'Selling Italian Products in the USA',
   },
   {
     path: '/food-beverage-usa',
@@ -175,7 +158,9 @@ function MotionItem({ children, delay = 0, className = '' }) {
 }
 
 export function SeoLandingPage({ page }) {
-  const { language } = useLanguage();
+  // CTA: il bottone unico del sito (t.cta.button, cta-home.md 12:48) al posto
+  // del vecchio «Parla del tuo progetto USA / Discuss your US project».
+  const { language, t } = useLanguage();
   const navigate = useNavigate();
   const content = page[language] || page.it;
   const pageJsonLd = buildPageJsonLd(page, content);
@@ -227,7 +212,7 @@ export function SeoLandingPage({ page }) {
               onClick={() => openContact('seo_landing_hero')}
               className="inline-flex items-center gap-2 bg-white text-slate-950 px-8 py-3 rounded-lg font-medium hover:bg-gray-100 transition-colors"
             >
-              <span>{content.cta.label}</span>
+              <span>{t.cta.button}</span>
               <ArrowRight size={18} />
             </button>
             {page.downloadPath && content.secondaryCta && (
@@ -350,16 +335,15 @@ export function SeoLandingPage({ page }) {
           </div>
         </Section>
 
+        {/* Solo il bottone, senza titolo né righe introduttive (cta-home.md). */}
         <Section className="max-w-4xl text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">{content.cta.label}</h2>
-          <p className="text-muted-foreground leading-relaxed mb-8">{content.cta.note}</p>
           <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
             <button
               type="button"
               onClick={() => openContact('seo_landing_bottom')}
               className="inline-flex items-center gap-2 bg-white text-slate-950 px-8 py-3 rounded-lg font-medium hover:bg-gray-100 transition-colors"
             >
-              <span>{content.cta.label}</span>
+              <span>{t.cta.button}</span>
               <ArrowRight size={18} />
             </button>
             {page.downloadPath && content.secondaryCta && (

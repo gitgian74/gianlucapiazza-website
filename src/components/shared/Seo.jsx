@@ -2,8 +2,9 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useLanguage } from '../../hooks/use-language';
 import { seoPages } from '../../pages/seo/seoPageData';
+import { SERVICE_IDS, servicePages, serviceMetaKey } from '../../pages/services/servicePageData';
 import { coreMetaByLang } from '../../lib/coreMeta';
-import { langPath, splitLangPath } from '../../lib/locale';
+import { alternatePath, langPath, splitLangPath } from '../../lib/locale';
 
 const SITE_URL = 'https://gianlucapiazza.com';
 const DEFAULT_IMAGE = `${SITE_URL}/images/og-default.jpg`;
@@ -19,11 +20,23 @@ const seoLandingMeta = (lang) => Object.values(seoPages).reduce((acc, page) => {
     return acc;
 }, {});
 
+// Pagine servizio (blocco 2): slug diversi per lingua, quindi la chiave è il
+// percorso della lingua senza prefisso (/services/us-sales-channel in inglese).
+const serviceMeta = (lang) => SERVICE_IDS.reduce((acc, id) => {
+    acc[serviceMetaKey(id, lang)] = {
+        title: servicePages[id][lang].title,
+        description: servicePages[id][lang].description,
+        hasPageJsonLd: true,
+    };
+
+    return acc;
+}, {});
+
 // Le pagine core hanno meta solo in italiano: in inglese si ricade su quelle,
 // meglio di una descrizione mancante. Le landing invece sono gia' bilingui.
 const META_BY_PATH = {
-    it: { ...coreMetaByLang.it, ...seoLandingMeta('it') },
-    en: { ...coreMetaByLang.en, ...seoLandingMeta('en') },
+    it: { ...coreMetaByLang.it, ...seoLandingMeta('it'), ...serviceMeta('it') },
+    en: { ...coreMetaByLang.en, ...seoLandingMeta('en'), ...serviceMeta('en') },
 };
 
 function upsertMeta(selector, attributes) {
@@ -129,9 +142,10 @@ export function Seo({ title, description, keywords, jsonLd } = {}) {
         upsertLink('canonical', canonical);
 
         // Ogni pagina dichiara la propria controparte nell'altra lingua.
-        // x-default va all'italiano, che vive alla radice.
-        const itHref = `${SITE_URL}${pathname === '/' ? '/' : pathname}`;
-        const enHref = `${SITE_URL}${langPath(pathname, 'en')}`;
+        // x-default va all'italiano, che vive alla radice. alternatePath
+        // conosce anche le pagine con slug tradotto (servizi).
+        const itHref = `${SITE_URL}${alternatePath(raw, 'it')}`;
+        const enHref = `${SITE_URL}${alternatePath(raw, 'en')}`;
         upsertAlternate('it', itHref);
         upsertAlternate('en', enHref);
         upsertAlternate('x-default', itHref);
@@ -139,26 +153,33 @@ export function Seo({ title, description, keywords, jsonLd } = {}) {
         // Organization/Person/WebSite JSON-LD is static in index.html
         // (structured-data-site) so no-JS crawlers see it; only the
         // route-dependent blocks are managed client-side.
-        upsertJsonLd('structured-data-breadcrumbs', {
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: [
-                {
-                    '@type': 'ListItem',
-                    position: 1,
-                    name: 'Home',
-                    item: `${SITE_URL}${language === 'en' ? '/en' : '/'}`,
-                },
-                ...(pathname === '/'
-                    ? []
-                    : [{
+        // Le pagine con JSON-LD proprio (guide e servizi) hanno già una
+        // BreadcrumbList completa (Home → Servizi → pagina): la generica a due
+        // livelli sarebbe un secondo breadcrumb diverso sulla stessa pagina.
+        if (jsonLd || pathMeta?.hasPageJsonLd) {
+            removeElementById('structured-data-breadcrumbs');
+        } else {
+            upsertJsonLd('structured-data-breadcrumbs', {
+                '@context': 'https://schema.org',
+                '@type': 'BreadcrumbList',
+                itemListElement: [
+                    {
                         '@type': 'ListItem',
-                        position: 2,
-                        name: meta.title.replace(' | GP & Partners', '').replace(' | Gianluca Piazza', ''),
-                        item: canonical,
-                    }]),
-            ],
-        });
+                        position: 1,
+                        name: 'Home',
+                        item: `${SITE_URL}${language === 'en' ? '/en' : '/'}`,
+                    },
+                    ...(pathname === '/'
+                        ? []
+                        : [{
+                            '@type': 'ListItem',
+                            position: 2,
+                            name: meta.title.replace(' | GP & Partners', '').replace(' | Gianluca Piazza', ''),
+                            item: canonical,
+                        }]),
+                ],
+            });
+        }
 
         if (jsonLd) {
             upsertJsonLd('structured-data-page', jsonLd);

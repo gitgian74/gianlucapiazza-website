@@ -47,7 +47,25 @@ def main() -> None:
     assert_contains("src/pages/seo/seoPageData.js", "Il problema non è trovare un buyer. È arrivare pronto quando risponde.")
     assert_contains("src/pages/seo/seoPageData.js", "Ricerca distributori USA, aziende italiane | GP & Partners")
     assert_contains("src/pages/seo/seoPageData.js", "Retail Partnerships USA per brand italiani | GP & Partners")
-    assert_contains("src/pages/seo/seoPageData.js", "Temporary Export Manager USA per aziende | GP & Partners")
+    # Blocco 2 (proposta §3, §3.5, §5.1, §6): quattro pagine servizio con slug
+    # per lingua, indice Servizi rivisto, pagine unite nel servizio 1 tolte.
+    seo_data = read("src/pages/seo/seoPageData.js")
+    for key in ("usaMarketEntryItalianCompanies", "businessDevelopmentUsa", "vendereProdottiItalianiUsa", "temporaryExportManagerUsa"):
+        assert key not in seo_data, f"merged page must be removed from seoPageData.js: {key}"
+    service_data = read("src/pages/services/servicePageData.js")
+    for needle in ("Un canale di vendita USA, offline e online", "A US sales channel, offline and online",
+                   "Aprire una sede produttiva negli USA", "Opening a production site in the US",
+                   "Aprire un ufficio commerciale negli USA", "Opening a US commercial office",
+                   "Eventi di alto livello, aziendali e pubblici, negli USA", "High-level corporate and public events in the US",
+                   "buildServicePageJsonLd"):
+        assert needle in service_data, f"servicePageData.js must contain: {needle}"
+    assert_contains("src/App.jsx", "SERVICE_ROUTES")
+    assert_contains("src/lib/coreMeta.js", "Servizi USA: canale, sede, ufficio, eventi | GP & Partners")
+    assert_contains("src/lib/coreMeta.js", "Services: US Channel, Site, Office, Events | GP & Partners")
+    app = read("src/App.jsx")
+    for component in ("MarketResearch", "UsaMarketEntryItalianCompanies", "BusinessDevelopmentUsa", "TemporaryExportManagerUsa", "VendereProdottiItalianiUsa"):
+        assert f"<{component}" not in app, f"merged page must not be routed in App.jsx: {component}"
+        assert not (ROOT / "src/pages" / f"{component}.jsx").exists() and not (ROOT / "src/pages/seo" / f"{component}.jsx").exists(), f"merged page file must be removed: {component}"
     assert_contains("src/components/shared/analyticsEvents.js", "'download_checklist'")
     assert_contains("src/components/shared/analyticsEvents.js", "'book_call'")
     assert_contains("src/components/shared/analyticsEvents.js", "'landing_cta_click'")
@@ -116,6 +134,22 @@ def main() -> None:
 
 CLIENT_NAMES = ("Starbucks", "Walmart", "Publix", "Target", "Niagara", "Whole Foods", "Sedano", "Fresh Market")
 
+# Blocco 2 (proposta §5.1): pagine unite nel servizio 1 e tolte con un 301.
+MERGED_PAGES = (
+    "/usa-market-entry-italian-companies",
+    "/business-development-usa",
+    "/temporary-export-manager-usa",
+    "/vendere-prodotti-italiani-usa",
+    "/market-research",
+)
+SERVICE_1 = {"it": "/services/canale-di-vendita-usa", "en": "/en/services/us-sales-channel"}
+SERVICE_URLS = (
+    "/services/canale-di-vendita-usa", "/en/services/us-sales-channel",
+    "/services/sede-produttiva-usa", "/en/services/us-production-site",
+    "/services/ufficio-commerciale-usa", "/en/services/us-commercial-office",
+    "/services/eventi-usa", "/en/services/us-events",
+)
+
 
 def validate_redirects() -> None:
     config = json.loads(read("vercel.json"))
@@ -127,6 +161,12 @@ def validate_redirects() -> None:
     rule = www[0]
     assert rule.get("statusCode") == 301, "www redirect must be a 301 (not permanent:true, which Vercel sends as 308)"
     assert rule["destination"] == "https://gianlucapiazza.com/$1" and rule["source"] == "/(.*)"
+    for old in MERGED_PAGES:
+        for lang, source in (("it", old), ("en", f"/en{old}")):
+            rules = [r for r in config.get("redirects", []) if r.get("source") == source]
+            assert len(rules) == 1, f"vercel.json must redirect {source} exactly once"
+            assert rules[0].get("destination") == SERVICE_1[lang], f"{source} must redirect to {SERVICE_1[lang]}"
+            assert rules[0].get("statusCode") == 301, f"{source} redirect must be a 301 (statusCode, not permanent:true)"
 
 
 def validate_dist_meta() -> None:
@@ -155,6 +195,18 @@ def validate_dist_meta() -> None:
         assert not any(pattern.search(text) for text in texts), f"client name must not reappear: {name}"
     for blocked in ("/blog", "/faq"):
         assert not any(re.search(rf'href="{blocked}"|href="/en{blocked}"', text) for text in texts), f"no internal link to {blocked} (page does not exist)"
+    # Blocco 2: le pagine unite non esistono più (301) e nessuno le linka; le
+    # quattro pagine servizio esistono in dist e in sitemap, in entrambe le lingue.
+    sitemap = (dist / "sitemap.xml").read_text(encoding="utf-8")
+    for old in MERGED_PAGES:
+        for path in (old, f"/en{old}"):
+            assert not (dist / path.lstrip("/") / "index.html").exists(), f"merged page must not be built: {path}"
+            assert f"https://gianlucapiazza.com{path}<" not in sitemap and f'https://gianlucapiazza.com{path}"' not in sitemap, f"merged page must not be in sitemap: {path}"
+            assert not any(re.search(rf'href="(https://gianlucapiazza\.com)?{re.escape(path)}"', text) for text in texts), f"no internal link to merged page {path} (301)"
+            assert f"https://gianlucapiazza.com{path})" not in read("public/llms.txt"), f"llms.txt must not list merged page {path}"
+    for path in SERVICE_URLS:
+        assert (dist / path.lstrip("/") / "index.html").exists(), f"service page must be built: {path}"
+        assert f"<loc>https://gianlucapiazza.com{path}</loc>" in sitemap, f"service page must be in sitemap: {path}"
 
 
 if __name__ == "__main__":

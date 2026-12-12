@@ -9,7 +9,6 @@ import {
     Factory,
     Globe,
     Map as MapIcon,
-    MapPin,
     Route,
     Store,
 } from 'lucide-react';
@@ -96,8 +95,9 @@ export function Home() {
             {/* H1 — Hero. Video senza audio con immagine di anteprima. La classe
                 home-hero (index.css) la blocca sullo schermo solo dove il testo
                 ci sta sempre; hero-safe-bottom lascia sotto il bottone lo spazio
-                del banner cookie, così la CTA non viene mai coperta. La riga
-                micro sta sopra il titolo: sotto il bottone non c'è nulla. */}
+                del banner cookie, così la CTA non viene mai coperta. L'hero ha
+                solo titolo, sottotitolo e un bottone: la riga micro sopra il
+                titolo è stata tolta (correzione di Gian, 12/12 13:38). */}
             <section className="home-hero z-0">
                 <div className="absolute inset-0" aria-hidden="true">
                     {(shouldReduceMotion || !showVideo) ? (
@@ -130,12 +130,6 @@ export function Home() {
                     style={{ opacity: heroContentOpacity, pointerEvents: heroPointerEvents }}
                 >
                     <div className="max-w-4xl">
-                        <FadeIn delay={200} duration={900}>
-                            <p className="mb-4 flex items-start gap-2 text-xs font-medium text-white/85 drop-shadow-[0_2px_12px_rgba(2,6,23,0.8)] sm:mb-5 sm:text-sm">
-                                <MapPin size={16} className="mt-0.5 shrink-0 text-[var(--us-red)]" aria-hidden="true" />
-                                <span>{hero.microLine}</span>
-                            </p>
-                        </FadeIn>
                         <AnimatedHeading
                             text={hero.title}
                             charDelay={14}

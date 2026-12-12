@@ -45,7 +45,9 @@ export function Layout({ children }) {
     // I link puntano a /en/... in inglese, mentre navLinks resta senza
     // prefisso: senza normalizzare, nessuna voce risultava mai attiva.
     const currentPath = splitLangPath(location.pathname).path;
-    const isActive = (path) => currentPath === path;
+    // «Servizi» resta attiva anche sulle quattro pagine servizio (/services/…).
+    const isActive = (path) => currentPath === path
+        || (path === '/services' && currentPath.startsWith('/services/'));
     // Proposta §2.1 (H0): stesse voci di prima, «Progetti» diventa
     // «Esperienza» (stesso URL). In più il bottone CTA unico (t.cta.button,
     // cta-home.md): nella home porta al modulo #contatto, altrove a /contact.
@@ -62,8 +64,6 @@ export function Layout({ children }) {
         { path: '/services', label: t.nav.services },
         { path: '/projects', label: t.nav.projects },
         { path: '/contact', label: t.nav.contact },
-        // Temporarily hidden — re-add to restore AI Research in the nav:
-        // { path: '/market-research', label: 'AI Research' },
     ];
     const quickLinks = navLinks;
     // Le pagine servizio e area hanno slug diversi per lingua: percorso

@@ -157,20 +157,20 @@ export const marketLandingData = {
   },
   "dallas": {
     "image": "/images/heroes/dallas.jpg",
-    "keywords": "mercato Dallas aziende italiane, Dallas Fort Worth export Italia, ingresso mercato USA Texas, Dallas Market Center Made in Italy, business development Dallas, Italy-America Chamber Texas, internazionalizzazione Texas, Dallas Fort Worth Italian companies, US market entry Dallas, Texas distributors Italian brands, GP & Partners Dallas, AllianceTexas logistics",
+    "keywords": "mercato Dallas aziende italiane, Dallas Fort Worth export Italia, ingresso mercato USA Texas, Dallas Market Center Made in Italy, business development Dallas, Italy-America Chamber Texas, internazionalizzazione Texas, Dallas Fort Worth Italian companies, US market entry Dallas, Texas distributors Italian brands, GP & Partners Dallas",
     "it": {
       "seoTitle": "Mercato Dallas–Fort Worth, aziende italiane | GP & Partners",
       "seoDesc": "GP & Partners accompagna le aziende italiane a Dallas–Fort Worth: strategia d'ingresso, distributori, partnership e sviluppo commerciale nel cuore del Texas.",
       "hero": "Mercato Dallas–Fort Worth",
       "heroSub": "Il motore economico del Texas e porta d'accesso al Sud degli Stati Uniti.",
-      "intro": "Le aziende italiane dovrebbero considerare Dallas–Fort Worth perché è la quarta area metropolitana USA per popolazione, la quinta per PIL e da sette anni consecutivi la prima destinazione americana per il trasferimento di sedi aziendali: capitali, talento e consumatori in costante afflusso. Per le PMI italiane il mercato di Dallas offre il Dallas Market Center — il più grande marketplace wholesale di arredo e design del Nord America — l'hub logistico di DFW e AllianceTexas e l'assenza di imposta statale sul reddito d'impresa. GP & Partners è il partner operativo sul posto: distributori, buyer, partnership e presidio commerciale continuativo.",
+      "intro": "Le aziende italiane dovrebbero considerare Dallas–Fort Worth perché è la quarta area metropolitana USA per popolazione, la quinta per PIL e da sette anni consecutivi la prima destinazione americana per il trasferimento di sedi aziendali: capitali, talento e consumatori in costante afflusso. Per le PMI italiane il mercato di Dallas offre il Dallas Market Center — il più grande marketplace wholesale di arredo e design del Nord America — l'hub logistico di DFW e un grande inland port logistico e l'assenza di imposta statale sul reddito d'impresa. GP & Partners è il partner operativo sul posto: distributori, buyer, partnership e presidio commerciale continuativo.",
       "why": "Perché Dallas–Fort Worth",
       "whyItems": [
         "Quarta area metropolitana USA per popolazione e quinta per PIL, con un’economia che supera quella della maggior parte dei Paesi del mondo.",
         "Prima destinazione americana per il trasferimento di sedi aziendali da sette anni consecutivi: capitali, talento e consumatori in costante afflusso.",
         "Sede di oltre venti tra le maggiori società americane e del corridoio corporate di Plano–Frisco (grandi gruppi dell'automotive, della finanza e delle assicurazioni).",
         "Il Dallas Market Center è il più grande marketplace wholesale di arredo e design del Nord America: una vetrina naturale per il Made in Italy.",
-        "Hub logistico tra i primi del Texas: DFW International Airport per il cargo aereo e l'inland port di AllianceTexas (grandi operatori ferroviari e di spedizioni) per ferro e gomma.",
+        "Hub logistico tra i primi del Texas: DFW International Airport per il cargo aereo e un grande inland port logistico (grandi operatori ferroviari e di spedizioni) per ferro e gomma.",
         "Texas senza imposta sul reddito d'impresa statale e clima business-friendly: costi operativi inferiori rispetto alle coste e tempi di avvio rapidi."
       ],
       "markets": "Aree di Intervento",
@@ -239,14 +239,14 @@ export const marketLandingData = {
       "seoDesc": "GP & Partners helps Italian companies enter Dallas–Fort Worth: entry strategy, distributors, partnerships and business development in the heart of Texas.",
       "hero": "Dallas–Fort Worth Market",
       "heroSub": "The economic engine of Texas and gateway to the American South.",
-      "intro": "Italian companies should consider Dallas–Fort Worth because it is the fourth-largest US metro by population, fifth by GDP, and the number-one American destination for corporate headquarters relocations for seven straight years — capital, talent and consumers keep flowing in. For Italian SMEs, the Dallas market offers the Dallas Market Center, North America's largest wholesale home and design marketplace, the DFW and AllianceTexas logistics hub, and no state corporate income tax. GP & Partners is the operating partner on the ground: distributors, buyers, partnerships and ongoing commercial coverage.",
+      "intro": "Italian companies should consider Dallas–Fort Worth because it is the fourth-largest US metro by population, fifth by GDP, and the number-one American destination for corporate headquarters relocations for seven straight years — capital, talent and consumers keep flowing in. For Italian SMEs, the Dallas market offers the Dallas Market Center, North America's largest wholesale home and design marketplace, the DFW logistics hub and a large inland logistics port, and no state corporate income tax. GP & Partners is the operating partner on the ground: distributors, buyers, partnerships and ongoing commercial coverage.",
       "why": "Why Dallas–Fort Worth",
       "whyItems": [
         "Fourth-largest US metro by population and fifth by GDP, with an economy larger than that of most countries in the world.",
         "The number-one US metro for corporate headquarters relocations for seven straight years: capital, talent and consumers keep flowing in.",
         "Home to more than twenty of America's largest companies and the Plano–Frisco corporate corridor (major automotive, finance and insurance groups).",
         "The Dallas Market Center is North America's largest wholesale home and design marketplace: a natural showcase for Made in Italy.",
-        "One of Texas' leading logistics hubs: DFW International Airport for air cargo and the AllianceTexas inland port (major rail and shipping operators) for rail and road.",
+        "One of Texas' leading logistics hubs: DFW International Airport for air cargo and a large inland logistics port (major rail and shipping operators) for rail and road.",
         "No state corporate income tax and a business-friendly climate: lower operating costs than the coasts and fast time-to-market."
       ],
       "markets": "Areas of Operation",

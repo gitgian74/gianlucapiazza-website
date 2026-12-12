@@ -27,8 +27,7 @@ export const translations = {
     home: {
       hero: {
         title: 'Entrare negli USA è un progetto, non una missione commerciale.',
-        subtitle: 'Aiutiamo le aziende italiane ed europee ad aprire un canale di vendita USA, offline e online, e gestiamo la transizione verso una sede produttiva, un ufficio commerciale o un evento di alto livello.',
-        microLine: 'Miami, la nostra base · Florida, Texas, California, Tri-State, Nevada e area Caraibi'
+        subtitle: 'Aiutiamo le aziende italiane ed europee ad aprire un canale di vendita USA, offline e online, e gestiamo la transizione verso una sede produttiva, un ufficio commerciale o un evento di alto livello.'
       },
       trust: [
         'Oltre 18 anni nei mercati internazionali',
@@ -94,8 +93,9 @@ export const translations = {
         // Link testuale (12:40/12:48: niente coppie di bottoni); il bottone è cta.button.
         checklistLink: 'Scarica la Buyer Readiness Checklist'
       },
-      // Usate fuori dalla home: link di prenotazione della pagina Contatti e
-      // fallback statici di Servizi e Progetti (scripts/generate_seo_html.mjs).
+      // Usate fuori dalla home: link di prenotazione della pagina Contatti
+      // (ctaButton) e fallback statico di Progetti (contactMe, in
+      // scripts/generate_seo_html.mjs). Pagine del blocco 4.
       ctaButton: 'Prenota una Market Readiness Call',
       contactMe: 'Contattaci'
     },
@@ -132,83 +132,45 @@ export const translations = {
       skillsTitle: 'Competenze Chiave',
       skills: ['USA Market Entry', 'Strategic Planning', 'Project Management', 'Brand Consulting', 'Marketing Consulting', 'PR & Positioning', 'Retail Negotiation', 'SEM']
     },
+    // Indice Servizi (proposta §3.5). H1 e sottotitolo: righe «IT H1» e «Sub»
+    // di §3.5. Intro, eyebrow e titolo del blocco modulare: testi di prima (la
+    // proposta non li riscrive, vedi AMBIGUITA.md). Le CTA stanno in `cta`.
     services: {
-      title: 'Servizi di Consulenza',
-      subtitle: 'Competenze modulari per progetti internazionali: dall\'intervento specialistico al team operativo dedicato.',
+      title: 'Servizi',
+      subtitle: 'Quattro modi in cui possiamo aiutare le aziende italiane ed europee a entrare nel mercato USA. Parti da uno, o combinali.',
       intro: 'GP & Partners è uno studio operativo che affianca aziende e imprenditori nei percorsi di crescita internazionale, con particolare focus sul mercato USA, sulle partnership commerciali e sull\'integrazione di competenze specialistiche nei processi aziendali.',
       modular: {
         eyebrow: 'Modulare e scalabile',
         title: 'Dal singolo professionista al team dedicato',
-        text: 'Ogni progetto può partire in modo mirato, con un professionista specializzato su una fase specifica, oppure crescere fino a un team di lavoro dedicato. È prevista anche disponibilità come temporary manager per export, sviluppo commerciale e avviamento fisico della presenza aziendale nel mercato USA.',
-        steps: ['Intervento mirato', 'Temporary manager', 'Unità specialistica', 'Team dedicato']
+        // §3.5: blocco «riscritto come dalla figura singola (project manager)
+        // all'organigramma completo». Frase approvata di §4.1 («Cosa portiamo»).
+        text: 'Possiamo lavorare come singolo project manager o con un team completo che copre legale, fiscale, finanziario, gestionale e organizzativo.',
+        steps: ['Intervento mirato', 'Unità specialistica', 'Team dedicato']
       },
-      service1: {
-        title: 'USA Market Entry operativo',
-        description: 'Percorso operativo per entrare nel mercato USA: readiness, canali, materiali, distributori, buyer, partnership retail e follow-up commerciale.',
-        includes: 'Cosa Include:',
+      // Etichetta degli elenchi delle card (§3.5, card «Problem solving»).
+      includes: 'Cosa include',
+      // Card secondaria dopo le quattro aree (§3.5), al posto di «Litigation e
+      // Risoluzione Dispute». Il suo bottone è la CTA unica (cta.button).
+      problemSolving: {
+        title: 'Problem solving',
+        text: 'Alcuni progetti USA si fermano: decisioni aperte, responsabilità poco chiare, oppure le parti coinvolte smettono di andare nella stessa direzione. Interveniamo come coordinatori: guardiamo a che punto è il progetto, individuiamo cosa lo blocca e riportiamo le persone coinvolte attorno a un unico piano, con un prossimo passo, un responsabile e una scadenza per ogni azione. Quando emergono questioni legali, fiscali o finanziarie, coinvolgiamo i professionisti specializzati della nostra rete.',
         items: [
-          'Analisi di mercato e opportunità',
-          'Strategia di ingresso personalizzata',
-          'Identificazione partner locali',
-          'Supporto operativo e logistico',
-          'Gestione aspetti legali e fiscali'
-        ],
-        markets: 'Mercati di Specializzazione:',
-        marketsList: 'Stati Uniti (Miami, New York, San Francisco), Europa, Mercati emergenti'
-      },
-      service2: {
-        title: 'Business Development & Temporary Export Manager',
-        description: 'Sviluppo di nuove opportunità di business, identificazione di canali distributivi e creazione di partnership strategiche per accelerare la crescita aziendale. Disponibilità anche come temporary export/commercial manager per guidare una fase operativa di ingresso o sviluppo nel mercato USA.',
-        items: [
-          'Identificazione opportunità di crescita',
-          'Sviluppo rete commerciale',
-          'Temporary export manager per avvio o sviluppo USA',
-          'Analisi competitor e posizionamento',
-          'Strategie di go-to-market',
-          'KPI e monitoraggio performance'
+          'Analisi dello stato del progetto',
+          'Individuazione di cosa lo blocca',
+          'Un solo coordinatore per le parti coinvolte',
+          'Prossimi passi con responsabili e scadenze'
         ]
       },
-      service3: {
-        title: 'Partnership e Negoziazione',
-        description: 'Negoziazione e gestione di partnership strategiche con grandi catene retail, distributori e player di mercato. Esperienza diretta con la grande distribuzione nazionale americana e con una catena premium di caffetterie.',
-        items: [
-          'Identificazione partner strategici',
-          'Negoziazione contratti',
-          'Gestione relazioni commerciali',
-          'Ottimizzazione termini di partnership',
-          'Monitoraggio performance partnership'
-        ]
-      },
-      service4: {
-        title: 'Litigation e Risoluzione Dispute',
-        description: 'Gestione contenziosi commerciali internazionali e risoluzione dispute tra aziende, fornitori e partner. Supporto strategico per controversie contrattuali, recupero crediti e mediazione commerciale nei mercati esteri.',
-        items: [
-          'Gestione contenziosi commerciali internazionali',
-          'Risoluzione dispute contrattuali',
-          'Mediazione tra parti commerciali',
-          'Recupero crediti cross-border',
-          'Supporto arbitrato internazionale',
-          'Prevenzione controversie commerciali'
-        ]
-      },
-      service5: {
-        title: 'Apertura Sedi USA & Team Locale',
-        description: 'Supporto completo per l\'apertura di uffici, filiali e dipartimenti aziendali in territorio americano. Dalla costituzione legale alla costruzione del team locale, con affiancamento temporary management per l\'avviamento fisico e operativo dell\'impresa negli Stati Uniti.',
-        items: [
-          'Costituzione LLC / Corporation negli Stati Uniti',
-          'Ricerca e selezione spazi ufficio e sedi operative',
-          'Avviamento fisico dell\'impresa e presidio operativo iniziale',
-          'Reclutamento team locale: sales, operations, legal, HR',
-          'Onboarding e gestione iniziale del personale americano',
-          'Supporto fiscale e compliance USA (federal & state)',
-          'Affiancamento management italiano nel trasferimento operativo',
-          'Rete di professionisti locali: avvocati, accountant, broker',
-          'Go-to-market con presidio fisico sul territorio'
-        ]
-      },
-      ctaTitle: 'Vuoi strutturare il tuo progetto internazionale?',
-      ctaText: 'Partiamo dal punto in cui si trova la tua azienda: un intervento mirato, una funzione specialistica o un team dedicato al mercato USA.',
-      ctaButton: 'Richiedi una Consulenza'
+      // Sezione «US paths» dell'indice (§3.5, «Tengo»): link alle guide.
+      pathsTitle: 'Percorsi USA',
+      // Titoli delle sezioni delle pagine servizio: etichette della proposta (§3.1–3.4).
+      page: {
+        problem: 'Il problema',
+        experience: 'Esperienza',
+        steps: 'Come lavoriamo',
+        audience: 'A chi serve',
+        faqs: 'FAQ'
+      }
     },
     projects: {
       title: 'Progetti e Case Studies',
@@ -379,20 +341,6 @@ export const translations = {
         founderLinkedin: 'Profilo LinkedIn di Gianluca Piazza',
         followSocial: 'Seguici sui social'
       }
-    },
-    marketResearch: {
-      title: "AI Market Research",
-      subtitle: "Chiedimi qualsiasi cosa sui mercati globali, strategie di espansione o trend di settore.",
-      placeholder: "Chiedi informazioni su un mercato (es. 'Quali sono i trend del caffè in Italia?')",
-      initialMessage: "Ciao. Posso aiutarti a ragionare su trend di mercato, opportunità e strategie di espansione internazionale. Non inserire dati personali, riservati o accordi non pubblici.",
-      loading: "Analisi in corso...",
-      localFallback: "Sono in modalità sviluppo locale e l'API non è collegata. In produzione userò Gemini per rispondere alle domande di market research.",
-      error: "Non riesco a collegarmi in questo momento. Riprova più tardi.",
-      timeout: "La risposta sta impiegando troppo tempo. Riprova con una domanda più specifica.",
-      rateLimit: "Troppe richieste ravvicinate. Attendi qualche minuto e riprova.",
-      poweredBy: "Powered by Gemini",
-      send: "Invia domanda",
-      disclaimer: "L'IA può commettere errori. Verifica le informazioni importanti e non inviare dati personali o confidenziali."
     },
     footer: {
       // Proposta §2.3 (H9): tagline nuova, colonne Servizi / Guide / Aree di mercato.
@@ -571,8 +519,7 @@ export const translations = {
     home: {
       hero: {
         title: 'Entering the US is a project, not a trade mission.',
-        subtitle: 'We help Italian and European companies open a US sales channel, offline and online, and manage the move to a US production site, a commercial office or a high-level event.',
-        microLine: 'Miami, our base · Florida, Texas, California, Tri-State, Nevada and the Caribbean area'
+        subtitle: 'We help Italian and European companies open a US sales channel, offline and online, and manage the move to a US production site, a commercial office or a high-level event.'
       },
       trust: [
         '18+ years in international markets',
@@ -637,8 +584,9 @@ export const translations = {
         // Text link (12:40/12:48: no pairs of buttons); the button is cta.button.
         checklistLink: 'Download the Buyer Readiness Checklist'
       },
-      // Used outside the home: booking link on the Contact page and static
-      // fallbacks for Services and Projects (scripts/generate_seo_html.mjs).
+      // Used outside the home: booking link on the Contact page (ctaButton)
+      // and static fallback for Projects (contactMe, in
+      // scripts/generate_seo_html.mjs). Block 4 pages.
       ctaButton: 'Book a Market Readiness Call',
       contactMe: 'Contact Us'
     },
@@ -675,83 +623,45 @@ export const translations = {
       skillsTitle: 'Key Skills',
       skills: ['USA Market Entry', 'Strategic Planning', 'Project Management', 'Brand Consulting', 'Marketing Consulting', 'PR & Positioning', 'Retail Negotiation', 'SEM']
     },
+    // Services index (proposal §3.5). H1 and subtitle: lines «EN H1» and «Sub»
+    // of §3.5. Intro, eyebrow and title of the modular block: previous texts
+    // (the proposal does not rewrite them, see AMBIGUITA.md). CTAs live in `cta`.
     services: {
-      title: 'Consulting Services',
-      subtitle: 'Modular capabilities for international projects: from specialist engagement to a dedicated operating team.',
+      title: 'Services',
+      subtitle: 'Four ways we can help Italian and European companies enter the US market. Start with one, or combine them.',
       intro: 'GP & Partners is an operating studio supporting companies and entrepreneurs in international growth projects, with a specific focus on the US market, commercial partnerships, and the integration of specialist capabilities into business processes.',
       modular: {
         eyebrow: 'Modular and scalable',
         title: 'From a single specialist to a dedicated team',
-        text: 'Each project can start with a focused specialist working on one specific phase, or scale into a dedicated working team. Temporary management is also available for export, commercial development, and the physical setup of the company presence in the US market.',
-        steps: ['Focused engagement', 'Temporary manager', 'Specialist unit', 'Dedicated team']
+        // §3.5: block "rewritten as from the single figure (project manager)
+        // to the full organisation chart". Approved sentence from §4.1 ("What we bring").
+        text: 'We can work as a single project manager or with a full team covering legal, tax, finance, management and organisation.',
+        steps: ['Focused engagement', 'Specialist unit', 'Dedicated team']
       },
-      service1: {
-        title: 'Operating USA Market Entry',
-        description: 'An operating path into the US market: readiness, channels, materials, distributors, buyers, retail partnerships, and commercial follow-up.',
-        includes: 'What\'s Included:',
+      // Label of the card lists (§3.5, «Problem solving» card).
+      includes: 'What\'s included',
+      // Secondary card after the four areas (§3.5), replacing «Litigation and
+      // Dispute Resolution». Its button is the single CTA (cta.button).
+      problemSolving: {
+        title: 'Problem solving',
+        text: 'Some US projects stall: decisions stay open, responsibilities are unclear, or the parties involved stop moving in the same direction. We step in as coordinator: we look at where the project stands, identify what is blocking it and bring the people involved back around one plan, with a next step, an owner and a deadline for each action. When legal, tax or financial questions come up, we involve the specialist professionals in our network.',
         items: [
-          'Market analysis and opportunities',
-          'Personalized entry strategy',
-          'Local partner identification',
-          'Operational and logistical support',
-          'Legal and fiscal aspects management'
-        ],
-        markets: 'Specialization Markets:',
-        marketsList: 'United States (Miami, New York, San Francisco), Europe, Emerging markets'
-      },
-      service2: {
-        title: 'Business Development & Temporary Export Manager',
-        description: 'Development of new business opportunities, identification of distribution channels and creation of strategic partnerships to accelerate company growth. Available also as temporary export/commercial manager to lead an operating phase of US market entry or development.',
-        items: [
-          'Growth opportunity identification',
-          'Commercial network development',
-          'Temporary export manager for US launch or development',
-          'Competitor analysis and positioning',
-          'Go-to-market strategies',
-          'KPIs and performance monitoring'
+          'Review of where the project stands',
+          'Identification of what is blocking it',
+          'One coordinator for the parties involved',
+          'Next steps with owners and deadlines'
         ]
       },
-      service3: {
-        title: 'Partnership and Negotiation',
-        description: 'Negotiation and management of strategic partnerships with major retail chains, distributors and market players. Direct experience with national US grocery chains and a premium coffeehouse chain.',
-        items: [
-          'Strategic partner identification',
-          'Contract negotiation',
-          'Commercial relationship management',
-          'Partnership terms optimization',
-          'Partnership performance monitoring'
-        ]
-      },
-      service4: {
-        title: 'Litigation and Dispute Resolution',
-        description: 'Management of international commercial disputes and resolution of conflicts between companies, suppliers and partners. Strategic support for contractual disputes, debt recovery and commercial mediation in foreign markets.',
-        items: [
-          'International commercial litigation management',
-          'Contractual dispute resolution',
-          'Mediation between commercial parties',
-          'Cross-border debt recovery',
-          'International arbitration support',
-          'Commercial dispute prevention'
-        ]
-      },
-      service5: {
-        title: 'US Office Setup & Local Team',
-        description: 'Full support for opening offices, branches and corporate departments on US soil. From legal incorporation to building your local team, with temporary management support for the physical and operational setup of the company in the United States.',
-        items: [
-          'LLC / Corporation formation in the United States',
-          'Office space and operational facility search',
-          'Physical company setup and initial operating oversight',
-          'Local team recruitment: sales, operations, legal, HR',
-          'Onboarding and initial management of US staff',
-          'US tax and compliance support (federal & state)',
-          'Operational transition support for Italian management',
-          'Local professional network: lawyers, accountants, brokers',
-          'Go-to-market with physical presence on the ground'
-        ]
-      },
-      ctaTitle: 'Ready to structure your international project?',
-      ctaText: 'We start from where your company is today: a focused engagement, a specialist function, or a dedicated team for the US market.',
-      ctaButton: 'Request a Consultation'
+      // «US paths» section of the index (§3.5, «Tengo»): links to the guides.
+      pathsTitle: 'US Paths',
+      // Section titles of the service pages: labels from the proposal (§3.1–3.4).
+      page: {
+        problem: 'The problem',
+        experience: 'Experience',
+        steps: 'How we work',
+        audience: 'Who it is for',
+        faqs: 'FAQ'
+      }
     },
     projects: {
       title: 'Projects and Case Studies',
@@ -922,20 +832,6 @@ export const translations = {
         founderLinkedin: 'Gianluca Piazza on LinkedIn',
         followSocial: 'Follow us on social'
       }
-    },
-    marketResearch: {
-      title: "AI Market Research",
-      subtitle: "Ask about global markets, expansion strategies, or industry trends.",
-      placeholder: "Ask about a market (for example, 'What are the trends in the Italian coffee market?')",
-      initialMessage: "Hello. I can help you reason about market trends, opportunities, and international expansion strategies. Do not submit personal, confidential, or non-public business information.",
-      loading: "Analyzing market context...",
-      localFallback: "I am currently in local development mode and the API is not connected. In production I will use Gemini to answer market research questions.",
-      error: "I am having trouble connecting right now. Please try again later.",
-      timeout: "The response is taking too long. Try again with a more specific question.",
-      rateLimit: "Too many requests in a short time. Please wait a few minutes and try again.",
-      poweredBy: "Powered by Gemini",
-      send: "Send question",
-      disclaimer: "AI can make mistakes. Verify important information and do not submit personal or confidential data."
     },
     footer: {
       // Proposal §2.3 (H9): new tagline, columns Services / Guides / Market areas.

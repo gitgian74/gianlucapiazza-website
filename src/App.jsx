@@ -14,7 +14,8 @@ import { rememberAttribution, trackSiteEvent } from './components/shared/trackin
 import { ANALYTICS_EVENTS } from './components/shared/analyticsEvents';
 import { MARKETS_BASE, marketPath, marketRoutes } from './pages/markets/marketRoutes';
 import { seoPages } from './pages/seo/seoPageData';
-import { langPath, splitLangPath } from './lib/locale';
+import { SERVICE_IDS, servicePages } from './pages/services/servicePageData';
+import { LANGS, langPath, splitLangPath } from './lib/locale';
 import './index.css';
 
 // Lazy load pages
@@ -23,16 +24,12 @@ const Projects = lazy(() => import('./pages/Projects').then(module => ({ default
 const About = lazy(() => import('./pages/About').then(module => ({ default: module.About })));
 const Services = lazy(() => import('./pages/Services').then(module => ({ default: module.Services })));
 const Contact = lazy(() => import('./pages/Contact').then(module => ({ default: module.Contact })));
-const MarketResearch = lazy(() => import('./pages/MarketResearch').then(module => ({ default: module.MarketResearch })));
 const Privacy = lazy(() => import('./pages/Privacy').then(module => ({ default: module.Privacy })));
 const NotFound = lazy(() => import('./pages/NotFound').then(module => ({ default: module.NotFound })));
 const MarketLandingPage = lazy(() => import('./pages/markets/MarketLandingPage').then(module => ({ default: module.MarketLandingPage })));
-const UsaMarketEntryItalianCompanies = lazy(() => import('./pages/seo/UsaMarketEntryItalianCompanies').then(module => ({ default: module.UsaMarketEntryItalianCompanies })));
-const BusinessDevelopmentUsa = lazy(() => import('./pages/seo/BusinessDevelopmentUsa').then(module => ({ default: module.BusinessDevelopmentUsa })));
+const ServicePage = lazy(() => import('./pages/services/ServicePage').then(module => ({ default: module.ServicePage })));
 const RicercaDistributoriUsa = lazy(() => import('./pages/seo/RicercaDistributoriUsa').then(module => ({ default: module.RicercaDistributoriUsa })));
 const UsRetailPartnerships = lazy(() => import('./pages/seo/UsRetailPartnerships').then(module => ({ default: module.UsRetailPartnerships })));
-const VendereProdottiItalianiUsa = lazy(() => import('./pages/seo/VendereProdottiItalianiUsa').then(module => ({ default: module.VendereProdottiItalianiUsa })));
-const TemporaryExportManagerUsa = lazy(() => import('./pages/seo/TemporaryExportManagerUsa').then(module => ({ default: module.TemporaryExportManagerUsa })));
 const BuyerReadinessUsa = lazy(() => import('./pages/seo/BuyerReadinessUsa').then(module => ({ default: module.BuyerReadinessUsa })));
 const FoodBeverageUsa = lazy(() => import('./pages/seo/FoodBeverageUsa').then(module => ({ default: module.FoodBeverageUsa })));
 const ModaDesignUsa = lazy(() => import('./pages/seo/ModaDesignUsa').then(module => ({ default: module.ModaDesignUsa })));
@@ -139,23 +136,29 @@ const PAGES = [
   { path: '/services', element: <Services /> },
   { path: '/projects', element: <Projects /> },
   { path: '/contact', element: <Contact /> },
-  { path: '/market-research', element: <MarketResearch /> },
   { path: '/privacy', element: <Privacy /> },
   ...marketRoutes.map(({ slug }) => ({
     path: marketPath(slug),
     element: <MarketLandingPage city={slug} />,
   })),
-  { path: '/usa-market-entry-italian-companies', element: <UsaMarketEntryItalianCompanies /> },
-  { path: '/business-development-usa', element: <BusinessDevelopmentUsa /> },
   { path: '/ricerca-distributori-usa', element: <RicercaDistributoriUsa /> },
   { path: '/us-retail-partnerships', element: <UsRetailPartnerships /> },
-  { path: '/vendere-prodotti-italiani-usa', element: <VendereProdottiItalianiUsa /> },
-  { path: '/temporary-export-manager-usa', element: <TemporaryExportManagerUsa /> },
   { path: '/buyer-readiness-usa', element: <BuyerReadinessUsa /> },
   { path: '/food-beverage-usa', element: <FoodBeverageUsa /> },
   { path: '/moda-design-usa', element: <ModaDesignUsa /> },
   { path: '/agente-vs-distributore-usa', element: <AgenteVsDistributoreUsa /> },
 ];
+
+// Le quattro pagine servizio (blocco 2) hanno slug diversi per lingua
+// (/services/canale-di-vendita-usa ↔ /en/services/us-sales-channel): una route
+// per lingua con il percorso completo, fuori dal raddoppio automatico di PAGES.
+// Le vecchie pagine unite nel servizio 1 (/usa-market-entry-italian-companies,
+// /business-development-usa, /temporary-export-manager-usa,
+// /vendere-prodotti-italiani-usa, /market-research) hanno un 301 in vercel.json.
+const SERVICE_ROUTES = SERVICE_IDS.flatMap((id) => LANGS.map((lang) => ({
+  path: servicePages[id].paths[lang],
+  element: <ServicePage id={id} />,
+})));
 
 function App() {
   return (
@@ -175,6 +178,9 @@ function App() {
                 <Route key={path} path={path} element={element} />,
                 <Route key={`en${path}`} path={langPath(path, 'en')} element={element} />,
               ])}
+              {SERVICE_ROUTES.map(({ path, element }) => (
+                <Route key={path} path={path} element={element} />
+              ))}
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

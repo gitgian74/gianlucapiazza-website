@@ -70,6 +70,56 @@
       "statusCode": 301
     },
     {
+      "source": "/usa-market-entry-italian-companies",
+      "destination": "/services/canale-di-vendita-usa",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/usa-market-entry-italian-companies",
+      "destination": "/en/services/us-sales-channel",
+      "statusCode": 301
+    },
+    {
+      "source": "/business-development-usa",
+      "destination": "/services/canale-di-vendita-usa",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/business-development-usa",
+      "destination": "/en/services/us-sales-channel",
+      "statusCode": 301
+    },
+    {
+      "source": "/temporary-export-manager-usa",
+      "destination": "/services/canale-di-vendita-usa",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/temporary-export-manager-usa",
+      "destination": "/en/services/us-sales-channel",
+      "statusCode": 301
+    },
+    {
+      "source": "/vendere-prodotti-italiani-usa",
+      "destination": "/services/canale-di-vendita-usa",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/vendere-prodotti-italiani-usa",
+      "destination": "/en/services/us-sales-channel",
+      "statusCode": 301
+    },
+    {
+      "source": "/market-research",
+      "destination": "/services/canale-di-vendita-usa",
+      "statusCode": 301
+    },
+    {
+      "source": "/en/market-research",
+      "destination": "/en/services/us-sales-channel",
+      "statusCode": 301
+    },
+    {
       "source": "/images/project-acque-minerali.jpg",
       "destination": "/images/project-mineral-water.jpg",
       "permanent": true

@@ -27,6 +27,16 @@ export const SERVICE_AREA_PATHS = {
     },
 };
 
+/**
+ * Registro delle pagine con slug diversi tra italiano e inglese: coppie
+ * { it, en } con il percorso completo. Lo usano alternatePath (locale.js) per
+ * lo switch di lingua e gli hreflang, Seo.jsx e scripts/generate_seo_html.mjs.
+ * Le pagine fuori registro cambiano solo il prefisso /en.
+ * Blocco 2: le quattro pagine servizio. Il blocco 3 aggiungerà MARKET_AREAS
+ * quando le pagine area esisteranno.
+ */
+export const LOCALIZED_PAGES = Object.values(SERVICE_AREA_PATHS);
+
 /** Le sei aree di mercato (proposta §4bis.1), al posto delle 12 città. */
 export const MARKET_AREAS = [
     { id: 'florida', it: '/mercati/florida', en: '/en/markets/florida' },

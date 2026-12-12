@@ -6,8 +6,9 @@ import { marketLandingData } from '../src/pages/markets/marketLandingData.js';
 import { marketPath, marketRoutes } from '../src/pages/markets/marketRoutes.js';
 import { translations } from '../src/translations.js';
 import { coreMetaByLang } from '../src/lib/coreMeta.js';
-import { langPath, LANGS } from '../src/lib/locale.js';
+import { alternatePath, langPath, LANGS } from '../src/lib/locale.js';
 import { CONTACT_ANCHOR, CONTACT_EMAIL, GUIDE_PATHS, MARKET_AREAS, serviceAreaPath } from '../src/lib/siteLinks.js';
+import { SERVICE_IDS, buildServicePageJsonLd, servicePages } from '../src/pages/services/servicePageData.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -133,7 +134,7 @@ function renderFallback(page, content, lang) {
         <ul>${bullets}</ul>
         <h2>FAQ</h2>
         ${faqs}
-        <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(content.cta.label)}</a></p>
+        <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(translations[lang].cta.button)}</a></p>
         ${secondaryCta}
       </main>
     `;
@@ -151,13 +152,16 @@ function escapeJsonLd(s) {
     .replace(/\u2029/g, '\\u2029');
 }
 
-function applyMeta(template, { title, description, pageUrl, image, jsonLd, fallback, lang, basePath }) {
+// selfPath: URL completo della pagina nella sua lingua; serve per le pagine
+// con slug tradotto (servizi), dove l'inglese non è «/en + slug italiano».
+function applyMeta(template, { title, description, pageUrl, image, jsonLd, fallback, lang, basePath, selfPath }) {
   let html = template;
   html = html.replace(/<html lang="[^"]*">/, `<html lang="${lang}">`);
   // hreflang reciproci: senza questi le due lingue si fanno concorrenza
   // invece di dichiararsi l'una l'alternativa dell'altra.
-  const itHref = `${siteUrl}${basePath === '/' ? '/' : basePath}`;
-  const enHref = `${siteUrl}${langPath(basePath, 'en')}`;
+  const ownPath = selfPath || langPath(basePath, lang);
+  const itHref = `${siteUrl}${alternatePath(ownPath, 'it')}`;
+  const enHref = `${siteUrl}${alternatePath(ownPath, 'en')}`;
   html = html.replace('</head>', [
     `    <link rel="alternate" hreflang="it" href="${itHref}" />`,
     `    <link rel="alternate" hreflang="en" href="${enHref}" />`,
@@ -330,12 +334,6 @@ function listItems(items) {
   return (items || []).map((item) => `<li>${escapeHtml(item)}</li>`).join('');
 }
 
-function coreServices(t) {
-  return Object.keys(t.services)
-    .filter((key) => /^service\d+$/.test(key))
-    .map((key) => t.services[key]);
-}
-
 // Home (proposta di riposizionamento, §2): stessi testi e stesso ordine della
 // pagina React (src/pages/Home.jsx). L'H1 è la stessa stringa che il browser
 // mostra dopo il caricamento (t.home.hero.title).
@@ -356,7 +354,6 @@ function renderHomeFallback(t, lang) {
   // CTA unica (cta-home.md): un solo bottone, verso la sezione finale #contatto.
   return `
       <main class="seo-static-fallback">
-        <p>${escapeHtml(home.hero.microLine)}</p>
         <h1>${escapeHtml(home.hero.title)}</h1>
         <p>${escapeHtml(home.hero.subtitle)}</p>
         <p><a href="#${escapeAttr(CONTACT_ANCHOR)}">${escapeHtml(t.cta.button)}</a></p>
@@ -410,23 +407,102 @@ function renderAboutFallback(t, lang) {
     `;
 }
 
+// Indice Servizi (blocco 2, proposta §3.5): stessi testi e stesso ordine di
+// src/pages/Services.jsx. Le quattro aree hanno titolo e testo della home e,
+// come «Cosa include», i passi approvati della pagina servizio.
 function renderServicesFallback(t, lang) {
-  const services = coreServices(t)
-    .map((s) => `<article><h2>${escapeHtml(s.title)}</h2><p>${escapeHtml(s.description)}</p><ul>${listItems(s.items)}</ul></article>`)
+  const s = t.services;
+  const contactLink = `<p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.cta.button)}</a></p>`;
+  const areas = t.home.areas.items
+    .map((item) => {
+      const includes = listItems(servicePages[item.id][lang].steps.map((step) => step.title));
+      return `<article><h2><a href="${escapeAttr(serviceAreaPath(item.id, lang))}">${escapeHtml(item.title)}</a></h2><p>${escapeHtml(item.text)}</p><h3>${escapeHtml(s.includes)}</h3><ul>${includes}</ul></article>`;
+    })
+    .join('');
+  const guideLinks = GUIDE_PATHS
+    .map((guidePath) => `<li><a href="${escapeAttr(langPath(guidePath, lang))}">${escapeHtml(t.footer.guideLabels[guidePath])}</a></li>`)
     .join('');
 
   return `
       <main class="seo-static-fallback">
-        <nav aria-label="Breadcrumb"><a href="${escapeAttr(langPath('/', lang))}">Home</a> / <span>${escapeHtml(t.services.title)}</span></nav>
-        <h1>${escapeHtml(t.services.title)}</h1>
-        <p>${escapeHtml(t.services.subtitle)}</p>
-        <p>${escapeHtml(t.services.intro)}</p>
-        <h2>${escapeHtml(t.services.modular.title)}</h2>
-        <p>${escapeHtml(t.services.modular.text)}</p>
-        ${services}
-        <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.home.ctaButton)}</a></p>
+        <nav aria-label="Breadcrumb"><a href="${escapeAttr(langPath('/', lang))}">${escapeHtml(t.nav.home)}</a> / <span>${escapeHtml(s.title)}</span></nav>
+        <h1>${escapeHtml(s.title)}</h1>
+        <p>${escapeHtml(s.subtitle)}</p>
+        <p>${escapeHtml(s.intro)}</p>
+        <p>${escapeHtml(s.modular.eyebrow)}</p>
+        <h2>${escapeHtml(s.modular.title)}</h2>
+        <p>${escapeHtml(s.modular.text)}</p>
+        <ul>${listItems(s.modular.steps)}</ul>
+        ${areas}
+        <article>
+          <h2>${escapeHtml(s.problemSolving.title)}</h2>
+          <p>${escapeHtml(s.problemSolving.text)}</p>
+          <h3>${escapeHtml(s.includes)}</h3>
+          <ul>${listItems(s.problemSolving.items)}</ul>
+          ${contactLink}
+        </article>
+        <h2>${escapeHtml(s.pathsTitle)}</h2>
+        <ul>${guideLinks}</ul>
+        ${contactLink}
       </main>
     `;
+}
+
+// Pagina servizio (blocco 2, proposta §3): stesso ordine di
+// src/pages/services/ServicePage.jsx. Il link CTA è il bottone unico.
+function renderServiceFallback(id, t, lang) {
+  const page = servicePages[id];
+  const c = page[lang];
+  const labels = t.services.page;
+  const steps = c.steps
+    .map((step) => `<li><strong>${escapeHtml(step.title)}.</strong> ${escapeHtml(step.text)}</li>`)
+    .join('');
+  const faqs = c.faqs
+    .map(([question, answer]) => `<article><h3>${escapeHtml(question)}</h3><p>${escapeHtml(answer)}</p></article>`)
+    .join('');
+  const guides = page.relatedGuides.length
+    ? `<h2>${escapeHtml(t.footer.guides)}</h2>
+        <ul>${page.relatedGuides.map((guidePath) => `<li><a href="${escapeAttr(langPath(guidePath, lang))}">${escapeHtml(t.footer.guideLabels[guidePath])}</a></li>`).join('')}</ul>`
+    : '';
+
+  return `
+      <main class="seo-static-fallback">
+        <nav aria-label="Breadcrumb">
+          <a href="${escapeAttr(langPath('/', lang))}">${escapeHtml(t.nav.home)}</a> / <a href="${escapeAttr(langPath('/services', lang))}">${escapeHtml(t.nav.services)}</a> / <span>${escapeHtml(c.h1)}</span>
+        </nav>
+        <h1>${escapeHtml(c.h1)}</h1>
+        <p>${escapeHtml(c.sub)}</p>
+        <h2>${escapeHtml(labels.problem)}</h2>
+        <p>${escapeHtml(c.problem)}</p>
+        <h2>${escapeHtml(labels.experience)}</h2>
+        <p>${escapeHtml(c.experience)}</p>
+        <h2>${escapeHtml(labels.steps)}</h2>
+        <ol>${steps}</ol>
+        <h2>${escapeHtml(labels.audience)}</h2>
+        <p>${escapeHtml(c.audience)}</p>
+        <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.cta.button)}</a></p>
+        <h2>${escapeHtml(labels.faqs)}</h2>
+        ${faqs}
+        ${guides}
+      </main>
+    `;
+}
+
+function buildServicePageHtml(template, id, lang) {
+  const page = servicePages[id];
+  const content = page[lang];
+  const urlPath = page.paths[lang];
+
+  return applyMeta(template, {
+    title: escapeAttr(content.title),
+    description: escapeAttr(content.description),
+    pageUrl: `${siteUrl}${urlPath}`,
+    image: defaultImage,
+    jsonLd: JSON.stringify(buildServicePageJsonLd(id, lang, translations[lang])),
+    fallback: renderServiceFallback(id, translations[lang], lang),
+    lang,
+    selfPath: urlPath,
+  });
 }
 
 function renderProjectsFallback(t, lang) {
@@ -470,19 +546,6 @@ function renderContactFallback(t, lang) {
     `;
 }
 
-function renderMarketResearchFallback(t, lang) {
-  const mr = t.marketResearch;
-
-  return `
-      <main class="seo-static-fallback">
-        <nav aria-label="Breadcrumb"><a href="${escapeAttr(langPath('/', lang))}">Home</a> / <span>${escapeHtml(mr.title)}</span></nav>
-        <h1>${escapeHtml(mr.title)}</h1>
-        <p>${escapeHtml(mr.subtitle)}</p>
-        <p>${escapeHtml(mr.disclaimer)}</p>
-      </main>
-    `;
-}
-
 // L'informativa e' l'unica pagina legale del sito ed e' in sitemap: senza
 // fallback un crawler ne vedeva il contenuto vuoto.
 function renderPrivacyFallback(t, lang) {
@@ -514,7 +577,6 @@ const CORE_FALLBACKS = {
   '/services': renderServicesFallback,
   '/projects': renderProjectsFallback,
   '/contact': renderContactFallback,
-  '/market-research': renderMarketResearchFallback,
   '/privacy': renderPrivacyFallback,
 };
 
@@ -575,12 +637,14 @@ function buildHomeHtml(template, lang) {
 // lastmod constants when the related content changes.
 const CORE_SITEMAP_URLS = [
   { path: '/', lastmod: '2026-12-12', changefreq: 'monthly', priority: '1.0' },
-  { path: '/services', lastmod: '2026-12-07', changefreq: 'monthly', priority: '0.9' },
+  { path: '/services', lastmod: '2026-12-12', changefreq: 'monthly', priority: '0.9' },
   { path: '/projects', lastmod: '2026-12-07', changefreq: 'monthly', priority: '0.8' },
   { path: '/about', lastmod: '2026-12-07', changefreq: 'monthly', priority: '0.7' },
   { path: '/contact', lastmod: '2026-06-03', changefreq: 'monthly', priority: '0.8' },
-  { path: '/market-research', lastmod: '2026-06-03', changefreq: 'monthly', priority: '0.5' },
 ];
+// Pagine servizio (blocco 2): slug diversi per lingua, quindi `paths` al
+// posto di `path`.
+const SERVICE_LASTMOD = '2026-12-12';
 const MARKET_LASTMOD = '2026-07-03';
 const MARKET_LASTMOD_OVERRIDES = {
   '/mercati/chicago': '2026-12-07',
@@ -596,6 +660,12 @@ const SEO_LASTMOD_OVERRIDES = {
 function renderSitemap() {
   const urls = [
     ...CORE_SITEMAP_URLS,
+    ...SERVICE_IDS.map((id) => ({
+      paths: servicePages[id].paths,
+      lastmod: SERVICE_LASTMOD,
+      changefreq: 'monthly',
+      priority: '0.9',
+    })),
     ...marketRoutes.map(({ slug }) => ({
       path: marketPath(slug),
       lastmod: MARKET_LASTMOD_OVERRIDES[marketPath(slug)] ?? MARKET_LASTMOD,
@@ -614,16 +684,17 @@ function renderSitemap() {
   // Ogni pagina compare due volte, una per lingua, e ciascuna dichiara
   // l'altra con xhtml:link. Prima la sitemap conteneva solo l'italiano e
   // l'inglese era invisibile ai motori.
+  const urlFor = (url, lang) => (url.paths ? url.paths[lang] : langPath(url.path, lang) || '/');
   const entries = urls
     .flatMap((url) => LANGS.map((lang) => {
-      const loc = `${siteUrl}${langPath(url.path, lang) || '/'}`;
+      const loc = `${siteUrl}${urlFor(url, lang)}`;
       const alternates = LANGS.map((other) =>
-        `    <xhtml:link rel="alternate" hreflang="${other}" href="${siteUrl}${langPath(url.path, other) || '/'}" />`);
+        `    <xhtml:link rel="alternate" hreflang="${other}" href="${siteUrl}${urlFor(url, other)}" />`);
       return [
         '  <url>',
         `    <loc>${loc}</loc>`,
         ...alternates,
-        `    <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}${url.path === '/' ? '/' : url.path}" />`,
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}${urlFor(url, 'it')}" />`,
         `    <lastmod>${url.lastmod}</lastmod>`,
         `    <changefreq>${url.changefreq}</changefreq>`,
         `    <priority>${lang === 'it' ? url.priority : (Number(url.priority) * 0.9).toFixed(1)}</priority>`,
@@ -647,8 +718,8 @@ if (missingData.length > 0) {
 // serve il file giusto senza configurazione aggiuntiva.
 const llmsEntries = [];
 
-const writePage = async (pagePath, lang, html) => {
-  const urlPath = langPath(pagePath, lang);
+// urlPath: URL completo della pagina nella sua lingua (con /en per l'inglese).
+const writeUrlPage = async (urlPath, lang, html) => {
   const outputDir = urlPath === '/' ? distDir : path.join(distDir, urlPath.slice(1));
   llmsEntries.push({
     url: `${siteUrl}${urlPath === '/' ? '/' : urlPath}`,
@@ -660,6 +731,8 @@ const writePage = async (pagePath, lang, html) => {
   await mkdir(outputDir, { recursive: true });
   await writeFile(path.join(outputDir, 'index.html'), html);
 };
+// Pagine con lo stesso slug nelle due lingue: l'inglese è /en + percorso.
+const writePage = (pagePath, lang, html) => writeUrlPage(langPath(pagePath, lang), lang, html);
 
 // llms-full.txt: il testo di tutte le pagine in un unico file, per gli agenti
 // che vogliono leggere il sito senza scansionarlo pagina per pagina.
@@ -756,6 +829,8 @@ await Promise.all(LANGS.flatMap((lang) => [
     writePage(marketPath(slug), lang, buildMarketPageHtml(template, marketLandingData[slug], marketPath(slug), lang))),
   ...Object.keys(CORE_FALLBACKS).map((pagePath) =>
     writePage(pagePath, lang, buildCorePageHtml(template, pagePath, lang))),
+  ...SERVICE_IDS.map((id) =>
+    writeUrlPage(servicePages[id].paths[lang], lang, buildServicePageHtml(template, id, lang))),
   writePage('/', lang, buildHomeHtml(template, lang)),
 ]).concat([
   writeFile(path.join(distDir, 'sitemap.xml'), renderSitemap()),
@@ -764,6 +839,6 @@ await Promise.all(LANGS.flatMap((lang) => [
 
 await writeFile(path.join(distDir, 'llms-full.txt'), renderLlmsFull(llmsEntries));
 
-const perLang = Object.keys(seoPages).length + marketRoutes.length + Object.keys(CORE_FALLBACKS).length + 1;
+const perLang = Object.keys(seoPages).length + marketRoutes.length + Object.keys(CORE_FALLBACKS).length + SERVICE_IDS.length + 1;
 const pageCount = perLang * LANGS.length;
 console.log(`Generated static SEO HTML for ${pageCount} pages (${perLang} x ${LANGS.length} lingue) + sitemap.xml.`);

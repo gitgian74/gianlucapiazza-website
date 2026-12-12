@@ -13,9 +13,10 @@ export const coreMetaByLang = {
       description: 'Aiutiamo le aziende italiane ed europee a entrare nel mercato USA: canale di vendita, sede produttiva, ufficio commerciale o evento. Scrivici.',
       keywords: 'USA market entry partner operativo, ricerca distributori USA, buyer readiness USA, temporary export manager USA, GP & Partners',
     },
+    // Indice Servizi: title e description dalla proposta, §6 (blocco 2).
     '/services': {
-      title: 'Servizi di Consulenza Internazionale | GP & Partners',
-      description: 'Servizi GP & Partners per espansione internazionale, business development, partnership commerciali e risoluzione di dispute nei mercati esteri.',
+      title: 'Servizi USA: canale, sede, ufficio, eventi | GP & Partners',
+      description: 'Quattro modi per aiutare le aziende italiane ed europee a entrare nel mercato USA: canale di vendita, sede produttiva, ufficio, eventi.',
     },
     '/projects': {
       title: 'Progetti e Case Study Internazionali | GP & Partners',
@@ -29,10 +30,6 @@ export const coreMetaByLang = {
       title: 'Contatti | GP & Partners',
       description: 'Contatta GP & Partners per progetti di internazionalizzazione, sviluppo commerciale, partnership strategiche e ingresso in nuovi mercati.',
     },
-    '/market-research': {
-      title: 'Ricerca di mercato con AI | GP & Partners',
-      description: 'Assistente AI per ricerche di mercato, trend internazionali e valutazioni preliminari di opportunita di espansione.',
-    },
     '/privacy': {
       title: 'Informativa Privacy e Cookie | GP & Partners',
       description: 'Informativa privacy e cookie policy del sito gianlucapiazza.com.',
@@ -45,9 +42,10 @@ export const coreMetaByLang = {
       description: 'We help Italian and European companies enter the US market: sales channel, production site, commercial office or high-level event. Write to us.',
       keywords: 'USA market entry partner, US distributor search, buyer readiness USA, temporary export manager USA, GP & Partners',
     },
+    // Services index: title and description from the proposal, §6 (block 2).
     '/services': {
-      title: 'International Consulting Services | GP & Partners',
-      description: 'GP & Partners services for international expansion, business development, commercial partnerships and dispute resolution in foreign markets.',
+      title: 'Services: US Channel, Site, Office, Events | GP & Partners',
+      description: 'Four ways we help Italian and European companies enter the US market: sales channel, production site, commercial office, high-level events.',
     },
     '/projects': {
       title: 'International Projects and Case Studies | GP & Partners',
@@ -60,10 +58,6 @@ export const coreMetaByLang = {
     '/contact': {
       title: 'Contact | GP & Partners',
       description: 'Contact GP & Partners for internationalisation projects, commercial development, strategic partnerships and entry into new markets.',
-    },
-    '/market-research': {
-      title: 'AI Market Research | GP & Partners',
-      description: 'AI assistant for market research, international trends and preliminary assessment of expansion opportunities.',
     },
     '/privacy': {
       title: 'Privacy & Cookie Policy | GP & Partners',

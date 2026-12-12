@@ -41,15 +41,14 @@ Meta receives the mapped `Lead` event only after marketing consent.
 | `book_call_click` | Click on any link to /contact (header, footer, service pages), on a link to the `#contatto` anchor (the single home CTA, which scrolls to the contact form at the bottom of the home), or to the booking calendar. Sent by `ConversionTracker.jsx`, GA4 only | **Yes** |
 | `contact_click` | Click on a `mailto:` link (contact email or privacy email), GA4 only | Yes, optional |
 | `book_call` | Legacy event: also fires after a successful form submit when a booking URL exists, so it is **not** a clean conversion | No |
-| `cta_click` | Contact/service CTA click | No |
+| `cta_click` | Contact/service CTA click. Service pages send `cta_id: service_page_contact` with `service_id`; the Services index sends `services_problem_solving_contact` and `services_bottom_contact` | No |
 | `navigation_click` | Header/footer/mobile navigation click | No |
 | `social_click` | Click to LinkedIn, Instagram, or Facebook | No |
-| `seo_path_click` | Click from services/SEO pages to related SEO paths | No |
-| `service_card_click` | Home service preview card click | No |
-| `market_research_submit` | AI Market Research query submitted | No |
-| `market_research_success` | AI Market Research response returned | Yes, optional |
-| `market_research_error` | AI Market Research rate limit, timeout, or server error | No |
+| `seo_path_click` | Click from the Services index, the service pages (service 1 guides) or the SEO pages to a guide | No |
+| `service_card_click` | Click on one of the four service area cards, on the home (`placement: home_areas`) or on the Services index (`placement: services_index`) | No |
 | `language_switch` | Language toggle | No |
+
+The `market_research_*` events (AI Market Research page) no longer fire: the page was removed with a 301 to the US sales channel service (block 2, December 2026). The event names stay in `analyticsEvents.js` so older GA4 reports keep their labels.
 
 The contact form is one component (`src/components/shared/ContactForm.jsx`) used both on /contact and in the `#contatto` section at the bottom of the home: same endpoint, same events and parameters. The home copy adds `placement: home_contact` to the form events, so GA4 can tell the two apart.
 
@@ -58,7 +57,6 @@ Recommended GA4 key events for first reporting cycle (to be marked by the GA4 pr
 1. `generate_lead` (form submitted and accepted by the backend)
 2. `book_call_click` (intent: click on a contact or booking CTA)
 3. `contact_form_success` (fires at the same moment as `generate_lead`: mark only one of the two for ads, to avoid double counting)
-4. `market_research_success` (optional)
 
 All events need analytics consent. Without consent nothing is sent, so GA4 counts are a lower bound.
 

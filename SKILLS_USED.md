@@ -32,3 +32,23 @@ Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/riposizioname
 - web-design-guidelines, react-best-practices, a11y-audit: non presenti né in `~/.claude/skills` né nei plugin, quindi non usate. Controlli equivalenti fatti con script (`.cache/verifica-blocco-1/`, non nel repo): un solo H1 e testo identico tra DOM e HTML statico, etichette dei campi, `aria-labelledby` del modulo, `aria-expanded`/`aria-controls` sul banner cookie, focus visibile sui link a forma di bottone.
 - built-in-browser (anthropic-skills): caricata per misurare banner cookie e hero, ma in questa sessione non c'erano strumenti browser. Misure non fatte: checklist manuale nel report del blocco.
 - humanize-copy: non usata, perché i testi sono copiati alla lettera da proposta.md e cta-home.md.
+
+## Riposizionamento, blocco 2 — Servizi (12/12/2026)
+
+Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/riposizionamento-home-2026-12-12. Skill richieste dal brief comune (regola 11):
+
+- frontend-design: ancora assente da `~/.claude/skills` (ricontrollato). Come nel blocco 1, ho preso come riferimento la SKILL.md del plugin ufficiale. Ne ho seguito tre indicazioni:
+  - gerarchia chiara;
+  - un solo bottone per pagina;
+  - nessuna decorazione superflua: sulle card dell'indice ci sono icone, non foto nuove.
+- web-design-guidelines, react-best-practices, a11y-audit: non presenti né in `~/.claude/skills` né nei plugin, quindi non usate. Ho fatto controlli equivalenti con lo script `.cache/verifica-blocco-2/check-blocco-2.mjs` (non nel repo, 399 controlli):
+  - un solo H1, con testo identico tra DOM e HTML statico, e `aria-label` dell'H1;
+  - breadcrumb visibile Home → Servizi → pagina;
+  - card dell'indice con un solo link ciascuna verso la pagina servizio;
+  - nessun bottone dentro un link;
+  - sezione Problem solving con `aria-labelledby` e immagine con alt «Problem solving».
+- Sono nel codice, ma senza un controllo automatico dedicato:
+  - `aria-current="page"` sull'ultima voce del breadcrumb;
+  - FAQ con `<details>`/`<summary>`, usabili da tastiera e con focus visibile;
+  - icone decorative con `aria-hidden`.
+- humanize-copy: non usata, perché i testi sono copiati alla lettera da proposta.md (generati da script a partire dal file).
