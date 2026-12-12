@@ -8,10 +8,11 @@
 export const coreMetaByLang = {
   it: {
     // Home: title e description dalla proposta di riposizionamento, §6.
+    // Blocco 5: tolte le keywords del vecchio posizionamento («temporary
+    // export manager», «partner operativo»), che la proposta non usa più.
     '/': {
       title: 'Canali di vendita, sedi ed eventi USA | GP & Partners',
       description: 'Aiutiamo le aziende italiane ed europee a entrare nel mercato USA: canale di vendita, sede produttiva, ufficio commerciale o evento. Scrivici.',
-      keywords: 'USA market entry partner operativo, ricerca distributori USA, buyer readiness USA, temporary export manager USA, GP & Partners',
     },
     // Indice Servizi: title e description dalla proposta, §6 (blocco 2).
     '/services': {
@@ -49,7 +50,6 @@ export const coreMetaByLang = {
     '/': {
       title: 'US Sales Channels, Sites, Offices & Events | GP & Partners',
       description: 'We help Italian and European companies enter the US market: sales channel, production site, commercial office or high-level event. Write to us.',
-      keywords: 'USA market entry partner, US distributor search, buyer readiness USA, temporary export manager USA, GP & Partners',
     },
     // Services index: title and description from the proposal, §6 (block 2).
     '/services': {

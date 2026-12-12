@@ -10,6 +10,7 @@ import { PageHeader } from '../../components/shared/PageHeader';
 import { useLanguage } from '../../hooks/use-language';
 import { trackSiteEvent } from '../../components/shared/tracking';
 import { ANALYTICS_EVENTS } from '../../components/shared/analyticsEvents';
+import { buildSeoPageJsonLd } from './seoPageData';
 
 const SITE_URL = 'https://gianlucapiazza.com';
 
@@ -57,90 +58,6 @@ const relatedPages = [
   },
 ];
 
-function buildPageJsonLd(page, content) {
-  const pageUrl = `${SITE_URL}${page.path}`;
-
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Service',
-        '@id': `${pageUrl}#service`,
-        name: content.hero,
-        description: content.description,
-        serviceType: content.hero,
-        provider: {
-          '@type': 'ProfessionalService',
-          '@id': `${SITE_URL}/#organization`,
-          name: 'GP & Partners',
-          url: SITE_URL,
-          founder: {
-            '@type': 'Person',
-            '@id': `${SITE_URL}/about#person`,
-            name: 'Gianluca Piazza',
-          },
-        },
-        areaServed: [
-          {
-            '@type': 'Country',
-            name: 'United States',
-          },
-          {
-            '@type': 'Country',
-            name: 'Italy',
-          },
-          {
-            '@type': 'Place',
-            name: 'Europe',
-          },
-        ],
-        audience: {
-          '@type': 'BusinessAudience',
-          audienceType: 'Italian and European companies entering or growing in the US market',
-        },
-        keywords: page.keywords,
-        url: pageUrl,
-      },
-      {
-        '@type': 'FAQPage',
-        '@id': `${pageUrl}#faq`,
-        mainEntity: content.faqs.map(([question, answer]) => ({
-          '@type': 'Question',
-          name: question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: answer,
-          },
-        })),
-      },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `${pageUrl}#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: `${SITE_URL}/`,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Services',
-            item: `${SITE_URL}/services`,
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: content.hero,
-            item: pageUrl,
-          },
-        ],
-      },
-    ],
-  };
-}
-
 function MotionItem({ children, delay = 0, className = '' }) {
   const shouldReduceMotion = useReducedMotion();
 
@@ -163,7 +80,8 @@ export function SeoLandingPage({ page }) {
   const { language, t } = useLanguage();
   const navigate = useNavigate();
   const content = page[language] || page.it;
-  const pageJsonLd = buildPageJsonLd(page, content);
+  // Stesso builder dell'HTML statico (blocco 5): URL della lingua corrente.
+  const pageJsonLd = buildSeoPageJsonLd(page, language, t);
   const openContact = (placement) => {
     const eventPayload = {
       cta_id: 'seo_landing_market_readiness_call',

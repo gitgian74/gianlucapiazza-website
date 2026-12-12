@@ -1,0 +1,64 @@
+{
+  "_nota": "Termini vietati sul sito (00-comune.md, regola 3, e aggiornamenti del 12/12/2026: 12:34, 12:51, 13:33). Elenco unico per scripts/check_seo_dist.mjs (grep senza distinzione tra maiuscole e minuscole su src/, public/, scripts/, dist/) e per scripts/validate_marketing_execution.py. Questo file è l'unica eccezione del grep: contiene i termini per poterli cercare. 'manualReview': termini da controllare a mano (es. «target list» è ammessa), solo elencati.",
+  "names": [
+    "BertO",
+    "Food Gourmet",
+    "Starbucks",
+    "Walmart",
+    "Publix",
+    "Niagara",
+    "Whole Foods",
+    "Sedano",
+    "Fresh Market",
+    "MGM",
+    "Wynn",
+    "Bellagio",
+    "Caesars",
+    "Best Buy",
+    "Hermès",
+    "Hermes",
+    "Prada",
+    "Gucci",
+    "Toyota",
+    "JPMorgan",
+    "Liberty Mutual",
+    "Charles Schwab",
+    "BNSF",
+    "FedEx",
+    "ExxonMobil",
+    "Phillips 66",
+    "ConocoPhillips",
+    "Union Pacific",
+    "Apple",
+    "Nvidia",
+    "Alphabet"
+  ],
+  "references": [
+    "Fortune 500",
+    "Fortune Global",
+    "NYSE",
+    "Nasdaq",
+    "AllianceTexas"
+  ],
+  "phrases": [
+    "PMI",
+    "SMEs",
+    "small businesses",
+    "discuss your project"
+  ],
+  "manualReview": [
+    "Target"
+  ],
+  "exceptions": [
+    {
+      "files": ["public/robots.txt", "dist/robots.txt"],
+      "tokens": ["Applebot-Extended"],
+      "why": "nome del crawler in robots.txt (serve per ammetterlo o bloccarlo)"
+    },
+    {
+      "prefix": "dist/assets/",
+      "tokens": ["\"Apple Color Emoji\"", "-apple-pay-button", "applewebkit/", "vAlphabetic", "v-alphabetic"],
+      "why": "codice di librerie in dist/assets (CSS di base di Tailwind, framer-motion, React)"
+    }
+  ]
+}

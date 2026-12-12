@@ -1,7 +1,8 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { seoPages } from '../src/pages/seo/seoPageData.js';
+import { buildSeoPageJsonLd, seoPages } from '../src/pages/seo/seoPageData.js';
+import { POSITIONING, buildSiteJsonLd } from '../src/lib/siteJsonLd.js';
 import { MARKET_AREA_IDS, buildMarketAreaJsonLd, marketAreaPages } from '../src/pages/markets/marketAreaData.js';
 import { translations } from '../src/translations.js';
 import { coreMetaByLang } from '../src/lib/coreMeta.js';
@@ -29,87 +30,10 @@ function escapeAttr(value) {
   return escapeHtml(value).replaceAll('\n', ' ');
 }
 
-function buildJsonLd(page, content, lang) {
-  // Deve concordare con il canonical della stessa pagina: dichiarare l'URL
-  // italiano su una pagina /en la farebbe consolidare sulla controparte
-  // italiana, annullando l'indicizzazione separata.
-  const pageUrl = `${siteUrl}${langPath(page.path, lang)}`;
-  const homeUrl = `${siteUrl}${langPath('/', lang)}`;
-  const servicesUrl = `${siteUrl}${langPath('/services', lang)}`;
-
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Service',
-        '@id': `${pageUrl}#service`,
-        name: content.hero,
-        description: content.description,
-        serviceType: content.hero,
-        provider: {
-          '@type': 'ProfessionalService',
-          '@id': `${siteUrl}/#organization`,
-          name: 'GP & Partners',
-          url: siteUrl,
-          founder: {
-            '@type': 'Person',
-            '@id': `${siteUrl}/about#person`,
-            name: 'Gianluca Piazza',
-          },
-        },
-        areaServed: [
-          { '@type': 'Country', name: 'United States' },
-          { '@type': 'Country', name: 'Italy' },
-          { '@type': 'Place', name: 'Europe' },
-        ],
-        audience: {
-          '@type': 'BusinessAudience',
-          audienceType: 'Italian and European companies entering or growing in the US market',
-        },
-        keywords: page.keywords,
-        url: pageUrl,
-      },
-      {
-        '@type': 'FAQPage',
-        '@id': `${pageUrl}#faq`,
-        mainEntity: content.faqs.map(([question, answer]) => ({
-          '@type': 'Question',
-          name: question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: answer,
-          },
-        })),
-      },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `${pageUrl}#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: homeUrl,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Services',
-            item: servicesUrl,
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: content.hero,
-            item: pageUrl,
-          },
-        ],
-      },
-    ],
-  };
-}
-
+// Guide e pagine settore: il JSON-LD viene da buildSeoPageJsonLd
+// (src/pages/seo/seoPageData.js), lo stesso builder della pagina React.
 function renderFallback(page, content, lang) {
+  const t = translations[lang];
   const bullets = [...content.process, ...content.proof]
     .map((item) => `<li>${escapeHtml(item)}</li>`)
     .join('');
@@ -125,7 +49,7 @@ function renderFallback(page, content, lang) {
   return `
       <main class="seo-static-fallback">
         <nav aria-label="Breadcrumb">
-          <a href="${escapeAttr(langPath('/', lang))}">Home</a> / <a href="${escapeAttr(langPath('/services', lang))}">Services</a> / <span>${escapeHtml(content.hero)}</span>
+          <a href="${escapeAttr(langPath('/', lang))}">${escapeHtml(t.nav.home)}</a> / <a href="${escapeAttr(langPath('/services', lang))}">${escapeHtml(t.nav.services)}</a> / <span>${escapeHtml(content.hero)}</span>
         </nav>
         <h1>${escapeHtml(content.hero)}</h1>
         <p>${escapeHtml(content.subtitle)}</p>
@@ -134,7 +58,7 @@ function renderFallback(page, content, lang) {
         <ul>${bullets}</ul>
         <h2>FAQ</h2>
         ${faqs}
-        <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(translations[lang].cta.button)}</a></p>
+        <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.cta.button)}</a></p>
         ${secondaryCta}
       </main>
     `;
@@ -152,10 +76,23 @@ function escapeJsonLd(s) {
     .replace(/\u2029/g, '\\u2029');
 }
 
+// JSON-LD di sito (Organization, Person, WebSite) nella lingua della pagina
+// (blocco 5). Il modello index.html ha la versione italiana: qui viene
+// sostituita con quella del builder unico (src/lib/siteJsonLd.js).
+const SITE_JSON_LD_PATTERN = /<script type="application\/ld\+json" id="structured-data-site">[\s\S]*?<\/script>/;
+
+function withSiteJsonLd(html, lang) {
+  if (!SITE_JSON_LD_PATTERN.test(html)) {
+    throw new Error('index.html: script#structured-data-site not found');
+  }
+  const json = escapeJsonLd(JSON.stringify(buildSiteJsonLd(lang, translations[lang])));
+  return html.replace(SITE_JSON_LD_PATTERN, () => `<script type="application/ld+json" id="structured-data-site">${json}</script>`);
+}
+
 // selfPath: URL completo della pagina nella sua lingua; serve per le pagine
 // con slug tradotto (servizi), dove l'inglese non è «/en + slug italiano».
 function applyMeta(template, { title, description, pageUrl, image, jsonLd, fallback, lang, basePath, selfPath }) {
-  let html = template;
+  let html = withSiteJsonLd(template, lang);
   html = html.replace(/<html lang="[^"]*">/, `<html lang="${lang}">`);
   // hreflang reciproci: senza questi le due lingue si fanno concorrenza
   // invece di dichiararsi l'una l'alternativa dell'altra.
@@ -196,7 +133,7 @@ function buildPageHtml(template, page, lang) {
     description: escapeAttr(content.description),
     pageUrl,
     image: defaultImage,
-    jsonLd: JSON.stringify(buildJsonLd(page, content, lang)),
+    jsonLd: JSON.stringify(buildSeoPageJsonLd(page, lang, translations[lang])),
     fallback: renderFallback(page, content, lang),
     lang,
     basePath: page.path,
@@ -608,9 +545,9 @@ function buildCorePageHtml(template, pagePath, lang) {
   });
 }
 
-// Site-level JSON-LD (Organization/Person/WebSite) lives statically in
-// index.html and is inherited by every prerendered page; here the home only
-// needs its fallback content.
+// Il JSON-LD di sito (Organization/Person/WebSite) lo scrive applyMeta in ogni
+// pagina, nella lingua della pagina (withSiteJsonLd); qui la home aggiunge
+// solo il proprio WebPage e il fallback.
 function buildHomeHtml(template, lang) {
   const meta = coreMetaByLang[lang]['/'];
   const pageUrl = `${siteUrl}${langPath('/', lang)}`;
@@ -656,13 +593,9 @@ const CORE_SITEMAP_URLS = [
 const SERVICE_LASTMOD = '2026-12-12';
 // Pagine area (blocco 3): anche qui slug diversi per lingua.
 const MARKET_AREA_LASTMOD = '2026-12-12';
-const SEO_LASTMOD_DEFAULT = '2026-06-03';
-const SEO_LASTMOD_OVERRIDES = {
-  '/buyer-readiness-usa': '2026-07-02',
-  '/food-beverage-usa': '2026-06-04',
-  '/moda-design-usa': '2026-06-04',
-  '/agente-vs-distributore-usa': '2026-06-04',
-};
+// Guide e pagine settore (blocco 5): title e meta description nuovi (§6) per
+// tutte e sei, quindi una sola data.
+const SEO_LASTMOD = '2026-12-12';
 
 function renderSitemap() {
   const urls = [
@@ -681,7 +614,7 @@ function renderSitemap() {
     })),
     ...Object.values(seoPages).map((page) => ({
       path: page.path,
-      lastmod: SEO_LASTMOD_OVERRIDES[page.path] ?? SEO_LASTMOD_DEFAULT,
+      lastmod: SEO_LASTMOD,
       changefreq: 'monthly',
       priority: '0.9',
     })),
@@ -770,7 +703,9 @@ function renderLlmsFull(entries) {
   const header = [
     '# gianlucapiazza.com — full text',
     '',
-    '> GP & Partners helps Italian and European companies enter and grow in the US market.',
+    // Frase di posizionamento della proposta, §1 (blocco 5).
+    `> ${POSITIONING.en}`,
+    '',
     '> This file contains the static summary text of every page, in both languages, so',
     '> an agent can read the whole site in one request. It is generated at build time',
     '> from the same server-rendered fallbacks served to crawlers, so it always matches',
@@ -817,7 +752,7 @@ function build404Html(template) {
   const usefulLinks = (dict, lang) => `<ul>${NOT_FOUND_LINKS
     .map(([pagePath, navKey]) => `<li><a href="${escapeAttr(langPath(pagePath, lang))}">${escapeHtml(dict.nav[navKey])}</a></li>`)
     .join('')}</ul>`;
-  let html = template;
+  let html = withSiteJsonLd(template, 'it');
   html = html.replace(/<html lang="[^"]*">/, '<html lang="it">');
   html = html.replace(/<title>.*?<\/title>/, `<title>${escapeAttr(t.notFound.title)} | GP &amp; Partners</title>`);
   html = setTag(html, /<meta name="robots" content="[^"]*" \/>/, '<meta name="robots" content="noindex, follow" />');

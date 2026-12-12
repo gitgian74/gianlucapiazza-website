@@ -1,10 +1,18 @@
+// Guide e pagine settore. Title e meta description: proposta di
+// riposizionamento, tabella §6, alla lettera (blocco 5). I testi delle pagine
+// restano quelli di prima: la loro riscrittura e gli slug inglesi sono in
+// Fase 2 (proposta §5.2).
+import { langPath } from '../../lib/locale.js';
+
+const SITE_URL = 'https://gianlucapiazza.com';
+
 export const seoPages = {
   ricercaDistributoriUsa: {
     path: '/ricerca-distributori-usa',
     keywords: 'ricerca distributori USA, distributori Stati Uniti prodotti italiani, importatori USA, canali distribuzione America',
     it: {
-      title: 'Ricerca distributori USA, aziende italiane | GP & Partners',
-      description: 'GP & Partners aiuta aziende italiane ed europee a identificare, qualificare e attivare distributori USA con un processo operativo, non una lista di contatti.',
+      title: 'Ricerca distributori USA | GP & Partners',
+      description: 'Come trovare, qualificare e contattare distributori e importatori USA, e cosa verificare prima di concedere territorio o esclusiva.',
       hero: 'Ricerca distributori USA',
       subtitle: 'Trova distributori USA che possono davvero portare il tuo prodotto sul mercato.',
       answer: 'Non cerchiamo nomi in database massivi. Costruiamo una short list qualificata, prepariamo il messaggio commerciale, apriamo conversazioni e filtriamo chi ha margine, canale e interesse reale.',
@@ -30,8 +38,8 @@ export const seoPages = {
       ],
     },
     en: {
-      title: 'US Distributor Search for Italian Companies | GP & Partners',
-      description: 'GP & Partners helps Italian and European companies identify, qualify, and activate US distributors through an operating process, not a list of generic contacts.',
+      title: 'US Distributor Search | GP & Partners',
+      description: 'How to find, qualify and approach US distributors and importers, and what to check before granting territory or exclusivity.',
       hero: 'US Distributor Search',
       subtitle: 'Find US distributors who can actually take your product to market.',
       answer: 'We do not pull names from bulk databases. We build a qualified short list, prepare the commercial message, open conversations, and filter for counterparts with real margin, channel, and interest.',
@@ -61,8 +69,8 @@ export const seoPages = {
     path: '/us-retail-partnerships',
     keywords: 'US retail partnerships, retail USA prodotti italiani, buyer retail Stati Uniti, partnership retail America',
     it: {
-      title: 'Retail Partnerships USA per brand italiani | GP & Partners',
-      description: 'Prepariamo brand italiani ed europei a parlare con buyer, retail partner, showroom, hospitality e canali premium USA con materiali, posizionamento e processo.',
+      title: 'Retail partnership USA | GP & Partners',
+      description: 'Come avvicinare catene retail e negozi specializzati USA: margini, requisiti logistici, prezzi e negoziazione, prima del primo incontro.',
       hero: 'Retail Partnerships USA',
       subtitle: 'Prima di parlare con un buyer USA, rendi il brand comprabile.',
       answer: 'Aiutiamo brand italiani a trasformare prodotto, storia e materiali in una proposta chiara per retail buyer, showroom, hospitality, foodservice e partner commerciali USA.',
@@ -88,8 +96,8 @@ export const seoPages = {
       ],
     },
     en: {
-      title: 'US Retail Partnerships for Italian Brands | GP & Partners',
-      description: 'We prepare Italian and European brands for talks with US buyers, retail partners, showrooms, hospitality and premium channels: materials, positioning, process.',
+      title: 'US Retail Partnerships | GP & Partners',
+      description: 'How to approach US retail chains and specialty stores: margins, logistics requirements, pricing and negotiation, before the first meeting.',
       hero: 'US Retail Partnerships',
       subtitle: 'Before talking to a US buyer, make the brand buyable.',
       answer: 'We help Italian brands turn product, story, and materials into a clear proposition for US retail buyers, showrooms, hospitality, foodservice, and commercial partners.',
@@ -121,8 +129,8 @@ export const seoPages = {
     keywords: 'buyer readiness USA, distributor readiness USA, checklist buyer USA, preparare buyer deck USA, readiness mercato americano',
     downloadPath: '/lead-magnets/buyer-distributor-readiness-checklist.pdf',
     it: {
-      title: 'Buyer Readiness USA: azienda e materiali | GP & Partners',
-      description: 'Checklist e sprint operativo per capire se la tua azienda è pronta a parlare con buyer, distributori e partner USA senza bruciare opportunità.',
+      title: 'Buyer readiness USA: checklist | GP & Partners',
+      description: 'La tua azienda è pronta a parlare con i buyer USA? Verifica prodotto, prezzi, margini, logistica e materiali prima del contatto. Scarica la checklist.',
       hero: 'Buyer Readiness USA',
       subtitle: 'Il problema non è trovare un buyer. È arrivare pronto quando risponde.',
       answer: 'GP & Partners verifica prodotto, posizionamento, materiali, prezzo, margini, logistica e pitch prima di aprire conversazioni con buyer e distributori USA. La readiness evita outreach deboli e rende ogni contatto più misurabile.',
@@ -149,8 +157,8 @@ export const seoPages = {
       secondaryCta: 'Scarica la Buyer/Distributor Readiness Checklist',
     },
     en: {
-      title: 'Buyer Readiness USA: company and materials | GP & Partners',
-      description: 'Checklist and operating sprint to understand whether your company is ready to speak with US buyers, distributors, and partners without wasting opportunities.',
+      title: 'Buyer Readiness USA: Checklist | GP & Partners',
+      description: 'Is your company ready to talk to US buyers? Check product, pricing, margins, logistics and materials before outreach. Download the checklist.',
       hero: 'Buyer Readiness USA',
       subtitle: 'The problem is not finding a buyer. It is being ready when the buyer replies.',
       answer: 'GP & Partners checks product, positioning, materials, pricing, margins, logistics, and pitch before opening conversations with US buyers and distributors. Readiness prevents weak outreach and makes every contact more measurable.',
@@ -181,8 +189,8 @@ export const seoPages = {
     path: '/food-beverage-usa',
     keywords: 'food beverage wine USA prodotti italiani, esportare food negli USA, distributori food USA, vino italiano America, caffè italiano USA',
     it: {
-      title: 'Food, Beverage & Wine italiani negli USA | Gianluca Piazza',
-      description: 'Supporto per aziende food, beverage e wine italiane negli USA: canali, distributori, buyer readiness, foodservice, retail e posizionamento commerciale.',
+      title: 'Food, beverage e vino negli USA | GP & Partners',
+      description: 'Canali USA per food, beverage e vino: importatori, distributori, retail, foodservice. Prezzi, margini e materiali prima di vendere.',
       hero: 'Food, Beverage & Wine USA per Prodotti Italiani',
       subtitle: 'Portare food, beverage e wine italiani nel mercato americano con canali, materiali e partner coerenti — senza confondere categorie diverse come il caffè.',
       answer: 'Il food, beverage e wine italiano negli USA richiede piu di qualita e origine: servono canale corretto, pricing sostenibile, materiali buyer-ready, chiarezza su importazione, logistica, margini e posizionamento. GP & Partners aiuta a leggere il mercato, qualificare distributori/importatori e preparare conversazioni commerciali credibili. Il caffè non viene infilato genericamente nel F&B: quando è rilevante, ha una traiettoria commerciale dedicata.',
@@ -208,8 +216,8 @@ export const seoPages = {
       ],
     },
     en: {
-      title: 'Italian Food, Beverage & Wine USA | Gianluca Piazza',
-      description: 'Support for Italian food, beverage and wine companies in the USA: channels, distributors, buyer readiness, foodservice, retail and commercial positioning.',
+      title: 'Food, Beverage & Wine in the USA | GP & Partners',
+      description: 'US channels for food, beverage and wine: importers, distributors, retail, foodservice. Pricing, margins and materials before you sell.',
       hero: 'Food, Beverage & Wine USA for Italian Products',
       subtitle: 'Bring Italian food, beverage, and wine products into the American market with the right channels, materials, and partners — without mixing different categories such as coffee.',
       answer: 'Italian food, beverage, and wine in the USA require more than quality and origin: companies need the right channel, sustainable pricing, buyer-ready materials, clarity on import, logistics, margins, and positioning. GP & Partners helps read the market, qualify distributors/importers, and prepare credible commercial conversations. Coffee is not casually bundled into F&B: when relevant, it gets its own commercial path.',
@@ -239,8 +247,8 @@ export const seoPages = {
     path: '/moda-design-usa',
     keywords: 'moda design USA brand italiani, fashion design market entry USA, vendere moda italiana USA, arredamento design Stati Uniti',
     it: {
-      title: 'Moda e Design USA per Brand Italiani | Gianluca Piazza',
-      description: 'Supporto a brand italiani moda, design e lifestyle per entrare negli USA: posizionamento, showroom, retail, buyer e partner commerciali.',
+      title: 'Moda e design negli USA | GP & Partners',
+      description: 'Canali USA per brand di moda e design: showroom, wholesale, retail e hospitality. Posizionamento e prezzi prima del contatto.',
       hero: 'Moda e Design USA per Brand Italiani',
       subtitle: 'Trasformare estetica italiana e prodotto premium in una proposta comprensibile per buyer e partner USA.',
       answer: 'Moda, design e lifestyle italiani hanno potenziale negli Stati Uniti, ma il mercato premia chiarezza, canale, pricing, disponibilita, prove commerciali e materiali buyer-ready. GP & Partners aiuta brand italiani a decidere dove presentarsi, con quale narrativa e verso quali buyer, showroom, retailer o partner.',
@@ -266,8 +274,8 @@ export const seoPages = {
       ],
     },
     en: {
-      title: 'Fashion and Design USA for Italian Brands | Gianluca Piazza',
-      description: 'Support for Italian fashion, design, and lifestyle brands entering the USA: positioning, showrooms, retail, buyers, and commercial partners.',
+      title: 'Fashion and Design in the USA | GP & Partners',
+      description: 'US channels for fashion and design brands: showrooms, wholesale, retail and hospitality. Positioning and pricing before outreach.',
       hero: 'Fashion and Design USA for Italian Brands',
       subtitle: 'Turn Italian aesthetics and premium products into a proposition US buyers and partners can understand.',
       answer: 'Italian fashion, design, and lifestyle brands can resonate in the United States, but the market rewards clarity, channel choice, pricing, availability, commercial proof, and buyer-ready materials. GP & Partners helps Italian brands decide where to show up, with which narrative, and toward which buyers, showrooms, retailers, or partners.',
@@ -297,8 +305,8 @@ export const seoPages = {
     path: '/agente-vs-distributore-usa',
     keywords: 'agente vs distributore USA, agenti commerciali USA, distributori Stati Uniti, scegliere distributore o agente America',
     it: {
-      title: 'Agente vs Distributore USA | Gianluca Piazza',
-      description: 'Guida pratica per scegliere tra agente, distributore, importatore, broker o partner commerciale negli Stati Uniti.',
+      title: 'Agente o distributore negli USA | GP & Partners',
+      description: "Agente, distributore, importatore o broker negli USA: cosa fa ciascuno, quando l'esclusiva è un errore e come qualificare un partner.",
       hero: 'Agente vs Distributore USA',
       subtitle: 'Capire quale struttura commerciale usare negli Stati Uniti prima di firmare accordi o concedere esclusiva.',
       answer: 'Negli Stati Uniti agente, distributore, importatore, broker e partner retail non sono intercambiabili. La scelta dipende da categoria, margini, controllo del brand, logistica, rischio, territorio e capacita interna. GP & Partners aiuta aziende italiane a scegliere il canale corretto e a qualificare interlocutori prima di impegnarsi.',
@@ -324,8 +332,8 @@ export const seoPages = {
       ],
     },
     en: {
-      title: 'Agent vs Distributor USA | Gianluca Piazza',
-      description: 'Practical guidance to choose between agent, distributor, importer, broker, or commercial partner in the United States.',
+      title: 'Agent vs Distributor in the USA | GP & Partners',
+      description: 'Agent, distributor, importer or broker in the US: what each does, when exclusivity is a mistake, and how to qualify a partner.',
       hero: 'Agent vs Distributor USA',
       subtitle: 'Understand which commercial structure to use in the United States before signing agreements or granting exclusivity.',
       answer: 'In the United States, agents, distributors, importers, brokers, and retail partners are not interchangeable. The right choice depends on category, margins, brand control, logistics, risk, territory, and internal capability. GP & Partners helps Italian companies choose the right channel and qualify counterparts before committing.',
@@ -352,3 +360,73 @@ export const seoPages = {
     },
   },
 };
+
+/**
+ * JSON-LD di guide e pagine settore: Service + FAQPage + BreadcrumbList. Un
+ * solo builder per la pagina React (SeoLandingPage.jsx) e per l'HTML statico
+ * (scripts/generate_seo_html.mjs), così i due non divergono (blocco 5). Gli
+ * URL sono quelli della lingua della pagina, come il canonical: un URL italiano
+ * su una pagina /en la farebbe consolidare sulla controparte italiana.
+ * `t` è il dizionario della lingua (translations[lang]).
+ */
+export function buildSeoPageJsonLd(page, lang, t) {
+  const content = page[lang];
+  const pageUrl = `${SITE_URL}${langPath(page.path, lang)}`;
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Service',
+        '@id': `${pageUrl}#service`,
+        name: content.hero,
+        description: content.description,
+        serviceType: content.hero,
+        inLanguage: lang,
+        provider: {
+          '@type': 'ProfessionalService',
+          '@id': `${SITE_URL}/#organization`,
+          name: 'GP & Partners',
+          url: SITE_URL,
+          founder: {
+            '@type': 'Person',
+            '@id': `${SITE_URL}/about#person`,
+            name: 'Gianluca Piazza',
+          },
+        },
+        areaServed: [
+          { '@type': 'Country', name: 'United States' },
+          { '@type': 'Country', name: 'Italy' },
+          { '@type': 'Place', name: 'Europe' },
+        ],
+        audience: {
+          '@type': 'BusinessAudience',
+          audienceType: 'Italian and European companies entering or growing in the US market',
+        },
+        url: pageUrl,
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${pageUrl}#faq`,
+        inLanguage: lang,
+        mainEntity: content.faqs.map(([question, answer]) => ({
+          '@type': 'Question',
+          name: question,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: answer,
+          },
+        })),
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${pageUrl}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: t.nav.home, item: `${SITE_URL}${langPath('/', lang)}` },
+          { '@type': 'ListItem', position: 2, name: t.nav.services, item: `${SITE_URL}${langPath('/services', lang)}` },
+          { '@type': 'ListItem', position: 3, name: content.hero, item: pageUrl },
+        ],
+      },
+    ],
+  };
+}

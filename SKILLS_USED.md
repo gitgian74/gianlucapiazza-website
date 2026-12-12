@@ -97,3 +97,14 @@ Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/riposizioname
   - `autoComplete` sui campi nome, email e azienda; FAQ con `<details>`/`<summary>` e focus visibile;
   - nessun bottone dentro un link (About, Esperienza, 404).
 - humanize-copy: non usata, perché i testi sono copiati alla lettera da proposta.md o già pubblicati.
+
+## Riposizionamento, blocco 5 — SEO: title e meta, HTML statico, sitemap, llms, JSON-LD (12/12/2026)
+
+Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/riposizionamento-home-2026-12-12. Skill richieste dal brief comune (regola 11):
+
+- frontend-design, web-design-guidelines, react-best-practices, a11y-audit: non presenti in `~/.claude/skills` (ricontrollato: ci sono solo skill Blender e GP). Il blocco non cambia l'interfaccia (solo meta, dati strutturati, file per i crawler e script di controllo), quindi non ho riletto la SKILL.md del plugin frontend-design.
+- Controlli equivalenti, con script:
+  - `scripts/check_seo_dist.mjs` (nel repo, `pnpm test:seo`): tabella di title e description delle 46 pagine, sitemap, canonical e hreflang, JSON-LD, email, grep dei termini vietati;
+  - `.cache/verifica-blocco-5/check-blocco-5.mjs` (non nel repo, 780 controlli): title e meta = proposta §6 e §4bis.1, un solo H1 uguale tra DOM e HTML statico (con `aria-label` dell'H1 quando c'è) sulle 46 URL, meta e JSON-LD che la pagina React imposta = HTML statico, llms.txt e llms-full.txt.
+- Skill dei plugin per lo schema (per esempio searchfit-seo:schema-markup): non usate. I dati strutturati vengono dai builder già nel repo e dai testi della proposta, non da un generatore esterno.
+- humanize-copy: non usata. Nessun testo nuovo: title, meta e frase di posizionamento sono copiati alla lettera da proposta.md (§1, §6).

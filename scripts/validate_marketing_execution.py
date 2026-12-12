@@ -20,9 +20,17 @@ def assert_contains(relative: str, needle: str) -> None:
 
 
 def main() -> None:
-    assert_contains("index.html", "<title>GP & Partners | USA Market Entry Partner operativo</title>")
-    assert_contains("index.html", "GP & Partners - USA Market Entry Partner operativo")
-    assert_contains("index.html", "pipeline commerciale reale")
+    # Blocco 5 (proposta §6, §1): meta di default di index.html = home italiana;
+    # JSON-LD di sito senza il vecchio posizionamento; niente tag dell'icona
+    # touch (iOS cerca da solo il file alla radice, che resta in public/).
+    assert_contains("index.html", "<title>Canali di vendita, sedi ed eventi USA | GP & Partners</title>")
+    assert_contains("index.html", "Aiutiamo le aziende italiane ed europee a entrare nel mercato USA: canale di vendita, sede produttiva, ufficio commerciale o evento. Scrivici.")
+    index_html = read("index.html")
+    for stale in ("USA Market Entry Partner operativo", "pipeline commerciale reale", "Temporary Export Manager", "touch-icon"):
+        assert stale not in index_html, f"index.html must not contain: {stale}"
+    assert any((ROOT / "public").glob("*-touch-icon.png")), "the touch icon file must stay at the site root"
+    assert_contains("src/lib/siteJsonLd.js", "export function buildSiteJsonLd")
+    assert_contains("scripts/generate_seo_html.mjs", "withSiteJsonLd")
 
     # Home riposizionata (blocco 1, proposta §6): title approvato.
     assert_contains("src/lib/coreMeta.js", "Canali di vendita, sedi ed eventi USA | GP & Partners")
@@ -50,8 +58,18 @@ def main() -> None:
         assert_contains("scripts/generate_seo_html.mjs", needle)
     assert_contains("src/pages/seo/seoPageData.js", "buyerReadinessUsa")
     assert_contains("src/pages/seo/seoPageData.js", "Il problema non è trovare un buyer. È arrivare pronto quando risponde.")
-    assert_contains("src/pages/seo/seoPageData.js", "Ricerca distributori USA, aziende italiane | GP & Partners")
-    assert_contains("src/pages/seo/seoPageData.js", "Retail Partnerships USA per brand italiani | GP & Partners")
+    # Blocco 5 (proposta §6): title delle guide e delle pagine settore; un solo
+    # builder del JSON-LD per la pagina React e per l'HTML statico.
+    for title in ("Ricerca distributori USA | GP & Partners", "US Distributor Search | GP & Partners",
+                  "Retail partnership USA | GP & Partners", "US Retail Partnerships | GP & Partners",
+                  "Buyer readiness USA: checklist | GP & Partners", "Buyer Readiness USA: Checklist | GP & Partners",
+                  "Agente o distributore negli USA | GP & Partners", "Agent vs Distributor in the USA | GP & Partners",
+                  "Food, beverage e vino negli USA | GP & Partners", "Food, Beverage & Wine in the USA | GP & Partners",
+                  "Moda e design negli USA | GP & Partners", "Fashion and Design in the USA | GP & Partners"):
+        assert_contains("src/pages/seo/seoPageData.js", title)
+    assert_contains("src/pages/seo/seoPageData.js", "export function buildSeoPageJsonLd")
+    assert_contains("src/pages/seo/SeoLandingPage.jsx", "buildSeoPageJsonLd(page, language, t)")
+    assert_contains("scripts/generate_seo_html.mjs", "buildSeoPageJsonLd(page, lang, translations[lang])")
     # Blocco 2 (proposta §3, §3.5, §5.1, §6): quattro pagine servizio con slug
     # per lingua, indice Servizi rivisto, pagine unite nel servizio 1 tolte.
     seo_data = read("src/pages/seo/seoPageData.js")
@@ -167,7 +185,12 @@ def main() -> None:
 
 
 
-CLIENT_NAMES = ("Starbucks", "Walmart", "Publix", "Target", "Niagara", "Whole Foods", "Sedano", "Fresh Market")
+# Blocco 5: un solo elenco dei termini vietati, condiviso con
+# scripts/check_seo_dist.mjs (che fa anche il grep senza distinzione tra
+# maiuscole e minuscole su src/, public/, scripts/ e dist/). Qui, come prima:
+# parola intera, maiuscole comprese, su pagine costruite e file llms.
+_FORBIDDEN = json.loads((ROOT / "scripts/forbidden-terms.json").read_text(encoding="utf-8"))
+CLIENT_NAMES = tuple(_FORBIDDEN["names"] + _FORBIDDEN["references"] + _FORBIDDEN["phrases"] + _FORBIDDEN["manualReview"])
 
 # Blocco 2 (proposta §5.1): pagine unite nel servizio 1 e tolte con un 301.
 MERGED_PAGES = (
@@ -257,7 +280,7 @@ def validate_redirects() -> None:
 
 
 def validate_dist_meta() -> None:
-    """Title <= 60, description <= 160, no duplicate titles, no client names.
+    """Title <= 60, description <= 155, no duplicate titles, no client names.
 
     Runs only when dist/ exists: CI builds before running this script.
     """
@@ -272,7 +295,7 @@ def validate_dist_meta() -> None:
         title = unescape(re.search(r"<title>(.*?)</title>", html, re.S).group(1))
         desc = unescape(re.search(r'<meta name="description" content="(.*?)"', html, re.S).group(1))
         assert len(title) <= 60, f"{route}: title is {len(title)} chars (max 60): {title}"
-        assert len(desc) <= 160, f"{route}: description is {len(desc)} chars (max 160)"
+        assert len(desc) <= 155, f"{route}: description is {len(desc)} chars (max 155, proposta §6)"
         assert title not in titles, f"{route}: title duplicates {titles[title]}: {title}"
         titles[title] = route
     texts = [p.read_text(encoding="utf-8") for p in dist.rglob("*.html")]
