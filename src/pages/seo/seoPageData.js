@@ -74,7 +74,7 @@ export const seoPages = {
     path: '/business-development-usa',
     keywords: 'business development USA, sviluppo commerciale Stati Uniti, consulente business development America, partnership commerciali USA',
     it: {
-      title: 'Business Development USA per PMI italiane | Gianluca Piazza',
+      title: 'Business Development USA, aziende italiane | Gianluca Piazza',
       description: 'Sviluppo commerciale negli Stati Uniti per aziende italiane: partner, buyer, pipeline, canali e negoziazione iniziale.',
       hero: 'Business Development USA',
       subtitle: 'Un presidio commerciale per trasformare interesse USA in conversazioni, partner e opportunita qualificate.',
@@ -134,7 +134,7 @@ export const seoPages = {
     path: '/ricerca-distributori-usa',
     keywords: 'ricerca distributori USA, distributori Stati Uniti prodotti italiani, importatori USA, canali distribuzione America',
     it: {
-      title: 'Ricerca distributori USA per PMI italiane | GP & Partners',
+      title: 'Ricerca distributori USA, aziende italiane | GP & Partners',
       description: 'GP & Partners aiuta aziende italiane ed europee a identificare, qualificare e attivare distributori USA con un processo operativo, non una lista di contatti.',
       hero: 'Ricerca distributori USA',
       subtitle: 'Trova distributori USA che possono davvero portare il tuo prodotto sul mercato.',
@@ -378,7 +378,7 @@ export const seoPages = {
     path: '/temporary-export-manager-usa',
     keywords: 'temporary export manager USA, sales manager in outsourcing USA, export manager Stati Uniti, sviluppo commerciale USA aziende italiane',
     it: {
-      title: 'Temporary Export Manager USA per PMI | GP & Partners',
+      title: 'Temporary Export Manager USA per aziende | GP & Partners',
       description: 'Un presidio operativo USA per aziende italiane: strategia, partner, buyer, follow-up, pipeline e coordinamento commerciale senza assumere un team interno.',
       hero: 'Temporary Export Manager USA',
       subtitle: 'Un Temporary Export Manager USA quando serve execution, non un altro report.',
@@ -406,7 +406,7 @@ export const seoPages = {
       cta: contactCta.it,
     },
     en: {
-      title: 'Temporary Export Manager USA for SMEs | GP & Partners',
+      title: 'Temporary Export Manager USA for companies | GP & Partners',
       description: 'An operating US commercial presence for Italian companies: strategy, partners, buyers, follow-up, pipeline and coordination without hiring an internal team.',
       hero: 'Temporary Export Manager USA',
       subtitle: 'A Temporary Export Manager USA when you need execution, not another report.',
