@@ -93,7 +93,8 @@ export function ConversionTracker() {
                 destination: match.destination,
                 placement: placementOf(link),
                 cta_text: ctaTextOf(link),
-                // Solo il percorso, senza query string (blocco 6, punto 2).
+                // Solo il percorso di una route nota, senza query string
+                // (blocco 6, punto 2); «/404» sulle pagine sconosciute (blocco 7).
                 page_path: analyticsPagePath(),
             }, { vercel: false });
         };

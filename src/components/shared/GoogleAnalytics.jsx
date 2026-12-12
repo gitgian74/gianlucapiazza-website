@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { CONSENT_EVENT, hasAnalyticsConsent } from './analyticsConsent';
-import { analyticsPageLocation, analyticsReferrer } from './tracking';
+import { analyticsPageLocation, analyticsPagePath, analyticsReferrer } from './tracking';
 
 const GA_MEASUREMENT_ID = import.meta.env.VITE_GA_MEASUREMENT_ID;
 
@@ -75,13 +75,15 @@ export function GoogleAnalytics() {
 
         // Blocco 6, punto 2: GA4 riceve solo il percorso, mai la query string
         // (può contenere dati personali, per esempio ?email=…) né l'hash.
+        // Blocco 7, punto 2: solo percorsi di route note, «/404» sulle pagine
+        // sconosciute; referrer esterno ridotto all'origine, interno al percorso.
         // page_location e page_referrer passati con 'set' valgono anche per gli
         // eventi che gtag raccoglie da solo, che altrimenti userebbero l'URL
         // completo della pagina.
         const pageLocation = analyticsPageLocation();
         window.gtag('set', { page_location: pageLocation, page_referrer: analyticsReferrer() });
         window.gtag('event', 'page_view', {
-            page_path: location.pathname,
+            page_path: analyticsPagePath(),
             page_title: document.title,
             page_location: pageLocation,
         });

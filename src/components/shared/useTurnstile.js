@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
+import { useCallback, useEffect, useReducer, useRef } from 'react';
 
 // Cloudflare Turnstile con rendering ESPLICITO nel contenitore indicato.
 // Stessa logica del modulo della pagina Contatti: lo script si carica solo
@@ -10,24 +10,129 @@ import { useCallback, useEffect, useReducer, useRef, useState } from 'react';
 // deve mostrare il widget quando VITE_TURNSTILE_SITEKEY è presente, e (blocco 6,
 // punto 1) tenere il bottone d'invio disattivato finché il widget non ha dato
 // un token valido.
+//
+// Blocco 7, punto 1: «Riprova» dopo un timeout o un errore ricrea davvero script
+// e widget. Lo script ha un caricatore unico per la pagina (sotto): se non è
+// arrivato, «Riprova» toglie il tag rimasto in sospeso, azzera il caricatore e
+// lo richiede da capo; il widget viene sempre tolto e ridisegnato.
+// Ogni tentativo ha un URL suo (parametri documentati di Turnstile per il
+// rendering esplicito: render=explicit e una callback onload numerata). Con lo
+// stesso URL Chromium, se la prima richiesta è ancora in sospeso, la riusa
+// anche dopo che il tag è stato tolto, e «Riprova» non richiederebbe niente
+// (verificato nel browser con Playwright).
 
 export const TURNSTILE_SITEKEY = import.meta.env.VITE_TURNSTILE_SITEKEY;
-const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+export const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
 const POLL_INTERVAL_MS = 150;
 // Se lo script non arriva (rete assente, blocco dei contenuti) smette di
-// controllare invece di girare per sempre, e lo segnala come errore.
+// aspettare invece di girare per sempre, e lo segnala come errore.
 const POLL_LIMIT_MS = 20000;
+const ONLOAD_PREFIX = '__gpTurnstileReady';
+
+// ── Caricatore dello script ──────────────────────────────────────────────────
+// null = mai partito o azzerato; altrimenti { script, promise, failed, cancel }.
+let loader = null;
+// Numero del tentativo: rende unico l'URL dello script e la callback onload.
+let scriptAttempt = 0;
+
+const scriptSelector = `script[src^="${TURNSTILE_SRC}"]`;
+
+/** URL dello script per il tentativo n (1, 2, …): diverso a ogni tentativo. */
+export function turnstileScriptUrl(attempt) {
+    return `${TURNSTILE_SRC}?render=explicit&onload=${ONLOAD_PREFIX}${attempt}`;
+}
+
+/**
+ * Toglie lo script di Turnstile rimasto in sospeso e azzera il caricatore: la
+ * chiamata successiva a loadTurnstileScript fa una richiesta nuova.
+ */
+export function resetTurnstileLoader() {
+    if (loader) {
+        loader.cancel();
+        loader = null;
+    }
+    if (typeof document !== 'undefined') {
+        document.querySelectorAll(scriptSelector).forEach((node) => node.remove());
+    }
+}
+
+/**
+ * Carica api.js una volta sola per la pagina. Si risolve quando window.turnstile
+ * c'è; fallisce con l'errore dello script o dopo limitMs senza window.turnstile.
+ * Dopo un fallimento la chiamata successiva riparte da capo (tag e URL nuovi).
+ * @param {{ limitMs?: number }} [options] limitMs diverso solo nei test
+ * @returns {Promise<object>}
+ */
+export function loadTurnstileScript({ limitMs = POLL_LIMIT_MS } = {}) {
+    if (window.turnstile) return Promise.resolve(window.turnstile);
+    if (loader && !loader.failed) return loader.promise;
+    // Fallito prima, o tag lasciato da un caricamento precedente: si riparte.
+    resetTurnstileLoader();
+
+    scriptAttempt += 1;
+    const onloadName = `${ONLOAD_PREFIX}${scriptAttempt}`;
+    const script = document.createElement('script');
+    script.src = turnstileScriptUrl(scriptAttempt);
+    script.async = true;
+    script.defer = true;
+
+    const current = { script, failed: false, promise: null, cancel: () => {} };
+    current.promise = new Promise((resolve, reject) => {
+        const startedAt = Date.now();
+        let timer = null;
+        // I gestori chiamano succeed/fail solo dopo, a evento arrivato.
+        // onReady: callback onload di Turnstile ed evento load dello script.
+        const onReady = () => {
+            if (window.turnstile) succeed();
+        };
+        const onError = () => fail();
+        const stop = () => {
+            clearInterval(timer);
+            script.removeEventListener('load', onReady);
+            script.removeEventListener('error', onError);
+            // Callback onload di un tentativo chiuso: resta una funzione vuota,
+            // così uno script arrivato in ritardo la chiama senza effetti.
+            window[onloadName] = () => {};
+        };
+        const succeed = () => {
+            stop();
+            resolve(window.turnstile);
+        };
+        const fail = () => {
+            stop();
+            current.failed = true;
+            reject(new Error('Turnstile script not loaded'));
+        };
+        // Turnstile chiama window[onloadName] quando è pronto (parametro onload).
+        window[onloadName] = onReady;
+        script.addEventListener('load', onReady);
+        script.addEventListener('error', onError);
+        // Copre anche lo script arrivato senza evento load e fa da limite di tempo.
+        timer = setInterval(() => {
+            if (window.turnstile) succeed();
+            else if (Date.now() - startedAt > limitMs) fail();
+        }, POLL_INTERVAL_MS);
+        // Azzerato da «Riprova»: niente più callback da questo tentativo.
+        current.cancel = stop;
+    });
+
+    loader = current;
+    document.head.appendChild(script);
+    return current.promise;
+}
+
+// ── Widget ───────────────────────────────────────────────────────────────────
 
 /**
  * Stato della verifica:
  *   'off'      Turnstile non configurato (nessuna VITE_TURNSTILE_SITEKEY): invio libero;
- *   'idle'     modulo della home non ancora usato: lo script non è ancora caricato;
- *   'loading'  script o verifica in corso;
+ *   'idle'     caricamento non ancora partito (nella home, prima del primo uso del modulo);
+ *   'loading'  script o verifica in corso: solo da quando il caricamento è partito;
  *   'ready'    token valido: si può inviare;
  *   'expired'  token scaduto o verifica interrotta per tempo: va rifatta;
  *   'error'    script non caricato o errore del widget.
- * Transizioni (azioni): 'token' → ready; 'expired', 'timeout' → expired;
- * 'error' → error; 'retry', 'reset' → loading.
+ * Transizioni (azioni): 'start', 'retry', 'reset' → loading; 'token' → ready;
+ * 'expired', 'timeout' → expired; 'error' → error.
  */
 export function turnstileReducer(status, action) {
     switch (action) {
@@ -38,6 +143,7 @@ export function turnstileReducer(status, action) {
             return 'expired';
         case 'error':
             return 'error';
+        case 'start':
         case 'retry':
         case 'reset':
             return 'loading';
@@ -52,6 +158,96 @@ export function turnstileCanSubmit(status) {
 }
 
 /**
+ * Un widget Turnstile nel contenitore, con caricamento, «Riprova» e reset.
+ * Senza React, così la logica si prova anche fuori dal browser.
+ * @param {{ container: HTMLElement, sitekey: string, theme?: string,
+ *   onAction: (action: string) => void, limitMs?: number }} options
+ */
+export function createTurnstileSession({ container, sitekey, theme = 'dark', onAction, limitMs }) {
+    let widgetId = null;
+    let token = '';
+    let closed = false;
+    let attempt = 0;
+
+    const emit = (action, value = '') => {
+        if (closed) return;
+        token = action === 'token' ? value : '';
+        onAction(action);
+    };
+
+    const removeWidget = () => {
+        if (widgetId !== null && window.turnstile) {
+            try { window.turnstile.remove(widgetId); } catch { /* noop */ }
+        }
+        widgetId = null;
+        token = '';
+    };
+
+    const render = () => {
+        if (closed || widgetId !== null || !window.turnstile) return;
+        try {
+            widgetId = window.turnstile.render(container, {
+                sitekey,
+                theme,
+                callback: (value) => emit('token', value),
+                'expired-callback': () => emit('expired'),
+                'timeout-callback': () => emit('timeout'),
+                'error-callback': () => emit('error'),
+            });
+        } catch {
+            widgetId = null;
+            emit('error');
+        }
+    };
+
+    const start = () => {
+        if (closed) return;
+        attempt += 1;
+        const current = attempt;
+        // 'loading' (e «Verifica in corso…») solo da qui: il caricamento è partito.
+        emit('start');
+        loadTurnstileScript({ limitMs }).then(
+            () => { if (current === attempt) render(); },
+            () => { if (current === attempt) emit('error'); },
+        );
+    };
+
+    // «Riprova» dopo un errore, un timeout o un token scaduto: il widget si
+    // toglie e si ridisegna; se lo script non è mai arrivato, si toglie il tag
+    // in sospeso, si azzera il caricatore e lo si richiede.
+    const retry = () => {
+        if (closed) return;
+        removeWidget();
+        if (!window.turnstile) resetTurnstileLoader();
+        start();
+    };
+
+    // Dopo un invio il token è già stato usato: il widget rifà la verifica e
+    // il bottone resta disattivato fino al token nuovo.
+    const reset = () => {
+        if (closed || widgetId === null || !window.turnstile) return;
+        try {
+            window.turnstile.reset(widgetId);
+            emit('reset');
+        } catch {
+            retry();
+        }
+    };
+
+    return {
+        start,
+        retry,
+        reset,
+        getToken: () => token,
+        destroy: () => {
+            removeWidget();
+            closed = true;
+            attempt += 1;
+        },
+    };
+}
+
+/**
  * @param {{ current: HTMLElement | null }} containerRef contenitore del widget
  * @param {{ enabled?: boolean, theme?: 'dark' | 'light' | 'auto' }} options
  *   enabled=false non carica nulla: il modulo della home lo attiva alla prima
@@ -59,104 +255,28 @@ export function turnstileCanSubmit(status) {
  * @returns {{ status: string, getToken: () => string, reset: () => void, retry: () => void }}
  */
 export function useTurnstile(containerRef, { enabled = true, theme = 'dark' } = {}) {
-    const widgetIdRef = useRef(null);
-    const tokenRef = useRef('');
-    const [status, dispatch] = useReducer(turnstileReducer, 'loading');
-    // Cambia a ogni «Riprova» quando lo script non è mai arrivato: l'effetto
-    // riparte da capo e lo carica di nuovo.
-    const [attempt, setAttempt] = useState(0);
+    const sessionRef = useRef(null);
+    const [status, dispatch] = useReducer(turnstileReducer, 'idle');
 
     useEffect(() => {
-        if (!TURNSTILE_SITEKEY || !enabled) return undefined;
-        let cancelled = false;
-        const update = (action, token = '') => {
-            if (cancelled) return;
-            tokenRef.current = token;
-            dispatch(action);
-        };
-
-        const render = () => {
-            if (cancelled || !window.turnstile || !containerRef.current || widgetIdRef.current !== null) return;
-            try {
-                widgetIdRef.current = window.turnstile.render(containerRef.current, {
-                    sitekey: TURNSTILE_SITEKEY,
-                    theme,
-                    callback: (token) => update('token', token),
-                    'expired-callback': () => update('expired'),
-                    'timeout-callback': () => update('timeout'),
-                    'error-callback': () => update('error'),
-                });
-            } catch {
-                update('error');
-            }
-        };
-
-        let script = document.querySelector(`script[src="${TURNSTILE_SRC}"]`);
-        if (!script) {
-            script = document.createElement('script');
-            script.src = TURNSTILE_SRC;
-            script.async = true;
-            script.defer = true;
-            document.head.appendChild(script);
-        }
-        // Script non caricato: lo si toglie, così «Riprova» lo richiede da capo.
-        const onScriptError = () => {
-            script.remove();
-            update('error');
-        };
-        script.addEventListener('load', render);
-        script.addEventListener('error', onScriptError);
-
-        // Copre il caso in cui lo script sia già presente (visite successive).
-        const startedAt = Date.now();
-        const timer = setInterval(() => {
-            if (window.turnstile) {
-                render();
-                clearInterval(timer);
-            } else if (Date.now() - startedAt > POLL_LIMIT_MS) {
-                clearInterval(timer);
-                update('error');
-            }
-        }, POLL_INTERVAL_MS);
-
+        if (!TURNSTILE_SITEKEY || !enabled || !containerRef.current) return undefined;
+        const session = createTurnstileSession({
+            container: containerRef.current,
+            sitekey: TURNSTILE_SITEKEY,
+            theme,
+            onAction: dispatch,
+        });
+        sessionRef.current = session;
+        session.start();
         return () => {
-            cancelled = true;
-            clearInterval(timer);
-            script.removeEventListener('load', render);
-            script.removeEventListener('error', onScriptError);
-            if (widgetIdRef.current !== null && window.turnstile) {
-                try { window.turnstile.remove(widgetIdRef.current); } catch { /* noop */ }
-            }
-            widgetIdRef.current = null;
-            tokenRef.current = '';
+            session.destroy();
+            if (sessionRef.current === session) sessionRef.current = null;
         };
-    }, [containerRef, enabled, theme, attempt]);
+    }, [containerRef, enabled, theme]);
 
-    // Dopo un invio il token è già stato usato: il widget rifà la verifica e il
-    // bottone resta disattivato fino al token nuovo.
-    const reset = useCallback(() => {
-        if (window.turnstile && widgetIdRef.current !== null) {
-            try { window.turnstile.reset(widgetIdRef.current); } catch { /* noop */ }
-            tokenRef.current = '';
-            dispatch('reset');
-        }
-    }, []);
-
-    // «Riprova» dopo un errore o un token scaduto: si rifà la verifica nel widget
-    // se c'è, altrimenti si ricarica lo script.
-    const retry = useCallback(() => {
-        tokenRef.current = '';
-        dispatch('retry');
-        if (window.turnstile && widgetIdRef.current !== null) {
-            try {
-                window.turnstile.reset(widgetIdRef.current);
-                return;
-            } catch { /* si riparte da capo, sotto */ }
-        }
-        setAttempt((value) => value + 1);
-    }, []);
-
-    const getToken = useCallback(() => tokenRef.current, []);
+    const reset = useCallback(() => sessionRef.current?.reset(), []);
+    const retry = useCallback(() => sessionRef.current?.retry(), []);
+    const getToken = useCallback(() => sessionRef.current?.getToken() || '', []);
 
     const effectiveStatus = !TURNSTILE_SITEKEY ? 'off' : (enabled ? status : 'idle');
     return { status: effectiveStatus, getToken, reset, retry };

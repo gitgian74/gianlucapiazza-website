@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { CONSENT_EVENT, hasMarketingConsent } from './analyticsConsent';
-import { analyticsPageLocation } from './tracking';
+import { analyticsPageLocation, analyticsPagePath, isKnownAnalyticsPage } from './tracking';
 
 const META_PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID;
 let isMetaPixelInitialized = false;
@@ -28,6 +28,11 @@ function setupMetaPixel() {
     window.fbq.loaded = true;
     window.fbq.version = '2.0';
     window.fbq.queue = window.fbq.queue || [];
+    // Blocco 7, punto 2: niente PageView automatici del pixel ai cambi di
+    // cronologia della SPA (pushState, «Indietro»): userebbero l'URL completo,
+    // anche quello di una 404. I PageView li manda solo l'effetto qui sotto,
+    // e solo sulle route note.
+    window.fbq.disablePushState = true;
     window.fbq('init', META_PIXEL_ID);
 
     const script = document.createElement('script');
@@ -67,11 +72,19 @@ export function MetaPixel() {
             return;
         }
 
+        // Blocco 7, punto 2: sulle pagine 404 nessun PageView, e il pixel non
+        // si carica se non c'è già. Il pixel allega da solo l'URL completo
+        // della pagina, quindi «/404» nei parametri non basterebbe: il percorso
+        // richiesto, che può contenere dati personali, non deve uscire.
+        if (!isKnownAnalyticsPage()) {
+            return;
+        }
+
         setupMetaPixel();
 
         // Blocco 6, punto 2: come per GA4, solo il percorso, senza query string.
         window.fbq('track', 'PageView', {
-            page_path: location.pathname,
+            page_path: analyticsPagePath(),
             page_title: document.title,
             page_location: analyticsPageLocation(),
         });

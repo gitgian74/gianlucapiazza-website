@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
+import subprocess
+import zlib
 from html import unescape
 from pathlib import Path
 
@@ -166,6 +169,8 @@ def main() -> None:
     lead_magnet_pdf = ROOT / "public/lead-magnets/buyer-distributor-readiness-checklist.pdf"
     assert lead_magnet_pdf.exists(), "branded lead magnet PDF must exist (scripts/generate_lead_magnet_pdf.py)"
     assert lead_magnet_pdf.stat().st_size > 50_000, "lead magnet PDF looks truncated"
+    # Blocco 7, punto 6: anche il testo del PDF, non solo presenza e dimensione.
+    validate_lead_magnet_pdf(lead_magnet_pdf)
     assert_contains("src/pages/seo/seoPageData.js", "buyer-distributor-readiness-checklist.pdf")
 
     queue_path = ROOT / "content/editorial/gp-partners-linkedin-queue.json"
@@ -191,6 +196,398 @@ def main() -> None:
 # parola intera, maiuscole comprese, su pagine costruite e file llms.
 _FORBIDDEN = json.loads((ROOT / "scripts/forbidden-terms.json").read_text(encoding="utf-8"))
 CLIENT_NAMES = tuple(_FORBIDDEN["names"] + _FORBIDDEN["references"] + _FORBIDDEN["phrases"] + _FORBIDDEN["manualReview"])
+# Nel PDF come nel grep di check_seo_dist.mjs: senza distinzione tra maiuscole e
+# minuscole; i termini di «manualReview» come nelle pagine (parola intera, con
+# la maiuscola). «phrases» comprende la vecchia CTA della checklist.
+PDF_FORBIDDEN = tuple(_FORBIDDEN["names"] + _FORBIDDEN["references"] + _FORBIDDEN["phrases"])
+PDF_FORBIDDEN_WORDS = tuple(_FORBIDDEN["manualReview"])
+# Frasi che il testo estratto deve contenere: se mancano, l'estrazione non ha
+# funzionato e l'assenza dei termini vietati non dimostrerebbe nulla.
+PDF_ANCHORS = ("Buyer/Distributor", "Readiness Checklist", "gianlucapiazza.com")
+
+
+# ── Testo del PDF (blocco 7, punto 6) ────────────────────────────────────────
+# pdftotext (poppler-utils) se c'è; altrimenti una lettura in Python dei flussi
+# di testo: oggetti del file (anche dentro gli /ObjStm), flussi FlateDecode,
+# operatori di testo (Tf, Tj, TJ, ', ") decodificati con le CMap /ToUnicode dei
+# font, Form XObject compresi. Basta per i PDF di Chromium (Playwright), che
+# disegnano ogni riga in un blocco BT…ET, con gli spazi come glifi.
+# Se nessuno dei due legge il testo, il controllo fallisce con un messaggio chiaro.
+
+_PDF_WS = b" \t\r\n\f\x00"
+_PDF_DELIM = b"()<>[]{}/%"
+_PDF_REF = re.compile(rb"\s+(\d+)\s+R(?=[\s()<>\[\]{}/%]|$)")
+_PDF_OBJ = re.compile(rb"(\d+)\s+(\d+)\s+obj\b")
+_PDF_LENGTH = re.compile(rb"/Length\s+(\d+)\b(?!\s+\d+\s+R\b)")
+_PDF_EI = re.compile(rb"\sEI(?=[\s/]|$)")
+
+
+class _PdfRef(tuple):
+    """Riferimento indiretto «n g R»."""
+
+
+class _PdfName(str):
+    """Nome PDF, per esempio /Font."""
+
+
+class _PdfOp(str):
+    """Parola chiave: operatore di un flusso di contenuto, true, false, null."""
+
+
+def _pdf_skip(buf: bytes, i: int) -> int:
+    n = len(buf)
+    while i < n:
+        if buf[i] in _PDF_WS:
+            i += 1
+        elif buf[i] == 0x25:  # commento fino a fine riga
+            while i < n and buf[i] not in b"\r\n":
+                i += 1
+        else:
+            break
+    return i
+
+
+def _pdf_literal(buf: bytes, i: int) -> tuple[bytes, int]:
+    escapes = {0x6E: 0x0A, 0x72: 0x0D, 0x74: 0x09, 0x62: 0x08, 0x66: 0x0C}
+    out = bytearray()
+    depth = 0
+    i += 1
+    n = len(buf)
+    while i < n:
+        c = buf[i]
+        if c == 0x5C:  # barra rovesciata
+            i += 1
+            if i >= n:
+                break
+            e = buf[i]
+            if e in escapes:
+                out.append(escapes[e])
+                i += 1
+            elif 0x30 <= e <= 0x37:
+                j = i
+                while j < n and j < i + 3 and 0x30 <= buf[j] <= 0x37:
+                    j += 1
+                out.append(int(buf[i:j], 8) & 0xFF)
+                i = j
+            elif e in b"\r\n":
+                i += 2 if buf[i:i + 2] == b"\r\n" else 1
+            else:
+                out.append(e)
+                i += 1
+        elif c == 0x28:
+            depth += 1
+            out.append(c)
+            i += 1
+        elif c == 0x29:
+            if depth == 0:
+                return bytes(out), i + 1
+            depth -= 1
+            out.append(c)
+            i += 1
+        else:
+            out.append(c)
+            i += 1
+    return bytes(out), i
+
+
+def _pdf_parse(buf: bytes, i: int):
+    """Un oggetto PDF a partire da buf[i]: (valore, indice dopo il valore)."""
+    i = _pdf_skip(buf, i)
+    if i >= len(buf):
+        raise ValueError("unexpected end of PDF data")
+    if buf.startswith(b"<<", i):
+        out = {}
+        i += 2
+        while True:
+            i = _pdf_skip(buf, i)
+            if i >= len(buf):
+                raise ValueError("unterminated PDF dictionary")
+            if buf.startswith(b">>", i):
+                return out, i + 2
+            key, i = _pdf_parse(buf, i)
+            value, i = _pdf_parse(buf, i)
+            out[key] = value
+    c = buf[i]
+    if c == 0x5B:  # [
+        out = []
+        i += 1
+        while True:
+            i = _pdf_skip(buf, i)
+            if i >= len(buf):
+                raise ValueError("unterminated PDF array")
+            if buf[i] == 0x5D:
+                return out, i + 1
+            value, i = _pdf_parse(buf, i)
+            out.append(value)
+    if c == 0x28:  # (
+        return _pdf_literal(buf, i)
+    if c == 0x3C:  # < stringa esadecimale
+        j = buf.index(b">", i)
+        digits = bytes(b for b in buf[i + 1:j] if b not in _PDF_WS)
+        if len(digits) % 2:
+            digits += b"0"
+        return bytes.fromhex(digits.decode("ascii")), j + 1
+    j = i + 1 if c == 0x2F else i
+    while j < len(buf) and buf[j] not in _PDF_WS and buf[j] not in _PDF_DELIM:
+        j += 1
+    if c == 0x2F:  # /Nome
+        return _PdfName(buf[i + 1:j].decode("latin-1")), j
+    if j == i:  # delimitatore isolato (per esempio «}»): lo si salta
+        return _PdfOp(chr(c)), i + 1
+    token = buf[i:j]
+    try:
+        number = float(token) if b"." in token else int(token)
+    except ValueError:
+        return _PdfOp(token.decode("latin-1")), j
+    ref = _PDF_REF.match(buf, j) if isinstance(number, int) else None
+    if ref:
+        return _PdfRef((number, int(ref.group(1)))), ref.end()
+    return number, j
+
+
+def _pdf_inflate(head, raw: bytes):
+    filters = head.get("Filter") if isinstance(head, dict) else None
+    filters = [filters] if isinstance(filters, str) else list(filters or [])
+    for name in filters:
+        if name not in ("FlateDecode", "Fl"):
+            return None  # filtri delle immagini: non servono per il testo
+        raw = zlib.decompressobj().decompress(raw)
+    return raw
+
+
+def _pdf_objects(data: bytes) -> dict:
+    """numero dell'oggetto -> (valore, dati del flusso già decompressi o None)."""
+    objects: dict = {}
+    pos = 0
+    while True:
+        m = _PDF_OBJ.search(data, pos)
+        if not m:
+            break
+        start = m.end()
+        stream_at = data.find(b"stream", start)
+        end_at = data.find(b"endobj", start)
+        if stream_at != -1 and (end_at == -1 or stream_at < end_at):
+            head, _ = _pdf_parse(data[start:stream_at], 0)
+            body = stream_at + len(b"stream")
+            body += 2 if data[body:body + 2] == b"\r\n" else 1
+            length = _PDF_LENGTH.search(data, start, stream_at)
+            stop = body + int(length.group(1)) if length else data.find(b"endstream", body)
+            objects[int(m.group(1))] = (head, _pdf_inflate(head, data[body:stop]))
+            end_at = data.find(b"endobj", stop)
+        else:
+            if end_at == -1:
+                break
+            try:
+                objects[int(m.group(1))] = (_pdf_parse(data[start:end_at], 0)[0], None)
+            except ValueError:
+                pass
+        pos = end_at + len(b"endobj") if end_at != -1 else len(data)
+    # Oggetti compressi negli /ObjStm (PDF 1.5).
+    for head, stream in list(objects.values()):
+        if isinstance(head, dict) and head.get("Type") == "ObjStm" and stream:
+            first = int(head["First"])
+            numbers = [int(x) for x in stream[:first].split()]
+            for k in range(0, len(numbers) - 1, 2):
+                objects.setdefault(numbers[k], (_pdf_parse(stream, first + numbers[k + 1])[0], None))
+    return objects
+
+
+def _pdf_cmap(stream: bytes) -> tuple[dict, list]:
+    """CMap /ToUnicode: codice (byte) -> testo, e lunghezze dei codici."""
+    def utf16(hex_digits: bytes) -> str:
+        return bytes.fromhex(hex_digits.decode("ascii")).decode("utf-16-be", "replace")
+
+    mapping: dict = {}
+    lengths = set()
+    for block in re.findall(rb"begincodespacerange(.*?)endcodespacerange", stream, re.S):
+        for low in re.findall(rb"<([0-9A-Fa-f]+)>\s*<[0-9A-Fa-f]+>", block):
+            lengths.add(len(low) // 2)
+    for block in re.findall(rb"beginbfchar(.*?)endbfchar", stream, re.S):
+        for src, dst in re.findall(rb"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]*)>", block):
+            mapping[bytes.fromhex(src.decode("ascii"))] = utf16(dst)
+            lengths.add(len(src) // 2)
+    for block in re.findall(rb"beginbfrange(.*?)endbfrange", stream, re.S):
+        for low, high, dst in re.findall(rb"<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*(<[0-9A-Fa-f]*>|\[[^\]]*\])", block):
+            first, last, width = int(low, 16), int(high, 16), len(low) // 2
+            lengths.add(width)
+            if dst.startswith(b"["):
+                for k, target in enumerate(re.findall(rb"<([0-9A-Fa-f]*)>", dst)):
+                    mapping[(first + k).to_bytes(width, "big")] = utf16(target)
+            else:
+                base = bytes.fromhex(dst[1:-1].decode("ascii"))
+                for k in range(last - first + 1):
+                    value = (int.from_bytes(base, "big") + k).to_bytes(len(base), "big")
+                    mapping[(first + k).to_bytes(width, "big")] = value.decode("utf-16-be", "replace")
+    return mapping, sorted(lengths or {1}, reverse=True)
+
+
+def _pdf_page_text(objects: dict, content: bytes, resources, out: list, depth: int = 0) -> None:
+    def resolve(value):
+        seen = 0
+        while isinstance(value, _PdfRef) and seen < 32:
+            value = objects.get(value[0], (None, None))[0]
+            seen += 1
+        return value
+
+    resources = resolve(resources) or {}
+    fonts = resolve(resources.get("Font")) or {}
+    xobjects = resolve(resources.get("XObject")) or {}
+    decoders: dict = {}
+
+    def decoder(name):
+        if name not in decoders:
+            font = resolve(fonts.get(name)) or {}
+            unicode_ref = font.get("ToUnicode")
+            stream = objects.get(unicode_ref[0], (None, None))[1] if isinstance(unicode_ref, _PdfRef) else None
+            if stream:
+                decoders[name] = (*_pdf_cmap(stream), True)
+            else:  # senza ToUnicode: font semplice letto come Latin-1, Type0 illeggibile
+                decoders[name] = ({}, [2] if font.get("Subtype") == "Type0" else [1], font.get("Subtype") != "Type0")
+        return decoders[name]
+
+    def decode(raw: bytes, font) -> str:
+        mapping, lengths, readable = font
+        text = []
+        i = 0
+        while i < len(raw):
+            for width in lengths:
+                if raw[i:i + width] in mapping:
+                    text.append(mapping[raw[i:i + width]])
+                    i += width
+                    break
+            else:
+                width = lengths[-1]
+                text.append(raw[i:i + width].decode("latin-1") if readable and width == 1 else "�")
+                i += width
+        return "".join(text)
+
+    font = ({}, [1], True)
+    operands: list = []
+    last_y = None
+    i = 0
+    while True:
+        i = _pdf_skip(content, i)
+        if i >= len(content):
+            break
+        value, i = _pdf_parse(content, i)
+        if not isinstance(value, _PdfOp):
+            operands.append(value)
+            continue
+        if value == "BT":
+            out.append("\n")
+            last_y = None
+        elif value == "ET":
+            out.append("\n")
+        elif value == "Tf" and len(operands) >= 2:
+            font = decoder(operands[-2])
+        elif value in ("Tj", "'", '"') and operands and isinstance(operands[-1], bytes):
+            if value != "Tj":
+                out.append("\n")
+            out.append(decode(operands[-1], font))
+        elif value == "TJ" and operands and isinstance(operands[-1], list):
+            for item in operands[-1]:
+                if isinstance(item, bytes):
+                    out.append(decode(item, font))
+                elif isinstance(item, (int, float)) and item < -250:
+                    out.append(" ")
+        elif value in ("Td", "TD") and len(operands) >= 2 and operands[-1] != 0:
+            out.append("\n")
+        elif value == "T*":
+            out.append("\n")
+        elif value == "Tm" and len(operands) >= 6:
+            if last_y is not None and operands[-1] != last_y:
+                out.append("\n")
+            last_y = operands[-1]
+        elif value == "Do" and operands and isinstance(operands[-1], str) and depth < 8:
+            ref = xobjects.get(operands[-1])
+            head, stream = objects.get(ref[0], (None, None)) if isinstance(ref, _PdfRef) else (None, None)
+            if isinstance(head, dict) and head.get("Subtype") == "Form" and stream:
+                _pdf_page_text(objects, stream, head.get("Resources") or resources, out, depth + 1)
+        elif value == "ID":  # immagine in linea: dati binari fino a EI
+            end = _PDF_EI.search(content, i)
+            i = end.end() if end else len(content)
+        operands.clear()
+
+
+def pdf_text_python(data: bytes) -> str:
+    """Testo di un PDF letto in Python (vedi sopra); ValueError se non è un PDF leggibile."""
+    if not data.startswith(b"%PDF-"):
+        raise ValueError("not a PDF file")
+    objects = _pdf_objects(data)
+
+    def resolve(value):
+        while isinstance(value, _PdfRef):
+            value = objects.get(value[0], (None, None))[0]
+        return value
+
+    pages: list = []
+
+    def walk(node, inherited, depth=0):
+        node = resolve(node)
+        if not isinstance(node, dict) or depth > 32:
+            return
+        resources = node.get("Resources", inherited)
+        if node.get("Type") == "Pages" or "Kids" in node:
+            for kid in resolve(node.get("Kids")) or []:
+                walk(kid, resources, depth + 1)
+        else:
+            pages.append((node, resources))
+
+    catalogs = [head for head, _ in objects.values() if isinstance(head, dict) and head.get("Type") == "Catalog"]
+    if catalogs:
+        walk(catalogs[0].get("Pages"), None)
+    if not pages:  # senza catalogo leggibile: le pagine nell'ordine del file
+        pages = [(head, head.get("Resources")) for _, (head, _) in sorted(objects.items())
+                 if isinstance(head, dict) and head.get("Type") == "Page"]
+    if not pages:
+        raise ValueError("no pages found")
+    out: list = []
+    for page, resources in pages:
+        contents = resolve(page.get("Contents"))
+        refs = contents if isinstance(contents, list) else [page.get("Contents")]
+        streams = [objects.get(ref[0], (None, None))[1] for ref in refs if isinstance(ref, _PdfRef)]
+        content = b"\n".join(stream for stream in streams if stream)
+        _pdf_page_text(objects, content, resources, out)
+        out.append("\n\f")
+    return "".join(out)
+
+
+def pdf_text(pdf: Path) -> tuple[str, str]:
+    """(testo, strumento): pdftotext se c'è, altrimenti la lettura in Python."""
+    problems = []
+    tool = shutil.which("pdftotext")
+    if tool:
+        result = subprocess.run([tool, "-enc", "UTF-8", str(pdf), "-"], capture_output=True, check=False)
+        if result.returncode == 0:
+            return result.stdout.decode("utf-8", "replace"), "pdftotext"
+        problems.append(f"pdftotext exit {result.returncode}: {result.stderr.decode('utf-8', 'replace').strip()[:200]}")
+    else:
+        problems.append("pdftotext not found")
+    try:
+        return pdf_text_python(pdf.read_bytes()), "python"
+    except Exception as error:  # qualunque errore di lettura: messaggio unico sotto
+        problems.append(f"Python reader failed: {error}")
+    raise AssertionError(
+        f"{pdf.name}: cannot extract the PDF text, so forbidden terms cannot be checked "
+        f"({'; '.join(problems)}). Install poppler-utils (pdftotext) and run the validator again."
+    )
+
+
+def validate_lead_magnet_pdf(pdf: Path, text_source=pdf_text) -> str:
+    """Blocco 7, punto 6: nel testo del PDF nessun termine vietato (scripts/forbidden-terms.json),
+    compresa la vecchia CTA della checklist. Restituisce lo strumento usato."""
+    text, tool = text_source(pdf)
+    flat = " ".join(text.split())
+    missing = [anchor for anchor in PDF_ANCHORS if anchor not in flat]
+    assert not missing, (
+        f"{pdf.name}: text extracted with {tool} is not readable (missing {missing}), so forbidden "
+        f"terms cannot be checked. Install poppler-utils (pdftotext) and run the validator again."
+    )
+    lowered = flat.lower()
+    found = [term for term in PDF_FORBIDDEN if term.lower() in lowered]
+    found += [term for term in PDF_FORBIDDEN_WORDS if re.search(rf"\b{re.escape(term)}\b", flat)]
+    assert not found, f"{pdf.name} (text extracted with {tool}) contains forbidden terms: {found}"
+    return tool
 
 # Blocco 2 (proposta §5.1): pagine unite nel servizio 1 e tolte con un 301.
 MERGED_PAGES = (
@@ -306,6 +703,14 @@ def validate_redirects() -> None:
         assert _redirect_target(redirects, APEX_HOST, landing) is None, f"{host}{path} → {target} is a chain (second hop)"
     for path in ("/", "/about", "/mercati/caraibi", "/contact"):
         assert _redirect_target(redirects, APEX_HOST, path) is None, f"{APEX_HOST}{path} must not redirect"
+    # Blocco 7, punto 4: un redirect verso un file statico (per esempio
+    # un'immagine rinominata) deve portare a un file che esiste in public/.
+    # Se il file viene tolto, si toglie anche la regola (apex e www): il
+    # vecchio URL dà 404 invece di un redirect verso un 404.
+    for rule in redirects:
+        target = rule["destination"].replace(APEX_URL, "", 1)
+        if "$" not in target and re.search(r"\.[A-Za-z0-9]{2,5}$", target):
+            assert (ROOT / "public" / target.lstrip("/")).is_file(), f"redirect {rule['source']} -> {rule['destination']}: file missing in public/"
     for old in MERGED_PAGES:
         for lang, source in (("it", old), ("en", f"/en{old}")):
             rules = [r for r in apex if r.get("source") == source]

@@ -124,3 +124,13 @@ Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/riposizioname
   - JSON-LD, title, description, canonical e hreflang uguali tra HTML statico e pagina React sulle 46 URL.
 - Sono nel codice, ma senza un controllo automatico dedicato (la checklist manuale è nel report): il comportamento del widget Turnstile vero (token, scadenza, errore di rete), il bottone del video da tastiera e sopra il banner cookie, il cambio di «riduci movimento» con la pagina aperta.
 - humanize-copy: non usata. Le stringhe nuove sono etichette brevi e neutre (stato della verifica, «Riprova», etichetta del bottone del video), annotate in AMBIGUITA.md (blocco 6, punti 4–8).
+
+## Riposizionamento, blocco 7 — Correzioni finali e pulizia file approvata (12/12/2026)
+
+Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/riposizionamento-home-2026-12-12. Skill richieste dal brief comune (regola 11):
+
+- frontend-design: ancora assente da `~/.claude/skills` (ricontrollato: ci sono skill Blender e GP). Il plugin ufficiale c'è, ma il blocco non cambia l'aspetto del sito: nessun testo e nessuno stile nuovo, salvo `visibility: hidden` sul bottone del video quando è `inert`. Non l'ho riletta.
+- web-design-guidelines, react-best-practices, a11y-audit: non presenti, quindi non usate. Controlli equivalenti con due script (non nel repo):
+  - `.cache/verifica-blocco-7/check-blocco-7.mjs` (172 controlli, più una prova negativa): render lato server di home e Contatti con e senza Turnstile; caricatore e widget simulati (timeout, errore dello script, errore e scadenza del widget, «Riprova», reset dopo l'invio, cambio pagina); percorsi, referrer ed eventi di GA4, Vercel e Meta su una 404 con un'email nel percorso; file cancellati, redirect, validatore e PDF;
+  - `.cache/verifica-blocco-7/check-browser.py` (27 controlli, Chromium headless con Playwright, rete esterna intercettata): «Riprova» fa davvero una seconda richiesta dello script; in home nessuna richiesta e nessun «Verifica in corso…» prima del focus; dataLayer di GA4 e coda del pixel su una 404, dopo una navigazione e con «Indietro»; bottone del video fuori da Tab e dall'albero di accessibilità (`get_by_role`) quando è invisibile, di nuovo raggiungibile in cima.
+- humanize-copy: non usata. Nessun testo nuovo.

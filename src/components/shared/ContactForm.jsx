@@ -258,10 +258,13 @@ export function ContactForm({
                 <Send size={20} />
             </Button>
 
-            {/* Stato della verifica antispam, sotto il bottone (blocco 6, punto 1). */}
+            {/* Stato della verifica antispam, sotto il bottone (blocco 6, punto 1).
+                «Verifica in corso…» solo da quando il caricamento è partito
+                (blocco 7, punto 1): nella home, prima del primo focus o tocco nel
+                modulo, il bottone è disattivato e la riga resta vuota. */}
             {TURNSTILE_SITEKEY && (
                 <div id={verifyStatusId} role="status" aria-live="polite" className="text-center text-sm text-muted-foreground">
-                    {(verification === 'idle' || verification === 'loading') && (
+                    {verification === 'loading' && (
                         <p>{t.contact.form.verifying}</p>
                     )}
                     {(verification === 'error' || verification === 'expired') && (

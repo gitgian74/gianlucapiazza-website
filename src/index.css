@@ -291,6 +291,13 @@ body {
   transition: bottom 0.25s ease-out, background-color 0.15s ease-out, color 0.15s ease-out;
 }
 
+/* Blocco 7, punto 3: con la hero sfumata il bottone ha inert (Home.jsx).
+   visibility: hidden lo toglie da Tab e dall'albero di accessibilità anche nei
+   browser che non conoscono inert; a quell'opacità non si vede già più. */
+.hero-video-toggle[inert] {
+  visibility: hidden;
+}
+
 /* Sotto i 640 px il bottone non sta accanto alla CTA: sotto la CTA resta una
    fascia alta quanto il bottone. La fascia c'è sempre, anche prima che il
    video parta o con il video spento, così il testo non si sposta (CLS zero). */

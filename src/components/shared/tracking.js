@@ -1,5 +1,6 @@
 import { track } from '@vercel/analytics/react';
 import { hasAnalyticsConsent, hasMarketingConsent, getStoredConsent } from './analyticsConsent';
+import { analyticsPathFor, knownRoutePath } from '../../lib/analyticsPath';
 
 const ATTRIBUTION_STORAGE_KEY = 'siteAttribution';
 const SESSION_STORAGE_KEY = 'siteSession';
@@ -35,27 +36,49 @@ export function clampAttribution(attribution) {
 
 // Analytics (GA4, Vercel, Meta) riceve solo il percorso della pagina: niente
 // query string, che può contenere dati personali (per esempio ?email=…), e
-// niente hash (blocco 6, punto 2).
+// niente hash (blocco 6, punto 2). E solo il percorso di una route nota: sulle
+// pagine 404 «/404», mai il percorso richiesto (blocco 7, punto 2).
 export function analyticsPagePath() {
-    return typeof window === 'undefined' ? '' : window.location.pathname;
+    return typeof window === 'undefined' ? '' : analyticsPathFor(window.location.pathname);
 }
 
 export function analyticsPageLocation() {
-    return typeof window === 'undefined' ? '' : `${window.location.origin}${window.location.pathname}`;
+    return typeof window === 'undefined' ? '' : `${window.location.origin}${analyticsPagePath()}`;
 }
 
-// Difesa in più per i percorsi passati dagli eventi: tutto ciò che segue «?» o «#» va via.
-const withoutQuery = (value) => (typeof value === 'string' ? value.split(/[?#]/)[0] : value);
+/** true se la pagina aperta è una route nota, false su una 404. */
+export function isKnownAnalyticsPage() {
+    return typeof window !== 'undefined' && knownRoutePath(window.location.pathname) !== null;
+}
 
-// Referrer per GA4, anche lui senza query: una pagina del sito aperta con
-// ?email=… e ricaricata finirebbe altrimenti in page_referrer.
+// Referrer per GA4 (blocco 7, punto 2): da un altro sito solo l'origine
+// (schema e host); dal sito stesso solo il percorso della route nota («/404»
+// se sconosciuta). Mai query, hash o percorsi di altri siti.
 export function analyticsReferrer() {
-    return typeof document === 'undefined' ? '' : withoutQuery(document.referrer || '');
+    if (typeof document === 'undefined' || !document.referrer) return '';
+    let url;
+    try {
+        url = new URL(document.referrer);
+    } catch {
+        return '';
+    }
+    if (typeof window !== 'undefined' && url.origin === window.location.origin) {
+        return analyticsPathFor(url.pathname);
+    }
+    return url.host ? `${url.protocol}//${url.host}` : '';
 }
 
-// Vercel Analytics (pageview ed eventi): l'URL esce senza query string né hash.
+// Vercel Analytics (pageview ed eventi): l'URL esce come origine + route nota
+// («/404» sulle pagine sconosciute), senza query string né hash. Un URL non
+// leggibile non parte (null annulla l'evento).
 export function stripVercelEventUrl(event) {
-    return { ...event, url: withoutQuery(event.url) };
+    let url;
+    try {
+        url = new URL(event.url);
+    } catch {
+        return null;
+    }
+    return { ...event, url: `${url.origin}${analyticsPathFor(url.pathname)}` };
 }
 
 function nowIso() {
@@ -194,10 +217,14 @@ export function trackSiteEvent(name, properties = {}, options = {}) {
         return;
     }
 
+    // Percorsi solo di route note (o «/404»), anche quando li passa il
+    // chiamante (per esempio gli eventi di scroll con location.pathname).
     const eventProperties = {
         ...properties,
-        path: withoutQuery(properties.path) || analyticsPagePath(),
-        ...('page_path' in properties ? { page_path: withoutQuery(properties.page_path) } : {}),
+        path: properties.path ? analyticsPathFor(String(properties.path)) : analyticsPagePath(),
+        ...('page_path' in properties
+            ? { page_path: properties.page_path ? analyticsPathFor(String(properties.page_path)) : analyticsPagePath() }
+            : {}),
     };
 
     // Le conversioni per le campagne passano solo da GA4 (options.vercel ===

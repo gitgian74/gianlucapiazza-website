@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import {
     ArrowRight,
@@ -39,6 +39,10 @@ const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
 const prefersReducedMotion = () => typeof window !== 'undefined'
     && typeof window.matchMedia === 'function'
     && window.matchMedia(REDUCED_MOTION_QUERY).matches;
+
+// Sotto questa opacità il testo dell'hero e il bottone del video sono
+// considerati invisibili: niente clic e (per il bottone) niente Tab.
+const HERO_HIDDEN_OPACITY = 0.05;
 
 const TRUST_ICONS = [Globe, MapIcon, Route];
 const AREA_ICONS = {
@@ -128,7 +132,17 @@ export function Home() {
     const veilOpacity = useTransform(scrollY, [0, viewportH * 1.2], [0, 1]);
     // Hero text fades out early so it never clashes with the content scrolling over it
     const heroContentOpacity = useTransform(scrollY, [0, viewportH * 0.35], [1, 0]);
-    const heroPointerEvents = useTransform(heroContentOpacity, (o) => (o < 0.05 ? 'none' : 'auto'));
+    const heroPointerEvents = useTransform(heroContentOpacity, (o) => (o < HERO_HIDDEN_OPACITY ? 'none' : 'auto'));
+    // Blocco 7, punto 3: quando la hero è sfumata (scroll oltre ~35% del
+    // viewport) il bottone del video è invisibile, quindi esce dall'ordine di
+    // tabulazione e dall'albero di accessibilità; tornando su torna focusabile.
+    // Stessa soglia dei pointer-events, dallo stesso MotionValue.
+    const [videoToggleHidden, setVideoToggleHidden] = useState(
+        () => heroContentOpacity.get() < HERO_HIDDEN_OPACITY
+    );
+    useMotionValueEvent(heroContentOpacity, 'change', (o) => {
+        setVideoToggleHidden(o < HERO_HIDDEN_OPACITY);
+    });
 
     return (
         <div className="min-h-screen">
@@ -202,13 +216,18 @@ export function Home() {
                 {/* Blocco 6, punto 5: pausa/riproduci del video. Piccolo bottone a
                     icona in basso a destra, fuori dal gruppo della CTA; c'è solo
                     quando c'è il video (con «riduci movimento» resta il poster).
-                    Etichetta fissa, lo stato è in aria-pressed (premuto = in pausa). */}
+                    Etichetta fissa, lo stato è in aria-pressed (premuto = in pausa).
+                    Blocco 7, punto 3: invisibile → inert, tabIndex -1 e
+                    aria-hidden (più visibility: hidden in index.css). */}
                 {videoOn && (
                     <motion.button
                         type="button"
                         onClick={toggleVideo}
                         aria-label={hero.videoPause}
                         aria-pressed={videoPaused}
+                        inert={videoToggleHidden}
+                        tabIndex={videoToggleHidden ? -1 : undefined}
+                        aria-hidden={videoToggleHidden ? 'true' : undefined}
                         className="hero-video-toggle flex h-10 w-10 items-center justify-center rounded-full bg-slate-950/55 text-white/90 ring-1 ring-white/25 backdrop-blur-sm hover:bg-slate-950/75 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                         style={{ opacity: heroContentOpacity, pointerEvents: heroPointerEvents }}
                     >

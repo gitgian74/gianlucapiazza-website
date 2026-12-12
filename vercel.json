@@ -444,17 +444,6 @@
       "permanent": true
     },
     {
-      "source": "/images/project-teslasuit.png",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.gianlucapiazza.com"
-        }
-      ],
-      "destination": "https://gianlucapiazza.com/images/project-haptic-suit.png",
-      "permanent": true
-    },
-    {
       "source": "/images/project-rfi-surveillance.jpg",
       "has": [
         {
@@ -649,11 +638,6 @@
     {
       "source": "/images/project-acque-minerali.jpg",
       "destination": "/images/project-mineral-water.jpg",
-      "permanent": true
-    },
-    {
-      "source": "/images/project-teslasuit.png",
-      "destination": "/images/project-haptic-suit.png",
       "permanent": true
     },
     {
