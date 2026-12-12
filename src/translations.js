@@ -311,16 +311,9 @@ export const translations = {
       },
       info: {
         title: 'Informazioni di Contatto',
-        entityLabel: 'Società',
-        entity: '8Hz LLC, operativa con il marchio GP & Partners',
-        addressLabel: 'Sede (USA)',
-        addressUS: '8Hz LLC, 4660 Arboretum Cir Unit 201, Naples FL 34112',
         emailLabel: 'Email',
-        callLabel: 'Call',
-        callLink: 'Prenota una Market Readiness Call',
-        languagesLabel: 'Lingue',
-        languages: 'Italiano e inglese',
-        privacyLabel: 'Richieste sulla privacy',
+        locationLabel: 'Dove',
+        location: 'Miami, Florida',
         linkedin: 'LinkedIn',
         founderLinkedin: 'Profilo LinkedIn di Gianluca Piazza',
         followSocial: 'Seguici sui social'
@@ -355,7 +348,7 @@ export const translations = {
     cookieConsent: {
       title: 'Preferenze privacy',
       text: 'Questo sito usa preferenze tecniche locali. Vercel Web Analytics e GA4 vengono attivati solo se accetti la misurazione analytics nella',
-      marketingText: 'Il Meta Pixel viene caricato solo con consenso marketing separato e solo se configurato nel sito.',
+      marketingText: 'Il pixel pubblicitario di una piattaforma social di terze parti viene caricato solo con consenso marketing separato e solo se configurato nel sito.',
       acceptAll: 'Accetta tutto',
       acceptAnalytics: 'Solo analytics',
       decline: 'Rifiuta',
@@ -383,7 +376,7 @@ export const translations = {
           "Prompt e messaggi inseriti volontariamente nello strumento AI Market Research, trattati tramite API Google Gemini per generare la risposta.",
           "Dati aggregati di utilizzo tramite Vercel Web Analytics, previo consenso analytics e senza cookie di terza parte.",
           "Preferenze tecniche salvate nel browser, come scelta della lingua ed esito del banner cookie.",
-          "Dati di navigazione per misurazione marketing tramite Meta Pixel, solo previo consenso marketing: pagine visitate, referrer, browser, dispositivo e interazioni tecniche essenziali alla misurazione."
+          "Dati di navigazione per misurazione marketing tramite il pixel pubblicitario di una piattaforma social di terze parti, solo previo consenso marketing: pagine visitate, referrer, browser, dispositivo e interazioni tecniche essenziali alla misurazione."
         ]
       },
       purpose: {
@@ -395,7 +388,7 @@ export const translations = {
           'Generare risposte alle richieste inviate allo strumento AI Market Research',
           'Migliorare l\'esperienza utente sul sito',
           'Analisi statistiche aggregate sull\'utilizzo del sito, sui referrer e sulle pagine visitate',
-          'Misurare l’efficacia di campagne e contenuti social/advertising tramite Meta Pixel, solo previo consenso marketing',
+          'Misurare l’efficacia di campagne e contenuti social/advertising tramite il pixel pubblicitario di una piattaforma social di terze parti, solo previo consenso marketing',
           'Sicurezza, prevenzione abusi e corretto funzionamento tecnico del sito'
         ]
       },
@@ -417,9 +410,9 @@ export const translations = {
           "Cloudflare Turnstile: caricato sulla sola pagina di contatto per distinguere le persone dai bot. È una misura tecnica di sicurezza necessaria al funzionamento del modulo e non richiede consenso preventivo.",
           "Vercel Web Analytics: attivato solo dopo consenso analytics. Misura pagine visitate, referrer, browser, sistema operativo, paese e tipo di dispositivo, senza cookie di terza parte.",
           "Google Analytics 4: attivato solo dopo consenso analytics. Imposta i cookie _ga e _ga_7DW4MMZWP3, entrambi con durata di 2 anni, usati per distinguere gli utenti e mantenere lo stato della sessione. L’indirizzo IP è anonimizzato.",
-          "Meta Pixel: caricato solo dopo consenso marketing separato e solo se configurato con un Pixel ID valido. Imposta il cookie _fbp, durata 3 mesi, usato per l’attribuzione delle campagne.",
+          "Pixel pubblicitario di una piattaforma social di terze parti: caricato solo dopo consenso marketing separato e solo se configurato con un Pixel ID valido. Imposta il cookie _fbp, durata 3 mesi, usato per l’attribuzione delle campagne.",
           "Dati di provenienza del contatto: siteAttribution nel local storage e siteSession nella sessione del browser, contenenti parametri UTM, referrer e un identificativo di sessione. Salvati solo con consenso analytics e rimossi automaticamente se il consenso manca o viene revocato.",
-          "Google Ads e TikTok Pixel: non attivi. Eventuali tag futuri saranno attivati solo dopo aggiornamento dell’informativa e consenso preventivo."
+          "Google Ads e pixel pubblicitari di altre piattaforme social: non attivi. Eventuali tag futuri saranno attivati solo dopo aggiornamento dell’informativa e consenso preventivo."
         ],
         management: 'Le scelte possono essere modificate in qualsiasi momento dal link «Preferenze cookie» presente nel footer di ogni pagina, che riapre il banner: revocare il consenso è tanto semplice quanto prestarlo. In alternativa i cookie e lo storage possono essere gestiti dalle impostazioni del browser. Se il browser invia un segnale Global Privacy Control, il sito lo tratta come opposizione al marketing.'
       },
@@ -430,7 +423,7 @@ export const translations = {
           "Vercel Inc. (Stati Uniti) per hosting, deploy, sicurezza, log tecnici e Web Analytics.",
           "Cloudflare, Inc. (Stati Uniti) come CDN e proxy dell’intero dominio: tratta indirizzo IP e dati tecnici di ogni visita, e fornisce il servizio antibot Turnstile sul modulo di contatto.",
           "Google LLC (Stati Uniti) per Google Analytics 4 e per le API Gemini utilizzate dallo strumento AI Market Research.",
-          "Meta Platforms, Inc. (Stati Uniti) per il Pixel, solo previo consenso marketing e solo se il Pixel ID è configurato.",
+          "Il fornitore del pixel pubblicitario (Stati Uniti), solo previo consenso marketing e solo se il Pixel ID è configurato.",
           "Resend (Stati Uniti) per il recapito delle email generate dal modulo di contatto, incluse la notifica al Titolare e la conferma inviata all’utente."
         ],
         transfer: 'Alcuni fornitori possono trattare dati fuori da UE/SEE o dal paese dell’utente. Quando richiesto, il trasferimento avviene sulla base di garanzie appropriate, come clausole contrattuali standard, decisioni di adeguatezza, Data Privacy Framework o misure equivalenti disponibili.'
@@ -455,7 +448,7 @@ export const translations = {
       },
       usPrivacy: {
         title: 'Utenti USA e mercati internazionali',
-        text: 'Per utenti negli Stati Uniti e in altri paesi, questa informativa è pensata per fornire una disclosure chiara su categorie di dati, finalità, fornitori, tecnologie di tracking e diritti disponibili. Se una legge statale USA applicabile, inclusa CCPA/CPRA per residenti in California, attribuisce diritti specifici, l’utente può richiedere accesso, cancellazione, correzione, portabilità e opt-out da vendita o condivisione per pubblicità comportamentale. Il sito non vende dati personali in cambio di denaro; l’uso di Meta Pixel o tecnologie simili può essere considerato “sharing”/targeted advertising in alcune giurisdizioni e viene quindi attivato solo previo consenso marketing, salvo opt-out browser come Global Privacy Control.'
+        text: 'Per utenti negli Stati Uniti e in altri paesi, questa informativa è pensata per fornire una disclosure chiara su categorie di dati, finalità, fornitori, tecnologie di tracking e diritti disponibili. Se una legge statale USA applicabile, inclusa CCPA/CPRA per residenti in California, attribuisce diritti specifici, l’utente può richiedere accesso, cancellazione, correzione, portabilità e opt-out da vendita o condivisione per pubblicità comportamentale. Il sito non vende dati personali in cambio di denaro; l’uso del pixel pubblicitario o di tecnologie simili può essere considerato “sharing”/targeted advertising in alcune giurisdizioni e viene quindi attivato solo previo consenso marketing, salvo opt-out browser come Global Privacy Control.'
       },
       contact: {
         title: 'Contatti Privacy',
@@ -780,16 +773,9 @@ export const translations = {
       },
       info: {
         title: 'Contact Information',
-        entityLabel: 'Company',
-        entity: '8Hz LLC, trading as GP & Partners',
-        addressLabel: 'Office (USA)',
-        addressUS: '8Hz LLC, 4660 Arboretum Cir Unit 201, Naples FL 34112',
         emailLabel: 'Email',
-        callLabel: 'Call',
-        callLink: 'Book a Market Readiness Call',
-        languagesLabel: 'Languages',
-        languages: 'Italian and English',
-        privacyLabel: 'Privacy requests',
+        locationLabel: 'Where',
+        location: 'Miami, Florida',
         linkedin: 'LinkedIn',
         founderLinkedin: 'Gianluca Piazza on LinkedIn',
         followSocial: 'Follow us on social'
@@ -824,7 +810,7 @@ export const translations = {
     cookieConsent: {
       title: 'Privacy preferences',
       text: 'This website uses local technical preferences. Vercel Web Analytics and GA4 are activated only if you accept analytics measurement in the',
-      marketingText: 'Meta Pixel is loaded only with separate marketing consent and only if it is configured on the website.',
+      marketingText: 'The advertising pixel of a third-party social platform is loaded only with separate marketing consent and only if it is configured on the website.',
       acceptAll: 'Accept all',
       acceptAnalytics: 'Analytics only',
       decline: 'Reject',
@@ -852,7 +838,7 @@ export const translations = {
           "Prompts and messages voluntarily entered in the AI Market Research tool, processed through the Google Gemini APIs to generate the answer.",
           "Aggregated usage data through Vercel Web Analytics, after analytics consent and without third-party cookies.",
           "Technical preferences stored in the browser, such as the chosen language and the cookie banner outcome.",
-          "Navigation data for marketing measurement through the Meta Pixel, only after marketing consent: visited pages, referrer, browser, device and technical interactions essential to measurement."
+          "Navigation data for marketing measurement through the advertising pixel of a third-party social platform, only after marketing consent: visited pages, referrer, browser, device and technical interactions essential to measurement."
         ]
       },
       purpose: {
@@ -864,7 +850,7 @@ export const translations = {
           'Generate answers to requests submitted through the AI Market Research tool',
           'Improve user experience on the site',
           'Aggregate statistical analysis of site usage, referrers and visited pages',
-          'Measure the effectiveness of social and advertising campaigns through Meta Pixel, only after marketing consent',
+          'Measure the effectiveness of social and advertising campaigns through the advertising pixel of a third-party social platform, only after marketing consent',
           'Security, abuse prevention and correct technical operation of the website'
         ]
       },
@@ -886,9 +872,9 @@ export const translations = {
           "Cloudflare Turnstile: loaded on the contact page only, to tell people from bots. It is a technical security measure necessary for the form to work and requires no prior consent.",
           "Vercel Web Analytics: enabled only after analytics consent. It measures visited pages, referrer, browser, operating system, country and device type, without third-party cookies.",
           "Google Analytics 4: enabled only after analytics consent. It sets the cookies _ga and _ga_7DW4MMZWP3, both lasting 2 years, used to distinguish users and keep session state. The IP address is anonymised.",
-          "Meta Pixel: loaded only after separate marketing consent and only if configured with a valid Pixel ID. It sets the _fbp cookie, lasting 3 months, used for campaign attribution.",
+          "Advertising pixel of a third-party social platform: loaded only after separate marketing consent and only if configured with a valid Pixel ID. It sets the _fbp cookie, lasting 3 months, used for campaign attribution.",
           "Contact attribution data: siteAttribution in local storage and siteSession in session storage, holding UTM parameters, referrer and a session identifier. Stored only with analytics consent and removed automatically if consent is absent or withdrawn.",
-          "Google Ads and TikTok Pixel: not active. Any future tags will be enabled only after updating this policy and obtaining prior consent."
+          "Google Ads and advertising pixels of other social platforms: not active. Any future tags will be enabled only after updating this policy and obtaining prior consent."
         ],
         management: 'Choices can be changed at any time through the «Cookie preferences» link in the footer of every page, which reopens the banner: withdrawing consent is as easy as giving it. Cookies and storage can also be managed from the browser settings. If the browser sends a Global Privacy Control signal, the site treats it as an objection to marketing.'
       },
@@ -899,7 +885,7 @@ export const translations = {
           "Vercel Inc. (United States) for hosting, deployment, security, technical logs and Web Analytics.",
           "Cloudflare, Inc. (United States) as CDN and proxy for the whole domain: it processes the IP address and technical data of every visit, and provides the Turnstile anti-bot service on the contact form.",
           "Google LLC (United States) for Google Analytics 4 and for the Gemini APIs used by the AI Market Research tool.",
-          "Meta Platforms, Inc. (United States) for the Pixel, only after marketing consent and only if the Pixel ID is configured.",
+          "The advertising pixel provider (United States), only after marketing consent and only if the Pixel ID is configured.",
           "Resend (United States) for delivering the emails generated by the contact form, including the notification to the Controller and the confirmation sent to the user."
         ],
         transfer: 'Some providers may process data outside the EU/EEA or the user’s country. Where required, transfers rely on appropriate safeguards such as standard contractual clauses, adequacy decisions, the Data Privacy Framework or equivalent available measures.'
@@ -924,7 +910,7 @@ export const translations = {
       },
       usPrivacy: {
         title: 'US Users and International Markets',
-        text: 'For users in the United States and other countries, this notice is designed to clearly disclose data categories, purposes, providers, tracking technologies and available rights. If an applicable US state law, including CCPA/CPRA for California residents, grants specific rights, users may request access, deletion, correction, portability and opt-out from sale or sharing for behavioral advertising. The website does not sell personal data for money; Meta Pixel or similar technologies may be considered “sharing”/targeted advertising in some jurisdictions and are therefore enabled only after marketing consent, unless the browser sends an opt-out signal such as Global Privacy Control.'
+        text: 'For users in the United States and other countries, this notice is designed to clearly disclose data categories, purposes, providers, tracking technologies and available rights. If an applicable US state law, including CCPA/CPRA for California residents, grants specific rights, users may request access, deletion, correction, portability and opt-out from sale or sharing for behavioral advertising. The website does not sell personal data for money; the advertising pixel or similar technologies may be considered “sharing”/targeted advertising in some jurisdictions and are therefore enabled only after marketing consent, unless the browser sends an opt-out signal such as Global Privacy Control.'
       },
       contact: {
         title: 'Privacy Contact',

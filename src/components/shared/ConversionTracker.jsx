@@ -56,6 +56,16 @@ function classifyLink(link, currentPath) {
     return null;
 }
 
+// Testo del link da mandare a GA4 senza mai includere un indirizzo email: per i
+// mailto il testo visibile e' l'indirizzo stesso, quindi si manda 'email'.
+function ctaTextOf(link) {
+    const href = link.getAttribute('href') || '';
+    if (href.trim().toLowerCase().startsWith('mailto:')) return 'email';
+    const text = (link.textContent || '').trim().replace(/\s+/g, ' ');
+    if (text.includes('@')) return 'email';
+    return text.slice(0, 60);
+}
+
 export function ConversionTracker() {
     useEffect(() => {
         const handleClick = (event) => {
@@ -77,7 +87,7 @@ export function ConversionTracker() {
             trackSiteEvent(match.event, {
                 destination: match.destination,
                 placement: placementOf(link),
-                cta_text: (link.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 60),
+                cta_text: ctaTextOf(link),
                 page_path: window.location.pathname,
             }, { vercel: false });
         };

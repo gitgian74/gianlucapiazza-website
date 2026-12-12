@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { LangLink as Link } from '../components/shared/LangLink';
 import { useLanguage } from '../hooks/use-language';
-import { Send, Building2, MapPin, Mail, CalendarCheck, Languages, ShieldCheck } from 'lucide-react';
+import { Send, MapPin, Mail } from 'lucide-react';
 import { PageHeader } from '../components/shared/PageHeader';
 import { Section } from '../components/shared/Section';
 import { Card } from '../components/shared/Card';
@@ -22,6 +22,8 @@ const TURNSTILE_SITEKEY = import.meta.env.VITE_TURNSTILE_SITEKEY;
 // tu e non finisce nel codice per svista.
 const FALLBACK_EMAIL = import.meta.env.VITE_CONTACT_FALLBACK_EMAIL;
 const TURNSTILE_SRC = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+// Unico recapito mostrato nella scheda contatti.
+const CONTACT_EMAIL = 'mail@gianlucapiazza.com';
 
 // Riga della scheda contatti: icona + etichetta + valore. Le etichette sono
 // termini (dt) e i valori le relative definizioni (dd) per i lettori di schermo.
@@ -212,45 +214,16 @@ export function Contact() {
                             <h2 className="text-2xl font-bold text-white mb-8">{t.contact.info.title}</h2>
 
                             <dl className="space-y-6">
-                                <InfoRow icon={Building2} label={t.contact.info.entityLabel}>
-                                    <p className="text-lg font-medium text-white">{t.contact.info.entity}</p>
-                                </InfoRow>
-                                <InfoRow icon={MapPin} label={t.contact.info.addressLabel}>
-                                    <p className="text-lg font-medium text-white">{t.contact.info.addressUS}</p>
-                                </InfoRow>
-                                {FALLBACK_EMAIL && (
-                                    <InfoRow icon={Mail} label={t.contact.info.emailLabel}>
-                                        <a
-                                            href={`mailto:${FALLBACK_EMAIL}`}
-                                            className="text-lg font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-white break-all"
-                                        >
-                                            {FALLBACK_EMAIL}
-                                        </a>
-                                    </InfoRow>
-                                )}
-                                {hasBooking && (
-                                    <InfoRow icon={CalendarCheck} label={t.contact.info.callLabel}>
-                                        <a
-                                            href={BOOKING_URL}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="inline-flex items-center gap-2 text-lg font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-white"
-                                        >
-                                            {t.contact.info.callLink}
-                                        </a>
-                                    </InfoRow>
-                                )}
-                                <InfoRow icon={Languages} label={t.contact.info.languagesLabel}>
-                                    <p className="text-lg font-medium text-white">{t.contact.info.languages}</p>
-                                </InfoRow>
-                                <InfoRow icon={ShieldCheck} label={t.contact.info.privacyLabel}>
+                                <InfoRow icon={Mail} label={t.contact.info.emailLabel}>
                                     <a
-                                        href={`mailto:${t.privacy.controller.email}`}
-                                        data-no-conversion
+                                        href={`mailto:${CONTACT_EMAIL}`}
                                         className="text-lg font-medium text-white underline underline-offset-4 decoration-white/30 hover:decoration-white break-all"
                                     >
-                                        {t.privacy.controller.email}
+                                        {CONTACT_EMAIL}
                                     </a>
+                                </InfoRow>
+                                <InfoRow icon={MapPin} label={t.contact.info.locationLabel}>
+                                    <p className="text-lg font-medium text-white">{t.contact.info.location}</p>
                                 </InfoRow>
                             </dl>
 

@@ -168,16 +168,16 @@ export const marketLandingData = {
       "whyItems": [
         "Quarta area metropolitana USA per popolazione e quinta per PIL, con un’economia che supera quella della maggior parte dei Paesi del mondo.",
         "Prima destinazione americana per il trasferimento di sedi aziendali da sette anni consecutivi: capitali, talento e consumatori in costante afflusso.",
-        "Sede di oltre venti società Fortune 500 e del corridoio corporate di Plano–Frisco (Toyota, JPMorgan Chase, Liberty Mutual, Charles Schwab).",
+        "Sede di oltre venti tra le maggiori società americane e del corridoio corporate di Plano–Frisco (grandi gruppi dell'automotive, della finanza e delle assicurazioni).",
         "Il Dallas Market Center è il più grande marketplace wholesale di arredo e design del Nord America: una vetrina naturale per il Made in Italy.",
-        "Hub logistico tra i primi del Texas: DFW International Airport per il cargo aereo e l'inland port di AllianceTexas (BNSF, FedEx) per ferro e gomma.",
+        "Hub logistico tra i primi del Texas: DFW International Airport per il cargo aereo e l'inland port di AllianceTexas (grandi operatori ferroviari e di spedizioni) per ferro e gomma.",
         "Texas senza imposta sul reddito d'impresa statale e clima business-friendly: costi operativi inferiori rispetto alle coste e tempi di avvio rapidi."
       ],
       "markets": "Aree di Intervento",
       "marketsList": [
         {
           "name": "Dallas",
-          "note": "Centro finanziario e commerciale, dove nasce la Texas Stock Exchange e si concentra il retail premium."
+          "note": "Centro finanziario e commerciale, dove nasce la nuova borsa valori texana e si concentra il retail premium."
         },
         {
           "name": "Fort Worth",
@@ -244,16 +244,16 @@ export const marketLandingData = {
       "whyItems": [
         "Fourth-largest US metro by population and fifth by GDP, with an economy larger than that of most countries in the world.",
         "The number-one US metro for corporate headquarters relocations for seven straight years: capital, talent and consumers keep flowing in.",
-        "Home to more than twenty Fortune 500 companies and the Plano–Frisco corporate corridor (Toyota, JPMorgan Chase, Liberty Mutual, Charles Schwab).",
+        "Home to more than twenty of America's largest companies and the Plano–Frisco corporate corridor (major automotive, finance and insurance groups).",
         "The Dallas Market Center is North America's largest wholesale home and design marketplace: a natural showcase for Made in Italy.",
-        "One of Texas' leading logistics hubs: DFW International Airport for air cargo and the AllianceTexas inland port (BNSF, FedEx) for rail and road.",
+        "One of Texas' leading logistics hubs: DFW International Airport for air cargo and the AllianceTexas inland port (major rail and shipping operators) for rail and road.",
         "No state corporate income tax and a business-friendly climate: lower operating costs than the coasts and fast time-to-market."
       ],
       "markets": "Areas of Operation",
       "marketsList": [
         {
           "name": "Dallas",
-          "note": "Financial and commercial core, home to the new Texas Stock Exchange and to premium retail."
+          "note": "Financial and commercial core, home to the new Texas stock exchange and to premium retail."
         },
         {
           "name": "Fort Worth",
@@ -323,7 +323,7 @@ export const marketLandingData = {
       "why": "Perché Houston",
       "whyItems": [
         "Sesta economia metropolitana USA e prima area del Paese per crescita di popolazione: domanda in espansione e clima fiscale favorevole, senza imposta statale sul reddito in Texas.",
-        "Capitale mondiale dell'energia, con oltre 4.000 aziende del settore e circa 14 multinazionali energetiche tra le Fortune Global 500 (ExxonMobil, Phillips 66, ConocoPhillips): hub naturale per meccanica, oil & gas service e tecnologie industriali italiane.",
+        "Capitale mondiale dell'energia, con oltre 4.000 aziende del settore e circa 14 multinazionali energetiche tra le maggiori aziende al mondo (grandi gruppi petroliferi e della raffinazione): hub naturale per meccanica, oil & gas service e tecnologie industriali italiane.",
         "Texas Medical Center, tra i più grandi complessi sanitari al mondo, con circa 10 milioni di pazienti l'anno: bacino per dispositivi medicali, biotech e forniture specializzate.",
         "Port Houston, primo porto degli Stati Uniti per tonnellaggio estero, e l'aeroporto George Bush Intercontinental: logistica import diretta dall'Italia senza passare dagli hub della East Coast.",
         "Comunità d'affari internazionale concentrata nell'area Galleria/Uptown, con la più alta densità di consolati e servizi professionali in lingua: ingresso più morbido per chi arriva da fuori.",
@@ -399,7 +399,7 @@ export const marketLandingData = {
       "why": "Why Houston",
       "whyItems": [
         "Sixth-largest US metro economy and the nation's top area for population growth: expanding demand and a favorable tax climate, with no state income tax in Texas.",
-        "World capital of energy, home to over 4,000 energy firms and around 14 Fortune Global 500 energy multinationals (ExxonMobil, Phillips 66, ConocoPhillips): a natural hub for Italian machinery, oil & gas services and industrial technology.",
+        "World capital of energy, home to over 4,000 energy firms and around 14 energy multinationals among the world's largest companies (major oil and refining groups): a natural hub for Italian machinery, oil & gas services and industrial technology.",
         "The Texas Medical Center, one of the largest medical complexes in the world treating roughly 10 million patients a year: a market for medical devices, biotech and specialized supplies.",
         "Port Houston, the No.1 US port by foreign tonnage, plus George Bush Intercontinental Airport: direct import logistics from Italy without routing through East Coast hubs.",
         "An international business community clustered in the Galleria/Uptown area, with the highest density of consulates and English-speaking professional services: a softer landing for newcomers.",
@@ -475,12 +475,12 @@ export const marketLandingData = {
       "seoDesc": "GP & Partners accompagna le aziende italiane a San Antonio (Texas): porta d'ingresso sul corridoio USMCA, military, sanità, automotive e nearshoring messicano.",
       "hero": "Mercato San Antonio",
       "heroSub": "La porta del Texas meridionale sul corridoio commerciale USA-Messico",
-      "intro": "Un'azienda italiana dovrebbe guardare a San Antonio perché è il cuore del corridoio I-35, l'asse USMCA da cui transita gran parte del traffico merci tra Stati Uniti e Messico: posizione ideale per logistica e distribuzione nazionale. Per le PMI italiane si aggiungono Port San Antonio, interamente in Free Trade Zone con aeroporto cargo e due ferrovie Class I, un'economia diversificata su difesa, sanità, automotive (stabilimento Toyota) e turismo, e costi operativi più bassi di Dallas, Austin o delle metropoli costiere. GP & Partners è il partner operativo: seleziona distributori e buyer, struttura le partnership e presidia il territorio.",
+      "intro": "Un'azienda italiana dovrebbe guardare a San Antonio perché è il cuore del corridoio I-35, l'asse USMCA da cui transita gran parte del traffico merci tra Stati Uniti e Messico: posizione ideale per logistica e distribuzione nazionale. Per le PMI italiane si aggiungono Port San Antonio, interamente in Free Trade Zone con aeroporto cargo e due ferrovie Class I, un'economia diversificata su difesa, sanità, automotive (lo stabilimento di un grande costruttore automobilistico) e turismo, e costi operativi più bassi di Dallas, Austin o delle metropoli costiere. GP & Partners è il partner operativo: seleziona distributori e buyer, struttura le partnership e presidia il territorio.",
       "why": "Perché San Antonio",
       "whyItems": [
         "Snodo del corridoio I-35 USMCA: gran parte del traffico merci tra USA e Messico transita da qui, ideale per logistica e distribuzione nazionale",
-        "Port San Antonio interamente in Free Trade Zone, con aeroporto cargo, due ferrovie Class I e terminal intermodale Union Pacific",
-        "Hub manifatturiero automotive e aerospaziale: lo stabilimento Toyota (Tundra e Sequoia) con il suo indotto di fornitori on-site",
+        "Port San Antonio interamente in Free Trade Zone, con aeroporto cargo, due ferrovie Class I e terminal intermodale ferroviario",
+        "Hub manifatturiero automotive e aerospaziale: lo stabilimento di un grande costruttore automobilistico (pick-up e SUV) con il suo indotto di fornitori on-site",
         "Forte concentrazione di difesa e cybersecurity attorno a Joint Base San Antonio, tra le maggiori degli Stati Uniti",
         "Polo sanitario e bioscientifico di rilievo, con miliardi di attività economica annua e oltre centomila addetti",
         "Costi operativi e immobiliari più contenuti di Dallas, Austin o delle metropoli costiere, con manodopera in forte crescita"
@@ -501,7 +501,7 @@ export const marketLandingData = {
         },
         {
           "name": "South Side & confine messicano",
-          "note": "Polo automotive Toyota e gateway sul nearshoring verso le maquiladoras messicane"
+          "note": "Polo automotive di un grande costruttore e gateway sul nearshoring verso le maquiladoras messicane"
         },
         {
           "name": "Austin (corridoio I-35)",
@@ -530,11 +530,11 @@ export const marketLandingData = {
         ],
         [
           "Che vantaggi offre Port San Antonio per importare e distribuire prodotti italiani?",
-          "Port San Antonio si trova interamente in una Free Trade Zone e combina aeroporto cargo, due ferrovie Class I e un terminal intermodale Union Pacific: per un'azienda italiana è una base naturale per import, magazzinaggio e distribuzione dal Texas verso il resto del Paese."
+          "Port San Antonio si trova interamente in una Free Trade Zone e combina aeroporto cargo, due ferrovie Class I e un terminal intermodale ferroviario: per un'azienda italiana è una base naturale per import, magazzinaggio e distribuzione dal Texas verso il resto del Paese."
         ],
         [
           "Quali settori italiani funzionano meglio a San Antonio?",
-          "A San Antonio i settori più promettenti per le aziende italiane sono la componentistica automotive e aerospaziale, trainata dallo stabilimento Toyota e dal suo indotto di fornitori; difesa e cybersecurity attorno a Joint Base San Antonio; sanità e bioscienze; e food & beverage e arredo retail premium nel circuito turistico di Downtown e River Walk."
+          "A San Antonio i settori più promettenti per le aziende italiane sono la componentistica automotive e aerospaziale, trainata dallo stabilimento di un grande costruttore automobilistico e dal suo indotto di fornitori; difesa e cybersecurity attorno a Joint Base San Antonio; sanità e bioscienze; e food & beverage e arredo retail premium nel circuito turistico di Downtown e River Walk."
         ],
         [
           "San Antonio è una buona base per il nearshoring con il Messico?",
@@ -551,12 +551,12 @@ export const marketLandingData = {
       "seoDesc": "GP & Partners helps Italian companies enter San Antonio, Texas: a gateway on the USMCA corridor across defense, healthcare, automotive and Mexico nearshoring.",
       "hero": "San Antonio Market",
       "heroSub": "South Texas gateway to the US-Mexico trade corridor",
-      "intro": "Italian companies should consider San Antonio because it sits at the heart of the I-35 USMCA corridor, the axis carrying a large share of US-Mexico freight — a prime position for logistics and nationwide distribution. For Italian SMEs, the case is strengthened by Port San Antonio, located entirely within a Free Trade Zone with a cargo airport and two Class I railroads, an economy diversified across defense, healthcare, automotive (the Toyota plant) and tourism, and lower operating costs than Dallas, Austin or the coastal metros. GP & Partners acts as the operating partner: vetting distributors and buyers, structuring partnerships and maintaining a local presence.",
+      "intro": "Italian companies should consider San Antonio because it sits at the heart of the I-35 USMCA corridor, the axis carrying a large share of US-Mexico freight — a prime position for logistics and nationwide distribution. For Italian SMEs, the case is strengthened by Port San Antonio, located entirely within a Free Trade Zone with a cargo airport and two Class I railroads, an economy diversified across defense, healthcare, automotive (the plant of a major carmaker) and tourism, and lower operating costs than Dallas, Austin or the coastal metros. GP & Partners acts as the operating partner: vetting distributors and buyers, structuring partnerships and maintaining a local presence.",
       "why": "Why San Antonio",
       "whyItems": [
         "Hub of the I-35 USMCA corridor: a large share of US-Mexico freight passes through here, ideal for logistics and nationwide distribution",
-        "Port San Antonio sits entirely within a Free Trade Zone, with a cargo airport, two Class I railroads and a Union Pacific intermodal terminal",
-        "Automotive and aerospace manufacturing hub, anchored by the Toyota plant (Tundra and Sequoia) and its cluster of on-site suppliers",
+        "Port San Antonio sits entirely within a Free Trade Zone, with a cargo airport, two Class I railroads and a rail intermodal terminal",
+        "Automotive and aerospace manufacturing hub, anchored by the plant of a major carmaker (pickups and SUVs) and its cluster of on-site suppliers",
         "Strong defense and cybersecurity concentration around Joint Base San Antonio, among the largest in the United States",
         "Major healthcare and bioscience cluster, generating billions in annual economic activity and over a hundred thousand jobs",
         "Lower operating and real-estate costs than Dallas, Austin or the coastal metros, with a fast-growing workforce"
@@ -577,7 +577,7 @@ export const marketLandingData = {
         },
         {
           "name": "South Side & Mexican border",
-          "note": "Toyota automotive hub and gateway to nearshoring with Mexican maquiladoras"
+          "note": "Automotive hub of a major carmaker and gateway to nearshoring with Mexican maquiladoras"
         },
         {
           "name": "Austin (I-35 corridor)",
@@ -606,11 +606,11 @@ export const marketLandingData = {
         ],
         [
           "What advantages does Port San Antonio offer for importing Italian products?",
-          "Port San Antonio sits entirely within a Free Trade Zone and combines a cargo airport, two Class I railroads and a Union Pacific intermodal terminal: for an Italian company it is a natural base for importing, warehousing and distributing from Texas to the rest of the country."
+          "Port San Antonio sits entirely within a Free Trade Zone and combines a cargo airport, two Class I railroads and a rail intermodal terminal: for an Italian company it is a natural base for importing, warehousing and distributing from Texas to the rest of the country."
         ],
         [
           "Which Italian sectors perform best in San Antonio?",
-          "In San Antonio, the strongest opportunities for Italian companies are automotive and aerospace components, driven by the Toyota plant and its cluster of on-site suppliers; defense and cybersecurity around Joint Base San Antonio; healthcare and bioscience; and food & beverage and premium retail furnishing in the Downtown and River Walk tourism circuit."
+          "In San Antonio, the strongest opportunities for Italian companies are automotive and aerospace components, driven by the plant of a major carmaker and its cluster of on-site suppliers; defense and cybersecurity around Joint Base San Antonio; healthcare and bioscience; and food & beverage and premium retail furnishing in the Downtown and River Walk tourism circuit."
         ],
         [
           "Is San Antonio a good base for nearshoring with Mexico?",
@@ -631,10 +631,10 @@ export const marketLandingData = {
       "seoDesc": "Entra a New York con GP & Partners: strategia, distributori e buyer locali, accesso alla Camera Italo-Americana e supporto fiere per aziende italiane.",
       "hero": "Mercato di New York",
       "heroSub": "La porta d'ingresso al mercato statunitense per il Made in Italy",
-      "intro": "Un'azienda italiana entra nel mercato di New York perché è la piazza economica più densa e influente degli Stati Uniti: capitale di finanza (Wall Street, NYSE, Nasdaq), moda, design e media, dove chi convince i buyer acquisisce credibilità sull'intero mercato americano. L'area Tri-State è tra i maggiori bacini USA per vino e specialità italiane, e il Porto di New York e New Jersey — il più grande della costa atlantica — ne alimenta la logistica. GP & Partners affianca le PMI italiane come partner operativo: distributori, importatori, buyer, partnership e presidio locale continuativo.",
+      "intro": "Un'azienda italiana entra nel mercato di New York perché è la piazza economica più densa e influente degli Stati Uniti: capitale di finanza (Wall Street e le principali borse valori USA), moda, design e media, dove chi convince i buyer acquisisce credibilità sull'intero mercato americano. L'area Tri-State è tra i maggiori bacini USA per vino e specialità italiane, e il Porto di New York e New Jersey — il più grande della costa atlantica — ne alimenta la logistica. GP & Partners affianca le PMI italiane come partner operativo: distributori, importatori, buyer, partnership e presidio locale continuativo.",
       "why": "Perché New York",
       "whyItems": [
-        "Capitale finanziaria degli Stati Uniti: sede di Wall Street, della New York Stock Exchange e del Nasdaq, è il centro di gravità per capitali, investitori e servizi professionali.",
+        "Capitale finanziaria degli Stati Uniti: sede di Wall Street e delle principali borse valori USA, è il centro di gravità per capitali, investitori e servizi professionali.",
         "Capitale americana di moda, design e media: dagli showroom del Garment District alle vetrine di lusso di Fifth e Madison Avenue, è il banco di prova decisivo per brand di moda, arredo e lifestyle.",
         "Mercato di punta per il Made in Italy alimentare: l'area Tri-State è tra i maggiori bacini USA per vino e specialità italiane, e gli Stati Uniti sono la prima destinazione dell'olio d'oliva italiano.",
         "Hub logistico di prima classe: il Porto di New York e New Jersey è il più grande della costa atlantica, mentre JFK, Newark e LaGuardia formano il principale gateway aereo internazionale del Paese.",
@@ -707,10 +707,10 @@ export const marketLandingData = {
       "seoDesc": "Enter New York with GP & Partners: entry strategy, local distributors and buyers, Italy-America Chamber access and trade-show support for Italian companies.",
       "hero": "New York Market",
       "heroSub": "The gateway to the US market for Italian excellence",
-      "intro": "Italian companies enter the New York market because it is the most concentrated, influential business arena in the United States: the capital of finance (Wall Street, the NYSE, Nasdaq), fashion, design and media, where winning over buyers builds credibility across the entire US market. The Tri-State area is among the largest US markets for Italian wine and specialty foods, and the Port of New York and New Jersey — the largest on the East Coast — anchors its logistics. GP & Partners works alongside Italian SMEs as their operating partner: distributors, importers, buyers, partnerships and an ongoing local presence.",
+      "intro": "Italian companies enter the New York market because it is the most concentrated, influential business arena in the United States: the capital of finance (Wall Street and the main US stock exchanges), fashion, design and media, where winning over buyers builds credibility across the entire US market. The Tri-State area is among the largest US markets for Italian wine and specialty foods, and the Port of New York and New Jersey — the largest on the East Coast — anchors its logistics. GP & Partners works alongside Italian SMEs as their operating partner: distributors, importers, buyers, partnerships and an ongoing local presence.",
       "why": "Why New York",
       "whyItems": [
-        "Financial capital of the United States: home to Wall Street, the New York Stock Exchange and Nasdaq, it is the center of gravity for capital, investors and professional services.",
+        "Financial capital of the United States: home to Wall Street and the main US stock exchanges, it is the center of gravity for capital, investors and professional services.",
         "America's capital of fashion, design and media: from the Garment District showrooms to the luxury windows of Fifth and Madison Avenue, it is the decisive proving ground for fashion, furniture and lifestyle brands.",
         "A leading market for Italian food and wine: the Tri-State area is among the largest US markets for Italian wine and specialty foods, and the United States is the top destination for Italian olive oil.",
         "First-class logistics hub: the Port of New York and New Jersey is the largest on the East Coast, while JFK, Newark and LaGuardia form the nation's leading international air gateway.",
@@ -1099,11 +1099,11 @@ export const marketLandingData = {
       "seoDesc": "Entra nella Silicon Valley con GP & Partners: strategia, distributori e partner locali, accesso a camere e network italo-americani per aziende italiane.",
       "hero": "Mercato Silicon Valley",
       "heroSub": "Il polo tecnologico e ad alto reddito della Bay Area: la porta d'accesso premium degli innovatori e dei capitali USA.",
-      "intro": "Le aziende italiane dovrebbero guardare alla Silicon Valley perché l'area di San Jose concentra la più alta densità di milionari e miliardari degli Stati Uniti ed è la capitale mondiale della tecnologia, con i quartier generali di Apple, Google, Nvidia e Meta. Per le PMI italiane significa clienti con altissimo potere d'acquisto e una committenza residenziale — da Atherton a Palo Alto — tra le più ricettive verso design, arredo e food & beverage premium made in Italy. GP & Partners opera come partner operativo: seleziona distributori e buyer, apre i network italo-americani della Bay Area e presidia il mercato dopo l'ingresso.",
+      "intro": "Le aziende italiane dovrebbero guardare alla Silicon Valley perché l'area di San Jose concentra la più alta densità di milionari e miliardari degli Stati Uniti ed è la capitale mondiale della tecnologia, con i quartier generali dei maggiori gruppi tecnologici al mondo. Per le PMI italiane significa clienti con altissimo potere d'acquisto e una committenza residenziale — da Atherton a Palo Alto — tra le più ricettive verso design, arredo e food & beverage premium made in Italy. GP & Partners opera come partner operativo: seleziona distributori e buyer, apre i network italo-americani della Bay Area e presidia il mercato dopo l'ingresso.",
       "why": "Perché Silicon Valley",
       "whyItems": [
         "Una delle economie metropolitane più ricche degli USA: la zona di San Jose ha la più alta concentrazione di milionari e miliardari del Paese, con una clientela ideale per food & beverage premium, design e lusso italiano.",
-        "Capitale mondiale della tecnologia: quartier generali di Apple (Cupertino), Google/Alphabet (Mountain View), Nvidia e Meta, e un flusso di venture capital tra i più importanti al mondo.",
+        "Capitale mondiale della tecnologia: quartier generali dei maggiori gruppi tecnologici al mondo (da Cupertino a Mountain View) e un flusso di venture capital tra i più importanti al mondo.",
         "Comunità d'affari italo-americana attiva: Italian Chamber of Commerce Northern California, BAIA (Business Association Italy America) e IACCW offrono network, eventi e contatti reali nella Bay Area.",
         "Cultura del design e dell'eccellenza: la committenza residenziale di Atherton, Palo Alto e Los Altos è tra le più ricettive negli USA per arredo, cucine e finiture made in Italy.",
         "Tre aeroporti internazionali — San Jose (SJC), San Francisco (SFO) e Oakland (OAK) — più il porto di Oakland: logistica e accessibilità tra le migliori della West Coast.",
@@ -1117,11 +1117,11 @@ export const marketLandingData = {
         },
         {
           "name": "Cupertino / Sunnyvale / Santa Clara",
-          "note": "Corridoio dei grandi campus tech (Apple, Nvidia) e dei buyer corporate ad alto budget."
+          "note": "Corridoio dei grandi campus tech e dei buyer corporate ad alto budget."
         },
         {
           "name": "Palo Alto / Mountain View",
-          "note": "Cuore della penisola: Stanford, Google e venture capital, dove si formano partnership e decisioni d'acquisto."
+          "note": "Cuore della penisola: Stanford, grandi gruppi tech e venture capital, dove si formano partnership e decisioni d'acquisto."
         },
         {
           "name": "Atherton / Los Altos / Menlo Park",
@@ -1175,11 +1175,11 @@ export const marketLandingData = {
       "seoDesc": "Enter Silicon Valley with GP & Partners: entry strategy, local distributors and partners, access to Italian-American chambers and networks for Italian firms.",
       "hero": "Silicon Valley Market",
       "heroSub": "The Bay Area's high-income tech powerhouse: the premium gateway to US innovators and capital.",
-      "intro": "Italian companies should consider Silicon Valley because the San Jose area holds the highest concentration of millionaires and billionaires in the United States and is the world capital of technology, headquarters to Apple, Google, Nvidia and Meta. For Italian SMEs that means customers with exceptional purchasing power and residential clients — from Atherton to Palo Alto — among the most receptive in the US to Italian design, furniture and premium food and beverage. GP & Partners acts as an operating partner: vetting distributors and buyers, opening the Bay Area's Italian-American networks, and staying on the ground after entry.",
+      "intro": "Italian companies should consider Silicon Valley because the San Jose area holds the highest concentration of millionaires and billionaires in the United States and is the world capital of technology, headquarters to the world's largest technology groups. For Italian SMEs that means customers with exceptional purchasing power and residential clients — from Atherton to Palo Alto — among the most receptive in the US to Italian design, furniture and premium food and beverage. GP & Partners acts as an operating partner: vetting distributors and buyers, opening the Bay Area's Italian-American networks, and staying on the ground after entry.",
       "why": "Why Silicon Valley",
       "whyItems": [
         "One of the wealthiest US metro economies: the San Jose area holds the country's highest concentration of millionaires and billionaires, an ideal customer base for premium food & beverage, design and Italian luxury.",
-        "World capital of technology: headquarters of Apple (Cupertino), Google/Alphabet (Mountain View), Nvidia and Meta, with one of the largest venture-capital flows on the planet.",
+        "World capital of technology: headquarters of the world's largest technology groups (from Cupertino to Mountain View), with one of the largest venture-capital flows on the planet.",
         "An active Italian-American business community: the Italian Chamber of Commerce Northern California, BAIA (Business Association Italy America) and IACCW provide real networks, events and contacts across the Bay Area.",
         "A culture of design and excellence: the residential clientele of Atherton, Palo Alto and Los Altos is among the most receptive in the US to made-in-Italy furniture, kitchens and finishes.",
         "Three international airports — San Jose (SJC), San Francisco (SFO) and Oakland (OAK) — plus the Port of Oakland: among the best logistics and access on the West Coast.",
@@ -1193,11 +1193,11 @@ export const marketLandingData = {
         },
         {
           "name": "Cupertino / Sunnyvale / Santa Clara",
-          "note": "Corridor of the major tech campuses (Apple, Nvidia) and high-budget corporate buyers."
+          "note": "Corridor of the major tech campuses and high-budget corporate buyers."
         },
         {
           "name": "Palo Alto / Mountain View",
-          "note": "Heart of the peninsula: Stanford, Google and venture capital, where partnerships and buying decisions form."
+          "note": "Heart of the peninsula: Stanford, major tech groups and venture capital, where partnerships and buying decisions form."
         },
         {
           "name": "Atherton / Los Altos / Menlo Park",
@@ -1567,11 +1567,11 @@ export const marketLandingData = {
       "seoDesc": "GP & Partners apre Las Vegas e il Nevada alle PMI italiane. Hospitality, food & beverage, luxury, entertainment: business development specializzato.",
       "hero": "Mercato Las Vegas & Nevada",
       "heroSub": "Il polo globale dell'hospitality e dell'entertainment — opportunità uniche per il Made in Italy",
-      "intro": "Le aziende italiane dovrebbero puntare su Las Vegas perché è uno dei mercati più concentrati al mondo per luxury hospitality e food & beverage premium: 42 milioni di visitatori l'anno, oltre 200 hotel di lusso — MGM, Wynn, Bellagio, Caesars — e più di 15.000 ristoranti con forte domanda di prodotti italiani. È anche l'hub delle grandi fiere americane — CES, NAB Show, MAGIC — e il Nevada non applica income tax. GP & Partners affianca le PMI italiane come partner operativo: identifica buyer e distributori, struttura accordi di fornitura con i resort del Strip e presidia il mercato in loco.",
+      "intro": "Le aziende italiane dovrebbero puntare su Las Vegas perché è uno dei mercati più concentrati al mondo per luxury hospitality e food & beverage premium: 42 milioni di visitatori l'anno, oltre 200 hotel di lusso, tra cui i principali resort di Las Vegas, e più di 15.000 ristoranti con forte domanda di prodotti italiani. È anche l'hub delle grandi fiere americane — CES, NAB Show, MAGIC — e il Nevada non applica income tax. GP & Partners affianca le PMI italiane come partner operativo: identifica buyer e distributori, struttura accordi di fornitura con i resort del Strip e presidia il mercato in loco.",
       "why": "Perché Las Vegas & Nevada",
       "whyItems": [
         "42 milioni di visitatori internazionali/anno — mercato captive premium",
-        "Oltre 200 hotel di lusso: MGM, Wynn, Bellagio, Caesars — acquirenti di prodotti Made in Italy",
+        "Oltre 200 hotel di lusso, tra cui i principali resort di Las Vegas: acquirenti di prodotti Made in Italy",
         "Nessun income tax in Nevada — vantaggi fiscali per strutture societarie",
         "Hub per fiere di settore: CES, NAB Show, MAGIC, ConExpo — porta di accesso a tutto il mercato USA",
         "Food & beverage: 15.000+ ristoranti, forte domanda di prodotti italiani premium",
@@ -1589,7 +1589,7 @@ export const marketLandingData = {
         },
         {
           "name": "Luxury Retail",
-          "note": "The Strip: Hermès, Prada, Gucci — aperture punti vendita e distributori"
+          "note": "The Strip: le grandi maison del lusso europeo — aperture punti vendita e distributori"
         },
         {
           "name": "Fiere & Convention",
@@ -1618,7 +1618,7 @@ export const marketLandingData = {
       "faqs": [
         [
           "Come vendo agli hotel e ai resort del Strip di Las Vegas?",
-          "Attraverso accordi di fornitura strutturati con i grandi gruppi del Strip — MGM, Wynn, Bellagio, Caesars — che acquistano food & beverage, amenities, design e arredi. GP & Partners identifica i buyer giusti tra gli oltre 200 hotel di lusso di Las Vegas e segue l'accordo dalla qualifica alla firma."
+          "Attraverso accordi di fornitura strutturati con i grandi gruppi del Strip, i principali resort di Las Vegas, che acquistano food & beverage, amenities, design e arredi. GP & Partners identifica i buyer giusti tra gli oltre 200 hotel di lusso di Las Vegas e segue l'accordo dalla qualifica alla firma."
         ],
         [
           "Le fiere di Las Vegas convengono a un'azienda italiana?",
@@ -1643,11 +1643,11 @@ export const marketLandingData = {
       "seoDesc": "GP & Partners opens the Las Vegas and Nevada market for Italian SMEs. Hospitality, food & beverage, luxury, entertainment — specialized business development.",
       "hero": "Las Vegas & Nevada Market",
       "heroSub": "The global hub for hospitality and entertainment — unique opportunities for Made in Italy",
-      "intro": "Italian companies should target the Las Vegas market because it is one of the world's most concentrated markets for luxury hospitality and premium food & beverage: 42 million visitors a year, over 200 luxury hotels — MGM, Wynn, Bellagio, Caesars — and more than 15,000 restaurants with strong demand for Italian products. It is also the hub for major US trade shows — CES, NAB Show, MAGIC — and Nevada levies no income tax. GP & Partners works alongside Italian SMEs as an operating partner: identifying buyers and distributors, structuring supply agreements with Strip resorts, and maintaining a presence on the ground.",
+      "intro": "Italian companies should target the Las Vegas market because it is one of the world's most concentrated markets for luxury hospitality and premium food & beverage: 42 million visitors a year, over 200 luxury hotels, including the major Las Vegas resorts, and more than 15,000 restaurants with strong demand for Italian products. It is also the hub for major US trade shows — CES, NAB Show, MAGIC — and Nevada levies no income tax. GP & Partners works alongside Italian SMEs as an operating partner: identifying buyers and distributors, structuring supply agreements with Strip resorts, and maintaining a presence on the ground.",
       "why": "Why Las Vegas & Nevada",
       "whyItems": [
         "42 million international visitors/year — captive premium market",
-        "Over 200 luxury hotels: MGM, Wynn, Bellagio, Caesars — buyers of Made in Italy products",
+        "Over 200 luxury hotels, including the major Las Vegas resorts: buyers of Made in Italy products",
         "No income tax in Nevada — tax advantages for corporate structures",
         "Trade show hub: CES, NAB Show, MAGIC, ConExpo — gateway to the entire US market",
         "Food & beverage: 15,000+ restaurants, strong demand for premium Italian products",
@@ -1665,7 +1665,7 @@ export const marketLandingData = {
         },
         {
           "name": "Luxury Retail",
-          "note": "The Strip: Hermès, Prada, Gucci — retail openings and distributors"
+          "note": "The Strip: the leading European luxury houses — retail openings and distributors"
         },
         {
           "name": "Trade Shows & Conventions",
@@ -1694,7 +1694,7 @@ export const marketLandingData = {
       "faqs": [
         [
           "How do I sell to Las Vegas Strip hotels and resorts?",
-          "Through structured supply agreements with the major Strip groups — MGM, Wynn, Bellagio, Caesars — which buy food & beverage, amenities, design and furnishings. GP & Partners identifies the right buyers among Las Vegas's 200+ luxury hotels and manages the deal from qualification to signature."
+          "Through structured supply agreements with the major Strip groups, the leading Las Vegas resorts, which buy food & beverage, amenities, design and furnishings. GP & Partners identifies the right buyers among Las Vegas's 200+ luxury hotels and manages the deal from qualification to signature."
         ],
         [
           "Are Las Vegas trade shows worth it for an Italian company?",
