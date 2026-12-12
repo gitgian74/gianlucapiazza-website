@@ -190,6 +190,9 @@ export function SeoLandingPage({ page }) {
 
     trackSiteEvent(ANALYTICS_EVENTS.LANDING_CTA_CLICK, eventPayload);
     trackSiteEvent(ANALYTICS_EVENTS.BOOK_CALL, eventPayload);
+    // Questi pulsanti usano navigate(), quindi il ConversionTracker (che
+    // ascolta i link) non li vede: la conversione va emessa qui.
+    trackSiteEvent(ANALYTICS_EVENTS.BOOK_CALL_CLICK, { ...eventPayload, cta_text: 'seo_landing_button' }, { vercel: false });
     // LangLink copre solo i link dichiarativi: navigate() lo aggira e
         // riportava chi era in inglese sulla pagina contatti italiana.
         navigate(langPath('/contact', language));
