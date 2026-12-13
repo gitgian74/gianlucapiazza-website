@@ -91,7 +91,7 @@ export function Home() {
                 <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-slate-950/60 to-transparent pointer-events-none"></div>
 
                 <motion.div className="relative z-10 flex flex-col h-full" style={{ opacity: heroContentOpacity, pointerEvents: heroPointerEvents }}>
-                    <div className="px-6 md:px-12 lg:px-16 flex-1 flex flex-col justify-end pb-12 lg:pb-16">
+                    <div className="px-6 md:px-12 lg:px-16 flex-1 flex flex-col justify-end hero-safe-bottom">
                         <div className="lg:grid lg:grid-cols-2 lg:items-end">
                             <div>
                                 <AnimatedHeading

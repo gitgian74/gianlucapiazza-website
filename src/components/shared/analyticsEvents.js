@@ -3,9 +3,17 @@
 // Contact fires FORM_SUBMIT alongside CONTACT_FORM_SUBMIT on purpose
 // (GA4 recommended event + custom event); same for the landing CTA pair
 // LANDING_CTA_CLICK + BOOK_CALL vs the generic site-nav CTA_CLICK.
+// Conversioni per le campagne (da marcare come key event in GA4):
+//   generate_lead   modulo contatti inviato con successo
+//   book_call_click clic su un pulsante/link verso /contact o verso il
+//                   calendario di prenotazione (ConversionTracker.jsx)
+// BOOK_CALL e' storico: scatta anche dopo l'invio del modulo, quindi non va
+// usato come conversione. CONTACT_CLICK = clic su un link mailto:.
 export const ANALYTICS_EVENTS = {
   BOOK_CALL: 'book_call',
+  BOOK_CALL_CLICK: 'book_call_click',
   CLICK_LINKEDIN: 'click_linkedin',
+  CONTACT_CLICK: 'contact_click',
   CONTACT_FORM_ERROR: 'contact_form_error',
   CONTACT_FORM_START: 'contact_form_start',
   CONTACT_FORM_SUBMIT: 'contact_form_submit',

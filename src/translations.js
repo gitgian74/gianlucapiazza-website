@@ -311,9 +311,11 @@ export const translations = {
       },
       info: {
         title: 'Informazioni di Contatto',
-        addressLabel: 'Sede',
-        addressUS: '8Hz LLC, 4660 Arboretum Cir Unit 201, Naples FL 34112',
+        emailLabel: 'Email',
+        locationLabel: 'Dove',
+        location: 'Miami, Florida',
         linkedin: 'LinkedIn',
+        founderLinkedin: 'Profilo LinkedIn di Gianluca Piazza',
         followSocial: 'Seguici sui social'
       }
     },
@@ -771,9 +773,11 @@ export const translations = {
       },
       info: {
         title: 'Contact Information',
-        addressLabel: 'Office',
-        addressUS: '8Hz LLC, 4660 Arboretum Cir Unit 201, Naples FL 34112',
+        emailLabel: 'Email',
+        locationLabel: 'Where',
+        location: 'Miami, Florida',
         linkedin: 'LinkedIn',
+        founderLinkedin: 'Gianluca Piazza on LinkedIn',
         followSocial: 'Follow us on social'
       }
     },

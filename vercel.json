@@ -59,6 +59,17 @@
   ],
   "redirects": [
     {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "www.gianlucapiazza.com"
+        }
+      ],
+      "destination": "https://gianlucapiazza.com/$1",
+      "statusCode": 301
+    },
+    {
       "source": "/images/project-acque-minerali.jpg",
       "destination": "/images/project-mineral-water.jpg",
       "permanent": true

@@ -29,18 +29,18 @@ export const coreMetaByLang = {
       description: 'Contatta GP & Partners per progetti di internazionalizzazione, sviluppo commerciale, partnership strategiche e ingresso in nuovi mercati.',
     },
     '/market-research': {
-      title: 'AI Market Research | GP & Partners',
+      title: 'Ricerca di mercato con AI | GP & Partners',
       description: 'Assistente AI per ricerche di mercato, trend internazionali e valutazioni preliminari di opportunita di espansione.',
     },
     '/privacy': {
-      title: 'Privacy & Cookie Policy | GP & Partners',
+      title: 'Informativa Privacy e Cookie | GP & Partners',
       description: 'Informativa privacy e cookie policy del sito gianlucapiazza.com.',
     },
   },
   en: {
     '/': {
       title: 'GP & Partners | Hands-on USA Market Entry Partner',
-      description: 'GP & Partners builds a real commercial pipeline in the US for Italian and European companies: readiness, distributors, buyers, retail partners and local presence.',
+      description: 'GP & Partners builds a real commercial pipeline in the US for Italian and European firms: readiness, distributors, buyers, retail partners and local presence.',
       keywords: 'USA market entry partner, US distributor search, buyer readiness USA, temporary export manager USA, GP & Partners',
     },
     '/services': {
