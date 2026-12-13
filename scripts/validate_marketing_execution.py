@@ -210,9 +210,40 @@ PDF_ANCHORS = ("Buyer/Distributor", "Readiness Checklist", "gianlucapiazza.com")
 # generato. Una copia con la sola prima pagina dice ancora «1/3».
 PDF_FOOTER = re.compile(r"gianlucapiazza\.com\s*·\s*(\d+)\s*/\s*(\d+)")
 PDF_RUNNING_TITLE = "GP & Partners — Buyer/Distributor Readiness Checklist"
-# Lettere minime di una pagina, piè di pagina escluso (la pagina più corta del
-# PDF ne ha circa 500): sotto, la pagina è vuota o illeggibile.
+# Lettere minime di una pagina qualunque, piè di pagina escluso: sotto, la
+# pagina è vuota o illeggibile.
 PDF_MIN_PAGE_LETTERS = 100
+# Blocco 8b, punto 3: il testo atteso di ogni pagina del PDF attuale. Per ogni
+# pagina, nell'ordine:
+#   - min_letters: lettere minime, piè di pagina e titolo corrente esclusi.
+#     Circa l'85% di quelle del PDF attuale (874, 799 e 477, uguali con
+#     pdftotext e con la lettura in Python): una pagina quasi vuota con il piè
+#     di pagina intatto non passa;
+#   - phrases: frasi di controllo, all'inizio, a metà e in fondo alla pagina,
+#     che devono esserci tutte (spazi normalizzati). Ognuna sta su una riga del
+#     PDF, così le due letture le estraggono uguali.
+# Se il PDF viene rigenerato con un'altra impaginazione, questa tabella va
+# aggiornata insieme al PDF.
+PDF_PAGES = (
+    {
+        "min_letters": 740,
+        "phrases": ("Buyer/Distributor Readiness Checklist", "Prodotto e categoria",
+                    "Sai spiegare in 20 secondi", "Canale e partner",
+                    "Hai una lista corta di canali prioritari"),
+    },
+    {
+        "min_letters": 675,
+        "phrases": ("Prezzo, margini e operatività", "Il pricing regge margini USA",
+                    "Materiali buyer-ready", "Follow-up e misurazione",
+                    "scalare il mercato USA", "Totale"),
+    },
+    {
+        "min_letters": 400,
+        "phrases": ("Come leggere il tuo punteggio", "Non iniziare outreach",
+                    "Trasforma il tuo score in un piano operativo", "Storia dei contatti USA",
+                    "Parliamo del tuo progetto"),
+    },
+)
 
 
 # ── Testo del PDF (blocco 7, punto 6) ────────────────────────────────────────
@@ -627,7 +658,9 @@ def validate_lead_magnet_pdf(pdf: Path, text_source=pdf_text) -> str:
     """Blocco 7, punto 6: nel testo del PDF nessun termine vietato (scripts/forbidden-terms.json),
     compresa la vecchia CTA della checklist. Blocco 8, punto 5: prima, ogni
     pagina: tutte estratte, nell'ordine, ciascuna con testo leggibile, e tante
-    quante ne dice il piè di pagina. Restituisce lo strumento usato."""
+    quante ne dice il piè di pagina. Blocco 8b, punto 3: ogni pagina con il suo
+    testo atteso (PDF_PAGES: lettere minime e frasi di controllo).
+    Restituisce lo strumento usato."""
     text, tool = text_source(pdf)
     try:
         declared = pdf_page_count(pdf.read_bytes())
@@ -646,12 +679,24 @@ def validate_lead_magnet_pdf(pdf: Path, text_source=pdf_text) -> str:
             f"{pdf.name}: page {number} of {declared} says {footers[-1][0]}/{expected}: "
             f"the PDF is truncated, padded or out of order (expected {expected} pages)"
         )
+    assert declared == len(PDF_PAGES), (
+        f"{pdf.name}: the PDF has {declared} pages, the expected text (PDF_PAGES in this validator) describes "
+        f"{len(PDF_PAGES)}: if the PDF was regenerated on purpose, update PDF_PAGES"
+    )
+    for number, (page, expect) in enumerate(zip(pages, PDF_PAGES), start=1):
         content = PDF_FOOTER.sub(" ", page).replace(PDF_RUNNING_TITLE, " ")
         letters = sum(ch.isalpha() for ch in content)
         unreadable = page.count("�")
-        assert letters >= PDF_MIN_PAGE_LETTERS and unreadable == 0, (
+        minimum = max(PDF_MIN_PAGE_LETTERS, expect["min_letters"])
+        assert letters >= minimum and unreadable == 0, (
             f"{pdf.name}: page {number} is empty or unreadable with {tool} "
-            f"({letters} letters besides the footer, {unreadable} undecoded glyphs)"
+            f"({letters} letters besides the footer, at least {minimum} expected; {unreadable} undecoded glyphs)"
+        )
+        flat_page = " ".join(content.split()).replace(PDF_RUNNING_TITLE, " ")
+        missing = [phrase for phrase in expect["phrases"] if phrase not in flat_page]
+        assert not missing, (
+            f"{pdf.name}: page {number} does not contain its expected text with {tool} (missing {missing}): "
+            f"the page is incomplete or out of place; if the PDF was regenerated on purpose, update PDF_PAGES"
         )
     flat = " ".join(text.split())
     missing = [anchor for anchor in PDF_ANCHORS if anchor not in flat]
@@ -745,9 +790,13 @@ def _redirect_target(redirects: list, host: str, path: str) -> str | None:
 def validate_redirects() -> None:
     config = json.loads(read("vercel.json"))
     redirects = config.get("redirects", [])
-    apex = [r for r in redirects if not r.get("has")]
+    # Blocco 8b, punto 4: una regola senza «has» con destinazione assoluta
+    # sull'apex vale per ogni host (apex e www) in un solo passaggio, se sta
+    # prima della regola generica www: non ha bisogno della gemella www.
+    any_host = [r for r in redirects if not r.get("has") and r["destination"].startswith(f"{APEX_URL}/")]
+    apex = [r for r in redirects if not r.get("has") and r not in any_host]
     www = [r for r in redirects if _is_www(r)]
-    assert len(apex) + len(www) == len(redirects), "every redirect must be an apex rule (no has) or a www host rule"
+    assert len(any_host) + len(apex) + len(www) == len(redirects), "every redirect must be an apex rule (no has), a rule for any host (no has, absolute apex destination) or a www host rule"
     # Blocco 6, punto 6: il www arriva alla destinazione finale in un solo
     # passaggio. Una regola www per ogni vecchia URL, tutte prima della regola
     # generica www → apex, che resta una sola.
@@ -759,6 +808,10 @@ def validate_redirects() -> None:
     generic_index = redirects.index(rule)
     www_legacy = [r for r in www if r is not rule]
     assert all(redirects.index(r) < generic_index for r in www_legacy), "www legacy rules must come before the generic www rule"
+    assert all(redirects.index(r) < generic_index for r in any_host), "rules for any host must come before the generic www rule"
+    any_host_sources = [r["source"] for r in any_host]
+    assert len(set(any_host_sources)) == len(any_host_sources), "one rule per source for any host"
+    assert not set(any_host_sources) & {r["source"] for r in apex + www_legacy}, "a source with a rule for any host must not have apex or www rules too"
     www_by_source = {r["source"]: r for r in www_legacy}
     assert len(www_by_source) == len(www_legacy), "one www rule per legacy source"
     assert set(www_by_source) == {r["source"] for r in apex}, "each legacy source needs its own www rule"
@@ -769,7 +822,7 @@ def validate_redirects() -> None:
     # Simulazione: ogni vecchia URL, su www e su apex, arriva a una URL apex
     # che non è a sua volta rediretta (nessuna catena, nessun loop); una
     # pagina normale su www fa un solo passaggio verso la stessa pagina apex.
-    probes = [(host, r["source"]) for r in apex for host in (WWW_HOST, APEX_HOST)]
+    probes = [(host, r["source"]) for r in apex + any_host for host in (WWW_HOST, APEX_HOST)]
     probes += [(WWW_HOST, path) for path in ("/", "/about", "/en/services", "/mercati/caraibi")]
     for host, path in probes:
         target = _redirect_target(redirects, host, path)

@@ -244,9 +244,36 @@ export function trackSiteEvent(name, properties = {}, options = {}) {
 
     // Meta: solo gli eventi indicati da chi chiama (Lead). options.actionPath è
     // la route nel momento dell'azione: se nel frattempo è cambiata, non parte.
+    // options.metaTicket (blocco 8b, punto 2): il biglietto dell'azione, che
+    // vale per un solo invio e solo finché non si esce dalla pagina.
     if (options.metaEvent) {
-        sendMetaEvent(options.metaEvent, eventProperties, { actionPath: options.actionPath });
+        sendMetaEvent(options.metaEvent, eventProperties, { actionPath: options.actionPath, ticket: options.metaTicket });
     }
+}
+
+// ── Eventi Meta legati a un'azione (blocco 8b, punto 2) ─────────────────────
+// Visita della pagina corrente: cresce alla prima uscita da ogni pagina (cambio
+// di route o pagehide, li segnala MetaPixel.jsx con notePageExit). Un biglietto
+// vale solo nella visita in cui è nato: chi lascia la pagina e torna alla route
+// iniziale prima della risposta è in un'altra visita, e il Lead non parte.
+let pageVisit = 0;
+
+/** Prima uscita dalla pagina corrente (cambio di route o pagehide): i biglietti aperti non valgono più. */
+export function notePageExit() {
+    pageVisit += 1;
+}
+
+/**
+ * Biglietto per un evento Meta legato a un'azione, per esempio il Lead
+ * dell'invio del modulo: route e visita di pagina del momento dell'azione.
+ * sendMetaEvent lo consuma al primo invio: un solo evento per azione.
+ */
+export function createMetaActionTicket() {
+    return {
+        actionPath: typeof window === 'undefined' ? null : knownRoutePath(window.location.pathname),
+        visit: pageVisit,
+        used: false,
+    };
 }
 
 /**
@@ -274,18 +301,27 @@ const pendingMetaPixels = new Set();
  * Parte solo con ID configurato e consenso marketing, e solo se la route
  * corrente, nel momento dell'invio, è nota e (se indicata) è ancora quella
  * dell'azione: niente eventi sulle 404, niente Lead arrivati dopo un cambio
- * di pagina. Restituisce true se la richiesta è partita.
+ * di pagina. Con un biglietto (createMetaActionTicket, blocco 8b) parte una
+ * volta sola, e solo nella stessa visita della pagina dell'azione: non dopo
+ * un'uscita, nemmeno se si è tornati alla stessa route.
+ * Restituisce true se la richiesta è partita.
  * @param {string} event PageView, Lead…
  * @param {object} [params] dati dell'evento (cd[…])
- * @param {{ actionPath?: string | null }} [options]
+ * @param {{ actionPath?: string | null, ticket?: { actionPath: string | null, visit: number, used: boolean } }} [options]
  */
-export function sendMetaEvent(event, params = {}, { actionPath } = {}) {
+export function sendMetaEvent(event, params = {}, { actionPath, ticket } = {}) {
     if (typeof window === 'undefined' || !META_PIXEL_ID || !hasMarketingConsent()) {
         return false;
     }
     const route = knownRoutePath(window.location.pathname);
     if (!route || (actionPath !== undefined && actionPath !== route)) {
         return false;
+    }
+    if (ticket) {
+        if (ticket.used || ticket.visit !== pageVisit || ticket.actionPath !== route) {
+            return false;
+        }
+        ticket.used = true;
     }
 
     const image = new Image(1, 1);

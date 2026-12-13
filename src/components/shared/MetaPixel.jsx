@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { CONSENT_EVENT, hasMarketingConsent } from './analyticsConsent';
-import { META_PIXEL_ID, sendMetaEvent } from './tracking';
+import { META_PIXEL_ID, notePageExit, sendMetaEvent } from './tracking';
 import { knownRoutePath } from '../../lib/analyticsPath';
 
 // Meta Pixel, solo con il consenso marketing.
@@ -45,6 +45,19 @@ export function MetaPixel() {
         // ancora quella corrente quando la richiesta parte (sendMetaEvent).
         sendMetaEvent('PageView', {}, { actionPath: knownRoutePath(location.pathname) });
     }, [isAllowed, location.pathname]);
+
+    // Blocco 8b, punto 2: prima uscita da ogni pagina, con o senza consenso.
+    // Al cambio di route (pulizia dell'effetto) o a pagehide (si lascia il
+    // sito, anche verso la cache avanti/indietro) i biglietti dei Lead in
+    // attesa non valgono più: un Lead che arriva dopo non parte, anche se nel
+    // frattempo si è tornati alla stessa route.
+    useEffect(() => {
+        window.addEventListener('pagehide', notePageExit);
+        return () => {
+            window.removeEventListener('pagehide', notePageExit);
+            notePageExit();
+        };
+    }, [location.pathname]);
 
     return null;
 }

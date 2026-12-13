@@ -36,7 +36,7 @@
         },
         {
           "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
+          "value": "strict-origin"
         },
         {
           "key": "Strict-Transport-Security",
@@ -445,12 +445,6 @@
     },
     {
       "source": "/images/project-rfi-surveillance.jpg",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.gianlucapiazza.com"
-        }
-      ],
       "destination": "https://gianlucapiazza.com/images/project-railway-surveillance.jpg",
       "permanent": true
     },
@@ -638,11 +632,6 @@
     {
       "source": "/images/project-acque-minerali.jpg",
       "destination": "/images/project-mineral-water.jpg",
-      "permanent": true
-    },
-    {
-      "source": "/images/project-rfi-surveillance.jpg",
-      "destination": "/images/project-railway-surveillance.jpg",
       "permanent": true
     }
   ]

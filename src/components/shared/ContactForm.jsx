@@ -3,10 +3,9 @@ import { Send } from 'lucide-react';
 import { useLanguage } from '../../hooks/use-language';
 import { LangLink as Link } from './LangLink';
 import { Button } from './Button';
-import { getLeadAttribution, trackSiteEvent } from './tracking';
+import { createMetaActionTicket, getLeadAttribution, trackSiteEvent } from './tracking';
 import { ANALYTICS_EVENTS } from './analyticsEvents';
 import { TURNSTILE_SITEKEY, turnstileCanSubmit, useTurnstile } from './useTurnstile';
-import { knownRoutePath } from '../../lib/analyticsPath';
 
 // Modulo di contatto, unico per tutto il sito: pagina Contatti e sezione finale
 // della home (#contatto) usano questo stesso componente, quindi stesso endpoint
@@ -95,9 +94,11 @@ export function ContactForm({
         const turnstileToken = TURNSTILE_SITEKEY
             ? (getTurnstileToken() || String(new FormData(e.currentTarget).get('cf-turnstile-response') || ''))
             : '';
-        // Route dell'invio (blocco 8, punto 1): il Lead per Meta parte solo se,
-        // quando arriva la risposta del server, la pagina è ancora questa.
-        const actionPath = knownRoutePath(window.location.pathname);
+        // Biglietto del Lead per Meta, preso quando si preme «Invia» (blocco 8,
+        // punto 1; blocco 8b, punto 2): un solo Lead per invio, e solo se,
+        // quando arriva la risposta del server, non si è mai usciti da questa
+        // pagina (tornare alla stessa route non basta).
+        const metaTicket = createMetaActionTicket();
         setStatus('sending');
         const formTrackingPayload = {
             form_id: 'market_readiness_contact',
@@ -129,17 +130,15 @@ export function ContactForm({
                     has_company: Boolean(formData.company.trim()),
                     message_length_bucket: messageLengthBucket(formData.message),
                     ...extra,
-                }, {
-                    metaEvent: 'Lead',
-                    actionPath,
                 });
+                // Il Lead di Meta parte solo con generate_lead (blocco 8b, punto 2).
                 trackSiteEvent(ANALYTICS_EVENTS.GENERATE_LEAD, {
                     source: 'contact_form',
                     has_company: Boolean(formData.company.trim()),
                     ...extra,
                 }, {
                     metaEvent: 'Lead',
-                    actionPath,
+                    metaTicket,
                 });
             } else {
                 const data = await response.json().catch(() => ({}));
