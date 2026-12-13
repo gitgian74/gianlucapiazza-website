@@ -23,3 +23,122 @@ Lavoro svolto da Coder (agente Grok Bot). Skill consultate:
 - verification-before-completion (plugin): nessuna dichiarazione di "fatto" senza output dei controlli (lint, build, validatore, 58 URL della preview, Lighthouse).
 
 Non usate: humanize-copy (sta solo sul Mac, non raggiungibile dal box in questo lavoro: le etichette nuove sono minime e senza testi promozionali) e new-branch-and-pr / deployments-cicd (non caricate; branch e PR fatti con git e gh).
+
+## Riposizionamento, blocco 1 — Home (12/12/2026)
+
+Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/riposizionamento-home-2026-12-12. Skill richieste dal brief comune (regola 11):
+
+- frontend-design: non presente in `~/.claude/skills`. Letta come riferimento la SKILL.md del plugin ufficiale (`~/.claude/plugins/marketplaces/claude-plugins-official/plugins/frontend-design/skills/frontend-design/SKILL.md`): gerarchia chiara, un solo punto d'azione per schermata, nessuna decorazione superflua.
+- web-design-guidelines, react-best-practices, a11y-audit: non presenti né in `~/.claude/skills` né nei plugin, quindi non usate. Controlli equivalenti fatti con script (`.cache/verifica-blocco-1/`, non nel repo): un solo H1 e testo identico tra DOM e HTML statico, etichette dei campi, `aria-labelledby` del modulo, `aria-expanded`/`aria-controls` sul banner cookie, focus visibile sui link a forma di bottone.
+- built-in-browser (anthropic-skills): caricata per misurare banner cookie e hero, ma in questa sessione non c'erano strumenti browser. Misure non fatte: checklist manuale nel report del blocco.
+- humanize-copy: non usata, perché i testi sono copiati alla lettera da proposta.md e cta-home.md.
+
+## Riposizionamento, blocco 2 — Servizi (12/12/2026)
+
+Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/riposizionamento-home-2026-12-12. Skill richieste dal brief comune (regola 11):
+
+- frontend-design: ancora assente da `~/.claude/skills` (ricontrollato). Come nel blocco 1, ho preso come riferimento la SKILL.md del plugin ufficiale. Ne ho seguito tre indicazioni:
+  - gerarchia chiara;
+  - un solo bottone per pagina;
+  - nessuna decorazione superflua: sulle card dell'indice ci sono icone, non foto nuove.
+- web-design-guidelines, react-best-practices, a11y-audit: non presenti né in `~/.claude/skills` né nei plugin, quindi non usate. Ho fatto controlli equivalenti con lo script `.cache/verifica-blocco-2/check-blocco-2.mjs` (non nel repo, 399 controlli):
+  - un solo H1, con testo identico tra DOM e HTML statico, e `aria-label` dell'H1;
+  - breadcrumb visibile Home → Servizi → pagina;
+  - card dell'indice con un solo link ciascuna verso la pagina servizio;
+  - nessun bottone dentro un link;
+  - sezione Problem solving con `aria-labelledby` e immagine con alt «Problem solving».
+- Sono nel codice, ma senza un controllo automatico dedicato:
+  - `aria-current="page"` sull'ultima voce del breadcrumb;
+  - FAQ con `<details>`/`<summary>`, usabili da tastiera e con focus visibile;
+  - icone decorative con `aria-hidden`.
+- humanize-copy: non usata, perché i testi sono copiati alla lettera da proposta.md (generati da script a partire dal file).
+
+## Riposizionamento, blocco 3 — Aree di mercato (12/12/2026)
+
+Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/riposizionamento-home-2026-12-12. Skill richieste dal brief comune (regola 11):
+
+- frontend-design: ancora assente da `~/.claude/skills` (ricontrollato: ci sono solo skill Blender e GP). Riletta come riferimento la SKILL.md del plugin ufficiale. Applicata così alla pagina area:
+  - struttura che porta informazione: i punti «Perché quest'area» sono un elenco puntato, non numerato, perché non sono una sequenza;
+  - un solo bottone per pagina (la CTA unica) e nessuna etichetta in maiuscolo sopra i titoli;
+  - zone e settori come elenco con filo rosso a sinistra, non come altre card, così le uniche card sono i link alle pagine servizio (come nell'indice Servizi);
+  - nessuna immagine nuova: per il Nevada nessuna foto, perché quella di Las Vegas mostra insegne leggibili.
+- web-design-guidelines, react-best-practices, a11y-audit: non presenti né in `~/.claude/skills` né nei plugin con questi nomi, quindi non usate (nei plugin c'è `design:accessibility-review`, che non è tra quelle richieste: non usata). Ho fatto controlli equivalenti con lo script `.cache/verifica-blocco-3/check-blocco-3.mjs` (non nel repo, 530 controlli):
+  - un solo H1, con testo identico tra DOM e HTML statico, e `aria-label` dell'H1 quando c'è;
+  - stessi testi nello stesso ordine tra DOM e HTML statico;
+  - breadcrumb visibile Home → pagina;
+  - un solo link per card servizio, verso la pagina della lingua giusta;
+  - un solo bottone CTA nel contenuto, verso /contact o /en/contact.
+- Sono nel codice, ma senza un controllo automatico dedicato:
+  - sezioni con `aria-labelledby` sul proprio titolo;
+  - `aria-current="page"` sull'ultima voce del breadcrumb;
+  - FAQ con `<details>`/`<summary>`, focus visibile;
+  - icone decorative con `aria-hidden`.
+- humanize-copy: non usata, perché nelle pagine area non c'è testo nuovo: H1, title e meta vengono da proposta.md, il resto da frasi già pubblicate nelle pagine città.
+
+## Riposizionamento, blocco 4 — About, Esperienza, Contatti, FAQ, privacy, 404 (12/12/2026)
+
+Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/riposizionamento-home-2026-12-12. Skill richieste dal brief comune (regola 11):
+
+- frontend-design: ancora assente da `~/.claude/skills` (ricontrollato). Riletta come riferimento la SKILL.md del plugin ufficiale. Applicata così:
+  - About: al posto della foto un riquadro tipografico con i fatti (§4.4), senza iniziali né sagome che richiamino un ritratto;
+  - Esperienza: i 3 progetti tecnologici in una fascia blu scuro a tutta larghezza, card grandi con immagine in alto ed etichetta, per distinguerli dai casi retail (§4.2);
+  - FAQ: gruppi a due colonne (titolo con link alla pagina servizio, domande apribili), come le pagine area;
+  - un solo bottone per pagina (CTA unica) e, in About, il secondo invito come link testuale.
+- web-design-guidelines, react-best-practices, a11y-audit: non presenti né in `~/.claude/skills` né nei plugin con questi nomi, quindi non usate. Ho fatto controlli equivalenti con lo script `.cache/verifica-blocco-4/check-blocco-4.mjs` (non nel repo, 289 controlli):
+  - un solo H1 per pagina, con testo identico tra DOM e HTML statico, e `aria-label` dell'H1 quando c'è;
+  - stessi testi nello stesso ordine tra DOM e HTML statico;
+  - un solo bottone CTA nel contenuto (About, Esperienza, FAQ), nessuno in Contatti oltre al pulsante del modulo;
+  - modulo Contatti con campi obbligatori marcati `required` e honeypot;
+  - pagina 404 con link a Servizi, FAQ e Contatti nella lingua giusta.
+- Sono nel codice, ma senza un controllo automatico dedicato:
+  - sezioni con `aria-labelledby` sul proprio titolo;
+  - elenchi veri (`<ul>`) per fatti, principi, competenze, risultati e voci di «Cosa abbiamo coordinato»;
+  - icone e numeri decorativi con `aria-hidden`; immagine di sfondo dell'hero About con `alt=""`;
+  - `autoComplete` sui campi nome, email e azienda; FAQ con `<details>`/`<summary>` e focus visibile;
+  - nessun bottone dentro un link (About, Esperienza, 404).
+- humanize-copy: non usata, perché i testi sono copiati alla lettera da proposta.md o già pubblicati.
+
+## Riposizionamento, blocco 5 — SEO: title e meta, HTML statico, sitemap, llms, JSON-LD (12/12/2026)
+
+Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/riposizionamento-home-2026-12-12. Skill richieste dal brief comune (regola 11):
+
+- frontend-design, web-design-guidelines, react-best-practices, a11y-audit: non presenti in `~/.claude/skills` (ricontrollato: ci sono solo skill Blender e GP). Il blocco non cambia l'interfaccia (solo meta, dati strutturati, file per i crawler e script di controllo), quindi non ho riletto la SKILL.md del plugin frontend-design.
+- Controlli equivalenti, con script:
+  - `scripts/check_seo_dist.mjs` (nel repo, `pnpm test:seo`): tabella di title e description delle 46 pagine, sitemap, canonical e hreflang, JSON-LD, email, grep dei termini vietati;
+  - `.cache/verifica-blocco-5/check-blocco-5.mjs` (non nel repo, 780 controlli): title e meta = proposta §6 e §4bis.1, un solo H1 uguale tra DOM e HTML statico (con `aria-label` dell'H1 quando c'è) sulle 46 URL, meta e JSON-LD che la pagina React imposta = HTML statico, llms.txt e llms-full.txt.
+- Skill dei plugin per lo schema (per esempio searchfit-seo:schema-markup): non usate. I dati strutturati vengono dai builder già nel repo e dai testi della proposta, non da un generatore esterno.
+- humanize-copy: non usata. Nessun testo nuovo: title, meta e frase di posizionamento sono copiati alla lettera da proposta.md (§1, §6).
+
+## Riposizionamento, blocco 6 — Correzioni dalla revisione Codex (12/12/2026)
+
+Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/riposizionamento-home-2026-12-12. Skill richieste dal brief comune (regola 11):
+
+- frontend-design: ancora assente da `~/.claude/skills` (ricontrollato: ci sono solo skill Blender, GP e quelle sincronizzate dei documenti). Riletta come riferimento la SKILL.md del plugin ufficiale. Il blocco tocca l'interfaccia in tre punti, e l'ho applicata così:
+  - una sola azione in evidenza: tolto il bottone CTA dalla barra e dal menu mobile, «Contatti» resta una voce come le altre;
+  - soglia minima di qualità: movimento ridotto rispettato (con «riduci movimento» solo il poster), focus visibile sul bottone del video e su «Riprova»;
+  - errori che dicono cosa fare: sotto «Invia» lo stato della verifica e, se fallisce o scade, il bottone «Riprova».
+- web-design-guidelines, react-best-practices, a11y-audit: non presenti né in `~/.claude/skills` né nei plugin con questi nomi, quindi non usate. Ho fatto controlli equivalenti con lo script `.cache/verifica-blocco-6/check-blocco-6.mjs` (non nel repo, 175 controlli, più una prova negativa):
+  - bottone d'invio `disabled` e `aria-disabled="true"` finché Turnstile non dà un token, collegato con `aria-describedby` a una riga di stato `role="status"` `aria-live="polite"`; senza Turnstile configurato il bottone resta attivo;
+  - hero resa lato server con un solo H1, il sottotitolo, un solo link (la CTA) e nessun bottone; il bottone del video ha `type="button"`, `aria-label` e `aria-pressed` e sta fuori dal gruppo della CTA;
+  - barra senza bottone CTA e con la voce «Contatti» in tutte le pagine rese; un solo link CTA nella home;
+  - JSON-LD, title, description, canonical e hreflang uguali tra HTML statico e pagina React sulle 46 URL.
+- Sono nel codice, ma senza un controllo automatico dedicato (la checklist manuale è nel report): il comportamento del widget Turnstile vero (token, scadenza, errore di rete), il bottone del video da tastiera e sopra il banner cookie, il cambio di «riduci movimento» con la pagina aperta.
+- humanize-copy: non usata. Le stringhe nuove sono etichette brevi e neutre (stato della verifica, «Riprova», etichetta del bottone del video), annotate in AMBIGUITA.md (blocco 6, punti 4–8).
+
+## Riposizionamento, blocco 7 — Correzioni finali e pulizia file approvata (12/12/2026)
+
+Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/riposizionamento-home-2026-12-12. Skill richieste dal brief comune (regola 11):
+
+- frontend-design: ancora assente da `~/.claude/skills` (ricontrollato: ci sono skill Blender e GP). Il plugin ufficiale c'è, ma il blocco non cambia l'aspetto del sito: nessun testo e nessuno stile nuovo, salvo `visibility: hidden` sul bottone del video quando è `inert`. Non l'ho riletta.
+- web-design-guidelines, react-best-practices, a11y-audit: non presenti, quindi non usate. Controlli equivalenti con due script (non nel repo):
+  - `.cache/verifica-blocco-7/check-blocco-7.mjs` (172 controlli, più una prova negativa): render lato server di home e Contatti con e senza Turnstile; caricatore e widget simulati (timeout, errore dello script, errore e scadenza del widget, «Riprova», reset dopo l'invio, cambio pagina); percorsi, referrer ed eventi di GA4, Vercel e Meta su una 404 con un'email nel percorso; file cancellati, redirect, validatore e PDF;
+  - `.cache/verifica-blocco-7/check-browser.py` (27 controlli, Chromium headless con Playwright, rete esterna intercettata): «Riprova» fa davvero una seconda richiesta dello script; in home nessuna richiesta e nessun «Verifica in corso…» prima del focus; dataLayer di GA4 e coda del pixel su una 404, dopo una navigazione e con «Indietro»; bottone del video fuori da Tab e dall'albero di accessibilità (`get_by_role`) quando è invisibile, di nuovo raggiungibile in cima.
+- humanize-copy: non usata. Nessun testo nuovo.
+
+## Riposizionamento, blocco 8 — Tracciamento senza URL completi, Turnstile, CTA hero, validatore PDF (12/12/2026)
+
+Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/riposizionamento-home-2026-12-12. Skill richieste dal brief comune (regola 11): frontend-design, web-design-guidelines, react-best-practices, a11y-audit non presenti in `~/.claude/skills` (ricontrollato: skill Blender e GP), quindi non usate; il blocco non cambia l'aspetto del sito, salvo `visibility: hidden` sulla CTA dell'hero quando è `inert`. Controlli equivalenti con script non nel repo: `.cache/verifica-blocco-8/check-blocco-8.mjs` (168 controlli più prova negativa), `check-browser.py` (48 controlli, Chromium headless, rete intercettata: richieste vere a GA4, Vercel e Meta lette nei parametri; CTA fuori da Tab e dall'albero di accessibilità quando è sfumata), `prova-pdf.py` (20 controlli sul validatore). humanize-copy: non usata, nessun testo nuovo.
+
+## Riposizionamento, blocco 8b — Referrer di Vercel Analytics, Lead unico, validatore PDF per pagina, redirect rfi (13/12/2026)
+
+Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/riposizionamento-home-2026-12-12. Skill richieste dal brief comune (regola 11): frontend-design, web-design-guidelines, react-best-practices, a11y-audit non presenti in `~/.claude/skills` (ricontrollato: skill Blender, GP e quelle sincronizzate dei documenti), quindi non usate. Il blocco non cambia l'aspetto del sito: nessun testo e nessuno stile nuovo. Controlli equivalenti con script non nel repo, in `.cache/verifica-blocco-8b/`: `check-blocco-8b.mjs` (133 controlli più prova negativa: Referrer-Policy, endpoint della libreria, corpo di Vercel, Lead simulato, redirect simulati su apex, www e anteprima, perimetro), `check-browser-8b.py` (36 controlli, Chromium headless con Playwright: richieste reali intercettate dal server e dal browser, header Referer e corpo di ciascuna; Lead dopo uscita e ritorno), `prova-pdf-8b.py` (20 controlli sul validatore, con una pagina quasi vuota e il piè di pagina intatto). humanize-copy: non usata, nessun testo nuovo.

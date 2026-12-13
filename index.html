@@ -2,6 +2,8 @@
 <html lang="it">
   <head>
     <meta charset="UTF-8" />
+    <!-- Header Referer con la sola origine anche verso il proprio dominio (analytics compresi): stessa policy dell'header in vercel.json. -->
+    <meta name="referrer" content="strict-origin" />
     <script>document.documentElement.classList.add('js');</script>
     <script>
       // Chi non ha ancora scelto sui cookie vedra' il banner dopo 1 secondo:
@@ -14,29 +16,29 @@
         try { current = Boolean(raw) && JSON.parse(raw).version === 2; } catch (e) { current = false; }
         if (!current) {
           var w = window.innerWidth;
-          document.documentElement.style.setProperty('--cookie-banner-h', (w >= 1024 ? 110 : w >= 768 ? 160 : 172) + 'px');
+          // Stime della barra compatta (blocco 1, 12/12/2026): 2-3 righe da 1024 px, testo aperto sotto.
+          document.documentElement.style.setProperty('--cookie-banner-h', (w >= 1440 ? 46 : w >= 1024 ? 56 : w >= 640 ? 130 : 180) + 'px');
         }
       } catch (e) { /* storage non disponibile: nessuna stima */ }
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://images.unsplash.com" />
-    <meta name="description" content="GP & Partners - USA Market Entry Partner operativo per aziende italiane ed europee. Costruiamo pipeline commerciale reale: distributori, buyer, retail partner e presenza locale negli Stati Uniti." />
+    <meta name="description" content="Aiutiamo le aziende italiane ed europee a entrare nel mercato USA: canale di vendita, sede produttiva, ufficio commerciale o evento. Scrivici." />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://gianlucapiazza.com/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="GP & Partners" />
-    <meta property="og:title" content="GP & Partners | USA Market Entry Partner operativo" />
-    <meta property="og:description" content="USA Market Entry operativo per aziende italiane ed europee: readiness, distributori, buyer, retail partner, follow-up e pipeline commerciale reale." />
+    <meta property="og:title" content="Canali di vendita, sedi ed eventi USA | GP & Partners" />
+    <meta property="og:description" content="Aiutiamo le aziende italiane ed europee a entrare nel mercato USA: canale di vendita, sede produttiva, ufficio commerciale o evento. Scrivici." />
     <meta property="og:url" content="https://gianlucapiazza.com/" />
     <meta property="og:image" content="https://gianlucapiazza.com/images/og-default.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="GP & Partners | USA Market Entry Partner operativo" />
-    <meta name="twitter:description" content="USA Market Entry operativo per aziende italiane ed europee: readiness, distributori, buyer, retail partner, follow-up e pipeline commerciale reale." />
+    <meta name="twitter:title" content="Canali di vendita, sedi ed eventi USA | GP & Partners" />
+    <meta name="twitter:description" content="Aiutiamo le aziende italiane ed europee a entrare nel mercato USA: canale di vendita, sede produttiva, ufficio commerciale o evento. Scrivici." />
     <meta name="twitter:image" content="https://gianlucapiazza.com/images/og-default.jpg" />
-    <title>GP & Partners | USA Market Entry Partner operativo</title>
+    <title>Canali di vendita, sedi ed eventi USA | GP & Partners</title>
     <script type="application/ld+json" id="structured-data-site">
       {
         "@context": "https://schema.org",
@@ -48,7 +50,7 @@
             "url": "https://gianlucapiazza.com",
             "logo": "https://gianlucapiazza.com/logo.png",
             "image": "https://gianlucapiazza.com/images/og-default.jpg",
-            "description": "USA Market Entry Partner operativo per aziende italiane ed europee: strategia di ingresso, distributori, buyer readiness, retail partnership e business development negli Stati Uniti.",
+            "description": "Aiutiamo le aziende italiane, in primo luogo, e poi quelle europee, a entrare nel mercato USA aprendo un canale di vendita, offline e online, una sede produttiva, un ufficio commerciale o un evento di alto livello, coordinando il progetto per intero con oltre 18 anni di esperienza nei mercati internazionali.",
             "founder": { "@id": "https://gianlucapiazza.com/about#person" },
             "areaServed": [
               { "@type": "Country", "name": "United States" },
@@ -56,13 +58,6 @@
               { "@type": "Place", "name": "Europe" }
             ],
             "knowsLanguage": ["it", "en"],
-            "serviceType": [
-              "USA Market Entry",
-              "International Business Development",
-              "Distributor Search USA",
-              "Retail Partnership Strategy",
-              "Temporary Export Manager USA"
-            ],
             "sameAs": [
               "https://www.linkedin.com/company/gp-and-partners/",
               "https://www.instagram.com/gpandpartners/",
@@ -81,16 +76,24 @@
             "name": "Gianluca Piazza",
             "url": "https://gianlucapiazza.com/about",
             "image": "https://gianlucapiazza.com/logo.png",
-            "jobTitle": "Founder, USA Market Entry Partner operativo",
+            "jobTitle": "Founder",
             "sameAs": ["https://www.linkedin.com/in/gianlucapiazza/"],
             "worksFor": { "@id": "https://gianlucapiazza.com/#organization" },
             "knowsAbout": [
-              "USA market entry for Italian companies",
-              "Buyer readiness USA",
-              "Business development USA",
-              "US retail partnerships",
-              "Distribution channels",
-              "Export management"
+              "USA Market Entry",
+              "Strategic Planning",
+              "Project Management",
+              "Brand Consulting",
+              "Marketing Consulting",
+              "PR & Positioning",
+              "Retail Negotiation",
+              "Gestione",
+              "Formazione",
+              "Motivazione",
+              "Canale di vendita USA, offline e online",
+              "Sede produttiva negli USA",
+              "Ufficio commerciale USA",
+              "Eventi di alto livello, aziendali e pubblici"
             ]
           },
           {
@@ -99,7 +102,7 @@
             "url": "https://gianlucapiazza.com",
             "name": "GP & Partners",
             "publisher": { "@id": "https://gianlucapiazza.com/#organization" },
-            "inLanguage": "it"
+            "inLanguage": ["it", "en"]
           }
         ]
       }

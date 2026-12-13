@@ -38,25 +38,29 @@ Meta receives the mapped `Lead` event only after marketing consent.
 | `contact_form_success` | Contact form accepted by the backend | Yes |
 | `generate_lead` | GA4 recommended lead event after successful contact form submission | Yes |
 | `contact_form_error` | Contact form server/network error | No |
-| `book_call_click` | Click on any link to /contact (header, footer, hero, service pages) or to the booking calendar. Sent by `ConversionTracker.jsx`, GA4 only | **Yes** |
-| `contact_click` | Click on a `mailto:` link (contact email or privacy email), GA4 only | Yes, optional |
-| `book_call` | Legacy event: also fires after a successful form submit when a booking URL exists, so it is **not** a clean conversion | No |
-| `cta_click` | Contact/service CTA click | No |
+| `book_call_click` | Click on any link to /contact (header, footer, service pages), or on a link to the `#contatto` anchor (the single home CTA, which scrolls to the contact form at the bottom of the home). Sent by `ConversionTracker.jsx`, GA4 only. The booking calendar was removed in block 4 (proposal §4.3) | **Yes** |
+| `contact_click` | Click on a `mailto:` link to the contact email, GA4 only; not sent on the privacy pages | Yes, optional |
+| `book_call` | Legacy event from the home and guide CTAs, so it is **not** a clean conversion. Since block 4 the contact form no longer sends it (no booking calendar) | No |
+| `cta_click` | Contact/service CTA click. Service pages send `cta_id: service_page_contact` with `service_id`; the Services index sends `services_problem_solving_contact` and `services_bottom_contact`; the six market area pages send `cta_id: market_area_contact` with `area_id` and `placement: market_area_page`; About sends `about_hero_contact` (button) and `about_hero_projects` (link to the Experience page); Experience (/projects) sends `projects_contact`; the FAQ page sends `faq_contact` | No |
 | `navigation_click` | Header/footer/mobile navigation click | No |
 | `social_click` | Click to LinkedIn, Instagram, or Facebook | No |
-| `seo_path_click` | Click from services/SEO pages to related SEO paths | No |
-| `service_card_click` | Home service preview card click | No |
-| `market_research_submit` | AI Market Research query submitted | No |
-| `market_research_success` | AI Market Research response returned | Yes, optional |
-| `market_research_error` | AI Market Research rate limit, timeout, or server error | No |
+| `seo_path_click` | Click from the Services index, the service pages (service 1 guides) or the SEO pages to a guide; on the production site service page, click to the California or Texas market area page (`placement: service_page_areas`) | No |
+| `service_card_click` | Click on one of the four service area cards, on the home (`placement: home_areas`), on the Services index (`placement: services_index`), on a market area page (`placement: market_area_page`, with `area_id`), on the About page (`placement: about_page`) or on a group title of the FAQ page (`placement: faq_page`) | No |
 | `language_switch` | Language toggle | No |
+
+The `market_research_*` events (AI Market Research page) no longer fire: the page was removed with a 301 to the US sales channel service (block 2, December 2026). The event names stay in `analyticsEvents.js` so older GA4 reports keep their labels.
+
+The 12 city pages (/mercati/miami, /en/mercati/miami, …) were replaced by six market area pages (block 3, December 2026): /mercati/florida ↔ /en/markets/florida, texas, california, tri-state, nevada and /mercati/caraibi ↔ /en/markets/caribbean. The old city URLs have a 301 to their area (Chicago and Boston to the Services index). `landing_scroll_75` keeps `page_group: market_landing` for the area pages, so GA4 reports on that group continue.
+
+The contact form is one component (`src/components/shared/ContactForm.jsx`) used both on /contact and in the `#contatto` section at the bottom of the home: same endpoint, same events and parameters. The home copy adds `placement: home_contact` to the form events and, since block 4, the Contact page adds `placement: contact_page`, so GA4 can tell the two apart.
+
+Block 4 (December 2026): new FAQ page (/faq, /en/faq) collecting the FAQ of the four service pages; /contatti has a 301 to /contact; /blog stays a real 404, and the 404 page links to Services, FAQ and Contact.
 
 Recommended GA4 key events for first reporting cycle (to be marked by the GA4 property owner, not by code):
 
 1. `generate_lead` (form submitted and accepted by the backend)
-2. `book_call_click` (intent: click on a contact or booking CTA)
+2. `book_call_click` (intent: click on a contact CTA)
 3. `contact_form_success` (fires at the same moment as `generate_lead`: mark only one of the two for ads, to avoid double counting)
-4. `market_research_success` (optional)
 
 All events need analytics consent. Without consent nothing is sent, so GA4 counts are a lower bound.
 

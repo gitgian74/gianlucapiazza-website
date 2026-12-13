@@ -7,30 +7,38 @@
 // non competerebbero su nessuna query nella lingua del mercato di sbocco.
 export const coreMetaByLang = {
   it: {
+    // Home: title e description dalla proposta di riposizionamento, §6.
+    // Blocco 5: tolte le keywords del vecchio posizionamento («temporary
+    // export manager», «partner operativo»), che la proposta non usa più.
     '/': {
-      title: 'GP & Partners | USA Market Entry Partner operativo',
-      description: 'GP & Partners costruisce pipeline commerciale reale per aziende italiane ed europee negli USA: readiness, distributori, buyer, retail partner e presenza locale.',
-      keywords: 'USA market entry partner operativo, ricerca distributori USA, buyer readiness USA, temporary export manager USA, GP & Partners',
+      title: 'Canali di vendita, sedi ed eventi USA | GP & Partners',
+      description: 'Aiutiamo le aziende italiane ed europee a entrare nel mercato USA: canale di vendita, sede produttiva, ufficio commerciale o evento. Scrivici.',
     },
+    // Indice Servizi: title e description dalla proposta, §6 (blocco 2).
     '/services': {
-      title: 'Servizi di Consulenza Internazionale | GP & Partners',
-      description: 'Servizi GP & Partners per espansione internazionale, business development, partnership commerciali e risoluzione di dispute nei mercati esteri.',
+      title: 'Servizi USA: canale, sede, ufficio, eventi | GP & Partners',
+      description: 'Quattro modi per aiutare le aziende italiane ed europee a entrare nel mercato USA: canale di vendita, sede produttiva, ufficio, eventi.',
     },
+    // Esperienza, About, Contatti e FAQ: title e description dalla proposta,
+    // §6 (blocco 4). Privacy: title invariato (§6).
     '/projects': {
-      title: 'Progetti e Case Study Internazionali | GP & Partners',
-      description: 'Case study GP & Partners di internazionalizzazione, partnership retail, distribuzione, business intelligence e trasformazione digitale.',
+      title: 'Esperienza e case study | GP & Partners',
+      description: 'Progetti scelti di distribuzione retail USA, partnership strategiche e tecnologia, descritti senza nomi di clienti. Guarda come si lavora.',
     },
     '/about': {
-      title: 'Chi Siamo | GP & Partners',
-      description: 'Profilo operativo di GP & Partners: team per internazionalizzazione, business development, partnership strategiche e mercato USA.',
+      title: 'About GP & Partners | US Market Entry',
+      description: 'GP & Partners: oltre 18 anni nei mercati internazionali tra Italia, Londra e Stati Uniti. Come lavoriamo e come coordiniamo i progetti USA.',
     },
     '/contact': {
-      title: 'Contatti | GP & Partners',
-      description: 'Contatta GP & Partners per progetti di internazionalizzazione, sviluppo commerciale, partnership strategiche e ingresso in nuovi mercati.',
+      title: 'Contatti via email o modulo | GP & Partners',
+      description: 'Raccontaci cosa vuoi aprire negli USA: un canale di vendita, una sede produttiva, un ufficio o un evento. Usa il modulo o scrivici via email.',
     },
-    '/market-research': {
-      title: 'Ricerca di mercato con AI | GP & Partners',
-      description: 'Assistente AI per ricerche di mercato, trend internazionali e valutazioni preliminari di opportunita di espansione.',
+    // Pagina nuova (§5.1): JSON-LD proprio (FAQPage + BreadcrumbList), come
+    // le pagine servizio, quindi niente breadcrumb generico in Seo.jsx.
+    '/faq': {
+      title: 'FAQ: aprire una presenza negli USA | GP & Partners',
+      description: 'Risposte su canali di vendita, sedi produttive, uffici commerciali ed eventi negli USA: come funziona, a chi serve, cosa preparare.',
+      hasPageJsonLd: true,
     },
     '/privacy': {
       title: 'Informativa Privacy e Cookie | GP & Partners',
@@ -38,30 +46,35 @@ export const coreMetaByLang = {
     },
   },
   en: {
+    // Home: title and description from the repositioning proposal, §6.
     '/': {
-      title: 'GP & Partners | Hands-on USA Market Entry Partner',
-      description: 'GP & Partners builds a real commercial pipeline in the US for Italian and European firms: readiness, distributors, buyers, retail partners and local presence.',
-      keywords: 'USA market entry partner, US distributor search, buyer readiness USA, temporary export manager USA, GP & Partners',
+      title: 'US Sales Channels, Sites, Offices & Events | GP & Partners',
+      description: 'We help Italian and European companies enter the US market: sales channel, production site, commercial office or high-level event. Write to us.',
     },
+    // Services index: title and description from the proposal, §6 (block 2).
     '/services': {
-      title: 'International Consulting Services | GP & Partners',
-      description: 'GP & Partners services for international expansion, business development, commercial partnerships and dispute resolution in foreign markets.',
+      title: 'Services: US Channel, Site, Office, Events | GP & Partners',
+      description: 'Four ways we help Italian and European companies enter the US market: sales channel, production site, commercial office, high-level events.',
     },
+    // Experience, About, Contact and FAQ: title and description from the
+    // proposal, §6 (block 4). Privacy: title unchanged (§6).
     '/projects': {
-      title: 'International Projects and Case Studies | GP & Partners',
-      description: 'GP & Partners case studies in internationalisation, retail partnerships, distribution, business intelligence and digital transformation.',
+      title: 'Selected Work & Case Studies | GP & Partners',
+      description: 'Selected projects in US retail distribution, strategic partnerships and technology, described without client names. See how the work is done.',
     },
     '/about': {
-      title: 'About Us | GP & Partners',
-      description: 'Operating profile of GP & Partners: a team for internationalisation, business development, strategic partnerships and the US market.',
+      title: 'About Gianluca Piazza | GP & Partners',
+      description: 'GP & Partners: 18+ years in international markets across Italy, London and the United States. How we work and how we coordinate US projects.',
     },
     '/contact': {
-      title: 'Contact | GP & Partners',
-      description: 'Contact GP & Partners for internationalisation projects, commercial development, strategic partnerships and entry into new markets.',
+      title: 'Contact Us by Email or Form | GP & Partners',
+      description: 'Tell us what you want to open in the US: a sales channel, a production site, an office or an event. Use the form or write to our email.',
     },
-    '/market-research': {
-      title: 'AI Market Research | GP & Partners',
-      description: 'AI assistant for market research, international trends and preliminary assessment of expansion opportunities.',
+    // New page (§5.1): own JSON-LD (FAQPage + BreadcrumbList).
+    '/faq': {
+      title: 'FAQ: Opening a Presence in the US | GP & Partners',
+      description: 'Answers on US sales channels, production sites, commercial offices and events: how it works, who it is for, what to prepare.',
+      hasPageJsonLd: true,
     },
     '/privacy': {
       title: 'Privacy & Cookie Policy | GP & Partners',

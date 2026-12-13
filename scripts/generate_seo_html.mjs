@@ -1,12 +1,16 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { seoPages } from '../src/pages/seo/seoPageData.js';
-import { marketLandingData } from '../src/pages/markets/marketLandingData.js';
-import { marketPath, marketRoutes } from '../src/pages/markets/marketRoutes.js';
+import { buildSeoPageJsonLd, seoPages } from '../src/pages/seo/seoPageData.js';
+import { POSITIONING, buildSiteJsonLd } from '../src/lib/siteJsonLd.js';
+import { MARKET_AREA_IDS, buildMarketAreaJsonLd, marketAreaPages } from '../src/pages/markets/marketAreaData.js';
 import { translations } from '../src/translations.js';
 import { coreMetaByLang } from '../src/lib/coreMeta.js';
-import { langPath, LANGS } from '../src/lib/locale.js';
+import { buildCorePageJsonLd } from '../src/lib/corePageJsonLd.js';
+import { alternatePath, langPath, LANGS } from '../src/lib/locale.js';
+import { CONTACT_ANCHOR, CONTACT_EMAIL, GUIDE_PATHS, MARKET_AREAS, serviceAreaPath } from '../src/lib/siteLinks.js';
+import { SERVICE_IDS, buildServicePageJsonLd, servicePages, servicesIndexItems } from '../src/pages/services/servicePageData.js';
+import { FAQ_PATH, buildFaqPageJsonLd, faqGroups } from '../src/pages/faq/faqPageData.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -27,87 +31,10 @@ function escapeAttr(value) {
   return escapeHtml(value).replaceAll('\n', ' ');
 }
 
-function buildJsonLd(page, content, lang) {
-  // Deve concordare con il canonical della stessa pagina: dichiarare l'URL
-  // italiano su una pagina /en la farebbe consolidare sulla controparte
-  // italiana, annullando l'indicizzazione separata.
-  const pageUrl = `${siteUrl}${langPath(page.path, lang)}`;
-  const homeUrl = `${siteUrl}${langPath('/', lang)}`;
-  const servicesUrl = `${siteUrl}${langPath('/services', lang)}`;
-
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Service',
-        '@id': `${pageUrl}#service`,
-        name: content.hero,
-        description: content.description,
-        serviceType: content.hero,
-        provider: {
-          '@type': 'ProfessionalService',
-          '@id': `${siteUrl}/#organization`,
-          name: 'GP & Partners',
-          url: siteUrl,
-          founder: {
-            '@type': 'Person',
-            '@id': `${siteUrl}/about#person`,
-            name: 'Gianluca Piazza',
-          },
-        },
-        areaServed: [
-          { '@type': 'Country', name: 'United States' },
-          { '@type': 'Country', name: 'Italy' },
-          { '@type': 'Place', name: 'Europe' },
-        ],
-        audience: {
-          '@type': 'BusinessAudience',
-          audienceType: 'Italian and European companies entering or growing in the US market',
-        },
-        keywords: page.keywords,
-        url: pageUrl,
-      },
-      {
-        '@type': 'FAQPage',
-        '@id': `${pageUrl}#faq`,
-        mainEntity: content.faqs.map(([question, answer]) => ({
-          '@type': 'Question',
-          name: question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: answer,
-          },
-        })),
-      },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `${pageUrl}#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: homeUrl,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: 'Services',
-            item: servicesUrl,
-          },
-          {
-            '@type': 'ListItem',
-            position: 3,
-            name: content.hero,
-            item: pageUrl,
-          },
-        ],
-      },
-    ],
-  };
-}
-
+// Guide e pagine settore: il JSON-LD viene da buildSeoPageJsonLd
+// (src/pages/seo/seoPageData.js), lo stesso builder della pagina React.
 function renderFallback(page, content, lang) {
+  const t = translations[lang];
   const bullets = [...content.process, ...content.proof]
     .map((item) => `<li>${escapeHtml(item)}</li>`)
     .join('');
@@ -123,7 +50,7 @@ function renderFallback(page, content, lang) {
   return `
       <main class="seo-static-fallback">
         <nav aria-label="Breadcrumb">
-          <a href="${escapeAttr(langPath('/', lang))}">Home</a> / <a href="${escapeAttr(langPath('/services', lang))}">Services</a> / <span>${escapeHtml(content.hero)}</span>
+          <a href="${escapeAttr(langPath('/', lang))}">${escapeHtml(t.nav.home)}</a> / <a href="${escapeAttr(langPath('/services', lang))}">${escapeHtml(t.nav.services)}</a> / <span>${escapeHtml(content.hero)}</span>
         </nav>
         <h1>${escapeHtml(content.hero)}</h1>
         <p>${escapeHtml(content.subtitle)}</p>
@@ -132,7 +59,7 @@ function renderFallback(page, content, lang) {
         <ul>${bullets}</ul>
         <h2>FAQ</h2>
         ${faqs}
-        <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(content.cta.label)}</a></p>
+        <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.cta.button)}</a></p>
         ${secondaryCta}
       </main>
     `;
@@ -150,13 +77,29 @@ function escapeJsonLd(s) {
     .replace(/\u2029/g, '\\u2029');
 }
 
-function applyMeta(template, { title, description, pageUrl, image, jsonLd, fallback, lang, basePath }) {
-  let html = template;
+// JSON-LD di sito (Organization, Person, WebSite) nella lingua della pagina
+// (blocco 5). Il modello index.html ha la versione italiana: qui viene
+// sostituita con quella del builder unico (src/lib/siteJsonLd.js).
+const SITE_JSON_LD_PATTERN = /<script type="application\/ld\+json" id="structured-data-site">[\s\S]*?<\/script>/;
+
+function withSiteJsonLd(html, lang) {
+  if (!SITE_JSON_LD_PATTERN.test(html)) {
+    throw new Error('index.html: script#structured-data-site not found');
+  }
+  const json = escapeJsonLd(JSON.stringify(buildSiteJsonLd(lang, translations[lang])));
+  return html.replace(SITE_JSON_LD_PATTERN, () => `<script type="application/ld+json" id="structured-data-site">${json}</script>`);
+}
+
+// selfPath: URL completo della pagina nella sua lingua; serve per le pagine
+// con slug tradotto (servizi), dove l'inglese non è «/en + slug italiano».
+function applyMeta(template, { title, description, pageUrl, image, jsonLd, fallback, lang, basePath, selfPath }) {
+  let html = withSiteJsonLd(template, lang);
   html = html.replace(/<html lang="[^"]*">/, `<html lang="${lang}">`);
   // hreflang reciproci: senza questi le due lingue si fanno concorrenza
   // invece di dichiararsi l'una l'alternativa dell'altra.
-  const itHref = `${siteUrl}${basePath === '/' ? '/' : basePath}`;
-  const enHref = `${siteUrl}${langPath(basePath, 'en')}`;
+  const ownPath = selfPath || langPath(basePath, lang);
+  const itHref = `${siteUrl}${alternatePath(ownPath, 'it')}`;
+  const enHref = `${siteUrl}${alternatePath(ownPath, 'en')}`;
   html = html.replace('</head>', [
     `    <link rel="alternate" hreflang="it" href="${itHref}" />`,
     `    <link rel="alternate" hreflang="en" href="${enHref}" />`,
@@ -191,130 +134,72 @@ function buildPageHtml(template, page, lang) {
     description: escapeAttr(content.description),
     pageUrl,
     image: defaultImage,
-    jsonLd: JSON.stringify(buildJsonLd(page, content, lang)),
+    jsonLd: JSON.stringify(buildSeoPageJsonLd(page, lang, translations[lang])),
     fallback: renderFallback(page, content, lang),
     lang,
     basePath: page.path,
   });
 }
 
-function buildMarketJsonLd(page, content, pagePath, lang) {
-  const pageUrl = `${siteUrl}${langPath(pagePath, lang)}`;
-  const homeUrl = `${siteUrl}${langPath('/', lang)}`;
-  const faqNode = content.faqs?.length
-    ? [{
-        '@type': 'FAQPage',
-        '@id': `${pageUrl}#faq`,
-        mainEntity: content.faqs.map(([question, answer]) => ({
-          '@type': 'Question',
-          name: question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: answer,
-          },
-        })),
-      }]
-    : [];
-
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      ...faqNode,
-      {
-        '@type': 'Service',
-        '@id': `${pageUrl}#service`,
-        name: content.hero,
-        description: content.seoDesc,
-        serviceType: content.hero,
-        provider: {
-          '@type': 'ProfessionalService',
-          '@id': `${siteUrl}/#organization`,
-          name: 'GP & Partners',
-          url: siteUrl,
-          founder: {
-            '@type': 'Person',
-            '@id': `${siteUrl}/about#person`,
-            name: 'Gianluca Piazza',
-          },
-        },
-        areaServed: [
-          { '@type': 'Country', name: 'United States' },
-          { '@type': 'Country', name: 'Italy' },
-          { '@type': 'Place', name: 'Europe' },
-        ],
-        audience: {
-          '@type': 'BusinessAudience',
-          audienceType: 'Italian and European companies entering or growing in the US market',
-        },
-        keywords: page.keywords,
-        url: pageUrl,
-      },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': `${pageUrl}#breadcrumb`,
-        itemListElement: [
-          {
-            '@type': 'ListItem',
-            position: 1,
-            name: 'Home',
-            item: homeUrl,
-          },
-          {
-            '@type': 'ListItem',
-            position: 2,
-            name: content.hero,
-            item: pageUrl,
-          },
-        ],
-      },
-    ],
-  };
-}
-
-function renderMarketFallback(content, lang) {
-  const why = content.whyItems.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
-  const areas = content.marketsList
-    .map((area) => `<article><h3>${escapeHtml(area.name)}</h3><p>${escapeHtml(area.note)}</p></article>`)
+// Pagina area di mercato (blocco 3, proposta §4bis.2): stesso ordine di
+// src/pages/markets/MarketAreaPage.jsx (H1 e riga sotto → «Perché quest'area»
+// → servizi con link alle pagine servizio → zone o settori → FAQ → bottone
+// unico). Le sezioni senza voci non compaiono, come nella pagina React.
+function renderMarketAreaFallback(id, t, lang) {
+  const page = marketAreaPages[id];
+  const c = page[lang];
+  const labels = t.markets.page;
+  const why = c.why.length
+    ? `<h2>${escapeHtml(labels.why)}</h2>
+        <ul>${listItems(c.why)}</ul>`
+    : '';
+  const services = page.services
+    .map((serviceId) => {
+      const item = t.home.areas.items.find((area) => area.id === serviceId);
+      const service = servicePages[serviceId];
+      return `<li><h3><a href="${escapeAttr(service.paths[lang])}">${escapeHtml(item.title)}</a></h3><p>${escapeHtml(service[lang].sub)}</p></li>`;
+    })
     .join('');
-  const services = content.servicesList.map((item) => `<li>${escapeHtml(item)}</li>`).join('');
-  const faqs = (content.faqs || [])
-    .map(([question, answer]) => `<article><h3>${escapeHtml(question)}</h3><p>${escapeHtml(answer)}</p></article>`)
-    .join('');
-  const faqSection = faqs ? `<h2>FAQ</h2>\n        ${faqs}` : '';
+  const zones = c.zones.length
+    ? `<h2>${escapeHtml(labels[page.zonesLabel])}</h2>
+        <ul>${c.zones.map((zone) => `<li><h3>${escapeHtml(zone.name)}</h3><p>${escapeHtml(zone.note)}</p></li>`).join('')}</ul>`
+    : '';
+  const faqs = c.faqs.length
+    ? `<h2>${escapeHtml(t.services.page.faqs)}</h2>
+        ${c.faqs.map(([question, answer]) => `<article><h3>${escapeHtml(question)}</h3><p>${escapeHtml(answer)}</p></article>`).join('')}`
+    : '';
 
   return `
       <main class="seo-static-fallback">
         <nav aria-label="Breadcrumb">
-          <a href="${escapeAttr(langPath('/', lang))}">Home</a> / <span>${escapeHtml(content.hero)}</span>
+          <a href="${escapeAttr(langPath('/', lang))}">${escapeHtml(t.nav.home)}</a> / <span>${escapeHtml(c.h1)}</span>
         </nav>
-        <h1>${escapeHtml(content.hero)}</h1>
-        <p>${escapeHtml(content.heroSub)}</p>
-        <p>${escapeHtml(content.intro)}</p>
-        <h2>${escapeHtml(content.why)}</h2>
-        <ul>${why}</ul>
-        <h2>${escapeHtml(content.markets)}</h2>
-        ${areas}
-        <h2>${escapeHtml(content.services)}</h2>
+        <h1>${escapeHtml(c.h1)}</h1>
+        <p>${escapeHtml(c.sub)}</p>
+        ${why}
+        <h2>${escapeHtml(t.home.areas.title)}</h2>
         <ul>${services}</ul>
-        ${faqSection}
-        <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(content.ctaBtn)}</a></p>
+        ${zones}
+        ${faqs}
+        <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.cta.button)}</a></p>
       </main>
     `;
 }
 
-function buildMarketPageHtml(template, page, pagePath, lang) {
+function buildMarketAreaPageHtml(template, id, lang) {
+  const page = marketAreaPages[id];
   const content = page[lang];
-  const pageUrl = `${siteUrl}${langPath(pagePath, lang)}`;
+  const urlPath = page.paths[lang];
 
   return applyMeta(template, {
-    title: escapeAttr(content.seoTitle),
-    description: escapeAttr(content.seoDesc),
-    pageUrl,
-    image: `${siteUrl}${page.image}`,
-    jsonLd: JSON.stringify(buildMarketJsonLd(page, content, pagePath, lang)),
-    fallback: renderMarketFallback(content, lang),
+    title: escapeAttr(content.title),
+    description: escapeAttr(content.description),
+    pageUrl: `${siteUrl}${urlPath}`,
+    image: page.heroImage ? `${siteUrl}${page.heroImage}` : defaultImage,
+    jsonLd: JSON.stringify(buildMarketAreaJsonLd(id, lang, translations[lang])),
+    fallback: renderMarketAreaFallback(id, translations[lang], lang),
     lang,
-    basePath: pagePath,
+    selfPath: urlPath,
   });
 }
 
@@ -329,129 +214,270 @@ function listItems(items) {
   return (items || []).map((item) => `<li>${escapeHtml(item)}</li>`).join('');
 }
 
-function coreServices(t) {
-  return Object.keys(t.services)
-    .filter((key) => /^service\d+$/.test(key))
-    .map((key) => t.services[key]);
-}
-
+// Home (proposta di riposizionamento, §2): stessi testi e stesso ordine della
+// pagina React (src/pages/Home.jsx). L'H1 è la stessa stringa che il browser
+// mostra dopo il caricamento (t.home.hero.title).
 function renderHomeFallback(t, lang) {
-  const services = coreServices(t)
-    .map((s) => `<li><strong>${escapeHtml(s.title)}</strong>: ${escapeHtml(s.description)}</li>`)
+  const home = t.home;
+  const contactPath = langPath('/contact', lang);
+  // Percorsi completi per lingua: gli slug di servizi e aree cambiano tra IT ed EN.
+  const areaItems = home.areas.items
+    .map((item) => `<li><h3><a href="${escapeAttr(serviceAreaPath(item.id, lang))}">${escapeHtml(item.title)}</a></h3><p>${escapeHtml(item.text)}</p></li>`)
     .join('');
-  const landingLinks = [
-    ...Object.values(seoPages).map((page) => `<li><a href="${escapeAttr(langPath(page.path, lang))}">${escapeHtml(page[lang].hero)}</a></li>`),
-    ...marketRoutes.map(({ slug }) => `<li><a href="${escapeAttr(langPath(marketPath(slug), lang))}">${escapeHtml(marketLandingData[slug][lang].hero)}</a></li>`),
-  ].join('');
+  const guideLinks = GUIDE_PATHS
+    .map((guidePath) => `<li><a href="${escapeAttr(langPath(guidePath, lang))}">${escapeHtml(t.footer.guideLabels[guidePath])}</a></li>`)
+    .join('');
+  const marketAreaLinks = MARKET_AREAS
+    .map((area) => `<li><a href="${escapeAttr(area[lang])}">${escapeHtml(t.footer.areaLabels[area.id])}</a></li>`)
+    .join('');
 
+  // CTA unica (cta-home.md): un solo bottone, verso la sezione finale #contatto.
   return `
       <main class="seo-static-fallback">
-        <h1>${escapeHtml(t.home.fallbackHeading)}</h1>
-        <p>${escapeHtml(t.home.tagline)}</p>
-        <p>${escapeHtml(t.home.taglineSub)}</p>
-        <p>${escapeHtml(t.home.intro)}</p>
-        <h2>${escapeHtml(t.home.servicesTitle)}</h2>
-        <ul>${services}</ul>
-        <h2>${escapeHtml(t.home.ctaTitle)}</h2>
-        <p>${escapeHtml(t.home.ctaText)}</p>
-        <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.home.ctaButton)}</a></p>
-        <h2>${escapeHtml(t.home.landingSectionTitle)}</h2>
-        <ul>${landingLinks}</ul>
+        <h1>${escapeHtml(home.hero.title)}</h1>
+        <p>${escapeHtml(home.hero.subtitle)}</p>
+        <p><a href="#${escapeAttr(CONTACT_ANCHOR)}">${escapeHtml(t.cta.button)}</a></p>
+        <ul>${listItems(home.trust)}</ul>
+        <p>${escapeHtml(home.intro)}</p>
+        <section id="${escapeAttr(home.areas.anchor)}">
+          <h2>${escapeHtml(home.areas.title)}</h2>
+          <p>${escapeHtml(home.areas.intro)}</p>
+          <ul>${areaItems}</ul>
+        </section>
+        <h2>${escapeHtml(home.method.title)}</h2>
+        <ul>${listItems(home.method.items)}</ul>
+        <h2>${escapeHtml(home.experience.title)}</h2>
+        <ul>${listItems(home.experience.items)}</ul>
+        <p><a href="${escapeAttr(langPath('/projects', lang))}">${escapeHtml(home.experience.cta)}</a></p>
+        <h2>${escapeHtml(home.readiness.title)}</h2>
+        <p>${escapeHtml(home.readiness.text)}</p>
+        <p><a href="${escapeAttr(langPath('/buyer-readiness-usa', lang))}">${escapeHtml(home.readiness.checklistLink)}</a></p>
+        <section id="${escapeAttr(CONTACT_ANCHOR)}">
+          <h2>${escapeHtml(t.cta.sectionTitle)}</h2>
+          <p><a href="${escapeAttr(contactPath)}">${escapeHtml(t.nav.contact)}</a></p>
+          <p>${escapeHtml(t.cta.emailLead)} <a href="mailto:${escapeAttr(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a></p>
+        </section>
+        <h2>${escapeHtml(t.footer.guides)}</h2>
+        <ul>${guideLinks}</ul>
+        <h2>${escapeHtml(t.footer.marketAreas)}</h2>
+        <ul>${marketAreaLinks}</ul>
       </main>
     `;
 }
 
+// About (blocco 4, proposta §4.1 e §4.4): stessi testi e stesso ordine di
+// src/pages/About.jsx. Il link CTA è il bottone unico; «Vedi i lavori scelti»
+// porta a /projects; poi riquadro tipografico, blocchi 01-04, metodo,
+// competenze e le quattro aree con link alle pagine servizio.
 function renderAboutFallback(t, lang) {
-  return `
-      <main class="seo-static-fallback">
-        <nav aria-label="Breadcrumb"><a href="${escapeAttr(langPath('/', lang))}">Home</a> / <span>${escapeHtml(t.about.title)}</span></nav>
-        <h1>${escapeHtml(t.about.heroHeadline)}</h1>
-        <p>${escapeHtml(t.about.intro)}</p>
-        <h2>${escapeHtml(t.about.experienceTitle)}</h2>
-        <p>${escapeHtml(t.about.experience1)}</p>
-        <p>${escapeHtml(t.about.experience2)}</p>
-        <h2>${escapeHtml(t.about.projectsTitle)}</h2>
-        <p>${escapeHtml(t.about.projects)}</p>
-        <h2>${escapeHtml(t.about.backgroundTitle)}</h2>
-        <p>${escapeHtml(t.about.background)}</p>
-        <h2>${escapeHtml(t.about.principlesTitle)}</h2>
-        <ul>${listItems(t.about.principles)}</ul>
-        <h2>${escapeHtml(t.about.skillsTitle)}</h2>
-        <ul>${listItems(t.about.skills)}</ul>
-        <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.about.primaryCta)}</a></p>
-      </main>
-    `;
-}
-
-function renderServicesFallback(t, lang) {
-  const services = coreServices(t)
-    .map((s) => `<article><h2>${escapeHtml(s.title)}</h2><p>${escapeHtml(s.description)}</p><ul>${listItems(s.items)}</ul></article>`)
+  const a = t.about;
+  const areas = t.home.areas.items
+    .map((item) => `<li><h3><a href="${escapeAttr(servicePages[item.id].paths[lang])}">${escapeHtml(item.title)}</a></h3><p>${escapeHtml(servicePages[item.id][lang].sub)}</p></li>`)
     .join('');
 
   return `
       <main class="seo-static-fallback">
-        <nav aria-label="Breadcrumb"><a href="${escapeAttr(langPath('/', lang))}">Home</a> / <span>${escapeHtml(t.services.title)}</span></nav>
-        <h1>${escapeHtml(t.services.title)}</h1>
-        <p>${escapeHtml(t.services.subtitle)}</p>
-        <p>${escapeHtml(t.services.intro)}</p>
-        <h2>${escapeHtml(t.services.modular.title)}</h2>
-        <p>${escapeHtml(t.services.modular.text)}</p>
-        ${services}
-        <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.home.ctaButton)}</a></p>
+        <nav aria-label="Breadcrumb"><a href="${escapeAttr(langPath('/', lang))}">${escapeHtml(t.nav.home)}</a> / <span>${escapeHtml(a.title)}</span></nav>
+        <p>${escapeHtml(a.heroKicker)}</p>
+        <h1>${escapeHtml(a.heroHeadline)}</h1>
+        <p>${escapeHtml(a.intro)}</p>
+        <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.cta.button)}</a></p>
+        <p><a href="${escapeAttr(langPath('/projects', lang))}">${escapeHtml(a.selectedWorkLink)}</a></p>
+        <p>${escapeHtml(a.heroCard)}</p>
+        <ul>${listItems(a.facts)}</ul>
+        <h2>${escapeHtml(a.experienceTitle)}</h2>
+        <p>${escapeHtml(a.experience)}</p>
+        <h2>${escapeHtml(a.projectsTitle)}</h2>
+        <p>${escapeHtml(a.projects)}</p>
+        <p>${escapeHtml(a.projectsMore)}</p>
+        <h2>${escapeHtml(a.backgroundTitle)}</h2>
+        <p>${escapeHtml(a.background)}</p>
+        <h2>${escapeHtml(a.trendsTitle)}</h2>
+        <p>${escapeHtml(a.trends)}</p>
+        <h3>${escapeHtml(a.philosophyTitle)}</h3>
+        <p>${escapeHtml(a.philosophyQuote)}</p>
+        <p>${escapeHtml(a.philosophy)}</p>
+        <h2>${escapeHtml(a.principlesTitle)}</h2>
+        <ul>${listItems(a.principles)}</ul>
+        <h2>${escapeHtml(a.skillsTitle)}</h2>
+        <ul>${listItems(a.skills)}</ul>
+        <h2>${escapeHtml(t.home.areas.title)}</h2>
+        <ul>${areas}</ul>
       </main>
     `;
 }
+
+// Indice Servizi (blocco 2, proposta §3.5): stessi testi e stesso ordine di
+// src/pages/Services.jsx. Le quattro aree hanno titolo e testo della home e,
+// come «Cosa include», 4 passi approvati della pagina servizio
+// (servicesIndexItems, blocco 6, punto 10).
+function renderServicesFallback(t, lang) {
+  const s = t.services;
+  const contactLink = `<p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.cta.button)}</a></p>`;
+  const areas = t.home.areas.items
+    .map((item) => {
+      const includes = listItems(servicesIndexItems(item.id, lang));
+      return `<article><h2><a href="${escapeAttr(serviceAreaPath(item.id, lang))}">${escapeHtml(item.title)}</a></h2><p>${escapeHtml(item.text)}</p><h3>${escapeHtml(s.includes)}</h3><ul>${includes}</ul></article>`;
+    })
+    .join('');
+  const guideLinks = GUIDE_PATHS
+    .map((guidePath) => `<li><a href="${escapeAttr(langPath(guidePath, lang))}">${escapeHtml(t.footer.guideLabels[guidePath])}</a></li>`)
+    .join('');
+
+  return `
+      <main class="seo-static-fallback">
+        <nav aria-label="Breadcrumb"><a href="${escapeAttr(langPath('/', lang))}">${escapeHtml(t.nav.home)}</a> / <span>${escapeHtml(s.title)}</span></nav>
+        <h1>${escapeHtml(s.title)}</h1>
+        <p>${escapeHtml(s.subtitle)}</p>
+        <p>${escapeHtml(s.intro)}</p>
+        <p>${escapeHtml(s.modular.eyebrow)}</p>
+        <h2>${escapeHtml(s.modular.title)}</h2>
+        <p>${escapeHtml(s.modular.text)}</p>
+        <ul>${listItems(s.modular.steps)}</ul>
+        ${areas}
+        <article>
+          <h2>${escapeHtml(s.problemSolving.title)}</h2>
+          <p>${escapeHtml(s.problemSolving.text)}</p>
+          <h3>${escapeHtml(s.includes)}</h3>
+          <ul>${listItems(s.problemSolving.items)}</ul>
+          ${contactLink}
+        </article>
+        <h2>${escapeHtml(s.pathsTitle)}</h2>
+        <ul>${guideLinks}</ul>
+        ${contactLink}
+      </main>
+    `;
+}
+
+// Pagina servizio (blocco 2, proposta §3): stesso ordine di
+// src/pages/services/ServicePage.jsx. Il link CTA è il bottone unico.
+function renderServiceFallback(id, t, lang) {
+  const page = servicePages[id];
+  const c = page[lang];
+  const labels = t.services.page;
+  const steps = c.steps
+    .map((step) => `<li><strong>${escapeHtml(step.title)}.</strong> ${escapeHtml(step.text)}</li>`)
+    .join('');
+  const faqs = c.faqs
+    .map(([question, answer]) => `<article><h3>${escapeHtml(question)}</h3><p>${escapeHtml(answer)}</p></article>`)
+    .join('');
+  const guides = page.relatedGuides.length
+    ? `<h2>${escapeHtml(t.footer.guides)}</h2>
+        <ul>${page.relatedGuides.map((guidePath) => `<li><a href="${escapeAttr(langPath(guidePath, lang))}">${escapeHtml(t.footer.guideLabels[guidePath])}</a></li>`).join('')}</ul>`
+    : '';
+  // Servizio 2: pagine area California e Texas (§4bis.6, blocco 3).
+  const areas = page.relatedAreas.length
+    ? `<h2>${escapeHtml(t.footer.marketAreas)}</h2>
+        <ul>${page.relatedAreas.map((areaId) => `<li><a href="${escapeAttr(MARKET_AREAS.find((area) => area.id === areaId)[lang])}">${escapeHtml(t.footer.areaLabels[areaId])}</a></li>`).join('')}</ul>`
+    : '';
+
+  return `
+      <main class="seo-static-fallback">
+        <nav aria-label="Breadcrumb">
+          <a href="${escapeAttr(langPath('/', lang))}">${escapeHtml(t.nav.home)}</a> / <a href="${escapeAttr(langPath('/services', lang))}">${escapeHtml(t.nav.services)}</a> / <span>${escapeHtml(c.h1)}</span>
+        </nav>
+        <h1>${escapeHtml(c.h1)}</h1>
+        <p>${escapeHtml(c.sub)}</p>
+        <h2>${escapeHtml(labels.problem)}</h2>
+        <p>${escapeHtml(c.problem)}</p>
+        <h2>${escapeHtml(labels.experience)}</h2>
+        <p>${escapeHtml(c.experience)}</p>
+        <h2>${escapeHtml(labels.steps)}</h2>
+        <ol>${steps}</ol>
+        <h2>${escapeHtml(labels.audience)}</h2>
+        <p>${escapeHtml(c.audience)}</p>
+        <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.cta.button)}</a></p>
+        <h2>${escapeHtml(labels.faqs)}</h2>
+        ${faqs}
+        ${guides}
+        ${areas}
+      </main>
+    `;
+}
+
+function buildServicePageHtml(template, id, lang) {
+  const page = servicePages[id];
+  const content = page[lang];
+  const urlPath = page.paths[lang];
+
+  return applyMeta(template, {
+    title: escapeAttr(content.title),
+    description: escapeAttr(content.description),
+    pageUrl: `${siteUrl}${urlPath}`,
+    image: defaultImage,
+    jsonLd: JSON.stringify(buildServicePageJsonLd(id, lang, translations[lang])),
+    fallback: renderServiceFallback(id, translations[lang], lang),
+    lang,
+    selfPath: urlPath,
+  });
+}
+
+// Esperienza (blocco 4, proposta §4.2): stesso ordine di src/pages/Projects.jsx.
+// I 4 casi retail, «Cosa abbiamo coordinato», il blocco «Tecnologia e
+// innovazione» con i 3 progetti tecnologici, poi il bottone unico.
+const RETAIL_PROJECTS = ['project1', 'project2', 'project3', 'project4'];
+const TECHNOLOGY_PROJECTS = ['project5', 'project6', 'project7'];
 
 function renderProjectsFallback(t, lang) {
-  const projects = Object.keys(t.projects)
-    .filter((key) => /^project\d+$/.test(key))
-    .map((key) => t.projects[key])
-    .map((p) => `<article><h2>${escapeHtml(p.title)}</h2><p>${escapeHtml(p.objectiveText)} (${escapeHtml(p.marketName)})</p><ul>${listItems(p.resultsList)}</ul></article>`)
+  const p = t.projects;
+  const retail = RETAIL_PROJECTS
+    .map((key) => p[key])
+    // Il mercato sta prima del titolo, come nella card React (è sull'immagine).
+    .map((c) => `<article><p>${escapeHtml(c.market)} ${escapeHtml(c.marketName)}</p><h2>${escapeHtml(c.title)}</h2><h3>${escapeHtml(c.objective)}</h3><p>${escapeHtml(c.objectiveText)}</p><h3>${escapeHtml(c.results)}</h3><ul>${listItems(c.resultsList)}</ul><ul>${listItems(c.skillsList)}</ul></article>`)
+    .join('');
+  const technology = TECHNOLOGY_PROJECTS
+    .map((key) => p[key])
+    .map((c) => `<article><p>${escapeHtml(p.technology.label)}</p><h3>${escapeHtml(c.title)}</h3><p>${escapeHtml(c.objectiveText)}</p><p>${escapeHtml(c.market)} ${escapeHtml(c.marketName)}</p><h4>${escapeHtml(c.results)}</h4><ul>${listItems(c.resultsList)}</ul><ul>${listItems(c.skillsList)}</ul></article>`)
     .join('');
 
   return `
       <main class="seo-static-fallback">
-        <nav aria-label="Breadcrumb"><a href="${escapeAttr(langPath('/', lang))}">Home</a> / <span>${escapeHtml(t.projects.title)}</span></nav>
-        <h1>${escapeHtml(t.projects.title)}</h1>
-        <p>${escapeHtml(t.projects.subtitle)}</p>
-        ${projects}
-        <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.home.contactMe)}</a></p>
+        <nav aria-label="Breadcrumb"><a href="${escapeAttr(langPath('/', lang))}">${escapeHtml(t.nav.home)}</a> / <span>${escapeHtml(p.title)}</span></nav>
+        <h1>${escapeHtml(p.title)}</h1>
+        <p>${escapeHtml(p.subtitle)}</p>
+        ${retail}
+        <h2>${escapeHtml(p.coordinated.title)}</h2>
+        <ul>${listItems(p.coordinated.items)}</ul>
+        <h2>${escapeHtml(p.technology.title)}</h2>
+        <p>${escapeHtml(p.technology.intro)}</p>
+        ${technology}
+        <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.cta.button)}</a></p>
       </main>
     `;
 }
 
+// Contatti (blocco 4, proposta §4.3): H1 e riga sotto, la riga del modulo sul
+// passo successivo, la riga email con «Miami, Florida» e il link alla FAQ.
+// Niente telefono, indirizzo, calendario o social. Il modulo vive solo nella
+// pagina React.
 function renderContactFallback(t, lang) {
-  const info = t.contact.info;
-  const contactEmail = 'mail@gianlucapiazza.com';
-
   return `
       <main class="seo-static-fallback">
-        <nav aria-label="Breadcrumb"><a href="${escapeAttr(langPath('/', lang))}">Home</a> / <span>${escapeHtml(t.contact.title)}</span></nav>
+        <nav aria-label="Breadcrumb"><a href="${escapeAttr(langPath('/', lang))}">${escapeHtml(t.nav.home)}</a> / <span>${escapeHtml(t.nav.contact)}</span></nav>
         <h1>${escapeHtml(t.contact.title)}</h1>
         <p>${escapeHtml(t.contact.subtitle)}</p>
-        <h2>${escapeHtml(info.title)}</h2>
-        <ul>
-          <li>${escapeHtml(info.emailLabel)}: <a href="mailto:${escapeAttr(contactEmail)}">${escapeHtml(contactEmail)}</a></li>
-          <li>${escapeHtml(info.locationLabel)}: ${escapeHtml(info.location)}</li>
-          <li><a href="https://www.linkedin.com/company/gp-and-partners/">LinkedIn — GP &amp; Partners</a></li>
-          <li><a href="https://www.instagram.com/gpandpartners/">Instagram — gpandpartners</a></li>
-          <li><a href="https://www.facebook.com/1187612164429372">Facebook — GP &amp; Partners</a></li>
-          <li><a href="https://www.linkedin.com/in/gianlucapiazza/">${escapeHtml(info.founderLinkedin)}</a></li>
-        </ul>
         <p>${escapeHtml(t.contact.form.nextStep)}</p>
+        <p>${escapeHtml(t.cta.contactEmailLead)} <a href="mailto:${escapeAttr(CONTACT_EMAIL)}">${escapeHtml(CONTACT_EMAIL)}</a> · ${escapeHtml(t.contact.location)}</p>
+        <p><a href="${escapeAttr(langPath(FAQ_PATH, lang))}">${escapeHtml(t.faq.title)}</a></p>
       </main>
     `;
 }
 
-function renderMarketResearchFallback(t, lang) {
-  const mr = t.marketResearch;
+// FAQ (blocco 4, proposta §5.1): stesso ordine di src/pages/faq/FaqPage.jsx.
+// Un gruppo per pagina servizio, con il titolo che porta alla pagina servizio.
+function renderFaqFallback(t, lang) {
+  const groups = faqGroups(lang, t)
+    .map((group) => `<h2><a href="${escapeAttr(group.path)}">${escapeHtml(group.title)}</a></h2>
+        ${group.faqs.map(([question, answer]) => `<article><h3>${escapeHtml(question)}</h3><p>${escapeHtml(answer)}</p></article>`).join('')}`)
+    .join('\n        ');
 
   return `
       <main class="seo-static-fallback">
-        <nav aria-label="Breadcrumb"><a href="${escapeAttr(langPath('/', lang))}">Home</a> / <span>${escapeHtml(mr.title)}</span></nav>
-        <h1>${escapeHtml(mr.title)}</h1>
-        <p>${escapeHtml(mr.subtitle)}</p>
-        <p>${escapeHtml(mr.disclaimer)}</p>
+        <nav aria-label="Breadcrumb"><a href="${escapeAttr(langPath('/', lang))}">${escapeHtml(t.nav.home)}</a> / <span>${escapeHtml(t.nav.faq)}</span></nav>
+        <h1>${escapeHtml(t.faq.title)}</h1>
+        <p>${escapeHtml(t.faq.subtitle)}</p>
+        ${groups}
+        <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.cta.button)}</a></p>
       </main>
     `;
 }
@@ -471,7 +497,7 @@ function renderPrivacyFallback(t, lang) {
         <h1>${escapeHtml(p.title)}</h1>
         <p>${escapeHtml(p.intro)}</p>
         <h2>${escapeHtml(p.controller.title)}</h2>
-        <p>${escapeHtml(p.controller.text)} ${escapeHtml(p.controller.name)}, ${escapeHtml(p.controller.address)} — ${escapeHtml(p.controller.email)}</p>
+        <p>${escapeHtml(p.controller.text)} ${escapeHtml(p.controller.name)}, ${escapeHtml(p.controller.address)} — Email: <a href="mailto:${escapeAttr(p.controller.email)}">${escapeHtml(p.controller.email)}</a></p>
         ${section(p.collection)}
         ${section(p.cookies)}
         ${section(p.sharing)}
@@ -487,8 +513,16 @@ const CORE_FALLBACKS = {
   '/services': renderServicesFallback,
   '/projects': renderProjectsFallback,
   '/contact': renderContactFallback,
-  '/market-research': renderMarketResearchFallback,
+  [FAQ_PATH]: renderFaqFallback,
   '/privacy': renderPrivacyFallback,
+};
+
+// Pagine core con JSON-LD proprio, uguale a quello della pagina React
+// (stesso builder): la FAQ (FAQPage + BreadcrumbList). Le altre: WebPage +
+// BreadcrumbList da src/lib/corePageJsonLd.js, lo stesso builder di Seo.jsx
+// (blocco 6, punto 9).
+const CORE_JSON_LD = {
+  [FAQ_PATH]: (lang) => buildFaqPageJsonLd(lang, translations[lang]),
 };
 
 function buildCorePageHtml(template, pagePath, lang) {
@@ -500,24 +534,18 @@ function buildCorePageHtml(template, pagePath, lang) {
     description: escapeAttr(meta.description),
     pageUrl,
     image: defaultImage,
-    jsonLd: JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'WebPage',
-      '@id': pageUrl,
-      name: meta.title,
-      description: meta.description,
-      url: pageUrl,
-      isPartOf: { '@id': `${siteUrl}/#organization` },
-    }),
+    jsonLd: JSON.stringify(CORE_JSON_LD[pagePath]
+      ? CORE_JSON_LD[pagePath](lang)
+      : buildCorePageJsonLd(pagePath, lang, translations[lang])),
     fallback: CORE_FALLBACKS[pagePath](translations[lang], lang),
     lang,
     basePath: pagePath,
   });
 }
 
-// Site-level JSON-LD (Organization/Person/WebSite) lives statically in
-// index.html and is inherited by every prerendered page; here the home only
-// needs its fallback content.
+// Il JSON-LD di sito (Organization/Person/WebSite) lo scrive applyMeta in ogni
+// pagina, nella lingua della pagina (withSiteJsonLd); qui la home aggiunge
+// solo il proprio WebPage (senza breadcrumb, blocco 6) e il fallback.
 function buildHomeHtml(template, lang) {
   const meta = coreMetaByLang[lang]['/'];
   const pageUrl = `${siteUrl}${langPath('/', lang)}`;
@@ -527,76 +555,75 @@ function buildHomeHtml(template, lang) {
     description: escapeAttr(meta.description),
     pageUrl,
     image: defaultImage,
-    jsonLd: JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'WebPage',
-      '@id': pageUrl,
-      name: meta.title,
-      description: meta.description,
-      url: pageUrl,
-      inLanguage: lang,
-      isPartOf: { '@id': `${siteUrl}/#organization` },
-    }),
+    jsonLd: JSON.stringify(buildCorePageJsonLd('/', lang, translations[lang])),
     fallback: renderHomeFallback(translations[lang], lang),
     lang,
     basePath: '/',
   });
 }
 
-// Sitemap is generated here (dist/sitemap.xml) so market and SEO landing
-// routes can never drift from marketRoutes.js / seoPageData.js. Bump the
-// lastmod constants when the related content changes.
+// Sitemap is generated here (dist/sitemap.xml) so market area and SEO landing
+// routes can never drift from siteLinks.js (MARKET_AREAS) / seoPageData.js.
+// Bump the lastmod constants when the related content changes.
+// Blocco 3: le 12 pagine città (24 URL) escono dalla sitemap; restano le 6
+// aree (12 URL). Le URL città hanno un 301 in vercel.json (§4bis.4).
+// Blocco 4: About, Esperienza, Contatti e privacy riviste; FAQ nuova (2 URL),
+// quindi 46 URL in tutto (§4bis.5).
 const CORE_SITEMAP_URLS = [
-  { path: '/', lastmod: '2026-12-07', changefreq: 'monthly', priority: '1.0' },
-  { path: '/services', lastmod: '2026-12-07', changefreq: 'monthly', priority: '0.9' },
-  { path: '/projects', lastmod: '2026-12-07', changefreq: 'monthly', priority: '0.8' },
-  { path: '/about', lastmod: '2026-12-07', changefreq: 'monthly', priority: '0.7' },
-  { path: '/contact', lastmod: '2026-06-03', changefreq: 'monthly', priority: '0.8' },
-  { path: '/market-research', lastmod: '2026-06-03', changefreq: 'monthly', priority: '0.5' },
+  { path: '/', lastmod: '2026-12-12', changefreq: 'monthly', priority: '1.0' },
+  { path: '/services', lastmod: '2026-12-12', changefreq: 'monthly', priority: '0.9' },
+  { path: '/projects', lastmod: '2026-12-12', changefreq: 'monthly', priority: '0.8' },
+  { path: '/about', lastmod: '2026-12-12', changefreq: 'monthly', priority: '0.7' },
+  { path: '/contact', lastmod: '2026-12-12', changefreq: 'monthly', priority: '0.8' },
+  { path: FAQ_PATH, lastmod: '2026-12-12', changefreq: 'monthly', priority: '0.7' },
 ];
-const MARKET_LASTMOD = '2026-07-03';
-const MARKET_LASTMOD_OVERRIDES = {
-  '/mercati/chicago': '2026-12-07',
-};
-const SEO_LASTMOD_DEFAULT = '2026-06-03';
-const SEO_LASTMOD_OVERRIDES = {
-  '/buyer-readiness-usa': '2026-07-02',
-  '/food-beverage-usa': '2026-06-04',
-  '/moda-design-usa': '2026-06-04',
-  '/agente-vs-distributore-usa': '2026-06-04',
-};
+// Pagine servizio (blocco 2): slug diversi per lingua, quindi `paths` al
+// posto di `path`.
+const SERVICE_LASTMOD = '2026-12-12';
+// Pagine area (blocco 3): anche qui slug diversi per lingua.
+const MARKET_AREA_LASTMOD = '2026-12-12';
+// Guide e pagine settore (blocco 5): title e meta description nuovi (§6) per
+// tutte e sei, quindi una sola data.
+const SEO_LASTMOD = '2026-12-12';
 
 function renderSitemap() {
   const urls = [
     ...CORE_SITEMAP_URLS,
-    ...marketRoutes.map(({ slug }) => ({
-      path: marketPath(slug),
-      lastmod: MARKET_LASTMOD_OVERRIDES[marketPath(slug)] ?? MARKET_LASTMOD,
+    ...SERVICE_IDS.map((id) => ({
+      paths: servicePages[id].paths,
+      lastmod: SERVICE_LASTMOD,
+      changefreq: 'monthly',
+      priority: '0.9',
+    })),
+    ...MARKET_AREA_IDS.map((id) => ({
+      paths: marketAreaPages[id].paths,
+      lastmod: MARKET_AREA_LASTMOD,
       changefreq: 'monthly',
       priority: '0.8',
     })),
     ...Object.values(seoPages).map((page) => ({
       path: page.path,
-      lastmod: SEO_LASTMOD_OVERRIDES[page.path] ?? SEO_LASTMOD_DEFAULT,
+      lastmod: SEO_LASTMOD,
       changefreq: 'monthly',
       priority: '0.9',
     })),
-    { path: '/privacy', lastmod: '2026-06-03', changefreq: 'yearly', priority: '0.2' },
+    { path: '/privacy', lastmod: '2026-12-12', changefreq: 'yearly', priority: '0.2' },
   ];
 
   // Ogni pagina compare due volte, una per lingua, e ciascuna dichiara
   // l'altra con xhtml:link. Prima la sitemap conteneva solo l'italiano e
   // l'inglese era invisibile ai motori.
+  const urlFor = (url, lang) => (url.paths ? url.paths[lang] : langPath(url.path, lang) || '/');
   const entries = urls
     .flatMap((url) => LANGS.map((lang) => {
-      const loc = `${siteUrl}${langPath(url.path, lang) || '/'}`;
+      const loc = `${siteUrl}${urlFor(url, lang)}`;
       const alternates = LANGS.map((other) =>
-        `    <xhtml:link rel="alternate" hreflang="${other}" href="${siteUrl}${langPath(url.path, other) || '/'}" />`);
+        `    <xhtml:link rel="alternate" hreflang="${other}" href="${siteUrl}${urlFor(url, other)}" />`);
       return [
         '  <url>',
         `    <loc>${loc}</loc>`,
         ...alternates,
-        `    <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}${url.path === '/' ? '/' : url.path}" />`,
+        `    <xhtml:link rel="alternate" hreflang="x-default" href="${siteUrl}${urlFor(url, 'it')}" />`,
         `    <lastmod>${url.lastmod}</lastmod>`,
         `    <changefreq>${url.changefreq}</changefreq>`,
         `    <priority>${lang === 'it' ? url.priority : (Number(url.priority) * 0.9).toFixed(1)}</priority>`,
@@ -610,9 +637,9 @@ function renderSitemap() {
 
 const template = await readFile(path.join(distDir, 'index.html'), 'utf8');
 
-const missingData = marketRoutes.filter(({ slug }) => !marketLandingData[slug]);
-if (missingData.length > 0) {
-  throw new Error(`marketRoutes slugs without marketLandingData entry: ${missingData.map((r) => r.slug).join(', ')}`);
+const missingAreas = MARKET_AREAS.filter((area) => !marketAreaPages[area.id]);
+if (missingAreas.length > 0) {
+  throw new Error(`MARKET_AREAS ids without marketAreaPages entry: ${missingAreas.map((area) => area.id).join(', ')}`);
 }
 
 // Ogni pagina viene scritta due volte: alla radice in italiano e sotto /en in
@@ -620,8 +647,8 @@ if (missingData.length > 0) {
 // serve il file giusto senza configurazione aggiuntiva.
 const llmsEntries = [];
 
-const writePage = async (pagePath, lang, html) => {
-  const urlPath = langPath(pagePath, lang);
+// urlPath: URL completo della pagina nella sua lingua (con /en per l'inglese).
+const writeUrlPage = async (urlPath, lang, html) => {
   const outputDir = urlPath === '/' ? distDir : path.join(distDir, urlPath.slice(1));
   llmsEntries.push({
     url: `${siteUrl}${urlPath === '/' ? '/' : urlPath}`,
@@ -633,6 +660,8 @@ const writePage = async (pagePath, lang, html) => {
   await mkdir(outputDir, { recursive: true });
   await writeFile(path.join(outputDir, 'index.html'), html);
 };
+// Pagine con lo stesso slug nelle due lingue: l'inglese è /en + percorso.
+const writePage = (pagePath, lang, html) => writeUrlPage(langPath(pagePath, lang), lang, html);
 
 // llms-full.txt: il testo di tutte le pagine in un unico file, per gli agenti
 // che vogliono leggere il sito senza scansionarlo pagina per pagina.
@@ -663,7 +692,9 @@ function renderLlmsFull(entries) {
   const header = [
     '# gianlucapiazza.com — full text',
     '',
-    '> GP & Partners helps Italian and European companies enter and grow in the US market.',
+    // Frase di posizionamento della proposta, §1 (blocco 5).
+    `> ${POSITIONING.en}`,
+    '',
     '> This file contains the static summary text of every page, in both languages, so',
     '> an agent can read the whole site in one request. It is generated at build time',
     '> from the same server-rendered fallbacks served to crawlers, so it always matches',
@@ -700,22 +731,39 @@ function renderLlmsFull(entries) {
 // corrispondono ad alcun file, ora che il rewrite catch-all e' stato rimosso.
 // Prima ogni indirizzo sbagliato restituiva 200 con la homepage: per Google
 // erano soft 404, contenuto duplicato e budget di scansione sprecato.
+// Blocco 4 (proposta §5.1, /blog): pagina d'errore utile, con i link a
+// Servizi, FAQ e Contatti nelle due lingue, come src/pages/NotFound.jsx.
+const NOT_FOUND_LINKS = [['/services', 'services'], [FAQ_PATH, 'faq'], ['/contact', 'contact']];
+
 function build404Html(template) {
   const t = translations.it;
   const en = translations.en;
-  let html = template;
+  const usefulLinks = (dict, lang) => `<ul>${NOT_FOUND_LINKS
+    .map(([pagePath, navKey]) => `<li><a href="${escapeAttr(langPath(pagePath, lang))}">${escapeHtml(dict.nav[navKey])}</a></li>`)
+    .join('')}</ul>`;
+  // Blocco 6, punto 7: niente canonical, niente hreflang (il modello non ne
+  // ha: li aggiunge solo applyMeta), niente og:url; noindex, follow; title
+  // della 404 anche in og/twitter. Un solo file per le due lingue: il title è
+  // in italiano (x-default); nel browser Seo.jsx lo mette nella lingua dell'URL.
+  const title = `${escapeAttr(t.notFound.title)} | GP &amp; Partners`;
+  let html = withSiteJsonLd(template, 'it');
   html = html.replace(/<html lang="[^"]*">/, '<html lang="it">');
-  html = html.replace(/<title>.*?<\/title>/, `<title>${escapeAttr(t.notFound.title)} | GP &amp; Partners</title>`);
+  html = html.replace(/<title>.*?<\/title>/, `<title>${title}</title>`);
+  html = setTag(html, /<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${title}" />`);
+  html = setTag(html, /<meta name="twitter:title" content="[^"]*" \/>/, `<meta name="twitter:title" content="${title}" />`);
   html = setTag(html, /<meta name="robots" content="[^"]*" \/>/, '<meta name="robots" content="noindex, follow" />');
   html = setTag(html, /<link rel="canonical" href="[^"]*" \/>/, '');
+  html = setTag(html, /<meta property="og:url" content="[^"]*" \/>/, '');
   html = html.replace('<div id="root"></div>', `<div id="root">
       <main class="seo-static-fallback">
         <h1>${escapeHtml(t.notFound.title)}</h1>
         <p>${escapeHtml(t.notFound.subtitle)}</p>
+        ${usefulLinks(t, 'it')}
         <p><a href="/">${escapeHtml(t.notFound.cta)}</a></p>
         <hr />
         <h2>${escapeHtml(en.notFound.title)}</h2>
         <p>${escapeHtml(en.notFound.subtitle)}</p>
+        ${usefulLinks(en, 'en')}
         <p><a href="/en">${escapeHtml(en.notFound.cta)}</a></p>
       </main>
     </div>`);
@@ -725,10 +773,12 @@ function build404Html(template) {
 await Promise.all(LANGS.flatMap((lang) => [
   ...Object.values(seoPages).map((page) =>
     writePage(page.path, lang, buildPageHtml(template, page, lang))),
-  ...marketRoutes.map(({ slug }) =>
-    writePage(marketPath(slug), lang, buildMarketPageHtml(template, marketLandingData[slug], marketPath(slug), lang))),
+  ...MARKET_AREA_IDS.map((id) =>
+    writeUrlPage(marketAreaPages[id].paths[lang], lang, buildMarketAreaPageHtml(template, id, lang))),
   ...Object.keys(CORE_FALLBACKS).map((pagePath) =>
     writePage(pagePath, lang, buildCorePageHtml(template, pagePath, lang))),
+  ...SERVICE_IDS.map((id) =>
+    writeUrlPage(servicePages[id].paths[lang], lang, buildServicePageHtml(template, id, lang))),
   writePage('/', lang, buildHomeHtml(template, lang)),
 ]).concat([
   writeFile(path.join(distDir, 'sitemap.xml'), renderSitemap()),
@@ -737,6 +787,6 @@ await Promise.all(LANGS.flatMap((lang) => [
 
 await writeFile(path.join(distDir, 'llms-full.txt'), renderLlmsFull(llmsEntries));
 
-const perLang = Object.keys(seoPages).length + marketRoutes.length + Object.keys(CORE_FALLBACKS).length + 1;
+const perLang = Object.keys(seoPages).length + MARKET_AREA_IDS.length + Object.keys(CORE_FALLBACKS).length + SERVICE_IDS.length + 1;
 const pageCount = perLang * LANGS.length;
 console.log(`Generated static SEO HTML for ${pageCount} pages (${perLang} x ${LANGS.length} lingue) + sitemap.xml.`);

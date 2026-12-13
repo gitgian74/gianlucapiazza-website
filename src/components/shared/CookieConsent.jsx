@@ -1,13 +1,23 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion as Motion, AnimatePresence } from 'framer-motion';
+import { ChevronDown } from 'lucide-react';
 import { useLanguage } from '../../hooks/use-language';
 import { Button } from './Button';
 import { LangLink as Link } from './LangLink';
 import { CONSENT_REOPEN_EVENT, isConsentCurrent, setStoredConsent } from './analyticsConsent';
 
+const DETAILS_TEXT_ID = 'cookie-consent-text';
+const DETAILS_MARKETING_ID = 'cookie-consent-marketing';
+
+// Banner cookie in barra bassa (proposta §2.3, nota a H1): su desktop una sola
+// fascia alta al massimo ~64 px; sotto i 1024 px il testo si può chiudere e
+// riaprire con «Dettagli». Parte aperto, così l'informativa breve è sempre
+// visibile prima della scelta. L'altezza reale va in --cookie-banner-h e la
+// hero della home la usa come spazio sotto i pulsanti.
 export function CookieConsent() {
     const { t } = useLanguage();
     const [isVisible, setIsVisible] = useState(false);
+    const [isCollapsed, setIsCollapsed] = useState(false);
     const bannerRef = useRef(null);
 
     useEffect(() => {
@@ -92,33 +102,56 @@ export function CookieConsent() {
                     initial={{ y: 100, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     exit={{ y: 100, opacity: 0 }}
-                    className="fixed bottom-0 left-0 right-0 z-50 p-2 sm:p-3 md:p-4"
+                    className="fixed bottom-0 left-0 right-0 z-50 border-t border-slate-200 bg-white/95 shadow-[0_-8px_30px_rgba(2,6,23,0.25)] backdrop-blur-lg"
+                    style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
                 >
-                    <div className="max-w-6xl mx-auto bg-white/95 backdrop-blur-lg border border-slate-200 rounded-xl shadow-2xl px-3 py-3 md:px-5 md:py-3 flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 lg:gap-6">
-                        <div className="flex-1 text-xs leading-snug text-slate-600">
+                    <div className="mx-auto flex max-w-[96rem] flex-col gap-2 px-3 py-2 sm:px-4 lg:flex-row lg:items-center lg:gap-5 lg:py-1.5">
+                        <div className="text-xs leading-snug text-slate-600 lg:flex-1 lg:text-[11px] lg:leading-tight xl:text-xs xl:leading-tight">
+                            {/* Sotto i 1024 px: apre e chiude il testo del banner. */}
+                            {(t.cookieConsent.text || t.cookieConsent.marketingText) && (
+                                <button
+                                    type="button"
+                                    onClick={() => setIsCollapsed((value) => !value)}
+                                    aria-expanded={!isCollapsed}
+                                    aria-controls={`${DETAILS_TEXT_ID} ${DETAILS_MARKETING_ID}`}
+                                    className="float-right mb-1 ml-3 inline-flex min-h-8 items-center gap-1 rounded-full border border-slate-300 px-2.5 text-xs font-medium text-slate-700 hover:bg-slate-50 lg:hidden"
+                                >
+                                    {t.cookieConsent.details}
+                                    <ChevronDown
+                                        size={14}
+                                        aria-hidden="true"
+                                        className={`transition-transform ${isCollapsed ? '' : 'rotate-180'}`}
+                                    />
+                                </button>
+                            )}
                             <p>
                                 {t.cookieConsent.title && (
                                     <strong className="text-slate-950 font-semibold">
                                         {t.cookieConsent.title}.{' '}
                                     </strong>
                                 )}
-                                {t.cookieConsent.text}{' '}
+                                <span id={DETAILS_TEXT_ID} className={isCollapsed ? 'hidden lg:inline' : undefined}>
+                                    {t.cookieConsent.text}{' '}
+                                </span>
                                 <Link to="/privacy" className="text-red-700 hover:text-red-800 underline">
                                     {t.cookieConsent.learnMore}
                                 </Link>.
                                 {t.cookieConsent.marketingText && (
-                                    <span className="block mt-1 text-[11px] text-slate-500">
-                                        {t.cookieConsent.marketingText}
+                                    <span
+                                        id={DETAILS_MARKETING_ID}
+                                        className={`${isCollapsed ? 'hidden' : 'mt-1 block'} text-slate-500 lg:mt-0 lg:inline`}
+                                    >
+                                        {' '}{t.cookieConsent.marketingText}
                                     </span>
                                 )}
                             </p>
                         </div>
-                        <div className="grid grid-cols-3 items-stretch gap-2 w-full lg:w-auto lg:flex lg:items-center">
+                        <div className="grid w-full grid-cols-3 items-stretch gap-2 lg:flex lg:w-auto lg:shrink-0 lg:items-center">
                             <Button
                                 variant="outline"
                                 size="sm"
                                 onClick={handleDecline}
-                                className="border-slate-300 hover:bg-slate-50 text-slate-700 px-2 py-2 text-xs sm:text-sm lg:px-4"
+                                className="min-h-10 border-slate-300 px-2 py-2 text-xs text-slate-700 hover:bg-slate-50 sm:text-sm lg:min-h-0 lg:px-3 lg:py-1.5 lg:text-xs"
                             >
                                 {t.cookieConsent.decline}
                             </Button>
@@ -126,14 +159,14 @@ export function CookieConsent() {
                                 variant="outline"
                                 size="sm"
                                 onClick={handleAcceptAnalytics}
-                                className="border-slate-300 hover:bg-slate-50 text-slate-800 px-2 py-2 text-xs sm:text-sm lg:px-4"
+                                className="min-h-10 border-slate-300 px-2 py-2 text-xs text-slate-800 hover:bg-slate-50 sm:text-sm lg:min-h-0 lg:px-3 lg:py-1.5 lg:text-xs"
                             >
                                 {t.cookieConsent.acceptAnalytics}
                             </Button>
                             <Button
                                 size="sm"
                                 onClick={handleAcceptAll}
-                                className="bg-[var(--us-red)] hover:bg-[var(--us-red)]/90 text-white shadow-lg shadow-red-900/15 px-2 py-2 text-xs sm:text-sm lg:px-4"
+                                className="min-h-10 bg-[var(--us-red)] px-2 py-2 text-xs text-white shadow-lg shadow-red-900/15 hover:bg-[var(--us-red)]/90 sm:text-sm lg:min-h-0 lg:px-3 lg:py-1.5 lg:text-xs"
                             >
                                 {t.cookieConsent.acceptAll}
                             </Button>

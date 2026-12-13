@@ -13,10 +13,10 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test:smoke": "python3 scripts/smoke_routes.py",
-    "test:marketing": "python3 scripts/validate_marketing_execution.py"
+    "test:marketing": "python3 scripts/validate_marketing_execution.py",
+    "test:seo": "node scripts/check_seo_dist.mjs"
   },
   "dependencies": {
-    "@google/generative-ai": "^0.21.0",
     "@tailwindcss/vite": "^4.3.2",
     "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",

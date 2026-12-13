@@ -13,7 +13,7 @@ TEMPLATE = ROOT / "scripts/lead-magnet/buyer-distributor-readiness-checklist.htm
 OUTPUT = ROOT / "public/lead-magnets/buyer-distributor-readiness-checklist.pdf"
 
 FOOTER = """
-<div style="width:100%; font-family:-apple-system,'Helvetica Neue',Arial,sans-serif; font-size:7pt; color:#94a3b8; padding:0 15mm; display:flex; justify-content:space-between;">
+<div style="width:100%; font-family:system-ui,'Helvetica Neue',Arial,sans-serif; font-size:7pt; color:#94a3b8; padding:0 15mm; display:flex; justify-content:space-between;">
   <span>GP &amp; Partners — Buyer/Distributor Readiness Checklist</span>
   <span>gianlucapiazza.com &nbsp;·&nbsp; <span class="pageNumber"></span>/<span class="totalPages"></span></span>
 </div>

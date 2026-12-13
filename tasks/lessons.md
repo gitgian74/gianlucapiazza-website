@@ -10,7 +10,7 @@
 ### 2026-07-03 · Asset CDN di terzi possono sparire in silenzio
 **Pattern**: la hero Unsplash di Boston (`photo-1501979376754…`) è stata rimossa upstream: 404 in produzione da data ignota, nessun alert.
 **Regola**: niente URL di CDN di terzi per asset critici di pagina (hero/OG image) — self-hostare con la pipeline heroes (ffmpeg hqdn3d + scale 1600 + cjpeg q50).
-**Esempio**: ❌ `backgroundImage="https://images.unsplash.com/…"` · ✅ `/images/heroes/boston.jpg`
+**Esempio**: ❌ `backgroundImage="https://images.unsplash.com/…"` · ✅ `/videos/miami-downtown-night-poster.jpg` (file in `public/`)
 **Perché**: gli asset esterni sono dipendenze runtime invisibili a build e CI; falliscono solo davanti all'utente.
 
 ### 2026-07-03 · Fallback prerender senza sipario JS = flash di testo grezzo

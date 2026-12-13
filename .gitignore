@@ -32,6 +32,9 @@ dist-ssr
 build
 .cache
 
+# Python (cache dei moduli importati dagli script, per esempio il validatore)
+__pycache__/
+
 # Testing
 coverage
 

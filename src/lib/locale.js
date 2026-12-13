@@ -7,6 +7,13 @@
 // l'inglese vive sotto /en. La lingua e' determinata SOLO dall'URL: nessuna
 // preferenza salvata la sovrascrive, altrimenti lo stesso indirizzo
 // restituirebbe contenuti diversi a persone diverse — e a un crawler.
+//
+// Eccezione: le pagine con slug tradotto (servizi, blocco 2; aree di mercato,
+// blocco 3) non sono «stesso percorso + /en». Le coppie stanno in
+// LOCALIZED_PAGES (siteLinks.js) e alternatePath le consulta prima di
+// applicare la regola del prefisso.
+import { LOCALIZED_PAGES } from './siteLinks.js';
+
 export const DEFAULT_LANG = 'it';
 export const LANGS = ['it', 'en'];
 export const EN_PREFIX = '/en';
@@ -26,7 +33,16 @@ export function langPath(path, lang) {
     return lang === 'en' ? `${EN_PREFIX}${clean}` || EN_PREFIX : (path || '/');
 }
 
-/** Percorso equivalente nell'altra lingua, mantenendo la pagina corrente. */
+/**
+ * Percorso equivalente nell'altra lingua, mantenendo la pagina corrente.
+ * ('/services/canale-di-vendita-usa', 'en') -> '/en/services/us-sales-channel'
+ * ('/en/about', 'it') -> '/about'
+ */
 export function alternatePath(pathname, lang) {
-    return langPath(splitLangPath(pathname).path, lang);
+    const clean = pathname && pathname.length > 1 ? pathname.replace(/\/+$/, '') || '/' : (pathname || '/');
+    const pair = LOCALIZED_PAGES.find((page) => page.it === clean || page.en === clean);
+    if (pair) {
+        return pair[lang === 'en' ? 'en' : 'it'];
+    }
+    return langPath(splitLangPath(clean).path, lang);
 }

@@ -17,7 +17,7 @@ buyer-readiness con lead magnet.
   client-side via localStorage — l'EN non ha URL propri, decisione aperta)
 - SEO statica: `scripts/generate_seo_html.mjs` genera `dist/<path>/index.html` per le
   landing (18 pagine) dopo `vite build`
-- API serverless in `api/`: `contact.js` (form lead, invio via SMTP di Resend), `chat.js` (Gemini)
+- API serverless in `api/`: `contact.js` (form lead, invio via SMTP di Resend)
 - Deploy: **Vercel** via GitHub integration, produzione = `main` (vedi
   [docs/RUNBOOK.md](docs/RUNBOOK.md) — regole deploy/rollback obbligatorie)
 - CI: `.github/workflows/ci.yml` (lint + build + test:marketing su ogni PR)
@@ -32,8 +32,7 @@ in `_Software/Portfolio/` è deprecato (ha causato la divergenza di giugno 2026)
 | Cosa | Dove |
 |---|---|
 | Route | `src/App.jsx` |
-| Landing mercati (8 città data-driven) | `src/pages/markets/MarketLandingPage.jsx` + `marketLandingData.js` |
-| 4 città legacy (JSX duplicato, da migrare) | `src/pages/markets/{Chicago,Boston,LasVegas,Caribbean}.jsx` |
+| Pagine area di mercato (6 aree, slug IT/EN, dicembre 2026; le 12 città hanno un 301 in `vercel.json`) | `src/pages/markets/MarketAreaPage.jsx` + `marketAreaData.js` + `marketAreaMeta.js`; percorsi in `MARKET_AREAS` (`src/lib/siteLinks.js`) |
 | Landing SEO servizi (10) | `src/pages/seo/SeoLandingPage.jsx` + `seoPageData.js` |
 | Copy condivisa IT/EN | `src/translations.js` |
 | Meta/JSON-LD runtime | `src/components/shared/Seo.jsx` |
@@ -43,7 +42,7 @@ in `_Software/Portfolio/` è deprecato (ha causato la divergenza di giugno 2026)
 
 - Remediation debito tecnico a fasi (audit 2026-07-02): Fase 0 guardrail ✔ → Fase 1
   media/lead quick wins → Fase 2 consolidamento landing (chip task dedicato) → Fase 3 pulizia
-  (dead shadcn/ui + ~40 deps, SDK Gemini, doc)
+  (dead shadcn/ui + ~40 deps, doc)
 - Decisione aperta di business: **EN con URL `/en/` + hreflang oppure freeze EN**
 
 ## Test

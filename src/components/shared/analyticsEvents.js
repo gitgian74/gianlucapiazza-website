@@ -5,10 +5,11 @@
 // LANDING_CTA_CLICK + BOOK_CALL vs the generic site-nav CTA_CLICK.
 // Conversioni per le campagne (da marcare come key event in GA4):
 //   generate_lead   modulo contatti inviato con successo
-//   book_call_click clic su un pulsante/link verso /contact o verso il
-//                   calendario di prenotazione (ConversionTracker.jsx)
-// BOOK_CALL e' storico: scatta anche dopo l'invio del modulo, quindi non va
-// usato come conversione. CONTACT_CLICK = clic su un link mailto:.
+//   book_call_click clic su un pulsante/link verso /contact o verso la
+//                   sezione #contatto della home (ConversionTracker.jsx)
+// BOOK_CALL e' storico (CTA della home e delle guide): non va usato come
+// conversione. Dal blocco 4 il modulo non lo invia piu' (calendario tolto).
+// CONTACT_CLICK = clic su un link mailto:.
 export const ANALYTICS_EVENTS = {
   BOOK_CALL: 'book_call',
   BOOK_CALL_CLICK: 'book_call_click',

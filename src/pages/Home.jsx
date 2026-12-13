@@ -1,18 +1,75 @@
-import React, { useState, useEffect } from 'react';
-import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useMotionValueEvent, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import {
+    ArrowRight,
+    Building2,
+    CalendarDays,
+    Check,
+    Factory,
+    Globe,
+    Map as MapIcon,
+    Pause,
+    Play,
+    Route,
+    Store,
+} from 'lucide-react';
 import { useLanguage } from '../hooks/use-language';
-import { ArrowRight, Globe, TrendingUp, Users, Building2 } from 'lucide-react';
-import { LangLink as Link } from '../components/shared/LangLink';
+import { LangLink } from '../components/shared/LangLink';
+import { ContactForm } from '../components/shared/ContactForm';
 import { trackSiteEvent } from '../components/shared/tracking';
 import { ANALYTICS_EVENTS } from '../components/shared/analyticsEvents';
 import { AnimatedHeading } from '../components/vex/AnimatedHeading';
 import { FadeIn } from '../components/vex/FadeIn';
+import { CONTACT_ANCHOR, CONTACT_EMAIL, serviceAreaPath } from '../lib/siteLinks';
+
+// Home riposizionata (proposta §2, variante A). Ordine dei blocchi:
+// hero → fascia di fiducia → chi siamo → quattro aree (#aree / #areas) →
+// come lavoriamo → esperienza → fascia readiness → sezione finale #contatto
+// con il modulo. I testi stanno in translations.js (t.home) e sono quelli
+// approvati. CTA (decisione di Gian 12/12, cta-home.md): un solo bottone,
+// quello dell'hero, verso #contatto; i testi CTA stanno solo in t.cta.
 
 const HERO_VIDEO = '/videos/miami-downtown-night.mp4';
 const HERO_POSTER = '/videos/miami-downtown-night-poster.jpg';
 
+// useReducedMotion di framer-motion legge la preferenza una volta sola, al
+// montaggio: per il video serve anche il valore aggiornato.
+const REDUCED_MOTION_QUERY = '(prefers-reduced-motion: reduce)';
+const prefersReducedMotion = () => typeof window !== 'undefined'
+    && typeof window.matchMedia === 'function'
+    && window.matchMedia(REDUCED_MOTION_QUERY).matches;
+
+// Sotto questa opacità il testo dell'hero, la CTA e il bottone del video sono
+// considerati invisibili: niente clic e (per CTA e bottone) niente Tab.
+const HERO_HIDDEN_OPACITY = 0.05;
+
+const TRUST_ICONS = [Globe, MapIcon, Route];
+const AREA_ICONS = {
+    salesChannel: Store,
+    productionSite: Factory,
+    commercialOffice: Building2,
+    events: CalendarDays,
+};
+const AREA_TRACKING_IDS = {
+    salesChannel: 'us_sales_channel',
+    productionSite: 'us_production_site',
+    commercialOffice: 'us_commercial_office',
+    events: 'us_events',
+};
+
+// Clic sulla CTA dell'hero: stessa coppia di eventi della vecchia CTA principale,
+// senza dati personali (solo id, destinazione e posizione). La conversione
+// book_call_click la aggiunge ConversionTracker, che conta anche i link a #contatto.
+function trackHeroCta() {
+    const payload = { cta_id: 'home_hero_cta', destination: `#${CONTACT_ANCHOR}`, placement: 'home_hero' };
+    trackSiteEvent(ANALYTICS_EVENTS.LANDING_CTA_CLICK, payload);
+    trackSiteEvent(ANALYTICS_EVENTS.BOOK_CALL, payload);
+}
+
 export function Home() {
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
+    const { hero, trust, intro, areas, method, experience, readiness } = t.home;
     const shouldReduceMotion = useReducedMotion();
 
     // Defer the hero video until after first paint so the poster is the LCP and
@@ -26,7 +83,10 @@ export function Home() {
         // immagine. L'API non esiste su Safari, quindi in assenza di segnale il
         // video viene caricato come prima.
         if (navigator.connection?.saveData === true) return;
-        const start = () => setShowVideo(true);
+        // Blocco 6, punto 5: la preferenza si ricontrolla al momento di partire.
+        const start = () => {
+            if (!prefersReducedMotion()) setShowVideo(true);
+        };
         if (document.readyState === 'complete') {
             const id = setTimeout(start, 600);
             return () => clearTimeout(id);
@@ -35,42 +95,71 @@ export function Home() {
         return () => window.removeEventListener('load', start);
     }, [shouldReduceMotion]);
 
-    // Scroll-linked veil: the locked hero dims gradually as the content
-    // scrolls over it, fully solid after ~1.2 viewport heights.
+    // Se «riduci movimento» viene attivato con la pagina aperta, il video si
+    // toglie e resta il poster.
+    useEffect(() => {
+        if (typeof window.matchMedia !== 'function') return undefined;
+        const query = window.matchMedia(REDUCED_MOTION_QUERY);
+        const stopVideo = () => {
+            if (query.matches) setShowVideo(false);
+        };
+        query.addEventListener?.('change', stopVideo);
+        return () => query.removeEventListener?.('change', stopVideo);
+    }, []);
+
+    // Bottone pausa/riproduci (WCAG 2.2.2). Parte da «in pausa»: diventa
+    // «in riproduzione» solo quando il video parte davvero, così se il browser
+    // blocca l'autoplay il bottone non mente.
+    const videoRef = useRef(null);
+    const [videoPaused, setVideoPaused] = useState(true);
+    const videoOn = showVideo && !shouldReduceMotion;
+    const toggleVideo = () => {
+        const video = videoRef.current;
+        if (!video) return;
+        if (video.paused) {
+            video.play()?.catch(() => {});
+        } else {
+            video.pause();
+        }
+    };
+
+    // Scroll-linked veil: the hero dims gradually as the content scrolls over
+    // it, fully solid after ~1.2 viewport heights.
     const { scrollY } = useScroll();
     const [viewportH] = useState(
         () => (typeof window !== 'undefined' ? window.innerHeight : 800)
     );
     const veilOpacity = useTransform(scrollY, [0, viewportH * 1.2], [0, 1]);
-    // Hero text fades out early so it never clashes with the cards scrolling over it
+    // Hero text fades out early so it never clashes with the content scrolling over it
     const heroContentOpacity = useTransform(scrollY, [0, viewportH * 0.35], [1, 0]);
-    const heroPointerEvents = useTransform(heroContentOpacity, (o) => (o < 0.05 ? 'none' : 'auto'));
-
-    const container = {
-        hidden: { opacity: 0 },
-        show: {
-            opacity: 1,
-            transition: {
-                staggerChildren: 0.1
-            }
-        }
-    };
-
-    const item = {
-        hidden: { opacity: 0, y: 20 },
-        show: { opacity: 1, y: 0, transition: { duration: 0.5 } }
-    };
+    const heroPointerEvents = useTransform(heroContentOpacity, (o) => (o < HERO_HIDDEN_OPACITY ? 'none' : 'auto'));
+    // Blocco 7, punto 3: quando la hero è sfumata (scroll oltre ~35% del
+    // viewport) il bottone del video è invisibile, quindi esce dall'ordine di
+    // tabulazione e dall'albero di accessibilità; tornando su torna focusabile.
+    // Blocco 8, punto 4: lo stesso per la CTA dell'hero. Stessa soglia dei
+    // pointer-events, dallo stesso MotionValue.
+    const [heroHidden, setHeroHidden] = useState(
+        () => heroContentOpacity.get() < HERO_HIDDEN_OPACITY
+    );
+    useMotionValueEvent(heroContentOpacity, 'change', (o) => {
+        setHeroHidden(o < HERO_HIDDEN_OPACITY);
+    });
 
     return (
         <div className="min-h-screen">
-            {/* Hero Section — locked in place (sticky): the sections below scroll up
-                over it while the scroll-linked veil dims it gradually.
-                100dvh inline style wins where supported; h-screen is the fallback. */}
-            <section className="sticky top-0 z-0 h-screen overflow-hidden" style={{ height: '100dvh' }}>
+            {/* H1 — Hero. Video senza audio con immagine di anteprima. La classe
+                home-hero (index.css) la blocca sullo schermo solo dove il testo
+                ci sta sempre; hero-safe-bottom lascia sotto il bottone lo spazio
+                del banner cookie, così la CTA non viene mai coperta. L'hero ha
+                solo titolo, sottotitolo e un bottone: la riga micro sopra il
+                titolo è stata tolta (correzione di Gian, 12/12 13:38). In più,
+                solo con il video acceso, il piccolo bottone a icona per mettere
+                in pausa il video (blocco 6, punto 5). */}
+            <section className="home-hero z-0">
                 <div className="absolute inset-0" aria-hidden="true">
-                    {(shouldReduceMotion || !showVideo) ? (
+                    {!videoOn ? (
                         <img
-                            className="w-full h-full object-cover"
+                            className="h-full w-full object-cover"
                             src={HERO_POSTER}
                             alt=""
                             fetchPriority="high"
@@ -78,295 +167,282 @@ export function Home() {
                         />
                     ) : (
                         <video
-                            className="w-full h-full object-cover"
+                            ref={videoRef}
+                            className="h-full w-full object-cover"
                             src={HERO_VIDEO}
                             poster={HERO_POSTER}
                             autoPlay
                             loop
                             muted
                             playsInline
+                            onPlay={() => setVideoPaused(false)}
+                            onPause={() => setVideoPaused(true)}
                         />
                     )}
                 </div>
-                <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-slate-950/60 to-transparent pointer-events-none"></div>
+                <div
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/90 via-slate-950/45 to-slate-950/10"
+                    aria-hidden="true"
+                ></div>
 
-                <motion.div className="relative z-10 flex flex-col h-full" style={{ opacity: heroContentOpacity, pointerEvents: heroPointerEvents }}>
-                    <div className="px-6 md:px-12 lg:px-16 flex-1 flex flex-col justify-end hero-safe-bottom">
-                        <div className="lg:grid lg:grid-cols-2 lg:items-end">
-                            <div>
-                                <AnimatedHeading
-                                    text={t.home.heroClaim}
-                                    className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-normal text-white mb-4 drop-shadow-[0_2px_18px_rgba(2,6,23,0.6)]"
-                                />
-                                <FadeIn delay={800} duration={1000}>
-                                    <p className="text-base md:text-lg text-white/90 mb-1 drop-shadow-[0_2px_16px_rgba(2,6,23,0.7)]">
-                                        {t.home.tagline}
-                                    </p>
-                                    <p className="text-sm md:text-base text-white/70 mb-5 drop-shadow-[0_2px_16px_rgba(2,6,23,0.7)]">
-                                        {t.home.taglineSub}
-                                    </p>
-                                </FadeIn>
-                                <FadeIn delay={1200} duration={1000}>
-                                    <div className="flex flex-wrap gap-4">
-                                        <Link
-                                            to="/contact"
-                                            onClick={() => {
-                                                trackSiteEvent(ANALYTICS_EVENTS.LANDING_CTA_CLICK, {
-                                                    cta_id: 'home_hero_market_readiness_call',
-                                                    destination: '/contact',
-                                                    placement: 'home_hero',
-                                                    offer: 'market_readiness_call',
-                                                });
-                                                trackSiteEvent(ANALYTICS_EVENTS.BOOK_CALL, {
-                                                    cta_id: 'home_hero_market_readiness_call',
-                                                    destination: '/contact',
-                                                    placement: 'home_hero',
-                                                });
-                                            }}
-                                            className="bg-white text-slate-950 px-8 py-3 rounded-lg font-medium hover:bg-gray-100 transition-colors"
-                                        >
-                                            {t.home.ctaButton}
-                                        </Link>
-                                        <Link
-                                            to="/buyer-readiness-usa"
-                                            onClick={() => trackSiteEvent(ANALYTICS_EVENTS.LANDING_CTA_CLICK, {
-                                                cta_id: 'home_hero_checklist',
-                                                destination: '/buyer-readiness-usa',
-                                                placement: 'home_hero',
-                                            })}
-                                            className="liquid-glass border border-white/20 text-white px-8 py-3 rounded-lg font-medium hover:bg-white hover:text-slate-950 transition-colors"
-                                        >
-                                            {t.home.downloadChecklist || t.home.discoverServices}
-                                        </Link>
-                                    </div>
-                                </FadeIn>
-                            </div>
-
-                            <FadeIn delay={1400} duration={1000} className="flex items-end justify-start lg:justify-end">
-                                <div className="liquid-glass border border-white/20 px-6 py-3 rounded-xl mt-8 lg:mt-0">
-                                    <span className="text-lg md:text-xl lg:text-2xl font-light text-white">
-                                        {t.home.heroTag}
-                                    </span>
-                                </div>
-                            </FadeIn>
-                        </div>
+                <motion.div
+                    className="relative z-10 flex flex-1 flex-col justify-end px-6 pt-20 md:px-12 md:pt-32 lg:px-16 hero-safe-bottom"
+                    style={{ opacity: heroContentOpacity, pointerEvents: heroPointerEvents }}
+                >
+                    <div className="max-w-4xl">
+                        <AnimatedHeading
+                            text={hero.title}
+                            charDelay={14}
+                            className="mb-4 text-[1.625rem] font-normal leading-[1.1] text-white drop-shadow-[0_2px_18px_rgba(2,6,23,0.6)] sm:mb-5 sm:text-4xl sm:leading-[1.08] md:text-5xl xl:text-6xl"
+                        />
+                        <FadeIn delay={700} duration={900}>
+                            <p className="mb-5 max-w-3xl text-sm leading-relaxed text-white/90 drop-shadow-[0_2px_16px_rgba(2,6,23,0.7)] sm:mb-7 sm:text-base md:text-lg">
+                                {hero.subtitle}
+                            </p>
+                        </FadeIn>
+                        <FadeIn delay={1000} duration={900}>
+                            {/* Unica CTA della home: porta al modulo in fondo alla pagina.
+                                Blocco 8, punto 4: con la hero sfumata è invisibile, quindi
+                                come il bottone del video ha inert, tabIndex -1 e
+                                aria-hidden (più visibility: hidden in index.css). */}
+                            <a
+                                href={`#${CONTACT_ANCHOR}`}
+                                onClick={trackHeroCta}
+                                inert={heroHidden}
+                                tabIndex={heroHidden ? -1 : undefined}
+                                aria-hidden={heroHidden ? 'true' : undefined}
+                                className="hero-cta inline-flex min-h-12 items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 sm:px-8 sm:text-base"
+                            >
+                                {t.cta.button}
+                                <ArrowRight size={18} aria-hidden="true" />
+                            </a>
+                        </FadeIn>
                     </div>
                 </motion.div>
+
+                {/* Blocco 6, punto 5: pausa/riproduci del video. Piccolo bottone a
+                    icona in basso a destra, fuori dal gruppo della CTA; c'è solo
+                    quando c'è il video (con «riduci movimento» resta il poster).
+                    Etichetta fissa, lo stato è in aria-pressed (premuto = in pausa).
+                    Blocco 7, punto 3: invisibile → inert, tabIndex -1 e
+                    aria-hidden (più visibility: hidden in index.css). */}
+                {videoOn && (
+                    <motion.button
+                        type="button"
+                        onClick={toggleVideo}
+                        aria-label={hero.videoPause}
+                        aria-pressed={videoPaused}
+                        inert={heroHidden}
+                        tabIndex={heroHidden ? -1 : undefined}
+                        aria-hidden={heroHidden ? 'true' : undefined}
+                        className="hero-video-toggle flex h-10 w-10 items-center justify-center rounded-full bg-slate-950/55 text-white/90 ring-1 ring-white/25 backdrop-blur-sm hover:bg-slate-950/75 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                        style={{ opacity: heroContentOpacity, pointerEvents: heroPointerEvents }}
+                    >
+                        {videoPaused
+                            ? <Play size={16} aria-hidden="true" />
+                            : <Pause size={16} aria-hidden="true" />}
+                    </motion.button>
+                )}
             </section>
 
-            {/* Scroll-linked veil: dims the locked hero as you scroll down */}
+            {/* Scroll-linked veil: dims the hero as you scroll down */}
             <motion.div
-                className="fixed inset-0 z-[1] bg-background pointer-events-none"
+                className="pointer-events-none fixed inset-0 z-[1] bg-background"
                 style={{ opacity: veilOpacity }}
                 aria-hidden="true"
             ></motion.div>
 
-            {/* Post-hero content scrolls up over the locked hero */}
+            {/* Post-hero content scrolls up over the hero */}
             <div className="relative z-10">
 
-            {/* Stats Cards */}
-            <section className="py-12 px-6 relative z-20">
-                <div className="container mx-auto max-w-6xl">
-                    <motion.div
-                        variants={container}
-                        initial="hidden"
-                        whileInView="show"
-                        viewport={{ once: true }}
-                        className="grid grid-cols-3 gap-3 md:gap-8"
-                    >
-                        <motion.div variants={item} className="liquid-glass border border-white/20 p-4 md:p-10 rounded-[1.5rem] md:rounded-[2rem] hover:scale-[1.02] transition-transform duration-300">
-                            <div className="w-10 h-10 md:w-14 md:h-14 bg-[var(--us-red)]/15 rounded-2xl flex items-center justify-center text-[var(--us-red)] mb-4">
-                                <Globe size={20} />
-                            </div>
-                            <div className="text-2xl md:text-5xl font-bold text-white mb-1 md:mb-2">{t.home.stats.experienceValue}</div>
-                            <p className="text-muted-foreground font-medium text-xs md:text-lg">{t.home.stats.experience}</p>
-                        </motion.div>
-
-                        <motion.div variants={item} className="liquid-glass border border-white/20 p-4 md:p-10 rounded-[1.5rem] md:rounded-[2rem] hover:scale-[1.02] transition-transform duration-300">
-                            <div className="w-10 h-10 md:w-14 md:h-14 bg-green-500/20 rounded-2xl flex items-center justify-center text-green-400 mb-4">
-                                <TrendingUp size={20} />
-                            </div>
-                            <div className="text-2xl md:text-5xl font-bold text-white mb-1 md:mb-2">{t.home.stats.marketsValue}</div>
-                            <p className="text-muted-foreground font-medium text-xs md:text-lg">{t.home.stats.markets}</p>
-                        </motion.div>
-
-                        <motion.div variants={item} className="liquid-glass border border-white/20 p-4 md:p-10 rounded-[1.5rem] md:rounded-[2rem] hover:scale-[1.02] transition-transform duration-300">
-                            <div className="w-10 h-10 md:w-14 md:h-14 bg-purple-500/20 rounded-2xl flex items-center justify-center text-purple-400 mb-4">
-                                <Building2 size={20} />
-                            </div>
-                            <div className="text-2xl md:text-5xl font-bold text-white mb-1 md:mb-2">Global</div>
-                            <p className="text-muted-foreground font-medium text-xs md:text-lg">{t.home.stats.partnerships}</p>
-                        </motion.div>
-                    </motion.div>
+                {/* H2 — Fascia di fiducia */}
+                <div className="px-4 pt-12 md:px-6 md:pt-16">
+                    <ul className="mx-auto grid max-w-6xl gap-3 md:grid-cols-3 md:gap-5">
+                        {trust.map((line, index) => {
+                            const Icon = TRUST_ICONS[index] || Check;
+                            return (
+                                <li
+                                    key={line}
+                                    className="liquid-glass flex items-center gap-4 rounded-2xl border border-white/15 px-5 py-4 md:px-6 md:py-5"
+                                >
+                                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--us-red)]/15 text-[var(--us-red)]">
+                                        <Icon size={20} aria-hidden="true" />
+                                    </span>
+                                    <span className="text-sm font-medium leading-snug text-white md:text-base">{line}</span>
+                                </li>
+                            );
+                        })}
+                    </ul>
                 </div>
-            </section>
 
-            {/* Intro Text */}
-            <section className="py-8 md:py-12 px-6 relative z-10">
-                <div className="container mx-auto max-w-3xl text-center">
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.8 }}
-                    >
-                        <p className="text-base md:text-xl text-slate-200/95 leading-relaxed font-light drop-shadow-[0_1px_12px_rgba(2,6,23,0.8)]">
-                            {t.home.intro}
-                        </p>
-                    </motion.div>
+                {/* H3 — Chi siamo e cosa facciamo */}
+                <div className="px-6 py-12 md:py-16">
+                    <p className="mx-auto max-w-3xl text-center text-base font-light leading-relaxed text-slate-100 drop-shadow-[0_1px_12px_rgba(2,6,23,0.8)] md:text-xl">
+                        {intro}
+                    </p>
                 </div>
-            </section>
 
-            {/* Services Preview - Apple Style Cards */}
-            <section className="py-12 md:py-24 px-4 md:px-6 bg-secondary/30">
-                <div className="container mx-auto max-w-7xl">
-                    <div className="text-center mb-10 md:mb-20">
-                        <h2 className="text-4xl md:text-5xl font-bold text-foreground mb-6">{t.home.servicesTitle}</h2>
-                        <p className="text-xl text-muted-foreground max-w-2xl mx-auto">{t.home.servicesSubtitle}</p>
-                    </div>
-
-                    <div className="grid md:grid-cols-3 gap-6 md:gap-8">
-                        <Link
-                            to="/services"
-                            onClick={() => trackSiteEvent(ANALYTICS_EVENTS.SERVICE_CARD_CLICK, {
-                                service_id: 'internationalization',
-                                destination: '/services',
-                                placement: 'home_services_preview',
-                            })}
-                            className="group"
-                        >
-                            <div className="bg-card p-6 md:p-12 rounded-[1.5rem] md:rounded-[2.5rem] shadow-sm border border-border/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 h-full flex flex-col justify-between overflow-hidden relative">
-                                <div className="absolute top-0 right-0 w-64 h-64 bg-[var(--us-red)]/10 rounded-full blur-3xl -mr-16 -mt-16 transition-opacity group-hover:opacity-100 opacity-50"></div>
-                                <div className="absolute left-0 top-0 h-full w-1 bg-[var(--us-red)] opacity-0 transition-opacity group-hover:opacity-100"></div>
-
-                                <div>
-                                    <div className="mb-8 p-5 bg-[var(--us-red)]/10 rounded-2xl inline-block text-[var(--us-red)] group-hover:scale-110 transition-transform duration-500">
-                                        <Globe size={40} />
-                                    </div>
-                                    <h3 className="text-lg md:text-3xl font-bold text-foreground mb-4 md:mb-6 group-hover:text-[var(--us-red)] transition-colors leading-tight">
-                                        {t.services.service1.title}
-                                    </h3>
-                                    <p className="text-sm md:text-xl text-muted-foreground leading-relaxed">
-                                        {t.services.service1.description}
-                                    </p>
-                                </div>
-                                <div className="mt-6 md:mt-10 flex items-center text-red-400 font-bold text-sm md:text-lg">
-                                    {t.home.learnMore} <ArrowRight size={20} className="ml-2 group-hover:translate-x-2 transition-transform" />
-                                </div>
-                            </div>
-                        </Link>
-
-                        <Link
-                            to="/services"
-                            onClick={() => trackSiteEvent(ANALYTICS_EVENTS.SERVICE_CARD_CLICK, {
-                                service_id: 'business_development',
-                                destination: '/services',
-                                placement: 'home_services_preview',
-                            })}
-                            className="group"
-                        >
-                            <div className="bg-card p-6 md:p-12 rounded-[1.5rem] md:rounded-[2.5rem] shadow-sm border border-border/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 h-full flex flex-col justify-between overflow-hidden relative">
-                                <div className="absolute top-0 right-0 w-64 h-64 bg-purple-500/5 rounded-full blur-3xl -mr-16 -mt-16 transition-opacity group-hover:opacity-100 opacity-50"></div>
-
-                                <div>
-                                    <div className="mb-8 p-5 bg-purple-500/10 rounded-2xl inline-block text-purple-500 group-hover:scale-110 transition-transform duration-500">
-                                        <TrendingUp size={40} />
-                                    </div>
-                                    <h3 className="text-lg md:text-3xl font-bold text-foreground mb-4 md:mb-6 group-hover:text-purple-500 transition-colors leading-tight">
-                                        {t.services.service2.title}
-                                    </h3>
-                                    <p className="text-sm md:text-xl text-muted-foreground leading-relaxed">
-                                        {t.services.service2.description}
-                                    </p>
-                                </div>
-                                <div className="mt-6 md:mt-10 flex items-center text-purple-400 font-bold text-sm md:text-lg">
-                                    {t.home.learnMore} <ArrowRight size={20} className="ml-2 group-hover:translate-x-2 transition-transform" />
-                                </div>
-                            </div>
-                        </Link>
-                        <Link
-                            to="/services"
-                            onClick={() => trackSiteEvent(ANALYTICS_EVENTS.SERVICE_CARD_CLICK, {
-                                service_id: 'specialist_team',
-                                destination: '/services',
-                                placement: 'home_services_preview',
-                            })}
-                            className="group"
-                        >
-                            <div className="bg-card p-6 md:p-12 rounded-[1.5rem] md:rounded-[2.5rem] shadow-sm border border-border/50 hover:shadow-2xl hover:-translate-y-2 transition-all duration-500 h-full flex flex-col justify-between overflow-hidden relative">
-                                <div className="absolute top-0 right-0 w-64 h-64 bg-emerald-500/5 rounded-full blur-3xl -mr-16 -mt-16 transition-opacity group-hover:opacity-100 opacity-50"></div>
-                                <div>
-                                    <div className="mb-5 md:mb-8 p-4 md:p-5 bg-emerald-500/10 rounded-2xl inline-block text-emerald-500 group-hover:scale-110 transition-transform duration-500">
-                                        <Building2 size={28} />
-                                    </div>
-                                    <h3 className="text-lg md:text-3xl font-bold text-foreground mb-4 md:mb-6 group-hover:text-emerald-500 transition-colors leading-tight">
-                                        {t.services.service5.title}
-                                    </h3>
-                                    <p className="text-sm md:text-xl text-muted-foreground leading-relaxed">
-                                        {t.services.service5.description}
-                                    </p>
-                                </div>
-                                <div className="mt-6 md:mt-10 flex items-center text-emerald-500 font-bold text-sm md:text-lg">
-                                    {t.home.learnMore} <ArrowRight size={20} className="ml-2 group-hover:translate-x-2 transition-transform" />
-                                </div>
-                            </div>
-                        </Link>
-                    </div>
-                </div>
-            </section>
-
-            {/* CTA Section */}
-            <section className="py-12 md:py-24 px-4 md:px-6">
-                <div className="container mx-auto max-w-6xl">
-                    <div className="bg-primary rounded-[2rem] md:rounded-[3rem] p-8 md:p-20 text-center relative overflow-hidden shadow-2xl shadow-primary/20 group">
-                        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--color-primary-foreground)_0%,_transparent_100%)] opacity-0 group-hover:opacity-5 transition-opacity duration-1000"></div>
-                        <div className="absolute inset-x-10 top-0 h-1 us-red-rule opacity-90"></div>
-                        <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full border border-[var(--us-red)]/35"></div>
-
-                        <div className="relative z-10">
-                            <h2 className="text-2xl md:text-6xl font-bold text-primary-foreground mb-6 md:mb-8 tracking-tight">
-                                {t.home.ctaTitle}
+                {/* H4 — Le quattro aree, con l'ancora #aree / #areas (blocco-1-home.md). */}
+                <section
+                    id={areas.anchor}
+                    aria-labelledby="home-areas-title"
+                    className="scroll-mt-24 bg-secondary/30 px-4 py-16 md:px-6 md:py-24"
+                >
+                    <div className="mx-auto max-w-6xl">
+                        <div className="mb-10 max-w-3xl md:mb-14">
+                            <h2 id="home-areas-title" className="text-3xl font-bold tracking-tight text-foreground md:text-5xl">
+                                {areas.title}
                             </h2>
-                            <p className="text-base md:text-2xl text-primary-foreground mb-8 max-w-3xl mx-auto font-light">
-                                {t.home.ctaText}
-                            </p>
-                            <Link
-                                to="/contact"
-                                onClick={() => {
-                                    trackSiteEvent(ANALYTICS_EVENTS.LANDING_CTA_CLICK, {
-                                        cta_id: 'home_bottom_market_readiness_call',
-                                        destination: '/contact',
-                                        placement: 'home_bottom_cta',
-                                        offer: 'market_readiness_call',
-                                    });
-                                    trackSiteEvent(ANALYTICS_EVENTS.BOOK_CALL, {
-                                        cta_id: 'home_bottom_market_readiness_call',
-                                        destination: '/contact',
-                                        placement: 'home_bottom_cta',
-                                    });
-                                }}
-                                className="inline-flex items-center gap-3 px-8 md:px-12 py-4 md:py-6 bg-background text-foreground rounded-full font-bold text-base md:text-xl hover:scale-105 transition-all shadow-xl"
-                            >
-                                {t.home.ctaButton}
-                                <ArrowRight size={24} />
-                            </Link>
-                            <Link
-                                to="/buyer-readiness-usa"
+                            <p className="mt-4 text-lg text-muted-foreground md:text-xl">{areas.intro}</p>
+                        </div>
+
+                        <ul className="grid gap-5 md:grid-cols-2 md:gap-6">
+                            {areas.items.map((item) => {
+                                const Icon = AREA_ICONS[item.id] || Check;
+                                const to = serviceAreaPath(item.id, language);
+                                return (
+                                    <li
+                                        key={item.id}
+                                        className="group relative flex flex-col rounded-[1.75rem] border border-border/60 bg-card p-6 shadow-sm transition-colors focus-within:border-[var(--us-red)]/70 hover:border-[var(--us-red)]/70 md:p-9"
+                                    >
+                                        <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--us-red)]/15 text-[var(--us-red)]">
+                                            <Icon size={24} aria-hidden="true" />
+                                        </span>
+                                        <h3 className="text-xl font-bold leading-tight text-foreground md:text-2xl">
+                                            {/* Il titolo è il link; lo pseudo-elemento lo estende a
+                                                tutta la card, così c'è un solo link per card. */}
+                                            <Link
+                                                to={to}
+                                                onClick={() => trackSiteEvent(ANALYTICS_EVENTS.SERVICE_CARD_CLICK, {
+                                                    service_id: AREA_TRACKING_IDS[item.id],
+                                                    destination: to,
+                                                    placement: 'home_areas',
+                                                })}
+                                                className="after:absolute after:inset-0 after:rounded-[1.75rem] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-[var(--us-red)]"
+                                            >
+                                                {item.title}
+                                            </Link>
+                                        </h3>
+                                        <p className="mt-4 flex-1 text-base leading-relaxed text-muted-foreground">
+                                            {item.text}
+                                        </p>
+                                        <span className="mt-6 inline-flex items-center gap-2 font-semibold text-red-400" aria-hidden="true">
+                                            {areas.learnMore}
+                                            <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                                        </span>
+                                    </li>
+                                );
+                            })}
+                        </ul>
+                    </div>
+                </section>
+
+                {/* H5 — Come lavoriamo */}
+                <section aria-labelledby="home-method-title" className="bg-background px-4 py-16 md:px-6 md:py-24">
+                    <div className="mx-auto max-w-6xl">
+                        <h2 id="home-method-title" className="mb-10 text-3xl font-bold tracking-tight text-foreground md:mb-14 md:text-5xl">
+                            {method.title}
+                        </h2>
+                        <ul className="grid gap-x-10 gap-y-2 md:grid-cols-2 lg:grid-cols-3">
+                            {method.items.map((line) => (
+                                <li key={line} className="flex gap-4 border-t border-border py-5">
+                                    <Check size={20} className="mt-1 shrink-0 text-[var(--us-red)]" aria-hidden="true" />
+                                    <span className="text-base leading-relaxed text-slate-200 md:text-lg">{line}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                </section>
+
+                {/* H6 — Esperienza scelta */}
+                <section aria-labelledby="home-experience-title" className="bg-secondary/30 px-4 py-16 md:px-6 md:py-24">
+                    <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-3 lg:gap-16">
+                        <h2 id="home-experience-title" className="mb-8 text-3xl font-bold tracking-tight text-foreground md:text-5xl lg:mb-0">
+                            {experience.title}
+                        </h2>
+                        <div className="lg:col-span-2">
+                            <ul className="divide-y divide-border border-y border-border">
+                                {experience.items.map((line) => (
+                                    <li key={line} className="py-5 text-base leading-relaxed text-slate-200 md:text-lg">
+                                        {line}
+                                    </li>
+                                ))}
+                            </ul>
+                            <LangLink
+                                to="/projects"
                                 onClick={() => trackSiteEvent(ANALYTICS_EVENTS.LANDING_CTA_CLICK, {
-                                    cta_id: 'home_bottom_checklist',
-                                    destination: '/buyer-readiness-usa',
-                                    placement: 'home_bottom_cta',
-                                    offer: 'buyer_readiness_checklist',
+                                    cta_id: 'home_experience_all_work',
+                                    destination: '/projects',
+                                    placement: 'home_experience',
                                 })}
-                                className="mt-4 inline-flex items-center gap-3 px-8 md:px-10 py-4 md:py-5 border border-primary-foreground/25 text-primary-foreground rounded-full font-semibold text-base md:text-lg hover:bg-primary-foreground hover:text-primary transition-all"
+                                className="mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-red-400 underline-offset-4 hover:underline"
                             >
-                                {t.home.downloadChecklist || t.home.discoverServices}
-                                <ArrowRight size={22} />
-                            </Link>
+                                {experience.cta}
+                                <ArrowRight size={18} aria-hidden="true" />
+                            </LangLink>
                         </div>
                     </div>
-                </div>
-            </section>
+                </section>
+
+                {/* H7 — Fascia readiness */}
+                <section aria-labelledby="home-readiness-title" className="bg-background px-4 py-16 md:px-6 md:py-24">
+                    <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-primary px-6 py-12 text-center shadow-2xl shadow-primary/20 md:rounded-[3rem] md:px-16 md:py-20">
+                        <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full border border-white/25" aria-hidden="true"></div>
+                        <h2 id="home-readiness-title" className="relative mx-auto max-w-4xl text-2xl font-bold tracking-tight text-primary-foreground md:text-5xl">
+                            {readiness.title}
+                        </h2>
+                        <p className="relative mx-auto mt-6 max-w-3xl text-base font-light text-primary-foreground md:text-xl">
+                            {readiness.text}
+                        </p>
+                        {/* Niente bottoni qui (una sola CTA nella home): la checklist è un link testuale. */}
+                        <LangLink
+                            to="/buyer-readiness-usa"
+                            onClick={() => trackSiteEvent(ANALYTICS_EVENTS.LANDING_CTA_CLICK, {
+                                cta_id: 'home_bottom_checklist',
+                                destination: '/buyer-readiness-usa',
+                                placement: 'home_bottom_cta',
+                                offer: 'buyer_readiness_checklist',
+                            })}
+                            className="relative mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-primary-foreground underline decoration-primary-foreground/50 underline-offset-4 transition-colors hover:decoration-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground md:text-lg"
+                        >
+                            {readiness.checklistLink}
+                            <ArrowRight size={20} aria-hidden="true" />
+                        </LangLink>
+                    </div>
+                </section>
+
+                {/* H8 — Sezione finale #contatto (cta-home.md): titolo, modulo della
+                    pagina Contatti (stesso componente) e riga con l'email. */}
+                <section
+                    id={CONTACT_ANCHOR}
+                    aria-labelledby="home-contact-title"
+                    className="scroll-mt-24 bg-background px-4 pb-20 pt-4 md:px-6 md:pb-28"
+                >
+                    <div className="mx-auto max-w-3xl">
+                        <h2 id="home-contact-title" className="text-3xl font-bold tracking-tight text-foreground md:text-5xl">
+                            {t.cta.sectionTitle}
+                        </h2>
+                        <div className="mt-8 rounded-[1.75rem] border border-white/15 bg-card/60 p-6 shadow-xl shadow-black/20 md:mt-10 md:p-10">
+                            <ContactForm
+                                idPrefix="home-contact"
+                                submitLabel={t.cta.formSubmit}
+                                placement="home_contact"
+                                lazyTurnstile
+                                showNextStep={false}
+                                labelledBy="home-contact-title"
+                            />
+                        </div>
+                        <p className="mt-6 text-base text-muted-foreground md:text-lg">
+                            {t.cta.emailLead}{' '}
+                            <a
+                                href={`mailto:${CONTACT_EMAIL}`}
+                                className="break-all font-medium text-white underline decoration-white/30 underline-offset-4 hover:decoration-white"
+                            >
+                                {CONTACT_EMAIL}
+                            </a>
+                        </p>
+                    </div>
+                </section>
 
             </div>
         </div>

@@ -46,8 +46,10 @@ market landing architecture"). Fino al consolidamento, una route nuova richiede:
 1. `src/App.jsx` — la `<Route>`
 2. `public/sitemap.xml` — la `<url>`
 3. `scripts/smoke_routes.py` — la voce in `ROUTES`
-4. Se è una pagina mercato: entry in `src/pages/markets/marketLandingData.js`
-   (l'HTML statico segue da solo); se è SEO landing: `src/pages/seo/seoPageData.js`
+4. Se è una pagina area di mercato: percorsi IT/EN in `MARKET_AREAS`
+   (`src/lib/siteLinks.js`), testi in `src/pages/markets/marketAreaData.js` e
+   title/meta in `marketAreaMeta.js` (route, HTML statico e sitemap seguono da
+   soli); se è SEO landing: `src/pages/seo/seoPageData.js`
 5. Footer in `src/components/Layout.jsx` se deve comparire nella sitemap del footer
 
 ## Contatti tecnici

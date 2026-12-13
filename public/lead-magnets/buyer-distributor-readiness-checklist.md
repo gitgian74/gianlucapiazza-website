@@ -61,4 +61,4 @@ Se vuoi trasformare questo score in un piano operativo, prepara:
 - canale USA desiderato
 - storia dei contatti USA già avuti
 
-Poi prenota una **Market Readiness Call** con GP & Partners.
+Poi scrivici all'indirizzo mail@gianlucapiazza.com.

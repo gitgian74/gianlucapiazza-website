@@ -69,6 +69,13 @@ async function verifyTurnstile(token, ip) {
     }
 }
 
+// Campi di attribuzione: un valore oltre il limite (per esempio un URL di
+// provenienza molto lungo) viene tagliato, non fa rifiutare il modulo con un
+// 400 (blocco 6, punto 3). Il client li taglia già agli stessi limiti
+// (src/components/shared/tracking.js). Il tipo resta controllato: deve essere
+// una stringa.
+const clipped = (max) => z.string().transform((value) => value.slice(0, max));
+
 const contactSchema = z.object({
     name: z.string().trim().min(2).max(120),
     email: emailSchema,
@@ -77,20 +84,20 @@ const contactSchema = z.object({
     website: z.string().trim().max(0).optional().default(''),
     turnstileToken: z.string().max(4_096).optional().default(''),
     attribution: z.object({
-        utm_source: z.string().max(200).optional(),
-        utm_medium: z.string().max(200).optional(),
-        utm_campaign: z.string().max(200).optional(),
-        utm_term: z.string().max(200).optional(),
-        utm_content: z.string().max(200).optional(),
-        first_landing_page: z.string().max(500).optional(),
-        first_referrer: z.string().max(500).optional(),
-        first_seen_at: z.string().max(50).optional(),
-        last_landing_page: z.string().max(500).optional(),
-        last_referrer: z.string().max(500).optional(),
-        last_seen_at: z.string().max(50).optional(),
-        current_page: z.string().max(500).optional(),
-        current_path: z.string().max(500).optional(),
-        session_id: z.string().max(100).optional(),
+        utm_source: clipped(200).optional(),
+        utm_medium: clipped(200).optional(),
+        utm_campaign: clipped(200).optional(),
+        utm_term: clipped(200).optional(),
+        utm_content: clipped(200).optional(),
+        first_landing_page: clipped(500).optional(),
+        first_referrer: clipped(500).optional(),
+        first_seen_at: clipped(50).optional(),
+        last_landing_page: clipped(500).optional(),
+        last_referrer: clipped(500).optional(),
+        last_seen_at: clipped(50).optional(),
+        current_page: clipped(500).optional(),
+        current_path: clipped(500).optional(),
+        session_id: clipped(100).optional(),
         consent_analytics: z.boolean().optional(),
         consent_marketing: z.boolean().optional(),
     }).optional().default({}),

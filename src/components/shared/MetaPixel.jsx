@@ -1,42 +1,17 @@
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { CONSENT_EVENT, hasMarketingConsent } from './analyticsConsent';
+import { META_PIXEL_ID, notePageExit, sendMetaEvent } from './tracking';
+import { knownRoutePath } from '../../lib/analyticsPath';
 
-const META_PIXEL_ID = import.meta.env.VITE_META_PIXEL_ID;
-let isMetaPixelInitialized = false;
-
-function setupMetaPixel() {
-    if (!META_PIXEL_ID || isMetaPixelInitialized) {
-        return;
-    }
-
-    window.fbq = window.fbq || function fbq() {
-        if (window.fbq.callMethod) {
-            window.fbq.callMethod.apply(window.fbq, arguments);
-            return;
-        }
-
-        window.fbq.queue.push(arguments);
-    };
-
-    if (!window._fbq) {
-        window._fbq = window.fbq;
-    }
-
-    window.fbq.push = window.fbq;
-    window.fbq.loaded = true;
-    window.fbq.version = '2.0';
-    window.fbq.queue = window.fbq.queue || [];
-    window.fbq('init', META_PIXEL_ID);
-
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://connect.facebook.net/en_US/fbevents.js';
-    document.head.appendChild(script);
-
-    isMetaPixelInitialized = true;
-}
-
+// Meta Pixel, solo con il consenso marketing.
+// Blocco 8, punto 1: lo script fbevents.js non si carica più. Allegava da solo
+// a ogni evento l'URL e il referrer completi della pagina (dl, rl), e non c'è
+// un modo documentato per sceglierli. I PageView li manda sendMetaEvent
+// (tracking.js) come pixel a immagine con soli parametri controllati: route
+// nota, referrer ridotto all'origine, niente sulle 404 (blocco 7, punto 2).
+// Senza fbevents.js non ci sono nemmeno PageView automatici ai cambi di
+// cronologia, né altri eventi automatici del pixel.
 export function MetaPixel() {
     const location = useLocation();
     const [isAllowed, setIsAllowed] = useState(() => {
@@ -66,14 +41,23 @@ export function MetaPixel() {
             return;
         }
 
-        setupMetaPixel();
+        // Un PageView per pagina nota. La route di questa pagina deve essere
+        // ancora quella corrente quando la richiesta parte (sendMetaEvent).
+        sendMetaEvent('PageView', {}, { actionPath: knownRoutePath(location.pathname) });
+    }, [isAllowed, location.pathname]);
 
-        window.fbq('track', 'PageView', {
-            page_path: `${location.pathname}${location.search}`,
-            page_title: document.title,
-            page_location: window.location.href,
-        });
-    }, [isAllowed, location.pathname, location.search]);
+    // Blocco 8b, punto 2: prima uscita da ogni pagina, con o senza consenso.
+    // Al cambio di route (pulizia dell'effetto) o a pagehide (si lascia il
+    // sito, anche verso la cache avanti/indietro) i biglietti dei Lead in
+    // attesa non valgono più: un Lead che arriva dopo non parte, anche se nel
+    // frattempo si è tornati alla stessa route.
+    useEffect(() => {
+        window.addEventListener('pagehide', notePageExit);
+        return () => {
+            window.removeEventListener('pagehide', notePageExit);
+            notePageExit();
+        };
+    }, [location.pathname]);
 
     return null;
 }
