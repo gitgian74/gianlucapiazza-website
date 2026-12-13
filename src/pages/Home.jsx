@@ -123,15 +123,26 @@ export function Home() {
         }
     };
 
+    // Gli effetti di scroll servono solo quando la hero è sticky (stesso
+    // breakpoint di .home-hero in index.css).
+    const [stickyHero, setStickyHero] = useState(() => typeof window !== 'undefined'
+        && window.matchMedia('(min-width: 768px) and (min-height: 700px)').matches);
+    useEffect(() => {
+        const query = window.matchMedia('(min-width: 768px) and (min-height: 700px)');
+        const update = () => setStickyHero(query.matches);
+        query.addEventListener('change', update);
+        return () => query.removeEventListener('change', update);
+    }, []);
+
     // Scroll-linked veil: the hero dims gradually as the content scrolls over
     // it, fully solid after ~1.2 viewport heights.
     const { scrollY } = useScroll();
     const [viewportH] = useState(
         () => (typeof window !== 'undefined' ? window.innerHeight : 800)
     );
-    const veilOpacity = useTransform(scrollY, [0, viewportH * 1.2], [0, 1]);
+    const veilOpacity = useTransform(scrollY, [0, viewportH * 1.2], [0, stickyHero ? 1 : 0]);
     // Hero text fades out early so it never clashes with the content scrolling over it
-    const heroContentOpacity = useTransform(scrollY, [0, viewportH * 0.35], [1, 0]);
+    const heroContentOpacity = useTransform(scrollY, [0, viewportH * 0.35], [1, stickyHero ? 0 : 1]);
     const heroPointerEvents = useTransform(heroContentOpacity, (o) => (o < HERO_HIDDEN_OPACITY ? 'none' : 'auto'));
     // Blocco 7, punto 3: quando la hero è sfumata (scroll oltre ~35% del
     // viewport) il bottone del video è invisibile, quindi esce dall'ordine di
