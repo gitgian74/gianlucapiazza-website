@@ -142,9 +142,9 @@ export const seoPages = {
       process: [
         'Intake aziendale su prodotto, categoria, margini, canale target e obiettivo USA.',
         'Audit materiali: sito, deck, catalogo, line sheet, pricing story, proof e FAQ buyer.',
-        'Readiness scoring su 10 aree operative: canale, prezzo, logistica, compliance, materiali, proof, team, follow-up, CRM e next step.',
+        'Punteggio su dieci aree: canale, prezzo, logistica, compliance, materiali, prove commerciali, team, follow-up, CRM e prossimo passo.',
         'Gap list prioritaria con correzioni minime prima di outreach o fiera.',
-        'Go/no-go operativo per ricerca distributori, retail partnership o temporary export management.',
+        'Go/no-go operativo per ricerca distributori o retail partnership.',
       ],
       proofTitle: 'Cosa viene reso solido',
       proof: [
@@ -172,7 +172,7 @@ export const seoPages = {
         'Materials audit: website, deck, catalog, line sheet, pricing story, proof, and buyer FAQs.',
         'Readiness scoring across 10 operating areas: channel, pricing, logistics, compliance, materials, proof, team, follow-up, CRM, and next step.',
         'Priority gap list with minimum corrections before outreach or trade shows.',
-        'Operating go/no-go for distributor search, retail partnerships, or temporary export management.',
+        'Operating go/no-go for distributor search or retail partnerships.',
       ],
       proofTitle: 'What becomes solid',
       proof: [
