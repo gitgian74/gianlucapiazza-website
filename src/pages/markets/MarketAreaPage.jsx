@@ -1,14 +1,34 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Building2, CalendarDays, Check, ChevronDown, Factory, Sofa, Store } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { useLanguage } from '../../hooks/use-language';
 import { LangLink } from '../../components/shared/LangLink';
 import { PageHeader } from '../../components/shared/PageHeader';
+import { CtaRow, DotList, FaqList, LinkRows, PageSection, ctaClass } from '../../components/shared/PageSections';
 import { Seo } from '../../components/shared/Seo';
 import { trackSiteEvent } from '../../components/shared/tracking';
 import { ANALYTICS_EVENTS } from '../../components/shared/analyticsEvents';
 import { servicePages } from '../services/servicePageData';
 import { buildMarketAreaJsonLd, marketAreaPages } from './marketAreaData';
+import { splitSourceLinks } from '../../lib/sourceLinks';
+
+// Correzioni di Marketing alla preview della PR #52 (A4): il nome della fonte
+// dopo «Fonte: » / «Source: » è un link esterno; le parole non cambiano.
+function withSourceLinks(text) {
+    const parts = splitSourceLinks(text);
+    if (parts.length === 1) return text;
+    return parts.map((part) => (part.href ? (
+        <a
+            key={part.text}
+            href={part.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-4 transition-colors hover:text-foreground"
+        >
+            {part.text}
+        </a>
+    ) : part.text));
+}
 
 // Pagina area di mercato (blocco 3, proposta §4bis.2). Ordine fisso:
 // H1 + riga sotto → «Perché quest'area» → i servizi in breve, con link alle
@@ -19,34 +39,11 @@ import { buildMarketAreaJsonLd, marketAreaPages } from './marketAreaData';
 // (t.cta.button → /contact, cta-home.md), senza righe introduttive.
 // Stesso contenuto, nello stesso ordine, nell'HTML statico
 // (scripts/generate_seo_html.mjs, renderMarketAreaFallback).
-
-const SERVICE_ICONS = {
-    salesChannel: Store,
-    productionSite: Factory,
-    commercialOffice: Building2,
-    events: CalendarDays,
-    pmContractFurniture: Sofa,
-};
-
-const ctaClass = 'inline-flex min-h-12 items-center gap-2 rounded-lg bg-white px-6 py-3 text-base font-semibold text-slate-950 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:px-8';
-
-// Sezione a due colonne (titolo a sinistra, contenuto a destra da lg in su),
-// come nelle pagine servizio.
-function AreaSection({ id, title, muted = false, children }) {
-    return (
-        <section
-            aria-labelledby={id}
-            className={`px-4 py-14 md:px-6 md:py-20 ${muted ? 'bg-secondary/30' : 'bg-background'}`}
-        >
-            <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-3 lg:gap-16">
-                <h2 id={id} className="mb-6 text-2xl font-bold tracking-tight text-foreground md:text-4xl lg:mb-0">
-                    {title}
-                </h2>
-                <div className="lg:col-span-2">{children}</div>
-            </div>
-        </section>
-    );
-}
+// Design fase 2: il bottone è anche nella testata, nel primo schermo (P1.7); i
+// servizi sono righe-link con filetti, non più card con riquadro-icona in una
+// griglia da due (con 5 o 3 voci l'ultima restava orfana, P1.4); le briciole di
+// pane stanno su una riga, come nelle pagine attività. Le sezioni sono quelle
+// condivise con le altre pagine (PageSections.jsx).
 
 export function MarketAreaPage({ id }) {
     const { language, t } = useLanguage();
@@ -64,27 +61,54 @@ export function MarketAreaPage({ id }) {
     ].filter(Boolean);
     const muted = (key) => sections.indexOf(key) % 2 === 1;
 
-    const trackCta = () => trackSiteEvent(ANALYTICS_EVENTS.CTA_CLICK, {
+    const trackCta = (placement) => () => trackSiteEvent(ANALYTICS_EVENTS.CTA_CLICK, {
         cta_id: 'market_area_contact',
         area_id: id,
         destination: '/contact',
-        placement: 'market_area_page',
+        placement,
+    });
+
+    // Un solo link per riga. Percorso completo per lingua (slug tradotti):
+    // Link, non LangLink.
+    const serviceRows = page.services.map((serviceId) => {
+        const service = servicePages[serviceId];
+        const item = t.home.areas.items.find((area) => area.id === serviceId);
+        const to = service.paths[language];
+        return {
+            to,
+            label: item.title,
+            text: service[language].sub,
+            more: t.home.areas.learnMore,
+            onClick: () => trackSiteEvent(ANALYTICS_EVENTS.SERVICE_CARD_CLICK, {
+                service_id: service.trackingId,
+                area_id: id,
+                destination: to,
+                placement: 'market_area_page',
+            }),
+        };
     });
 
     return (
         <>
             <Seo title={content.title} description={content.description} jsonLd={jsonLd} />
-            <div className="min-h-screen bg-background pb-12">
-                <PageHeader title={content.h1} subtitle={content.sub} backgroundImage={page.heroImage || undefined} />
+            <div className="min-h-screen bg-background">
+                <PageHeader title={content.h1} subtitle={content.sub} backgroundImage={page.heroImage || undefined}>
+                    <LangLink to="/contact" onClick={trackCta('market_area_hero')} className={ctaClass}>
+                        {t.cta.button}
+                        <ArrowRight size={18} aria-hidden="true" />
+                    </LangLink>
+                </PageHeader>
 
                 <nav aria-label="Breadcrumb" className="px-4 pt-8 md:px-6">
-                    <ol className="mx-auto flex max-w-6xl flex-wrap items-center text-sm text-muted-foreground">
-                        <li>
+                    {/* Una riga sola; se non ci sta, si tronca l'ultima voce (la
+                        pagina corrente, già nell'H1), come nelle pagine attività. */}
+                    <ol className="mx-auto flex max-w-6xl items-center text-sm text-muted-foreground">
+                        <li className="shrink-0">
                             <LangLink to="/" className="underline-offset-4 hover:text-foreground hover:underline">
                                 {t.nav.home}
                             </LangLink>
                         </li>
-                        <li aria-current="page" className="text-foreground">
+                        <li aria-current="page" className="min-w-0 truncate text-foreground">
                             <span className="mx-2 text-muted-foreground" aria-hidden="true">/</span>
                             {content.h1}
                         </li>
@@ -92,103 +116,42 @@ export function MarketAreaPage({ id }) {
                 </nav>
 
                 {content.why.length > 0 && (
-                    <AreaSection id="area-why" title={labels.why} muted={muted('why')}>
-                        <ul className="divide-y divide-border border-y border-border">
-                            {content.why.map((item) => (
-                                <li key={item} className="flex gap-4 py-5">
-                                    <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[var(--us-red)]" aria-hidden="true"></span>
-                                    <p className="text-base leading-relaxed text-slate-200 md:text-lg">{item}</p>
-                                </li>
-                            ))}
-                        </ul>
-                    </AreaSection>
+                    <PageSection id="area-why" title={labels.why} muted={muted('why')}>
+                        <DotList items={content.why} renderItem={withSourceLinks} />
+                    </PageSection>
                 )}
 
-                <AreaSection id="area-services" title={t.home.areas.title} muted={muted('services')}>
-                    <ul className="grid gap-4 sm:grid-cols-2">
-                        {page.services.map((serviceId) => {
-                            const Icon = SERVICE_ICONS[serviceId] || Check;
-                            const service = servicePages[serviceId];
-                            const item = t.home.areas.items.find((area) => area.id === serviceId);
-                            const to = service.paths[language];
-                            return (
-                                <li
-                                    key={serviceId}
-                                    className="group relative flex flex-col rounded-[1.5rem] border border-border/60 bg-card p-6 shadow-sm transition-colors focus-within:border-[var(--us-red)]/70 hover:border-[var(--us-red)]/70"
-                                >
-                                    <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--us-red)]/15 text-red-400">
-                                        <Icon size={22} aria-hidden="true" />
-                                    </span>
-                                    <h3 className="text-lg font-bold leading-tight text-foreground md:text-xl">
-                                        {/* Un solo link per card: lo pseudo-elemento lo estende a tutta la card.
-                                            Percorso completo per lingua (slug tradotti): Link, non LangLink. */}
-                                        <Link
-                                            to={to}
-                                            onClick={() => trackSiteEvent(ANALYTICS_EVENTS.SERVICE_CARD_CLICK, {
-                                                service_id: service.trackingId,
-                                                area_id: id,
-                                                destination: to,
-                                                placement: 'market_area_page',
-                                            })}
-                                            className="after:absolute after:inset-0 after:rounded-[1.5rem] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-[var(--us-red)]"
-                                        >
-                                            {item.title}
-                                        </Link>
-                                    </h3>
-                                    <p className="mt-3 flex-1 text-base leading-relaxed text-muted-foreground">
-                                        {service[language].sub}
-                                    </p>
-                                    <span className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-red-400" aria-hidden="true">
-                                        {t.home.areas.learnMore}
-                                        <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-                                    </span>
-                                </li>
-                            );
-                        })}
-                    </ul>
-                </AreaSection>
+                {/* Fase 4: il titolo della home parla di cinque attività; qui
+                    resta quello di prima (listTitle), l'area Caraibi ne ha tre. */}
+                <PageSection id="area-services" title={t.home.areas.listTitle} muted={muted('services')}>
+                    <LinkRows items={serviceRows} LinkComponent={Link} />
+                </PageSection>
 
                 {content.zones.length > 0 && (
-                    <AreaSection id="area-zones" title={labels[page.zonesLabel]} muted={muted('zones')}>
+                    <PageSection id="area-zones" title={labels[page.zonesLabel]} muted={muted('zones')}>
                         <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
                             {content.zones.map((zone) => (
-                                <li key={zone.name} className="border-l-2 border-[var(--us-red)]/60 pl-5">
-                                    <h3 className="text-lg font-semibold text-foreground">{zone.name}</h3>
+                                <li key={zone.name} className="border-t border-border pt-5">
+                                    <h3 className="text-lg font-bold text-foreground">{zone.name}</h3>
                                     <p className="mt-2 text-base leading-relaxed text-muted-foreground">{zone.note}</p>
                                 </li>
                             ))}
                         </ul>
-                    </AreaSection>
+                    </PageSection>
                 )}
 
                 {content.faqs.length > 0 && (
-                    <AreaSection id="area-faq" title={t.services.page.faqs} muted={muted('faqs')}>
-                        <div className="divide-y divide-border border-y border-border">
-                            {content.faqs.map(([question, answer]) => (
-                                <details key={question} className="group">
-                                    <summary className="cursor-pointer list-none rounded-lg py-5 text-left text-base font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--us-red)] md:text-lg [&::-webkit-details-marker]:hidden">
-                                        <span className="flex items-center justify-between gap-4">
-                                            <span>{question}</span>
-                                            <ChevronDown size={20} className="shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
-                                        </span>
-                                    </summary>
-                                    <p className="pb-6 text-base leading-relaxed text-muted-foreground md:text-lg">{answer}</p>
-                                </details>
-                            ))}
-                        </div>
-                    </AreaSection>
+                    <PageSection id="area-faq" title={t.services.page.faqs} muted={muted('faqs')}>
+                        <FaqList faqs={content.faqs.map(([question, answer]) => [question, withSourceLinks(answer)])} />
+                    </PageSection>
                 )}
 
-                <div className="px-4 py-14 md:px-6 md:py-16">
-                    <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-3 lg:gap-16">
-                        <div className="lg:col-span-2 lg:col-start-2">
-                            <LangLink to="/contact" onClick={trackCta} className={ctaClass}>
-                                {t.cta.button}
-                                <ArrowRight size={18} aria-hidden="true" />
-                            </LangLink>
-                        </div>
-                    </div>
-                </div>
+                <CtaRow>
+                    <LangLink to="/contact" onClick={trackCta('market_area_page')} className={ctaClass}>
+                        {t.cta.button}
+                        <ArrowRight size={18} aria-hidden="true" />
+                    </LangLink>
+                </CtaRow>
             </div>
         </>
     );

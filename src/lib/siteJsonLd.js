@@ -19,8 +19,8 @@ const SITE_URL = 'https://gianlucapiazza.com';
 
 /** Proposta di riposizionamento, §1 (una frase per lingua). */
 export const POSITIONING = {
-  it: 'Aiutiamo le aziende italiane, in primo luogo, e poi quelle europee, a entrare nel mercato USA aprendo un canale di vendita, offline e online, una sede produttiva, un ufficio commerciale o un evento di alto livello, coordinando il progetto per intero con oltre 18 anni di esperienza nei mercati internazionali.',
-  en: 'We help Italian companies first, and European companies next, enter the US market by opening a sales channel, offline and online, a production site, a commercial office or a high-level event, coordinating the project end to end with 18+ years of experience in international markets.',
+  it: 'Aiutiamo le aziende italiane, in primo luogo, e poi quelle europee, a entrare nel mercato USA aprendo un canale di vendita, offline e online, una sede produttiva, un ufficio commerciale, un evento di alto livello o un progetto contract e furniture, coordinando il progetto per intero con oltre 18 anni di esperienza nei mercati internazionali.',
+  en: 'We help Italian companies first, and European companies next, enter the US market by opening a sales channel, offline and online, a production site, a commercial office, a high-level event or a contract and furniture project, coordinating the project end to end with 18+ years of experience in international markets.',
 };
 
 export function buildSiteJsonLd(lang, t) {

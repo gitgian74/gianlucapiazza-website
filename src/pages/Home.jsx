@@ -23,6 +23,8 @@ import { ANALYTICS_EVENTS } from '../components/shared/analyticsEvents';
 import { AnimatedHeading } from '../components/vex/AnimatedHeading';
 import { FadeIn } from '../components/vex/FadeIn';
 import { CONTACT_ANCHOR, CONTACT_EMAIL, serviceAreaPath } from '../lib/siteLinks';
+import { BALANCED_GRID_CLASS, balancedItemClass } from '../lib/gridBalance';
+import { ctaClass, textLinkClass } from '../components/shared/PageSections';
 
 // Home riposizionata (proposta §2, variante A). Ordine dei blocchi:
 // hero → fascia di fiducia → chi siamo → le aree (#aree / #areas; cinque card
@@ -190,18 +192,23 @@ export function Home() {
                 ></div>
 
                 <motion.div
-                    className="relative z-10 flex flex-1 flex-col justify-end px-6 pt-20 md:px-12 md:pt-32 lg:px-16 hero-safe-bottom"
+                    className="relative z-10 flex flex-1 flex-col justify-end px-6 pt-20 md:pt-32 hero-safe-bottom"
                     style={{ opacity: heroContentOpacity, pointerEvents: heroPointerEvents }}
                 >
+                    {/* Design fase 2: il testo sta nel contenitore delle pagine
+                        (1152 px): a 1440 l'H1 parte a x 144 come le sezioni sotto. */}
+                    <div className="mx-auto w-full max-w-6xl">
                     <div className="max-w-4xl">
+                        {/* Design fase 1 (P1.5): a 390 l'H1 (26 px) non è più piccolo
+                            degli H2 della pagina, scesi a 24 px sotto sm. */}
                         <AnimatedHeading
                             text={hero.title}
                             charDelay={14}
-                            className="mb-4 text-balance text-[1.625rem] font-normal leading-[1.1] text-white drop-shadow-[0_2px_18px_rgba(2,6,23,0.6)] sm:mb-5 sm:text-4xl sm:leading-[1.08] md:text-5xl xl:text-6xl"
+                            className="mb-4 text-balance text-[1.625rem] font-normal leading-[1.08] text-foreground drop-shadow-[0_2px_18px_rgba(2,6,23,0.6)] sm:mb-5 sm:text-4xl md:text-5xl xl:text-6xl"
                         />
                         <FadeIn delay={700} duration={900}>
                             {/* Blocco 9b (P2.7): 16 px da 390 px di larghezza in su. */}
-                            <p className="mb-5 max-w-3xl text-sm leading-relaxed text-white/90 drop-shadow-[0_2px_16px_rgba(2,6,23,0.7)] min-[390px]:text-base sm:mb-7 md:text-lg">
+                            <p className="mb-5 max-w-3xl text-sm leading-relaxed text-foreground drop-shadow-[0_2px_16px_rgba(2,6,23,0.7)] min-[390px]:text-base sm:mb-7 md:text-lg">
                                 {hero.subtitle}
                             </p>
                         </FadeIn>
@@ -216,12 +223,13 @@ export function Home() {
                                 inert={heroHidden}
                                 tabIndex={heroHidden ? -1 : undefined}
                                 aria-hidden={heroHidden ? 'true' : undefined}
-                                className="hero-cta inline-flex min-h-12 items-center gap-2 rounded-lg bg-white px-5 py-3 text-sm font-semibold text-slate-950 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 sm:px-8 sm:text-base"
+                                className={`hero-cta ${ctaClass}`}
                             >
                                 {t.cta.button}
                                 <ArrowRight size={18} aria-hidden="true" />
                             </a>
                         </FadeIn>
+                    </div>
                     </div>
                 </motion.div>
 
@@ -261,19 +269,19 @@ export function Home() {
             <div className="relative z-10">
 
                 {/* H2 — Fascia di fiducia */}
-                <div className="px-4 pt-12 md:px-6 md:pt-16">
+                <div className="section-t px-4 md:px-6">
                     <ul className="mx-auto grid max-w-6xl gap-3 md:grid-cols-3 md:gap-5">
                         {trust.map((line, index) => {
                             const Icon = TRUST_ICONS[index] || Check;
                             return (
                                 <li
                                     key={line}
-                                    className="liquid-glass flex items-center gap-4 rounded-2xl border border-white/15 px-5 py-4 md:px-6 md:py-5"
+                                    className="liquid-glass flex items-center gap-4 rounded-lg border border-white/15 px-5 py-4 md:px-6 md:py-5"
                                 >
-                                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--us-red)]/15 text-red-400">
+                                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-text/15 text-red-text">
                                         <Icon size={20} aria-hidden="true" />
                                     </span>
-                                    <span className="text-sm font-medium leading-snug text-white md:text-base">{line}</span>
+                                    <span className="text-sm font-medium leading-snug text-foreground md:text-base">{line}</span>
                                 </li>
                             );
                         })}
@@ -281,8 +289,8 @@ export function Home() {
                 </div>
 
                 {/* H3 — Chi siamo e cosa facciamo */}
-                <div className="px-6 py-12 md:py-16">
-                    <p className="mx-auto max-w-3xl text-center text-base font-light leading-relaxed text-slate-100 drop-shadow-[0_1px_12px_rgba(2,6,23,0.8)] md:text-xl">
+                <div className="section-y px-6">
+                    <p className="mx-auto max-w-3xl text-center text-base font-normal leading-relaxed text-foreground drop-shadow-[0_1px_12px_rgba(2,6,23,0.8)] md:text-xl">
                         {intro}
                     </p>
                 </div>
@@ -291,26 +299,29 @@ export function Home() {
                 <section
                     id={areas.anchor}
                     aria-labelledby="home-areas-title"
-                    className="scroll-mt-24 bg-secondary/30 px-4 py-16 md:px-6 md:py-24"
+                    className="section-y scroll-mt-24 bg-card px-4 md:px-6"
                 >
                     <div className="mx-auto max-w-6xl">
                         <div className="mb-10 max-w-3xl md:mb-14">
-                            <h2 id="home-areas-title" className="text-3xl font-bold tracking-tight text-foreground md:text-5xl">
+                            <h2 id="home-areas-title" className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
                                 {areas.title}
                             </h2>
                             <p className="mt-4 text-lg text-muted-foreground md:text-xl">{areas.intro}</p>
                         </div>
 
-                        <ul className="grid gap-5 md:grid-cols-2 md:gap-6">
-                            {areas.items.map((item) => {
+                        {/* Design fase 2 (P1.4): le attività sono cinque. Da lg tre
+                            card più due centrate; tra md e lg due per riga con la
+                            quinta centrata: nessuna card orfana. */}
+                        <ul className={BALANCED_GRID_CLASS}>
+                            {areas.items.map((item, index) => {
                                 const Icon = AREA_ICONS[item.id] || Check;
                                 const to = serviceAreaPath(item.id, language);
                                 return (
                                     <li
                                         key={item.id}
-                                        className="group relative flex flex-col rounded-[1.75rem] border border-border/60 bg-card p-6 shadow-sm transition-colors focus-within:border-[var(--us-red)]/70 hover:border-[var(--us-red)]/70 md:p-9"
+                                        className={`group relative flex flex-col rounded-lg border border-border bg-background p-6 transition-colors focus-within:border-primary hover:border-primary md:p-8 lg:p-7 ${balancedItemClass(index, areas.items.length)}`}
                                     >
-                                        <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--us-red)]/15 text-red-400">
+                                        <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-red-text/15 text-red-text">
                                             <Icon size={24} aria-hidden="true" />
                                         </span>
                                         <h3 className="text-xl font-bold leading-tight text-foreground md:text-2xl">
@@ -323,7 +334,7 @@ export function Home() {
                                                     destination: to,
                                                     placement: 'home_areas',
                                                 })}
-                                                className="after:absolute after:inset-0 after:rounded-[1.75rem] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-[var(--us-red)]"
+                                                className="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-foreground"
                                             >
                                                 {item.title}
                                             </Link>
@@ -331,7 +342,7 @@ export function Home() {
                                         <p className="mt-4 flex-1 text-base leading-relaxed text-muted-foreground">
                                             {item.text}
                                         </p>
-                                        <span className="mt-6 inline-flex items-center gap-2 font-semibold text-red-400" aria-hidden="true">
+                                        <span className="mt-6 inline-flex items-center gap-2 font-medium text-red-text" aria-hidden="true">
                                             {areas.learnMore}
                                             <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
                                         </span>
@@ -343,16 +354,16 @@ export function Home() {
                 </section>
 
                 {/* H5 — Come lavoriamo */}
-                <section aria-labelledby="home-method-title" className="bg-background px-4 py-16 md:px-6 md:py-24">
+                <section aria-labelledby="home-method-title" className="section-y bg-background px-4 md:px-6">
                     <div className="mx-auto max-w-6xl">
-                        <h2 id="home-method-title" className="mb-10 text-3xl font-bold tracking-tight text-foreground md:mb-14 md:text-5xl">
+                        <h2 id="home-method-title" className="mb-10 text-2xl font-bold tracking-tight text-foreground md:mb-14 md:text-3xl">
                             {method.title}
                         </h2>
                         <ul className="grid gap-x-10 gap-y-2 md:grid-cols-2 lg:grid-cols-3">
                             {method.items.map((line) => (
                                 <li key={line} className="flex gap-4 border-t border-border py-5">
-                                    <Check size={20} className="mt-1 shrink-0 text-red-400" aria-hidden="true" />
-                                    <span className="text-base leading-relaxed text-slate-200 md:text-lg">{line}</span>
+                                    <Check size={20} className="mt-1 shrink-0 text-red-text" aria-hidden="true" />
+                                    <span className="text-base leading-relaxed text-foreground md:text-lg">{line}</span>
                                 </li>
                             ))}
                         </ul>
@@ -360,15 +371,15 @@ export function Home() {
                 </section>
 
                 {/* H6 — Esperienza scelta */}
-                <section aria-labelledby="home-experience-title" className="bg-secondary/30 px-4 py-16 md:px-6 md:py-24">
+                <section aria-labelledby="home-experience-title" className="section-y bg-card px-4 md:px-6">
                     <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-3 lg:gap-16">
-                        <h2 id="home-experience-title" className="mb-8 text-3xl font-bold tracking-tight text-foreground md:text-5xl lg:mb-0">
+                        <h2 id="home-experience-title" className="mb-8 text-2xl font-bold tracking-tight text-foreground md:text-3xl lg:mb-0">
                             {experience.title}
                         </h2>
                         <div className="lg:col-span-2">
                             <ul className="divide-y divide-border border-y border-border">
                                 {experience.items.map((line) => (
-                                    <li key={line} className="py-5 text-base leading-relaxed text-slate-200 md:text-lg">
+                                    <li key={line} className="py-5 text-base leading-relaxed text-foreground md:text-lg">
                                         {line}
                                     </li>
                                 ))}
@@ -380,7 +391,7 @@ export function Home() {
                                     destination: '/projects',
                                     placement: 'home_experience',
                                 })}
-                                className="mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-red-400 underline-offset-4 hover:underline"
+                                className="mt-8 inline-flex min-h-11 items-center gap-2 font-medium text-red-text underline-offset-4 hover:underline"
                             >
                                 {experience.cta}
                                 <ArrowRight size={18} aria-hidden="true" />
@@ -389,14 +400,15 @@ export function Home() {
                     </div>
                 </section>
 
-                {/* H7 — Fascia readiness */}
-                <section aria-labelledby="home-readiness-title" className="bg-background px-4 py-16 md:px-6 md:py-24">
-                    <div className="relative mx-auto max-w-6xl overflow-hidden rounded-[2rem] bg-primary px-6 py-12 text-center shadow-2xl shadow-primary/20 md:rounded-[3rem] md:px-16 md:py-20">
-                        <div className="absolute -right-12 -top-12 h-40 w-40 rounded-full border border-white/25" aria-hidden="true"></div>
-                        <h2 id="home-readiness-title" className="relative mx-auto max-w-4xl text-2xl font-bold tracking-tight text-primary-foreground md:text-5xl">
+                {/* H7 — Fascia readiness. Design fase 3: il rosso #e30613 resta
+                    solo alle azioni, quindi il riquadro non è più a fondo rosso:
+                    è una superficie con il filetto, testo chiaro e link testuale. */}
+                <section aria-labelledby="home-readiness-title" className="section-y bg-background px-4 md:px-6">
+                    <div className="mx-auto max-w-6xl rounded-lg border border-border bg-card px-6 py-12 text-center md:px-16 md:py-20">
+                        <h2 id="home-readiness-title" className="mx-auto max-w-4xl text-2xl font-bold tracking-tight text-foreground md:text-3xl">
                             {readiness.title}
                         </h2>
-                        <p className="relative mx-auto mt-6 max-w-3xl text-base font-light text-primary-foreground md:text-xl">
+                        <p className="mx-auto mt-6 max-w-3xl text-base font-normal text-foreground md:text-xl">
                             {readiness.text}
                         </p>
                         {/* Niente bottoni qui (una sola CTA nella home): la checklist è un link testuale. */}
@@ -408,7 +420,7 @@ export function Home() {
                                 placement: 'home_bottom_cta',
                                 offer: 'buyer_readiness_checklist',
                             })}
-                            className="relative mt-8 inline-flex min-h-11 items-center gap-2 font-semibold text-primary-foreground underline decoration-primary-foreground/50 underline-offset-4 transition-colors hover:decoration-primary-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-foreground md:text-lg"
+                            className={`mt-8 md:text-lg ${textLinkClass}`}
                         >
                             {readiness.checklistLink}
                             <ArrowRight size={20} aria-hidden="true" />
@@ -421,13 +433,13 @@ export function Home() {
                 <section
                     id={CONTACT_ANCHOR}
                     aria-labelledby="home-contact-title"
-                    className="scroll-mt-24 bg-background px-4 pb-20 pt-4 md:px-6 md:pb-28"
+                    className="section-b scroll-mt-24 bg-background px-4 md:px-6"
                 >
                     <div className="mx-auto max-w-3xl">
-                        <h2 id="home-contact-title" className="text-3xl font-bold tracking-tight text-foreground md:text-5xl">
+                        <h2 id="home-contact-title" className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
                             {t.cta.sectionTitle}
                         </h2>
-                        <div className="mt-8 rounded-[1.75rem] border border-white/15 bg-card/60 p-6 shadow-xl shadow-black/20 md:mt-10 md:p-10">
+                        <div className="mt-8 rounded-lg border border-border p-6 md:mt-10 md:p-10">
                             <ContactForm
                                 idPrefix="home-contact"
                                 submitLabel={t.cta.formSubmit}
@@ -441,7 +453,7 @@ export function Home() {
                             {t.cta.emailLead}{' '}
                             <a
                                 href={`mailto:${CONTACT_EMAIL}`}
-                                className="break-all font-medium text-white underline decoration-white/30 underline-offset-4 hover:decoration-white"
+                                className="break-all font-medium text-foreground underline decoration-white/30 underline-offset-4 hover:decoration-white"
                             >
                                 {CONTACT_EMAIL}
                             </a>

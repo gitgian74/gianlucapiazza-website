@@ -165,10 +165,74 @@ Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/blocco9-pm-co
 - Guardate a occhio le schermate prese dal test: hero della pagina PM a 1440 e a 390, riquadro di supporto, modulo, modulo dopo l'invio, hero della home a 390 con il banner cookie.
 - humanize-copy: non usata. Nessun testo di Marketing nuovo: le sole stringhe nuove sono le due etichette del pulsante del menu chieste dal brief (annotate in AMBIGUITA.md, blocco 9b).
 
+## Design fase 1 — P0, quick win, testi PM contract v2 (14/12/2026)
+
+Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/design-fasi-1-3. Riferimento: assessment di design del sito live (sezioni 2 e 3).
+
+- frontend-design, web-design-guidelines, react-best-practices, a11y-audit: non presenti in `~/.claude/skills`, quindi non usate. Le modifiche grafiche sono quelle elencate nell'assessment (P0.1–P0.3, quick win 1–16, P1.5, P1.9, P1.10, P1.13), con le misure obiettivo scritte lì.
+- Controlli equivalenti con script non nel repo, in `.cache/verifica-design-fase1/`:
+  - `check-contrasto.py` (Chromium headless con Playwright, rete esterna bloccata): contrasto a pixel di H1, sottotitolo e voci della barra su tutte le 24 pagine italiane e 5 inglesi a campione, a 1440×900 e 390×844, prima e dopo le modifiche;
+  - `check-fase-1.mjs`: testi PM contract v2 confrontati carattere per carattere con il file di Marketing, accenti delle guide, stringhe tolte, title e description, immagini servite dal sito;
+  - `check-browser-fase1.py`: modulo (bordi, fuoco, segnaposto, errore, WhatsApp, invio riuscito con Turnstile finto e `/api/contact` intercettata), testata di /about, schede di /projects, gerarchia dei titoli in home a 390;
+  - `foto.mjs`: ritaglio delle due foto nuove e controllo dei marchi a 5x.
+- Guardate a occhio le schermate prese dai test: testate di Caraibi, guida food, /about, /projects a 1440 e a 390; modulo con errore.
+- humanize-copy: non usata. Nessun testo nuovo: i testi PM contract v2 sono di Marketing, alla lettera; nelle guide solo accenti e righe tolte.
+
+## Design fase 2 — Pagine unificate, barra fissa, CTA nel primo schermo (14/12/2026)
+
+Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/design-fasi-1-3. Riferimento: assessment di design del sito live (P1.1, P1.2, P1.4, P1.7, P1.8, P1.11, P1.12, P1.13).
+
+- frontend-design, web-design-guidelines, react-best-practices, a11y-audit: non presenti in `~/.claude/skills`, quindi non usate. Il modello è la pagina attività già nel sito (ServicePage): i suoi pezzi sono ora in `src/components/shared/PageSections.jsx` e li usano /about, /projects, le guide e le pagine mercato.
+- Controlli equivalenti con script non nel repo, in `.cache/verifica-design-fase2/`:
+  - `misura-fase2.py` (Chromium headless con Playwright, rete esterna bloccata), lanciato prima e dopo le modifiche sulle 48 pagine a 1440×900 e 390×844: x dell'H1 e del primo contenuto, bottone nella testata sopra il banner dei cookie, primo campo di /contact, altezza della testata di /faq, pillole, sfumature, effetto vetro, icone, colori fuori palette e card annidate su /about, /projects e guide, testi uguali a prima nodo per nodo, barra a 390 (posizione, contenuto, contrasto a pixel a ogni scorrimento, menu aperto), card orfane a 390, 768, 1024 e 1440;
+  - `check-fase-2.mjs`: file dei testi e HTML statico identici alla fase 1, perimetro dei file toccati, nessuna immagine da domini esterni.
+- Rilanciati gli script delle fasi precedenti (`check-fase-1.mjs`, `check-contrasto.py`, `check-browser-fase1.py`, `check-blocco-9.mjs`, `check-browser-9.py`, `check-browser-9b.py`), con le sole attese cambiate di proposito.
+- Guardate a occhio le schermate a 1440 e a 390 di /about, /projects, una guida, /services, /contact, /faq, una pagina attività, una pagina mercato, la home e il menu aperto.
+- humanize-copy: non usata. Nessun testo nuovo e nessuna riscrittura: i testi sono quelli di prima, solo spostati.
+
+## Design fase 3 — Libre Franklin, palette, scala tipografica, foto a tema (14/12/2026)
+
+Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/design-fasi-1-3. Riferimento: assessment di design del sito live (direzione 1 «Notturno rifinito», P1.6, P2).
+
+- frontend-design, web-design-guidelines, react-best-practices, a11y-audit: non presenti in `~/.claude/skills`, quindi non usate. Font, palette e scala sono quelli scritti nel brief; i valori stanno in un posto solo, la testa di `src/index.css` (variabili CSS e token di Tailwind).
+- Controlli equivalenti con script non nel repo, in `.cache/verifica-design-fase3/`:
+  - `misura-fase3.py` (Chromium headless con Playwright, rete esterna bloccata), lanciato prima e dopo le modifiche sulle 48 pagine a 1440×900 e 390×844: numero di corpi del testo per pagina (al massimo 7), raggi degli angoli in tutto il sito (al massimo 3), spazio delle sezioni (80 e 56 px), colori fuori palette, rosso #e30613 solo come fondo di un'azione, testi e icone rossi in #ff6467, fondo #0a1022, tutto il testo in Libre Franklin caricato dal sito, pesi 400/500/700, interlinea dell'H1 1,08, nessuna richiesta di font a terzi;
+  - `check-fase-3.mjs`: file dei font identici a quelli forniti, `@font-face` e fallback metrico nel CSS di dist, un solo preload (file latin) in ogni pagina generata, variabili della palette, classi vietate nei sorgenti, foto (JPEG baseline 1280×720 sotto 200 KB e non più pesanti della foto di prima, crediti), vedute di città su due pagine al massimo, testi e HTML statico identici alla fase 2, perimetro dei file;
+  - `metriche-font.py`: larghezza e altezza di Libre Franklin e di Arial misurate nel browser, per i valori del fallback metrico (`size-adjust`, `ascent-override`, `descent-override`);
+  - `lighthouse.mjs`: Lighthouse mobile su `vite preview` (home, una pagina attività, /contact), tre giri, mediana, prima e dopo;
+  - `foto.mjs`: ritaglio delle quattro foto e controllo dei marchi a 5x.
+- Rilanciati gli script delle fasi precedenti (`check-contrasto.py`, `misura-fase2.py`, `check-fase-2.mjs`, `check-fase-1.mjs`, `check-browser-fase1.py`, `check-blocco-9.mjs`, `check-browser-9.py`, `check-browser-9b.py`), con le sole attese cambiate di proposito.
+- Guardate a occhio le schermate a 1440 e a 390 di home, pagine attività (le quattro foto nuove), /services, /contact, /about, una guida, una pagina mercato, /privacy.
+- humanize-copy: non usata. Nessun testo nuovo e nessuna riscrittura.
+
+## Design fase 4 — Testi di Marketing: fasi design, IT/EN (14/12/2026)
+
+Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/design-fasi-1-3. Riferimento: file definitivo di Marketing del 14/12/2026 (punti 1–10 e sezione PM Contract & Furniture v2).
+
+- humanize-copy, copywriting, copy-editing: non usate. I testi sono di Marketing e sono inseriti alla lettera, in IT e in EN; nessuna riscrittura e nessun testo mio.
+- frontend-design, web-design-guidelines, react-best-practices, a11y-audit: non presenti in `~/.claude/skills`, quindi non usate. La struttura delle pagine resta quella delle fasi 1–3; cambiano solo i punti che servono ai testi nuovi (paragrafo sotto la testata di /about, tre campi per caso in /projects, occhiello e frase nelle guide, un solo bottone in /services).
+- Controlli con script non nel repo, in `.cache/verifica-design-fase4/`:
+  - `check-fase-4.mjs`: ogni stringa cambiata nei dati è scritta così nel file di Marketing e ogni testo nuovo del file è nei dati, nella lingua giusta; in `dist` i testi nuovi ci sono e i vecchi no; description e title con i conteggi di Marketing; JSON-LD delle FAQ uguale ai dati; ordine di /about; perimetro dei file. Ha una prova negativa;
+  - `fine-fase4.mjs`: lint, `test:seo`, validatore e statici delle fasi 4, 3, 2, 1 e del blocco 9, in fila.
+- Rilanciati gli script delle fasi precedenti (statici e nel browser: misure delle fasi 2 e 3, contrasti delle testate, modulo, blocco 9 e 9b), con le sole attese cambiate di proposito.
+- Guardate a occhio le schermate a 1440 e a 390 di /about, /projects, area Caraibi, una guida e /services.
+
 ## Crediti immagini
 
 | File | Soggetto | Autore | Fonte | Licenza | Scaricata il | Lavorazione |
 |---|---|---|---|---|---|---|
+| `public/images/heroes/caraibi-tramonto.jpg` | Spiaggia tropicale al tramonto, palme in controluce | Magda Ehlers | Pexels, https://www.pexels.com/photo/tropical-beach-sunset-with-palm-trees-38354952/ | Pexels License (uso commerciale ammesso, attribuzione non obbligatoria) | 14/12/2026 | Ritaglio orizzontale 16:9, ridotto a 1600×900, JPEG baseline con ffmpeg (165 KB). Controllata a 5x: nessun marchio, logo o insegna. Sostituisce `caraibi.jpg`, tolta dal repo. |
+| `public/images/heroes/guida-food.jpg` | Cuoco di profilo in una cucina in penombra, fiamma viva sul fuoco (persona generica) | DΛVΞ GΛRCIΛ | Pexels, https://www.pexels.com/photo/chef-in-a-dimly-lit-kitchen-with-open-flame-36073022/ | Pexels License (uso commerciale ammesso, attribuzione non obbligatoria) | 14/12/2026 | Originale 6000×4000. Ritaglio 16:9 che lascia fuori lo scaffale con le bottiglie (etichette di marca leggibili) e la scritta dell'estintore; ridotto a 1600×900, JPEG baseline con ffmpeg (98 KB). Coperta la targhetta della valvola del gas, unica scritta rimasta leggibile a 5x. |
 | `public/images/heroes/contract-furniture.jpg` | Cucina scura con pensili, luce sotto i pensili e piano in marmo (visualizzazione 3D) | Bilal Mansuri | Pexels, https://www.pexels.com/photo/photograph-of-a-kitchen-13722891/ | Pexels License (uso commerciale ammesso, attribuzione non obbligatoria) | 14/12/2026 | Originale 2000×2500 verticale. Ritaglio orizzontale 16:9 (fascia y 644–1769), ridotto a 1280×720, JPEG baseline con ffmpeg come le altre foto hero. Coperto il marchio stampato sul ceppo dei coltelli (unico marchio visibile; controllati piano cottura, rubinetto, prese e manici). |
+| `public/images/heroes/attivita-canale-vendita.jpg` | Corsia di un magazzino in penombra, scaffali alti con scatole | Othmane Ettalbi | Pexels, https://www.pexels.com/photo/dimly-lit-warehouse-aisle-with-tall-shelves-30341205/ | Pexels License (uso commerciale ammesso, attribuzione non obbligatoria) | 14/12/2026 | Originale verticale (file scaricato largo 2400 px). Ritaglio orizzontale 16:9 (fascia da y 1050, alta 1350), ridotto a 1280×720, JPEG baseline con ffmpeg (45 KB, non più della veduta che c'era prima nella pagina). Controllata a 5x: nessun marchio o scritta leggibile sulle scatole. |
+| `public/images/heroes/attivita-sede-produttiva.jpg` | Interno di un capannone industriale vuoto, con macchinari | Yetkin Ağaç | Pexels, https://www.pexels.com/photo/spacious-industrial-interior-of-an-empty-factory-34718931/ | Pexels License (uso commerciale ammesso, attribuzione non obbligatoria) | 14/12/2026 | File scaricato largo 2400 px. Ritaglio 16:9 (fascia da y 125, alta 1350), ridotto a 1280×720, JPEG baseline con ffmpeg (64 KB, non più della veduta che c'era prima nella pagina). Coperto il nome del costruttore su un macchinario (parte arancione), unica scritta leggibile a 5x. |
+| `public/images/heroes/attivita-ufficio-commerciale.jpg` | Riunione in un ufficio moderno di sera (persone generiche, piccole) | Vitaly Gariev | Pexels, https://www.pexels.com/photo/business-meeting-in-modern-office-at-night-36713442/ | Pexels License (uso commerciale ammesso, attribuzione non obbligatoria) | 14/12/2026 | File scaricato 2400×1350, già 16:9: inquadratura intera, ridotto a 1280×720, JPEG baseline con ffmpeg (57 KB, non più della veduta che c'era prima nella pagina). Coperto il logo tondo del costruttore sul retro di un monitor; controllati a 5x schermi, portatili e pareti: nessun altro marchio leggibile. |
+| `public/images/heroes/attivita-eventi.jpg` | Sala vuota con file di sedie e palco, luce di scena (bianco e nero) | Isaac Taylor | Pexels, https://www.pexels.com/photo/grayscale-photography-of-chairs-in-an-auditorium-2305084/ | Pexels License (uso commerciale ammesso, attribuzione non obbligatoria) | 14/12/2026 | File scaricato largo 2400 px. Ritaglio 16:9 (fascia da y 200, alta 1350), ridotto a 1280×720, JPEG baseline con ffmpeg (95 KB, non più della veduta che c'era prima nella pagina). Controllata a 5x: nessun marchio, logo o insegna. |
 
 Le altre foto di `public/images/heroes/` erano già nel repo senza una scheda dei crediti: non ho dati per compilarla.
+
+## Crediti font
+
+| File | Font | Autori | Fonte | Licenza | Aggiunto il |
+|---|---|---|---|---|---|
+| `public/fonts/libre-franklin/libre-franklin-latin-var.woff2`, `libre-franklin-latin-ext-var.woff2` | Libre Franklin, variabile (asse del peso), insiemi latin e latin-ext | The Libre Franklin Project Authors (riga di copyright in `OFL.txt`) | File forniti in `assets-design-fasi/fonts/`, copiati senza modifiche | SIL Open Font License 1.1 (testo in `public/fonts/libre-franklin/OFL.txt`) | 14/12/2026 |

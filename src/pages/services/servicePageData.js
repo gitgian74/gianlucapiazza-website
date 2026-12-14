@@ -32,7 +32,8 @@ export const servicePages = {
         id: 'salesChannel',
         paths: SERVICE_AREA_PATHS.salesChannel,
         trackingId: 'us_sales_channel',
-        heroImage: '/images/heroes/san-francisco.jpg',
+        // Design fase 3: foto a tema (crediti in SKILLS_USED.md, «Crediti immagini»).
+        heroImage: '/images/heroes/attivita-canale-vendita.jpg',
         // Proposta §5.1: guide «linkate dal servizio 1» e checklist (magnete del servizio 1).
         relatedGuides: [
             '/ricerca-distributori-usa',
@@ -50,7 +51,7 @@ export const servicePages = {
             problem: 'La maggior parte delle aziende entra negli USA parlando con il primo che risponde. Poi scopre che il canale non regge margini, logistica o il controllo che vuole sul marchio, e a volte l\'esclusiva è già firmata. Il difficile non è trovare una controparte. È scegliere il canale ed essere pronti quando la controparte risponde.',
             experience: 'Abbiamo coordinato progetti di fornitura per grandi catene della GDO americana, seguendo tutto l\'iter di submission del prodotto, la trattativa sul prezzo e il controllo della logistica di distribuzione alla GDO. Online abbiamo lavorato come direttore commerciale e formatore: abbiamo insegnato ai venditori a vendere prodotti digitali partendo dalle cold call e abbiamo lavorato sulla strategia di posizionamento.',
             steps: [
-                { title: 'Intake', text: 'Prodotto o servizio, categoria, margini, obiettivo USA, punto di partenza.' },
+                { title: 'Primo colloquio', text: 'Prodotto o servizio, categoria, margini, obiettivo USA, punto di partenza.' },
                 { title: 'Verifica di readiness', text: 'Prezzi, margini, logistica, compliance, materiali, prove e follow-up: cosa va sistemato prima che qualcuno veda la tua offerta.' },
                 { title: 'Scelta del canale', text: 'Offline (distributore, importatore, agente, broker, retail, hospitality, showroom) e online, con margine e rischi di ciascuno.' },
                 { title: 'Submission e trattativa', text: 'Per le grandi catene della GDO: l\'iter di submission del prodotto, poi la trattativa sul prezzo.' },
@@ -132,7 +133,7 @@ export const servicePages = {
         id: 'productionSite',
         paths: SERVICE_AREA_PATHS.productionSite,
         trackingId: 'us_production_site',
-        heroImage: '/images/heroes/washington-dc.jpg',
+        heroImage: '/images/heroes/attivita-sede-produttiva.jpg',
         relatedGuides: [],
         // Proposta §4bis.6 (blocco 3): le pagine città che parlavano di
         // manifattura non esistono più, «link alle pagine area California e
@@ -151,7 +152,8 @@ export const servicePages = {
                 { title: 'Ambito', text: 'Cosa si sposta, perché, e i vincoli che non si muovono (clienti, scadenze, budget che stabilisci tu).' },
                 { title: 'Un solo coordinatore', text: 'Un unico punto di coordinamento per l\'intero progetto, da un singolo project manager a un team completo, secondo ciò che serve al progetto.' },
                 { title: 'Aree specialistiche', text: 'Logistica, personale, forniture, finanza e controllo costi, ciascuna seguita con i professionisti specializzati della nostra rete (legale, fiscale, finanziario, gestionale e organizzativo).' },
-                { title: 'Piano e controllo costi', text: 'Un piano con responsabili e date, e controllo dei costi per tutta la durata.' },
+                // Fase 4 (testi di Marketing del 14/12/2026, punto 10): riga SIMEST.
+                { title: 'Piano e controllo costi', text: 'Un piano con responsabili e date, e controllo dei costi per tutta la durata. Se il progetto ha un finanziamento SIMEST o fondi UE, ce ne occupiamo noi, rendicontazione compresa.' },
                 { title: 'Avviamento e passaggio di consegne', text: 'Avvio dell\'unità, poi passaggio al team locale.' },
             ],
             audience: 'Aziende italiane, in primo luogo, e poi europee, che vogliono produrre sul suolo americano o lo stanno valutando.',
@@ -189,7 +191,7 @@ export const servicePages = {
                 { title: 'Scope', text: 'What moves, why, and the constraints that cannot move (customers, deadlines, budget you set).' },
                 { title: 'One coordinator', text: 'A single point of coordination for the whole project, from a single project manager to a full team, depending on what the project needs.' },
                 { title: 'Specialist areas', text: 'Logistics, staff, supply, finance and cost control, each handled with the specialist professionals of our network (legal, tax, finance, management and organisation).' },
-                { title: 'Plan and cost control', text: 'A plan with owners and dates, and cost control throughout.' },
+                { title: 'Plan and cost control', text: 'A plan with owners and dates, and cost control throughout. If the project has SIMEST financing or EU funds, we take care of them, reporting included.' },
                 { title: 'Start-up and handover', text: 'Start-up of the unit, then handover to the local team.' },
             ],
             audience: 'Italian companies first, and European companies next, that want to produce on US soil or are evaluating it.',
@@ -220,7 +222,7 @@ export const servicePages = {
         id: 'commercialOffice',
         paths: SERVICE_AREA_PATHS.commercialOffice,
         trackingId: 'us_commercial_office',
-        heroImage: '/images/heroes/new-york.jpg',
+        heroImage: '/images/heroes/attivita-ufficio-commerciale.jpg',
         relatedGuides: [],
         relatedAreas: [],
         it: {
@@ -234,10 +236,11 @@ export const servicePages = {
             experience: 'Abbiamo lavorato sugli uffici commerciali dal trovare la location alla transizione dei manager dall\'Italia agli USA, aiutandoli ad adattarsi al modo di lavorare americano.',
             steps: [
                 { title: 'Ruolo dell\'ufficio', text: 'Vendere, assistere, rappresentare, o tutte e tre; i clienti che serve.' },
-                { title: 'Location', text: 'Trovare la location per l\'ufficio.' },
+                { title: 'Sede dell\'ufficio', text: 'Trovare la location per l\'ufficio.' },
                 { title: 'Assetto legale, fiscale e organizzativo', text: 'Con i professionisti specializzati della nostra rete, quando serve.' },
                 { title: 'Manager in transizione', text: 'Trasferimento dei manager dall\'Italia agli USA e supporto per adattarsi al modo di lavorare americano: formazione e affiancamento.' },
-                { title: 'Prima fase operativa', text: 'Coordinamento dell\'avvio, con controllo dei costi.' },
+                // Fase 4 (testi di Marketing del 14/12/2026, punto 10): riga SIMEST.
+                { title: 'Prima fase operativa', text: 'Coordinamento dell\'avvio, con controllo dei costi e, dove c\'è un finanziamento SIMEST o un fondo UE, la rendicontazione.' },
             ],
             audience: 'Aziende italiane, in primo luogo, e poi europee, che vogliono una presenza commerciale negli USA.',
             // Blocco di supporto (blocco 9): riga di aggancio di questa attività.
@@ -275,7 +278,7 @@ export const servicePages = {
                 { title: 'Location', text: 'Finding the location for the office.' },
                 { title: 'Legal, tax and organisational set-up', text: 'With the specialist professionals of our network, when needed.' },
                 { title: 'Managers in transition', text: 'Moving managers from Italy to the US and helping them adapt to the US way of working: training and support.' },
-                { title: 'First operating phase', text: 'Coordination of the start-up, with cost control.' },
+                { title: 'First operating phase', text: 'Coordination of the start-up, with cost control and, where there is SIMEST financing or an EU fund, the reporting.' },
             ],
             audience: 'Italian companies first, and European companies next, that want a commercial presence in the US.',
             // Blocco di supporto (blocco 9): riga di aggancio di questa attività.
@@ -305,7 +308,7 @@ export const servicePages = {
         id: 'events',
         paths: SERVICE_AREA_PATHS.events,
         trackingId: 'us_events',
-        heroImage: '/images/heroes/miami.jpg',
+        heroImage: '/images/heroes/attivita-eventi.jpg',
         relatedGuides: [],
         relatedAreas: [],
         it: {
@@ -316,12 +319,12 @@ export const servicePages = {
             h1: 'Eventi di alto livello, aziendali e pubblici, negli USA',
             sub: 'Un evento è una decisione di business con una data.',
             problem: 'Gli eventi falliscono commercialmente quando sono gestiti come uno spettacolo e non come uno strumento di business: pubblico poco chiaro, tanti partner senza un responsabile, logistica e costi fuori controllo. Un evento senza obiettivo di business né piano di follow-up è un costo, non un investimento.',
-            experience: 'Abbiamo organizzato eventi di alto livello per consorzi del vino e del food. Un grande gruppo di resort e casinò di Las Vegas acquistava prodotti ed era anche sede degli eventi che organizzavamo. Abbiamo spesso lavorato con il supporto di fondi europei o di SIMEST: abbiamo esperienza con progetti cofinanziati da programmi europei e da SIMEST.',
+            experience: 'Abbiamo organizzato eventi di alto livello per consorzi del vino e del food. Un grande gruppo di resort e casinò di Las Vegas acquistava prodotti ed era anche sede degli eventi che organizzavamo. Finanziamenti SIMEST e fondi UE: li gestiamo dentro il progetto dell\'evento, rendicontazione compresa.',
             steps: [
                 { title: 'Obiettivo e pubblico', text: 'Aziendale o pubblico; l\'obiettivo che l\'evento deve servire.' },
                 { title: 'Un solo coordinatore', text: 'Un unico coordinatore per l\'intero evento, che lavora con professionisti specializzati per ogni area.' },
                 { title: 'Logistica, personale, forniture ed entertainment', text: 'Coordinamento delle aree operative dell\'evento.' },
-                { title: 'Finanza e controllo costi', text: 'Quadro di budget e controllo dei costi per tutta la durata. Dove pertinente, progetti cofinanziati da programmi europei o da SIMEST.' },
+                { title: 'Finanza e controllo costi', text: 'Budget e controllo dei costi per tutta la durata. Se c\'è un finanziamento SIMEST o un fondo UE, la rendicontazione fa parte del lavoro.' },
                 { title: 'Il giorno e il follow-up', text: 'Coordinamento sul posto, poi consegna di contatti e prossimi passi.' },
             ],
             audience: 'Aziende italiane, in primo luogo, e poi europee, consorzi compresi, che vogliono presentarsi negli USA con un evento di alto livello, aziendale o pubblico.',
@@ -337,8 +340,8 @@ export const servicePages = {
                     'Sì. L\'ambito cambia il piano, non il metodo.',
                 ],
                 [
-                    'Lavorate con fondi europei o SIMEST?',
-                    'Abbiamo esperienza con progetti cofinanziati da programmi europei e da SIMEST. Se un progetto specifico può accedervi dipende dalle regole del programma, da verificare caso per caso.',
+                    'Gestite i finanziamenti SIMEST e i fondi UE?',
+                    'Sì, dentro il progetto, rendicontazione compresa. Se un progetto specifico può accedervi dipende dalle regole del bando, e lo verifichiamo caso per caso prima di contarci.',
                 ],
                 [
                     'Chi coordina logistica, personale, forniture ed entertainment?',
@@ -354,12 +357,12 @@ export const servicePages = {
             h1: 'High-level corporate and public events in the US',
             sub: 'An event is a business decision with a date.',
             problem: 'Events fail commercially when they are run as a show instead of a business tool: unclear audience, many partners and no owner, logistics and costs out of control. An event with no business goal and no follow-up plan is a cost, not an investment.',
-            experience: 'We have organised high-level events for wine and food consortia. A major Las Vegas resort and casino group bought products and also hosted events we organised. We have often worked with support from EU funds or SIMEST: we have experience with projects co-funded by EU programs and SIMEST.',
+            experience: 'We have organised high-level events for wine and food consortia. A major Las Vegas resort and casino group bought products and also hosted events we organised. SIMEST financing and EU funds: we manage them inside the event project, reporting to the funder included.',
             steps: [
                 { title: 'Goal and audience', text: 'Corporate or public; the goal the event must serve.' },
                 { title: 'One coordinator', text: 'A single coordinator for the whole event, working with specialist professionals for each area.' },
                 { title: 'Logistics, staff, supply and entertainment', text: 'Coordination of the operational areas of the event.' },
-                { title: 'Finance and cost control', text: 'Budget frame and cost control throughout. Where relevant, projects co-funded by EU programs or SIMEST.' },
+                { title: 'Finance and cost control', text: 'Budget and cost control throughout. If there is a SIMEST loan or an EU fund, the reporting is part of the job.' },
                 { title: 'The day and follow-up', text: 'On-site coordination, then contacts and next steps handed over.' },
             ],
             audience: 'Italian companies first, and European companies next, including consortia, that want to present themselves in the US with a high-level event, corporate or public.',
@@ -375,8 +378,8 @@ export const servicePages = {
                     'Yes. The scope changes the plan, not the method.',
                 ],
                 [
-                    'Do you work with EU funds or SIMEST?',
-                    'We have experience with projects co-funded by EU programs and SIMEST. Whether a specific project qualifies depends on the program rules, which must be checked case by case.',
+                    'Do you manage SIMEST financing and EU funds?',
+                    'Yes, inside the project, reporting to the funder included. Whether a specific project qualifies depends on the rules of the call, and we check case by case before counting on it.',
                 ],
                 [
                     'Who coordinates logistics, staff, supply and entertainment?',
@@ -387,6 +390,12 @@ export const servicePages = {
     },
     // Blocco 9: testi di Marketing del 14/12/2026 (sezione 1). I 6 blocchi
     // sono i `steps`; i campi vuoti non hanno un testo approvato.
+    // Design fase 1: testi v2 di Marketing (testi-marketing-pm-contract-v2.md,
+    // 14/12/2026 13:05), alla lettera: H1, sottotitolo, 6 blocchi, title e
+    // description.
+    // Fase 4 (testi-marketing-fasi-design.md, 14/12/2026 14:12, sezione «PM
+    // Contract & Furniture v2»): blocco 4 «Bonded warehouse», description,
+    // riga di aggancio (supportLead) e le 6 FAQ del punto 4, alla lettera.
     pmContractFurniture: {
         id: 'pmContractFurniture',
         paths: SERVICE_AREA_PATHS.pmContractFurniture,
@@ -401,41 +410,93 @@ export const servicePages = {
         indexItemsFromStart: true,
         it: {
             title: 'Project Management Contract e Furniture | GP & Partners',
-            description: 'Project management per contract e furniture negli USA: cucine, armadi e bagni, showroom, meeting con i designer, ville e grandi residenze.',
+            description: 'Commesse contract negli USA: preventivi, trattativa, importazione e sdoganamento, bonded warehouse e supervisione dell\'installazione.',
             h1: 'Project Management Contract e Furniture',
-            sub: 'Project management per il contract e il furniture negli USA: cucine, armadi e bagni sul lato contract; gestione dello showroom, meeting con i designer, sviluppo di ville e grandi residenze e promozione offline sul lato showroom.',
+            sub: 'Ogni commessa contract è diversa: cambiano il progetto, i fornitori, i tempi e le regole d\'ingresso negli USA. Il nostro lavoro è tenere insieme tutto, dal primo preventivo all\'ultimo pezzo installato.',
             problem: '',
             experience: '',
             steps: [
-                { title: 'Contract: cucine, armadi e bagni', text: 'Sul lato contract ci siamo specializzati nella gestione di progetti per cucine, armadi e bagni. Seguiamo il progetto come project manager.' },
-                { title: 'Gestione e organizzazione dello showroom', text: 'Sul lato showroom ci occupiamo della gestione e dell\'organizzazione dello showroom.' },
-                { title: 'Meeting con i designer', text: 'Organizziamo i meeting con i designer.' },
-                { title: 'Ville e grandi residenze', text: 'Gestiamo lo sviluppo di ville e grandi residenze, con arredo sia standard sia su misura.' },
-                { title: 'Promozione offline', text: 'Sul lato showroom seguiamo anche la promozione offline.' },
-                { title: 'Un solo project management', text: 'Contract e showroom hanno un unico punto di riferimento: coordiniamo il lavoro tra chi progetta, chi fornisce e chi segue lo sviluppo.' },
+                { title: 'Commesse e preventivi', text: 'Prendiamo in mano la commessa dall\'inizio: leggiamo il capitolato, costruiamo il preventivo con i fornitori e lo allineiamo a quello che il cliente americano si aspetta di pagare.' },
+                { title: 'Trattativa commerciale', text: 'Ci sediamo al tavolo con general contractor, developer e studi di progettazione. Difendiamo il margine senza perdere il cliente e mettiamo per iscritto quello che conta.' },
+                { title: 'Logistica, importazione e sdoganamento', text: 'Dalla fabbrica al cantiere: trasporto, documenti di importazione e sdoganamento, con broker doganali e team legali al nostro fianco.' },
+                // Blocco 4: termine deciso da Gian il 14/12/2026 alle 13:58.
+                { title: 'Bonded warehouse: dazi sospesi', text: 'La merce entra in un bonded warehouse e ci resta finché il cantiere è pronto. I dazi restano sospesi e si pagano quando la merce esce per il mercato USA, non allo sbarco. Su una commessa con consegne scaglionate, questo pesa sul flusso di cassa. Quale regime conviene dipende dalla merce e dal progetto: lo verifichiamo con il broker doganale.' },
+                { title: 'Supervisione dell\'installazione', text: 'Il lavoro finisce in cantiere, non al porto. Coordiniamo squadre e tempi di posa e controlliamo che quello che è stato venduto sia quello che viene montato.' },
+                { title: 'Showroom, designer e grandi residenze', text: 'Lato showroom gestiamo e organizziamo lo spazio, fissiamo i meeting con i designer, seguiamo lo sviluppo di ville e grandi residenze con arredo standard e su misura e curiamo la promozione offline.' },
             ],
             audience: '',
-            supportLead: 'Nei progetti contract e furniture possono servire anche pratiche doganali e commerciali.',
-            faqs: [],
+            supportLead: 'Una commessa contract negli USA passa da dogana, magazzino e cantiere: le pratiche doganali e commerciali le seguiamo anche noi.',
+            faqs: [
+                [
+                    'Che cosa seguite in una commessa contract?',
+                    'Tutto quello che sta tra il preventivo e l\'ultimo pezzo installato: preventivi, trattativa con general contractor e studi di progettazione, logistica, importazione e sdoganamento, magazzino, supervisione dell\'installazione. Ogni commessa è diversa, quindi partiamo dal capitolato.',
+                ],
+                [
+                    'Chi gestisce importazione e sdoganamento?',
+                    'Li coordiniamo noi, con un broker doganale abilitato, della nostra rete o della vostra. Noi teniamo insieme date, documenti e costi.',
+                ],
+                [
+                    'Che cos\'è un bonded warehouse e quando serve?',
+                    'È un magazzino sotto controllo doganale. La merce resta lì con i dazi sospesi e si pagano quando esce per il mercato USA. Serve quando la consegna e il cantiere non coincidono. Se conviene dipende dalla merce e dal progetto: lo verifichiamo con il broker.',
+                ],
+                [
+                    'Lavorate con designer e studi di progettazione?',
+                    'Sì. Organizziamo i meeting con i designer e seguiamo lo sviluppo di ville e grandi residenze, con arredo standard e su misura.',
+                ],
+                [
+                    'Vi occupate anche dello showroom?',
+                    'Sì. Lo gestiamo e lo organizziamo, e curiamo la promozione offline: incontri e presenza dove i designer decidono.',
+                ],
+                [
+                    'Date consulenza legale o doganale?',
+                    'No. Coordiniamo e, con il supporto di team legali e avvocati specializzati, supportiamo le pratiche legali, doganali, di visto e commerciali. La consulenza vincolante resta ai professionisti abilitati.',
+                ],
+            ],
         },
         en: {
             title: 'Project Management Contract & Furniture | GP & Partners',
-            description: 'Project management for contract and furniture work in the US: kitchens, wardrobes, bathrooms, showroom, designer meetings, villas and large residences.',
+            description: 'Contract jobs in the US: quotes, negotiation, import and customs clearance, bonded warehousing and installation supervision.',
             h1: 'Project Management Contract & Furniture',
-            sub: 'Project management for contract and furniture work in the US: kitchens, wardrobes and bathrooms on the contract side; showroom management, meetings with designers, the development of villas and large residences, and offline promotion on the showroom side.',
+            sub: 'No two contract jobs are alike: the project, the suppliers, the timeline and the US import rules change every time. Our job is to hold it all together, from the first quote to the last piece installed.',
             problem: '',
             experience: '',
             steps: [
-                { title: 'Contract: kitchens, wardrobes and bathrooms', text: 'On the contract side, we specialized in managing projects for kitchens, wardrobes and bathrooms. We follow the project as project manager.' },
-                { title: 'Showroom management', text: 'On the showroom side, we manage and organize the showroom.' },
-                { title: 'Meetings with designers', text: 'We organize meetings with designers.' },
-                { title: 'Villas and large residences', text: 'We manage the development of villas and large residences, furnished with standard or custom pieces.' },
-                { title: 'Offline promotion', text: 'On the showroom side, we also handle offline promotion.' },
-                { title: 'One project management', text: 'Contract and showroom work have a single point of contact. We coordinate the work between the designers, the suppliers and the people running the development.' },
+                { title: 'Jobs and quotes', text: 'We take the job from day one: we read the specs, build the quote with the suppliers and keep it in line with what the US client expects to pay.' },
+                { title: 'Commercial negotiation', text: 'We sit at the table with general contractors, developers and design firms. We protect the margin without losing the client, and we put what matters in writing.' },
+                { title: 'Logistics, import and customs clearance', text: 'From the factory to the job site: freight, import documents and customs clearance, with customs brokers and legal teams beside us.' },
+                // Block 4: term decided by Gian on 14/12/2026 at 13:58.
+                { title: 'Bonded warehousing', text: 'Goods go into a bonded warehouse and stay there until the job site is ready. Duties stay suspended and are paid when the goods leave for the US market, not when they land. On a job with staggered deliveries, that affects your cash flow. Which regime pays off depends on the goods and the project: we check it with the customs broker.' },
+                { title: 'Installation supervision', text: 'The job ends on site, not at the port. We coordinate crews and installation schedules, and we check that what was sold is what gets installed.' },
+                { title: 'Showroom, designers and large residences', text: 'On the showroom side, we run and organize the space, set up meetings with designers, follow the development of villas and large residences with standard and custom furniture, and handle offline promotion.' },
             ],
             audience: '',
-            supportLead: 'Contract and furniture projects may also call for customs and commercial procedures.',
-            faqs: [],
+            supportLead: 'A US contract job runs through customs, warehousing and the job site: we also support the customs and commercial procedures.',
+            faqs: [
+                [
+                    'What do you handle on a contract job?',
+                    'Everything between the quote and the last piece installed: quotes, negotiation with general contractors and design firms, logistics, import and customs clearance, warehousing and installation supervision. Every job is different, so we start from the specs.',
+                ],
+                [
+                    'Who handles import and customs clearance?',
+                    'We coordinate it, together with a licensed customs broker from our network or yours. We keep dates, documents and costs in one place.',
+                ],
+                [
+                    'What is a bonded warehouse and when do you need one?',
+                    'It is a warehouse under customs control. Goods wait there with duties suspended, and duties are due when the goods leave for the US market. It helps when delivery and the job site do not line up. Whether it pays off depends on the goods and the project: we check with the broker.',
+                ],
+                [
+                    'Do you work with designers and design firms?',
+                    'Yes. We organize the meetings with designers and follow the development of villas and large residences, with standard and custom furniture.',
+                ],
+                [
+                    'Do you also take care of the showroom?',
+                    'Yes. We run and organize it, and we handle offline promotion: meetings and presence where designers make their decisions.',
+                ],
+                [
+                    'Do you give legal or customs advice?',
+                    'No. We coordinate and, with the support of legal teams and specialist attorneys, we also support legal, customs, visa and commercial procedures. Binding advice stays with licensed professionals.',
+                ],
+            ],
         },
     },
 };

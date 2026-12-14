@@ -9,6 +9,8 @@ const SITE_URL = 'https://gianlucapiazza.com';
 export const seoPages = {
   ricercaDistributoriUsa: {
     path: '/ricerca-distributori-usa',
+    // Design fase 3: ogni veduta di città su due pagine al massimo.
+    heroImage: '/images/heroes/san-francisco.jpg',
     keywords: 'ricerca distributori USA, distributori Stati Uniti prodotti italiani, importatori USA, canali distribuzione America',
     it: {
       title: 'Ricerca distributori USA | GP & Partners',
@@ -28,13 +30,13 @@ export const seoPages = {
       proof: [
         'Allineamento tra prezzo italiano, margine richiesto e prezzo finale USA.',
         'Verifica della coerenza tra territorio coperto e obiettivi dell\'azienda.',
-        'Attenzione a esclusiva, minimo d\'ordine, promozione e responsabilita commerciali.',
+        'Attenzione a esclusiva, minimo d\'ordine, promozione e responsabilità commerciali.',
         'Valutazione del distributore come partner, non solo come contatto in lista.',
       ],
       faqs: [
-        ['La ricerca include importatori?', 'Si, se l\'importatore e il canale corretto per categoria e modello operativo. In alcuni casi servono agenti, broker o partner retail.'],
-        ['Posso chiedere distributori per uno Stato specifico?', 'Si. La segmentazione puo essere nazionale, per singolo Stato o focalizzata sui mercati che presidiamo negli Stati Uniti e nei Caraibi, a seconda di cosa richiede il progetto.'],
-        ['Vengono garantiti contratti?', 'No. Il lavoro qualifica opportunita e conversazioni; i contratti dipendono da fit, condizioni, prodotto, readiness e negoziazione.'],
+        ['La ricerca include importatori?', 'Sì, se l\'importatore è il canale corretto per categoria e modello operativo. In alcuni casi servono agenti, broker o partner retail.'],
+        ['Posso chiedere distributori per uno Stato specifico?', 'Sì. La segmentazione può essere nazionale, per singolo Stato o focalizzata sui mercati che presidiamo negli Stati Uniti e nei Caraibi, a seconda di cosa richiede il progetto.'],
+        ['Vengono garantiti contratti?', 'No. Il lavoro qualifica opportunità e conversazioni; i contratti dipendono da fit, condizioni, prodotto, readiness e negoziazione.'],
       ],
     },
     en: {
@@ -67,6 +69,7 @@ export const seoPages = {
   },
   usRetailPartnerships: {
     path: '/us-retail-partnerships',
+    heroImage: '/images/heroes/los-angeles.jpg',
     keywords: 'US retail partnerships, retail USA prodotti italiani, buyer retail Stati Uniti, partnership retail America',
     it: {
       title: 'Retail partnership USA | GP & Partners',
@@ -77,7 +80,7 @@ export const seoPages = {
       processTitle: 'Dalla readiness alla conversazione',
       process: [
         'Valutazione di prodotto, packaging, prezzo, MOQ, margini e supporto marketing.',
-        'Definizione dei canali retail piu coerenti: specialty, department, hospitality, e-commerce o partner locali.',
+        'Definizione dei canali retail più coerenti: specialty, department, hospitality, e-commerce o partner locali.',
         'Preparazione di pitch, line sheet, argomenti buyer e FAQ commerciali.',
         'Identificazione e contatto di buyer, showroom, rappresentanti o partner retail.',
         'Supporto su feedback, richieste, next step e negoziazione iniziale.',
@@ -86,13 +89,13 @@ export const seoPages = {
       proof: [
         'Chiarezza su differenziazione e ragione di acquisto per il cliente USA.',
         'Coerenza tra storytelling italiano e aspettative pratiche del buyer americano.',
-        'Capacita di rispondere a richieste su consegne, resi, margini e promozione.',
+        'Capacità di rispondere a richieste su consegne, resi, margini e promozione.',
         'Scelta del canale prima della pressione su grandi retailer non ancora adatti.',
       ],
       faqs: [
-        ['Serve essere gia distribuiti negli USA?', 'Non sempre. Ma il brand deve poter spiegare come consegna, assiste e supporta il canale scelto.'],
-        ['Il servizio copre anche showroom o agenti?', 'Si, quando sono il percorso piu adatto rispetto a buyer diretti, distributori o piattaforme retail.'],
-        ['E pensato solo per food?', 'No. Si applica a categorie come food, design, moda, lifestyle, beauty, hospitality e prodotti premium.'],
+        ['Serve essere già distribuiti negli USA?', 'Non sempre. Ma il brand deve poter spiegare come consegna, assiste e supporta il canale scelto.'],
+        ['Il servizio copre anche showroom o agenti?', 'Sì, quando sono il percorso più adatto rispetto a buyer diretti, distributori o piattaforme retail.'],
+        ['È pensato solo per food?', 'No. Si applica a categorie come food, design, moda, lifestyle, beauty, hospitality e prodotti premium.'],
       ],
     },
     en: {
@@ -126,6 +129,7 @@ export const seoPages = {
 
   buyerReadinessUsa: {
     path: '/buyer-readiness-usa',
+    heroImage: '/images/heroes/san-francisco.jpg',
     keywords: 'buyer readiness USA, distributor readiness USA, checklist buyer USA, preparare buyer deck USA, readiness mercato americano',
     downloadPath: '/lead-magnets/buyer-distributor-readiness-checklist.pdf',
     it: {
@@ -138,9 +142,9 @@ export const seoPages = {
       process: [
         'Intake aziendale su prodotto, categoria, margini, canale target e obiettivo USA.',
         'Audit materiali: sito, deck, catalogo, line sheet, pricing story, proof e FAQ buyer.',
-        'Readiness scoring su 10 aree operative: canale, prezzo, logistica, compliance, materiali, proof, team, follow-up, CRM e next step.',
+        'Punteggio su dieci aree: canale, prezzo, logistica, compliance, materiali, prove commerciali, team, follow-up, CRM e prossimo passo.',
         'Gap list prioritaria con correzioni minime prima di outreach o fiera.',
-        'Go/no-go operativo per ricerca distributori, retail partnership o temporary export management.',
+        'Go/no-go operativo per ricerca distributori o retail partnership.',
       ],
       proofTitle: 'Cosa viene reso solido',
       proof: [
@@ -168,7 +172,7 @@ export const seoPages = {
         'Materials audit: website, deck, catalog, line sheet, pricing story, proof, and buyer FAQs.',
         'Readiness scoring across 10 operating areas: channel, pricing, logistics, compliance, materials, proof, team, follow-up, CRM, and next step.',
         'Priority gap list with minimum corrections before outreach or trade shows.',
-        'Operating go/no-go for distributor search, retail partnerships, or temporary export management.',
+        'Operating go/no-go for distributor search or retail partnerships.',
       ],
       proofTitle: 'What becomes solid',
       proof: [
@@ -187,19 +191,20 @@ export const seoPages = {
   },
   foodBeverageUsa: {
     path: '/food-beverage-usa',
+    heroImage: '/images/heroes/guida-food.jpg',
     keywords: 'food beverage wine USA prodotti italiani, esportare food negli USA, distributori food USA, vino italiano America, caffè italiano USA',
     it: {
       title: 'Food, beverage e vino negli USA | GP & Partners',
       description: 'Canali USA per food, beverage e vino: importatori, distributori, retail, foodservice. Prezzi, margini e materiali prima di vendere.',
       hero: 'Food, Beverage & Wine USA per Prodotti Italiani',
-      subtitle: 'Portare food, beverage e wine italiani nel mercato americano con canali, materiali e partner coerenti — senza confondere categorie diverse come il caffè.',
-      answer: 'Il food, beverage e wine italiano negli USA richiede piu di qualita e origine: servono canale corretto, pricing sostenibile, materiali buyer-ready, chiarezza su importazione, logistica, margini e posizionamento. GP & Partners aiuta a leggere il mercato, qualificare distributori/importatori e preparare conversazioni commerciali credibili. Il caffè non viene infilato genericamente nel F&B: quando è rilevante, ha una traiettoria commerciale dedicata.',
+      subtitle: 'Portare food, beverage e wine italiani nel mercato americano con canali, materiali e partner coerenti, senza confondere categorie diverse come il caffè.',
+      answer: 'Il food, beverage e wine italiano negli USA richiede più di qualità e origine: servono canale corretto, pricing sostenibile, materiali buyer-ready, chiarezza su importazione, logistica, margini e posizionamento. GP & Partners aiuta a leggere il mercato, qualificare distributori/importatori e preparare conversazioni commerciali credibili. Il caffè non viene infilato genericamente nel F&B: quando è rilevante, ha una traiettoria commerciale dedicata.',
       processTitle: 'Percorso consigliato',
       process: [
         'Analisi di categoria, shelf fit, prezzo, margini, certificazioni e vincoli logistici.',
         'Scelta tra importatori, distributori, specialty retail, foodservice, hospitality o DTC.',
         'Preparazione di pitch, line sheet, schede prodotto, argomenti buyer e FAQ commerciali.',
-        'Mappatura e qualifica di partner coerenti con area, categoria e capacita operativa.',
+        'Mappatura e qualifica di partner coerenti con area, categoria e capacità operativa.',
         'Raccolta feedback su prezzo, packaging, formati, MOQ e readiness del canale.',
       ],
       proofTitle: 'Punti critici da chiarire',
@@ -210,9 +215,9 @@ export const seoPages = {
         'Un distributore non risolve posizionamento, packaging o readiness non definiti.',
       ],
       faqs: [
-        ['Serve gia un importatore USA?', 'Non sempre. Prima va capito se l\'importatore e davvero il primo canale giusto oppure se conviene partire da buyer, foodservice, hospitality o partner specializzati.'],
-        ['Il lavoro copre anche vino, olio, caffè e prodotti premium?', 'Si. Il metodo si applica a categorie food, beverage e wine premium, ingredienti, prodotti confezionati, hospitality supply e specialita italiane. Il caffè viene trattato come categoria autonoma quando canale, buyer e posizionamento lo richiedono.'],
-        ['Vengono gestite certificazioni FDA o legali?', 'No direttamente. Il lavoro commerciale puo coordinarsi con consulenti tecnici, doganali e legali quando servono verifiche specialistiche.'],
+        ['Serve già un importatore USA?', 'Non sempre. Prima va capito se l\'importatore è davvero il primo canale giusto oppure se conviene partire da buyer, foodservice, hospitality o partner specializzati.'],
+        ['Il lavoro copre anche vino, olio, caffè e prodotti premium?', 'Sì. Il metodo si applica a categorie food, beverage e wine premium, ingredienti, prodotti confezionati, hospitality supply e specialità italiane. Il caffè viene trattato come categoria autonoma quando canale, buyer e posizionamento lo richiedono.'],
+        ['Vengono gestite certificazioni FDA o legali?', 'No direttamente. Il lavoro commerciale può coordinarsi con consulenti tecnici, doganali e legali quando servono verifiche specialistiche.'],
       ],
     },
     en: {
@@ -245,16 +250,17 @@ export const seoPages = {
   },
   modaDesignUsa: {
     path: '/moda-design-usa',
+    heroImage: '/images/heroes/los-angeles.jpg',
     keywords: 'moda design USA brand italiani, fashion design market entry USA, vendere moda italiana USA, arredamento design Stati Uniti',
     it: {
       title: 'Moda e design negli USA | GP & Partners',
       description: 'Canali USA per brand di moda e design: showroom, wholesale, retail e hospitality. Posizionamento e prezzi prima del contatto.',
       hero: 'Moda e Design USA per Brand Italiani',
       subtitle: 'Trasformare estetica italiana e prodotto premium in una proposta comprensibile per buyer e partner USA.',
-      answer: 'Moda, design e lifestyle italiani hanno potenziale negli Stati Uniti, ma il mercato premia chiarezza, canale, pricing, disponibilita, prove commerciali e materiali buyer-ready. GP & Partners aiuta brand italiani a decidere dove presentarsi, con quale narrativa e verso quali buyer, showroom, retailer o partner.',
+      answer: 'Moda, design e lifestyle italiani hanno potenziale negli Stati Uniti, ma il mercato premia chiarezza, canale, pricing, disponibilità, prove commerciali e materiali buyer-ready. GP & Partners aiuta brand italiani a decidere dove presentarsi, con quale narrativa e verso quali buyer, showroom, retailer o partner.',
       processTitle: 'Dalla collezione al canale',
       process: [
-        'Valutazione di categoria, fascia prezzo, margini, lead time, MOQ e capacita di consegna.',
+        'Valutazione di categoria, fascia prezzo, margini, lead time, MOQ e capacità di consegna.',
         'Scelta dei canali: showroom, agenti, specialty retail, hospitality, interior design, DTC o partnership.',
         'Preparazione di pitch, line sheet, lookbook commerciale e argomenti buyer.',
         'Mappatura di buyer, showroom, representative, retail partner e operatori hospitality/design.',
@@ -263,14 +269,14 @@ export const seoPages = {
       proofTitle: 'Cosa evitare',
       proof: [
         'Presentarsi solo con estetica e heritage senza proposta commerciale chiara.',
-        'Cercare grandi retailer prima di validare canale, termini e capacita operativa.',
+        'Cercare grandi retailer prima di validare canale, termini e capacità operativa.',
         'Usare materiali pensati per il mercato italiano senza adattarli al buyer USA.',
         'Confondere interesse editoriale o social con intenzione commerciale reale.',
       ],
       faqs: [
-        ['E adatto sia a moda che arredamento?', 'Si. Il metodo copre fashion, accessori, interior design, arredo, lighting, lifestyle e prodotti premium quando esiste una proposta commerciale definibile.'],
-        ['Serve uno showroom negli USA?', 'Dipende da categoria, prezzo e target. In alcuni casi lo showroom e utile; in altri sono piu adatti agenti, buyer diretti, hospitality o partnership.'],
-        ['Il lavoro include materiali commerciali?', 'Si, puo includere struttura di pitch, line sheet, argomenti buyer e messaggi di primo contatto.'],
+        ['È adatto sia a moda che arredamento?', 'Sì. Il metodo copre fashion, accessori, interior design, arredo, lighting, lifestyle e prodotti premium quando esiste una proposta commerciale definibile.'],
+        ['Serve uno showroom negli USA?', 'Dipende da categoria, prezzo e target. In alcuni casi lo showroom è utile; in altri sono più adatti agenti, buyer diretti, hospitality o partnership.'],
+        ['Il lavoro include materiali commerciali?', 'Sì, può includere struttura di pitch, line sheet, argomenti buyer e messaggi di primo contatto.'],
       ],
     },
     en: {
@@ -303,17 +309,18 @@ export const seoPages = {
   },
   agenteVsDistributoreUsa: {
     path: '/agente-vs-distributore-usa',
+    heroImage: '/images/heroes/washington-dc.jpg',
     keywords: 'agente vs distributore USA, agenti commerciali USA, distributori Stati Uniti, scegliere distributore o agente America',
     it: {
       title: 'Agente o distributore negli USA | GP & Partners',
       description: "Agente, distributore, importatore o broker negli USA: cosa fa ciascuno, quando l'esclusiva è un errore e come qualificare un partner.",
       hero: 'Agente vs Distributore USA',
       subtitle: 'Capire quale struttura commerciale usare negli Stati Uniti prima di firmare accordi o concedere esclusiva.',
-      answer: 'Negli Stati Uniti agente, distributore, importatore, broker e partner retail non sono intercambiabili. La scelta dipende da categoria, margini, controllo del brand, logistica, rischio, territorio e capacita interna. GP & Partners aiuta aziende italiane a scegliere il canale corretto e a qualificare interlocutori prima di impegnarsi.',
+      answer: 'Negli Stati Uniti agente, distributore, importatore, broker e partner retail non sono intercambiabili. La scelta dipende da categoria, margini, controllo del brand, logistica, rischio, territorio e capacità interna. GP & Partners aiuta aziende italiane a scegliere il canale corretto e a qualificare interlocutori prima di impegnarsi.',
       processTitle: 'Come scegliere',
       process: [
         'Chiarire obiettivo: test mercato, vendita ricorrente, copertura territoriale o accesso buyer.',
-        'Valutare margini, pricing, stock, importazione, responsabilita promozionali e supporto cliente.',
+        'Valutare margini, pricing, stock, importazione, responsabilità promozionali e supporto cliente.',
         'Confrontare agente, distributore, importatore, broker, showroom e partner retail.',
         'Definire criteri di qualifica, red flag, condizioni minime e ruolo dell\'azienda italiana.',
         'Preparare conversazioni e domande per evitare accordi sbilanciati o esclusiva prematura.',
@@ -321,13 +328,13 @@ export const seoPages = {
       proofTitle: 'Differenze pratiche',
       proof: [
         'Un distributore compra e rivende, ma richiede margine, territorio e supporto.',
-        'Un agente genera opportunita, ma spesso non gestisce stock, importazione o incasso.',
-        'Un importatore puo risolvere compliance e logistica, ma non sempre sviluppa il mercato.',
-        'Un partner retail o hospitality puo validare domanda senza creare subito una rete nazionale.',
+        'Un agente genera opportunità, ma spesso non gestisce stock, importazione o incasso.',
+        'Un importatore può risolvere compliance e logistica, ma non sempre sviluppa il mercato.',
+        'Un partner retail o hospitality può validare domanda senza creare subito una rete nazionale.',
       ],
       faqs: [
         ['Meglio agente o distributore per iniziare?', 'Non esiste una risposta unica. Per alcuni prodotti serve subito un importatore/distributore; per altri conviene testare buyer, agenti, showroom o canali verticali.'],
-        ['Quando evitare l\'esclusiva?', 'Quando non sono ancora chiari volumi, territorio, impegni promozionali, KPI, durata, uscita e capacita reale del partner.'],
+        ['Quando evitare l\'esclusiva?', 'Quando non sono ancora chiari volumi, territorio, impegni promozionali, KPI, durata, uscita e capacità reale del partner.'],
         ['Il servizio include revisione legale dei contratti?', 'No. La parte commerciale prepara criteri e negoziazione iniziale; i contratti vanno poi verificati da legali qualificati.'],
       ],
     },

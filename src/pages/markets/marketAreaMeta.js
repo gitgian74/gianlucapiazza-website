@@ -15,61 +15,61 @@ export const marketAreaMeta = {
     "florida": {
         it: {
             title: "Aprire in Florida: vendite, sedi, uffici | GP & Partners",
-            description: "Apri un canale di vendita, una sede produttiva, un ufficio o un evento in Florida. Miami, South Florida e lo Stato. Scrivici.",
+            description: "Canale di vendita, sede produttiva, ufficio, evento o commessa contract in Florida. Miami, South Florida e lo Stato.",
         },
         en: {
             title: "Opening in Florida: Sales, Sites, Offices | GP & Partners",
-            description: "Open a US sales channel, production site, commercial office or event in Florida. Miami, South Florida and the state. Write to us.",
+            description: "Sales channel, production site, commercial office, event or contract job in Florida. Miami, South Florida and the state.",
         },
     },
     "texas": {
         it: {
             title: "Aprire in Texas: vendite, sedi, uffici | GP & Partners",
-            description: "Apri un canale di vendita, una sede produttiva, un ufficio o un evento in Texas: Dallas-Fort Worth, Houston, San Antonio. Scrivici.",
+            description: "Canale di vendita, sede produttiva, ufficio, evento o commessa contract in Texas: Dallas-Fort Worth, Houston, San Antonio.",
         },
         en: {
             title: "Opening in Texas: Sales, Sites, Offices | GP & Partners",
-            description: "Open a US sales channel, production site, commercial office or event in Texas: Dallas-Fort Worth, Houston, San Antonio. Write to us.",
+            description: "Sales channel, production site, commercial office, event or contract job in Texas: Dallas-Fort Worth, Houston, San Antonio.",
         },
     },
     "california": {
         it: {
             title: "Aprire in California: vendite, sedi, uffici | GP & Partners",
-            description: "Apri un canale di vendita, una sede produttiva, un ufficio o un evento in California: Los Angeles, San Diego, Silicon Valley. Scrivici.",
+            description: "Canale di vendita, sede produttiva, ufficio, evento o commessa contract in California: Los Angeles, San Diego, Silicon Valley.",
         },
         en: {
             title: "Opening in California: Sales, Sites, Offices | GP & Partners",
-            description: "Open a US sales channel, production site, commercial office or event in California: Los Angeles, San Diego, Silicon Valley. Write to us.",
+            description: "Sales channel, production site, commercial office, event or contract job in California: Los Angeles, San Diego, Silicon Valley.",
         },
     },
     "tri-state": {
         it: {
             title: "Aprire nella Tri-State area: NY, NJ, CT | GP & Partners",
-            description: "Apri un canale di vendita, una sede produttiva, un ufficio o un evento nella Tri-State area: New York, New Jersey e Connecticut. Scrivici.",
+            description: "Canale di vendita, sede produttiva, ufficio, evento o commessa contract nella Tri-State area: New York, New Jersey e Connecticut.",
         },
         en: {
             title: "Opening in the Tri-State Area: NY, NJ, CT | GP & Partners",
-            description: "Open a US sales channel, production site, commercial office or event in the Tri-State area: New York, New Jersey and Connecticut. Write to us.",
+            description: "Sales channel, production site, commercial office, event or contract job in the Tri-State area: New York, New Jersey and Connecticut.",
         },
     },
     "nevada": {
         it: {
             title: "Aprire in Nevada: vendite, sedi, uffici | GP & Partners",
-            description: "Apri un canale di vendita, una sede produttiva, un ufficio o un evento in Nevada: Las Vegas, hospitality, food & beverage, fiere. Scrivici.",
+            description: "Canale di vendita, sede produttiva, ufficio, evento o commessa contract in Nevada: Las Vegas, hospitality, food & beverage, fiere.",
         },
         en: {
             title: "Opening in Nevada: Sales, Sites, Offices | GP & Partners",
-            description: "Open a US sales channel, production site, commercial office or event in Nevada: Las Vegas, hospitality, food and beverage, trade shows. Write to us.",
+            description: "Sales channel, production site, commercial office, event or contract job in Nevada: Las Vegas, hospitality, food and beverage, trade shows.",
         },
     },
     "caribbean": {
         it: {
-            title: "Caraibi: Dominicana, Costa Rica, Portorico | GP & Partners",
-            description: "Area Caraibi: Repubblica Dominicana, Costa Rica, Porto Rico e Messico (Yucatán, Cancún). Canali di vendita, uffici ed eventi.",
+            title: "Caraibi e Messico: canali, uffici, eventi | GP & Partners",
+            description: "Area Caraibi: Repubblica Dominicana, Costa Rica, Porto Rico e Messico (Yucatán, Cancún). Canali di vendita, uffici commerciali ed eventi.",
         },
         en: {
-            title: "Caribbean Area: DR, Costa Rica, Puerto Rico | GP & Partners",
-            description: "Caribbean area: Dominican Republic, Costa Rica, Puerto Rico and Mexico (Yucatán, Cancún). Sales channels, offices and events.",
+            title: "Caribbean & Mexico: Sales Channels, Offices | GP & Partners",
+            description: "Caribbean area: Dominican Republic, Costa Rica, Puerto Rico and Mexico (Yucatán, Cancún). Sales channels, commercial offices and events.",
         },
     },
 };

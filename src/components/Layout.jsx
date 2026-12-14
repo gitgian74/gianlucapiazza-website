@@ -12,13 +12,13 @@ import { trackSiteEvent } from './shared/tracking';
 import { ANALYTICS_EVENTS } from './shared/analyticsEvents';
 import { CONTACT_EMAIL, GUIDE_PATHS, MARKET_AREAS, serviceAreaPath } from '../lib/siteLinks';
 
-const footerLinkClass = 'text-muted-foreground hover:text-[var(--us-red)] transition-colors leading-snug inline-block';
+const footerLinkClass = 'text-muted-foreground hover:text-red-text transition-colors leading-snug inline-block';
 
 // Colonna del footer: titolo + elenco di link.
 function FooterColumn({ title, children }) {
     return (
         <div>
-            <h2 className="font-semibold text-foreground mb-5 text-sm">{title}</h2>
+            <h2 className="font-bold text-foreground mb-5 text-sm">{title}</h2>
             <ul className="space-y-3 text-sm">{children}</ul>
         </div>
     );
@@ -74,27 +74,31 @@ export function Layout({ children }) {
     });
 
     return (
-        <div className="min-h-screen bg-background font-sans text-foreground flex flex-col selection:bg-[var(--us-red)]/20 selection:text-[var(--us-red)]">
-            {/* Floating Navigation */}
-            <div className="absolute right-4 top-3 z-50 flex pointer-events-none md:fixed md:left-0 md:right-0 md:top-6 md:justify-center md:px-4">
+        <div className="min-h-screen bg-background font-sans text-foreground flex flex-col selection:bg-red-text/25 selection:text-foreground">
+            {/* Navigazione. Design fase 2 (P1.8): sotto md è una barra compatta
+                fissa a tutta larghezza, a fondo pieno (logo e nome a sinistra,
+                lingua e menu a destra, nessun bottone CTA): resta leggibile su
+                ogni sfondo durante lo scorrimento. Da md in su resta la
+                pillola centrata di prima. */}
+            <div className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-background md:pointer-events-none md:top-6 md:flex md:justify-center md:border-b-0 md:bg-transparent md:px-4">
                 <motion.nav
                     initial={shouldReduceMotion ? false : { y: -100, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
-                    className="liquid-glass pointer-events-auto flex max-w-[calc(100vw-2rem)] items-center gap-1 rounded-full p-1.5 transition-all duration-500 md:gap-2 md:p-2"
+                    className="site-nav liquid-glass pointer-events-auto flex h-14 items-center justify-between gap-1 px-4 transition-all duration-500 md:h-auto md:max-w-[calc(100vw-2rem)] md:justify-start md:gap-2 md:rounded-full md:p-2"
                 >
                     <Link
                         to="/"
                         aria-label="GP & Partners"
-                        className="mr-1 flex h-9 items-center gap-2 rounded-full pr-1.5 text-white transition-transform hover:scale-[1.02] md:mr-2 md:h-10 md:pr-3"
+                        className="mr-1 flex h-11 items-center gap-2.5 rounded-lg pr-1.5 text-white transition-transform hover:scale-[1.02] md:mr-2 md:h-10 md:gap-2 md:rounded-full md:pr-3"
                     >
                         <img
                             src="/logo-v6-icon.png"
                             alt=""
                             className="h-9 w-9 rounded-lg object-contain ring-1 ring-white/15 md:h-10 md:w-10"
                         />
-                        {/* Il nome compare da xl in su: tra 1024 e 1279 px serve lo
-                            spazio per le cinque voci. */}
-                        <span className="hidden text-sm font-semibold tracking-normal text-white xl:inline">
+                        {/* Il nome si vede nella barra mobile e da xl in su: tra
+                            768 e 1279 px serve lo spazio per le cinque voci. */}
+                        <span className="text-sm font-bold tracking-normal text-white md:hidden xl:inline">
                             GP &amp; Partners
                         </span>
                     </Link>
@@ -111,8 +115,8 @@ export function Layout({ children }) {
                                     placement: 'header_desktop',
                                 })}
                                 className={`px-3 lg:px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${isActive(link.path)
-                                        ? 'bg-white text-slate-950 shadow-sm ring-1 ring-[var(--us-red)]/25'
-                                        : 'text-white/82 hover:text-white hover:bg-white/10 hover:ring-1 hover:ring-[var(--us-red)]/20'
+                                        ? 'bg-white text-slate-950 shadow-sm'
+                                        : 'text-white/82 hover:text-white hover:bg-white/10'
                                     }`}
                             >
                                 {link.label}
@@ -122,18 +126,18 @@ export function Layout({ children }) {
 
                     <div className="h-6 w-px bg-white/20 mx-2 hidden lg:block"></div>
 
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1 md:gap-2">
                         <button
                             onClick={toggleLanguage}
                             aria-label={language === 'it' ? 'Switch language to English' : 'Cambia lingua in italiano'}
-                            className="flex h-9 w-9 items-center justify-center rounded-full text-xs font-medium text-white/82 transition-colors hover:bg-white/10 hover:text-white md:h-10 md:w-10 md:text-sm"
+                            className="flex h-11 w-11 items-center justify-center rounded-full text-sm font-medium text-white/82 transition-colors hover:bg-white/10 hover:text-white md:h-10 md:w-10"
                         >
                             {language.toUpperCase()}
                         </button>
 
                         {/* Mobile Menu Toggle */}
                         <button
-                            className="lg:hidden p-2 text-white hover:bg-white/10 rounded-full transition-colors"
+                            className="-mr-2.5 flex h-11 w-11 items-center justify-center rounded-full text-white transition-colors hover:bg-white/10 md:mr-0 md:h-10 md:w-10 lg:hidden"
                             onClick={() => setIsMenuOpen(!isMenuOpen)}
                             aria-label={isMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
                             aria-expanded={isMenuOpen}
@@ -145,7 +149,9 @@ export function Layout({ children }) {
                 </motion.nav>
             </div>
 
-            {/* Mobile Menu Overlay */}
+            {/* Menu a comparsa (sotto lg). Design fase 2: fondo pieno, senza
+                effetto vetro (il testo della pagina non traspare), subito
+                sotto la barra; se non sta nello schermo scorre. */}
             <AnimatePresence>
                 {isMenuOpen && (
                     <motion.div
@@ -153,7 +159,7 @@ export function Layout({ children }) {
                         initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.95 }}
-                        className="fixed inset-x-4 top-24 z-40 bg-card/95 backdrop-blur-2xl rounded-3xl border border-border/50 shadow-2xl p-6 lg:hidden overflow-hidden"
+                        className="fixed inset-x-3 top-[3.75rem] z-40 max-h-[calc(100dvh-4.5rem)] overflow-y-auto rounded-lg border border-border bg-card p-4 shadow-2xl md:inset-x-4 md:top-24 md:max-h-[calc(100dvh-7rem)] md:p-6 lg:hidden"
                     >
                         <div className="flex flex-col gap-2">
                             {navLinks.map((link) => (
@@ -168,8 +174,8 @@ export function Layout({ children }) {
                                         });
                                         setIsMenuOpen(false);
                                     }}
-                                    className={`flex items-center justify-between p-4 rounded-2xl text-lg font-medium transition-colors ${isActive(link.path)
-                                            ? 'bg-[var(--us-red)]/10 text-red-400'
+                                    className={`flex items-center justify-between p-4 rounded-lg text-lg font-medium transition-colors ${isActive(link.path)
+                                            ? 'bg-red-text/15 text-red-text'
                                             : 'hover:bg-muted text-foreground'
                                         }`}
                                 >
@@ -178,7 +184,7 @@ export function Layout({ children }) {
                                 </Link>
                             ))}
                             <div className="mt-4 border-t border-border pt-5">
-                                <p className="mb-3 text-sm font-semibold text-muted-foreground">{t.footer.followSocial}</p>
+                                <p className="mb-3 text-sm font-medium text-muted-foreground">{t.footer.followSocial}</p>
                                 <SocialLinks showLabels linkClassName="bg-muted/30" />
                             </div>
                         </div>
@@ -193,7 +199,6 @@ export function Layout({ children }) {
 
             {/* Footer */}
             <footer className="bg-card border-t border-border py-10 md:py-16 mt-auto relative overflow-hidden">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--color-primary)_0%,_transparent_40%)] opacity-5"></div>
                 <div className="absolute inset-x-0 top-0 h-px us-red-rule opacity-70"></div>
 
                 <div className="container mx-auto px-6 relative z-10">
@@ -221,16 +226,16 @@ export function Layout({ children }) {
                                         href={`mailto:${CONTACT_EMAIL}`}
                                         className="inline-flex items-center gap-2 break-all text-foreground underline decoration-white/30 underline-offset-4 hover:decoration-white"
                                     >
-                                        <Mail size={16} className="shrink-0 text-red-400" aria-hidden="true" />
+                                        <Mail size={16} className="shrink-0 text-red-text" aria-hidden="true" />
                                         {CONTACT_EMAIL}
                                     </a>
                                 </li>
                                 <li className="flex items-center gap-2 text-muted-foreground">
-                                    <MapPin size={16} className="shrink-0 text-red-400" aria-hidden="true" />
+                                    <MapPin size={16} className="shrink-0 text-red-text" aria-hidden="true" />
                                     {t.footer.location}
                                 </li>
                             </ul>
-                            <h2 className="font-semibold text-foreground mb-4 text-sm">{t.footer.followSocial}</h2>
+                            <h2 className="font-bold text-foreground mb-4 text-sm">{t.footer.followSocial}</h2>
                             <SocialLinks showLabels className="max-w-sm" linkClassName="bg-card/60" />
                         </div>
 

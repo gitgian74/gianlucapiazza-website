@@ -1,26 +1,26 @@
-import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { LangLink as Link } from '../../components/shared/LangLink';
+import { ArrowRight } from 'lucide-react';
+import { LangLink } from '../../components/shared/LangLink';
 import { langPath } from '../../lib/locale';
-import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, MessageSquareText, SearchCheck } from 'lucide-react';
-import { Section } from '../../components/shared/Section';
 import { Seo } from '../../components/shared/Seo';
 import { PageHeader } from '../../components/shared/PageHeader';
+import { CtaRow, DotList, FaqList, LinkRows, PageSection, StepList, ctaClass, textLinkClass } from '../../components/shared/PageSections';
 import { useLanguage } from '../../hooks/use-language';
 import { trackSiteEvent } from '../../components/shared/tracking';
 import { ANALYTICS_EVENTS } from '../../components/shared/analyticsEvents';
 import { buildSeoPageJsonLd } from './seoPageData';
 
-const SITE_URL = 'https://gianlucapiazza.com';
-
-const HERO_CITIES = ['miami', 'new-york', 'los-angeles', 'san-francisco', 'washington-dc'];
-
-function heroImageFor(slug) {
-  let sum = 0;
-  for (const char of slug) sum += char.charCodeAt(0);
-  return `/images/heroes/${HERO_CITIES[sum % HERO_CITIES.length]}.jpg`;
-}
+// Design fase 1 (P0.1): la foto della testata non ruota più su un elenco di
+// città: ogni guida ha la sua (page.heroImage in seoPageData.js), verificata a
+// contrasto a 390 e 1440.
+// Design fase 2 (P1.1): la guida è fatta come le pagine attività. Testata con
+// il bottone; la risposta breve come paragrafo d'apertura; poi sezioni a due
+// colonne con filetti: metodo (passi numerati), controlli (elenco con pallino
+// rosso), percorsi collegati (righe-link), FAQ (domande a scomparsa); in fondo
+// il bottone. Non ci sono più card con effetto vetro, icone, occhielli
+// maiuscoli, pillole né animazioni all'ingresso. Dove la guida ha la checklist
+// da scaricare, accanto al bottone c'è un link testuale, non un secondo
+// bottone. I testi sono quelli di prima, nello stesso ordine.
 
 // Le pagine unite nel servizio 1 (blocco 2: /usa-market-entry-italian-companies,
 // /temporary-export-manager-usa, /business-development-usa,
@@ -58,22 +58,6 @@ const relatedPages = [
   },
 ];
 
-function MotionItem({ children, delay = 0, className = '' }) {
-  const shouldReduceMotion = useReducedMotion();
-
-  return (
-    <motion.div
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{ delay }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
 export function SeoLandingPage({ page }) {
   // CTA: il bottone unico del sito (t.cta.button, cta-home.md 12:48) al posto
   // del vecchio «Parla del tuo progetto USA / Discuss your US project».
@@ -97,8 +81,8 @@ export function SeoLandingPage({ page }) {
     // ascolta i link) non li vede: la conversione va emessa qui.
     trackSiteEvent(ANALYTICS_EVENTS.BOOK_CALL_CLICK, { ...eventPayload, cta_text: 'seo_landing_button' }, { vercel: false });
     // LangLink copre solo i link dichiarativi: navigate() lo aggira e
-        // riportava chi era in inglese sulla pagina contatti italiana.
-        navigate(langPath('/contact', language));
+    // riportava chi era in inglese sulla pagina contatti italiana.
+    navigate(langPath('/contact', language));
   };
 
   const trackChecklistDownload = (placement) => {
@@ -110,6 +94,39 @@ export function SeoLandingPage({ page }) {
     });
   };
 
+  // Il bottone e, se la guida ha la checklist, il link testuale per scaricarla.
+  const actions = (placement) => (
+    <>
+      <button type="button" onClick={() => openContact(placement)} className={ctaClass}>
+        <span>{t.cta.button}</span>
+        <ArrowRight size={18} aria-hidden="true" />
+      </button>
+      {page.downloadPath && content.secondaryCta && (
+        <a
+          href={page.downloadPath}
+          download
+          onClick={() => trackChecklistDownload(placement)}
+          className={textLinkClass}
+        >
+          <span>{content.secondaryCta}</span>
+          <ArrowRight size={18} aria-hidden="true" />
+        </a>
+      )}
+    </>
+  );
+
+  const relatedRows = relatedPages
+    .filter((relatedPage) => relatedPage.path !== page.path)
+    .map((relatedPage) => ({
+      to: relatedPage.path,
+      label: relatedPage[language] || relatedPage.it,
+      onClick: () => trackSiteEvent(ANALYTICS_EVENTS.SEO_PATH_CLICK, {
+        destination: relatedPage.path,
+        source_page: page.path,
+        placement: 'seo_landing_related_paths',
+      }),
+    }));
+
   return (
     <>
       <Seo
@@ -118,165 +135,54 @@ export function SeoLandingPage({ page }) {
         keywords={page.keywords}
         jsonLd={pageJsonLd}
       />
-      <div className="min-h-screen bg-background pb-20">
+      <div className="min-h-screen bg-background">
         <PageHeader
           title={content.hero}
           subtitle={content.subtitle}
-          backgroundImage={heroImageFor(page.path)}
+          backgroundImage={page.heroImage}
         >
-          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-            <button
-              type="button"
-              onClick={() => openContact('seo_landing_hero')}
-              className="inline-flex items-center gap-2 bg-white text-slate-950 px-8 py-3 rounded-lg font-medium hover:bg-gray-100 transition-colors"
-            >
-              <span>{t.cta.button}</span>
-              <ArrowRight size={18} />
-            </button>
-            {page.downloadPath && content.secondaryCta && (
-              <a
-                href={page.downloadPath}
-                download
-                onClick={() => trackChecklistDownload('seo_landing_hero')}
-                className="inline-flex items-center gap-2 liquid-glass border border-white/20 text-white px-8 py-3 rounded-lg font-medium hover:bg-white hover:text-slate-950 transition-colors"
-              >
-                <span>{content.secondaryCta}</span>
-                <ArrowRight size={18} />
-              </a>
-            )}
-            <span className="text-sm text-muted-foreground">
-              {SITE_URL.replace('https://', '')}{page.path}
-            </span>
+          <div className="flex flex-col items-start gap-x-8 gap-y-3 sm:flex-row sm:items-center">
+            {actions('seo_landing_hero')}
           </div>
         </PageHeader>
 
-        <Section className="max-w-4xl mt-16">
-          <MotionItem>
-            <div className="flex items-start gap-4 liquid-glass rounded-xl border border-white/20 p-6">
-              <SearchCheck className="mt-1 text-primary shrink-0" size={26} />
-              <p className="text-lg md:text-xl leading-relaxed text-foreground">
-                {content.answer}
-              </p>
-            </div>
-          </MotionItem>
-        </Section>
-
-        <Section className="max-w-6xl">
-          <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-10 items-start">
-            <div>
-              <p className="text-sm uppercase tracking-[0.18em] text-primary font-semibold mb-3">
-                Process
-              </p>
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">{content.processTitle}</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                {language === 'it'
-                  ? 'Ogni pagina risponde a una domanda commerciale precisa e porta il traffico qualificato verso una conversazione concreta.'
-                  : 'Each page answers a precise commercial question and moves qualified traffic toward a concrete conversation.'}
-              </p>
-            </div>
-            <div className="space-y-4">
-              {content.process.map((item, index) => (
-                <MotionItem key={item} delay={index * 0.04}>
-                  <div className="flex gap-4 liquid-glass rounded-xl border border-white/20 p-5">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/15 text-sm font-bold text-primary">
-                      {index + 1}
-                    </span>
-                    <p className="text-muted-foreground leading-relaxed">{item}</p>
-                  </div>
-                </MotionItem>
-              ))}
-            </div>
-          </div>
-        </Section>
-
-        <section className="mt-16 bg-card/30 py-16">
-          <div className="container mx-auto max-w-6xl px-6">
-            <h2 className="text-3xl md:text-4xl font-bold mb-8">{content.proofTitle}</h2>
-            <div className="grid md:grid-cols-2 gap-5">
-              {content.proof.map((item, index) => (
-                <MotionItem key={item} delay={index * 0.04}>
-                  <div className="flex gap-3 liquid-glass rounded-xl border border-white/20 p-5">
-                    <CheckCircle2 className="mt-1 text-primary shrink-0" size={20} />
-                    <p className="text-muted-foreground leading-relaxed">{item}</p>
-                  </div>
-                </MotionItem>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <Section className="max-w-5xl">
-          <div className="border-y border-border/70 py-8 mb-12">
-            <p className="text-sm uppercase tracking-[0.18em] text-primary font-semibold mb-5">
-              {language === 'it' ? 'Percorsi collegati' : 'Related paths'}
+        {/* La risposta breve: paragrafo d'apertura, a tutta larghezza di lettura. */}
+        <div className="section-t px-4 md:px-6">
+          <div className="mx-auto max-w-6xl">
+            <p className="max-w-4xl text-xl leading-relaxed text-foreground md:text-2xl md:leading-relaxed">
+              {content.answer}
             </p>
-            <div className="flex flex-wrap gap-3">
-              {relatedPages
-                .filter((relatedPage) => relatedPage.path !== page.path)
-                .map((relatedPage) => (
-                  <Link
-                    key={relatedPage.path}
-                    to={relatedPage.path}
-                    onClick={() => trackSiteEvent(ANALYTICS_EVENTS.SEO_PATH_CLICK, {
-                      destination: relatedPage.path,
-                      source_page: page.path,
-                      placement: 'seo_landing_related_paths',
-                    })}
-                    className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/30 px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
-                  >
-                    {relatedPage[language] || relatedPage.it}
-                    <ArrowRight size={15} />
-                  </Link>
-                ))}
-            </div>
           </div>
+        </div>
 
-          <div className="flex items-center gap-3 mb-8">
-            <MessageSquareText className="text-primary" size={26} />
-            <h2 className="text-3xl md:text-4xl font-bold">FAQ</h2>
-          </div>
-          <div className="space-y-4">
-            {content.faqs.map(([question, answer]) => (
-              <details
-                key={question}
-                className="group liquid-glass rounded-xl border border-white/20 p-5 open:bg-card/50 transition-colors"
-              >
-                <summary className="cursor-pointer list-none font-semibold text-foreground">
-                  <span className="inline-flex w-full items-center justify-between gap-4">
-                    {question}
-                    <ArrowRight className="shrink-0 transition-transform group-open:rotate-90" size={18} />
-                  </span>
-                </summary>
-                <p className="mt-4 text-muted-foreground leading-relaxed">{answer}</p>
-              </details>
-            ))}
-          </div>
-        </Section>
+        {/* Design fase 1 (P0.2): tolti l'occhiello «Process» e la frase fissa di
+            servizio. Fase 4 (testi di Marketing del 14/12/2026, punto 2): al
+            loro posto la riga «Come lavoriamo» sopra il titolo e la frase
+            sotto, uguali su tutte le guide (t.guides), nella colonna del
+            titolo come mercato e introduzione di /projects. */}
+        <PageSection
+          id="guide-process"
+          title={content.processTitle}
+          before={<p className="mb-3 text-sm font-medium text-muted-foreground">{t.guides.processEyebrow}</p>}
+          after={<p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">{t.guides.processNote}</p>}
+        >
+          <StepList items={content.process} />
+        </PageSection>
+
+        <PageSection id="guide-proof" title={content.proofTitle} muted>
+          <DotList items={content.proof} />
+        </PageSection>
+
+        <PageSection id="guide-related" title={language === 'it' ? 'Percorsi collegati' : 'Related paths'}>
+          <LinkRows items={relatedRows} LinkComponent={LangLink} TitleTag="p" />
+        </PageSection>
+
+        <PageSection id="guide-faq" title="FAQ" muted>
+          <FaqList faqs={content.faqs} />
+        </PageSection>
 
         {/* Solo il bottone, senza titolo né righe introduttive (cta-home.md). */}
-        <Section className="max-w-4xl text-center">
-          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <button
-              type="button"
-              onClick={() => openContact('seo_landing_bottom')}
-              className="inline-flex items-center gap-2 bg-white text-slate-950 px-8 py-3 rounded-lg font-medium hover:bg-gray-100 transition-colors"
-            >
-              <span>{t.cta.button}</span>
-              <ArrowRight size={18} />
-            </button>
-            {page.downloadPath && content.secondaryCta && (
-              <a
-                href={page.downloadPath}
-                download
-                onClick={() => trackChecklistDownload('seo_landing_bottom')}
-                className="inline-flex items-center gap-2 rounded-lg border border-border/70 px-8 py-3 font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
-              >
-                <span>{content.secondaryCta}</span>
-                <ArrowRight size={18} />
-              </a>
-            )}
-          </div>
-        </Section>
+        <CtaRow>{actions('seo_landing_bottom')}</CtaRow>
       </div>
     </>
   );

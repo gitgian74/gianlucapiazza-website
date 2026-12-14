@@ -17,15 +17,15 @@ export function Privacy() {
     ];
 
     return (
-        <div className="min-h-screen bg-background pb-20">
+        <div className="min-h-screen bg-background">
             <PageHeader
                 title={t.privacy.title}
                 subtitle={t.privacy.lastUpdated + ' ' + new Date().toLocaleDateString()}
-                backgroundImage="/images/heroes/washington-dc.jpg"
+                backgroundImage="/images/heroes/san-antonio.jpg"
             />
 
             <Section className="max-w-4xl">
-                <Card className="liquid-glass border-white/20 p-8 md:p-12 space-y-8">
+                <Card className="p-6 md:p-12 space-y-8">
                     <div className="prose prose-invert max-w-none">
                         <p className="text-lg text-muted-foreground leading-relaxed">
                             {t.privacy.intro}
@@ -33,14 +33,14 @@ export function Privacy() {
 
                         <div className="mt-8 space-y-8">
                             {/* Data Controller */}
-                            <section className="liquid-glass p-6 rounded-2xl border border-white/20">
+                            <section className="rounded-lg border border-border bg-background p-6">
                                 <h2 className="text-xl font-bold text-foreground mb-4">{t.privacy.controller.title}</h2>
                                 <p className="text-muted-foreground mb-2">{t.privacy.controller.text}</p>
                                 <div className="text-muted-foreground">
-                                    <p className="font-semibold text-foreground">{t.privacy.controller.name}</p>
+                                    <p className="font-bold text-foreground">{t.privacy.controller.name}</p>
                                     <p>{t.privacy.controller.address}</p>
                                     {t.privacy.controller.vat && <p>{t.privacy.controller.vat}</p>}
-                                    <p className="mt-2">Email: <a href={`mailto:${t.privacy.controller.email}`} className="text-blue-400 hover:text-blue-300">{t.privacy.controller.email}</a></p>
+                                    <p className="mt-2">Email: <a href={`mailto:${t.privacy.controller.email}`} className="text-red-text underline underline-offset-4 transition-colors hover:text-foreground">{t.privacy.controller.email}</a></p>
                                 </div>
                             </section>
 
@@ -56,7 +56,7 @@ export function Privacy() {
                                         ))}
                                     </ul>
                                     {section.management && (
-                                        <p className="text-muted-foreground italic">
+                                        <p className="text-muted-foreground">
                                             {section.management}
                                         </p>
                                     )}
@@ -73,7 +73,7 @@ export function Privacy() {
                                 titoletto in grassetto e testo, un paragrafo. */}
                             <section>
                                 <p className="text-muted-foreground leading-relaxed">
-                                    <strong className="font-semibold text-foreground">{t.privacy.whatsapp.lead}</strong> {t.privacy.whatsapp.text}
+                                    <strong className="font-bold text-foreground">{t.privacy.whatsapp.lead}</strong> {t.privacy.whatsapp.text}
                                 </p>
                             </section>
 
@@ -98,7 +98,7 @@ export function Privacy() {
                             <section className="pt-8 border-t border-border">
                                 <h2 className="text-xl font-bold text-foreground mb-4">{t.privacy.contact.title}</h2>
                                 <p className="text-muted-foreground">
-                                    {t.privacy.contact.text} <a href={`mailto:${t.privacy.controller.email}`} className="text-blue-400 hover:text-blue-300 transition-colors">{t.privacy.controller.email}</a>
+                                    {t.privacy.contact.text} <a href={`mailto:${t.privacy.controller.email}`} className="text-red-text underline underline-offset-4 transition-colors hover:text-foreground">{t.privacy.controller.email}</a>
                                 </p>
                             </section>
                         </div>

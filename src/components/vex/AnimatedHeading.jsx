@@ -57,7 +57,7 @@ export function AnimatedHeading({
     );
 
     return (
-        <Tag className={className} style={{ letterSpacing: '-0.04em' }} aria-label={lines.join(' ')}>
+        <Tag className={className} style={{ letterSpacing: '-0.025em' }} aria-label={lines.join(' ')}>
             {layout.map((words, lineIndex) => (
                 <Fragment key={lineIndex}>
                     {lineIndex > 0 && ' '}
