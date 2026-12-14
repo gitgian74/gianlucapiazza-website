@@ -4,17 +4,21 @@ import { motion } from 'framer-motion';
 import { useLanguage } from '../hooks/use-language';
 import { ArrowRight, Award, Briefcase, CheckCircle2, MapPin, Target, TrendingUp } from 'lucide-react';
 import { LangLink } from '../components/shared/LangLink';
+import { PageHeader } from '../components/shared/PageHeader';
 import { Section } from '../components/shared/Section';
 import { trackSiteEvent } from '../components/shared/tracking';
 import { ANALYTICS_EVENTS } from '../components/shared/analyticsEvents';
-import { FadeIn } from '../components/vex/FadeIn';
 import { servicePages } from './services/servicePageData';
 
 // About (riposizionamento, blocco 4; proposta §4.1 e §4.4). Ordine:
-// hero (H1, intro, bottone unico, link «Vedi i lavori scelti», riquadro
-// tipografico al posto di una foto) → immagine → blocchi 01-04 (cosa portiamo,
+// testata (H1, intro, bottone unico) → riquadro tipografico al posto di una
+// foto e link «Vedi i lavori scelti» → blocchi 01-04 (cosa portiamo,
 // esperienza, tratto distintivo, trend) con metodo, «Come lavoriamo» e
-// competenze → le quattro aree con link alle pagine servizio.
+// competenze → le aree con link alle pagine servizio.
+// Design fase 1 (P0.3): la testata è PageHeader, come le altre pagine (H1 peso
+// 400, niente occhiello sopra l'H1); riquadro e secondo link scendono sotto;
+// tolta l'immagine con gli ologrammi. H1 e intro sono quelli di prima: sono
+// lunghi, quindi scende solo il corpo (serve un H1 corto da Marketing).
 // Nessuna foto di persone e nessun segnaposto per un volto (§4.4).
 // Stesso contenuto, nello stesso ordine, nell'HTML statico
 // (scripts/generate_seo_html.mjs, renderAboutFallback).
@@ -51,105 +55,61 @@ export function About() {
 
     return (
         <div className="min-h-screen overflow-x-hidden bg-background pb-16">
-            <header className="relative min-h-[82vh] overflow-hidden">
-                <div className="absolute inset-0 z-0">
-                    <img
-                        src="/images/heroes/new-york.jpg"
-                        alt=""
-                        className="h-full w-full object-cover object-[58%_center]"
-                        loading="eager"
-                        fetchPriority="high"
-                        decoding="async"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-br from-slate-950/88 via-slate-950/62 to-slate-950/25"></div>
-                    <div className="absolute inset-0 bg-gradient-to-t from-background via-background/30 to-transparent"></div>
-                </div>
+            {/* Un solo bottone nella testata (CTA unica del sito, cta-home.md). */}
+            <PageHeader
+                title={about.heroHeadline}
+                subtitle={about.intro}
+                backgroundImage="/images/heroes/new-york.jpg"
+            >
+                <LangLink
+                    to="/contact"
+                    onClick={() => trackSiteEvent(ANALYTICS_EVENTS.CTA_CLICK, {
+                        cta_id: 'about_hero_contact',
+                        destination: '/contact',
+                        placement: 'about_hero',
+                    })}
+                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-8 py-3 font-semibold text-slate-950 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
+                >
+                    {t.cta.button}
+                    <ArrowRight size={18} aria-hidden="true" />
+                </LangLink>
+            </PageHeader>
 
-                <div className="container relative z-10 mx-auto flex min-h-[82vh] max-w-6xl flex-col justify-end px-6 pb-16 pt-36">
-                    <div className="grid items-end gap-10 lg:grid-cols-[1.2fr_0.8fr]">
-                        <div className="max-w-4xl">
-                            <FadeIn>
-                                <p className="mb-5 text-xs font-semibold uppercase tracking-[0.28em] text-blue-300">
-                                    {about.heroKicker}
-                                </p>
-                                <h1 className="max-w-4xl text-[2.35rem] font-bold leading-[1.04] tracking-tight text-white [overflow-wrap:break-word] sm:text-5xl md:text-6xl md:leading-[0.98] lg:text-7xl">
-                                    {about.heroHeadline}
-                                </h1>
-                            </FadeIn>
-                            <FadeIn delay={800}>
-                                <p className="mt-8 max-w-2xl text-lg leading-relaxed text-slate-200 md:text-xl">
-                                    {about.intro}
-                                </p>
-                            </FadeIn>
-                            {/* Un solo bottone (CTA unica del sito, cta-home.md); il secondo
-                                invito di §4.1 è un link testuale verso /projects. */}
-                            <FadeIn delay={1200} className="mt-10 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
-                                <LangLink
-                                    to="/contact"
-                                    onClick={() => trackSiteEvent(ANALYTICS_EVENTS.CTA_CLICK, {
-                                        cta_id: 'about_hero_contact',
-                                        destination: '/contact',
-                                        placement: 'about_hero',
-                                    })}
-                                    className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-white px-8 py-3 font-semibold text-slate-950 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950"
-                                >
-                                    {t.cta.button}
-                                    <ArrowRight size={18} aria-hidden="true" />
-                                </LangLink>
-                                <LangLink
-                                    to="/projects"
-                                    onClick={() => trackSiteEvent(ANALYTICS_EVENTS.CTA_CLICK, {
-                                        cta_id: 'about_hero_projects',
-                                        destination: '/projects',
-                                        placement: 'about_hero',
-                                    })}
-                                    className="inline-flex min-h-11 items-center font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                                >
-                                    {about.selectedWorkLink}
-                                </LangLink>
-                            </FadeIn>
-                        </div>
-
-                        {/* Riquadro tipografico (§4.4): fatti già pubblicati, nessun ritratto. */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 18 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.12, duration: 0.55 }}
-                            className="liquid-glass relative overflow-hidden rounded-[1.35rem] border border-white/20 p-6 shadow-2xl shadow-slate-950/30 sm:p-7"
-                        >
-                            <div className="absolute inset-x-0 top-0 h-px us-red-rule"></div>
-                            <p className="text-xl font-semibold leading-tight text-white sm:text-2xl">
-                                {about.heroCard}
-                            </p>
-                            <ul className="mt-8 divide-y divide-white/10 border-y border-white/10">
-                                {about.facts.map((fact) => (
-                                    <li key={fact} className="py-3.5 text-lg font-semibold leading-snug text-white">
-                                        {fact}
-                                    </li>
-                                ))}
-                            </ul>
-                        </motion.div>
-                    </div>
-                </div>
-            </header>
-
-            <Section className="relative z-20 -mt-8 max-w-6xl">
-                <motion.figure
-                    initial={{ opacity: 0, y: 24 }}
+            {/* Riquadro tipografico (§4.4): fatti già pubblicati, nessun ritratto.
+                Sotto, il secondo invito di §4.1: link testuale verso /projects. */}
+            <Section className="max-w-6xl">
+                <motion.div
+                    initial={{ opacity: 0, y: 18 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.55 }}
-                    className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950 shadow-2xl shadow-slate-950/30"
+                    className="liquid-glass relative grid gap-8 overflow-hidden rounded-[1.35rem] border border-white/20 p-6 sm:p-8 lg:grid-cols-2 lg:items-center lg:gap-14"
                 >
-                    <img
-                        src="/images/vr-work-strategy-room.webp"
-                        alt={about.imageAlt}
-                        className="aspect-[16/9] w-full object-cover"
-                        loading="lazy"
-                    />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-slate-950/42 via-transparent to-blue-950/12"></div>
-                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background/50 to-transparent"></div>
-                </motion.figure>
+                    <div className="absolute inset-x-0 top-0 h-px us-red-rule"></div>
+                    <p className="text-xl font-semibold leading-tight text-white sm:text-2xl md:text-3xl">
+                        {about.heroCard}
+                    </p>
+                    <ul className="divide-y divide-white/10 border-y border-white/10">
+                        {about.facts.map((fact) => (
+                            <li key={fact} className="py-3.5 text-lg font-semibold leading-snug text-white">
+                                {fact}
+                            </li>
+                        ))}
+                    </ul>
+                </motion.div>
+                <p className="mt-6">
+                    <LangLink
+                        to="/projects"
+                        onClick={() => trackSiteEvent(ANALYTICS_EVENTS.CTA_CLICK, {
+                            cta_id: 'about_hero_projects',
+                            destination: '/projects',
+                            placement: 'about_hero',
+                        })}
+                        className="inline-flex min-h-11 items-center font-semibold text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    >
+                        {about.selectedWorkLink}
+                    </LangLink>
+                </p>
             </Section>
 
             <Section className="relative z-10 max-w-6xl">
@@ -181,7 +141,7 @@ export function About() {
                                             <div className={`mb-4 flex h-11 w-11 items-center justify-center rounded-xl border ${accentClasses}`}>
                                                 <Icon size={21} strokeWidth={1.8} aria-hidden="true" />
                                             </div>
-                                            <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-slate-500 md:block" aria-hidden="true">
+                                            <span className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-slate-400 md:block" aria-hidden="true">
                                                 0{index + 1}
                                             </span>
                                         </div>

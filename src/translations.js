@@ -79,7 +79,7 @@ export const translations = {
           {
             id: 'pmContractFurniture',
             title: 'Project Management Contract e Furniture',
-            text: 'Project management per cucine, armadi e bagni sul lato contract. Sul lato showroom gestiamo lo showroom, organizziamo i meeting con i designer, seguiamo lo sviluppo di ville e grandi residenze con arredo standard e su misura e curiamo la promozione offline.'
+            text: 'Ogni commessa contract è diversa. Noi la seguiamo tutta: preventivo, trattativa, importazione, magazzino, installazione. E lato showroom, designer e grandi residenze.'
           }
         ]
       },
@@ -119,7 +119,6 @@ export const translations = {
     // principi di prima. Il bottone dell'hero è la CTA unica (cta.button).
     about: {
       title: 'Chi Siamo',
-      heroKicker: 'Profilo operativo',
       // §4.1, «H1» e «Intro».
       heroHeadline: 'Dopo oltre 18 anni nei mercati internazionali, aiutiamo le aziende italiane ed europee a entrare negli USA.',
       intro: 'Il nostro percorso tocca Italia, Londra e Stati Uniti, tra distribuzione, retail, partnership strategiche, market entry e negoziazioni commerciali complesse. Oggi usiamo quell\'esperienza per aiutare le aziende italiane, in primo luogo, e poi quelle europee, a entrare nel mercato USA: un canale di vendita, offline e online, una sede produttiva, un ufficio commerciale o un evento di alto livello.',
@@ -135,8 +134,6 @@ export const translations = {
         'Italia · Londra · Stati Uniti',
         'Miami, Florida'
       ],
-      // Immagine accanto al riquadro (§4.4: «una delle immagini già in uso»).
-      imageAlt: 'Scenario di lavoro immersivo con dashboard 3D e interfacce VR',
       experienceTitle: 'Cosa portiamo al tavolo',
       // §4.1, «Cosa portiamo» (riscrive il blocco 01).
       experience: 'Coordiniamo i progetti per intero (logistica, personale, forniture ed entertainment, finanza e controllo costi) e lavoriamo con professionisti specializzati per ogni area. Possiamo lavorare come singolo project manager o con un team completo che copre legale, fiscale, finanziario, gestionale e organizzativo. I nostri punti di forza sono gestione, formazione e motivazione.',
@@ -163,7 +160,7 @@ export const translations = {
         'Un solo coordinatore per l\'intero progetto, che lavora con professionisti specializzati per ogni area: legale, fiscale, finanziario, gestionale e organizzativo.',
         'Trend individuati con analisi di mercato approfondite e con l\'esperienza maturata sul campo.'
       ],
-      skillsTitle: 'Competenze Chiave',
+      skillsTitle: 'Competenze chiave',
       // §4.1: tolto «SEM»; aggiunte le tre competenze dichiarate da Gian (in
       // italiano come in «Cosa portiamo»: gestione, formazione e motivazione) e
       // le 4 aree di servizio (titoli delle card della home, home.areas.items).
@@ -480,7 +477,7 @@ export const translations = {
       tagline: 'Gianluca Piazza · Canali di vendita, sedi produttive, uffici commerciali ed eventi negli USA',
       location: 'Miami, Florida',
       contactTitle: 'Contatti',
-      quickLinks: 'Link Rapidi',
+      quickLinks: 'Link rapidi',
       services: 'Servizi',
       // La proposta indica solo l'etichetta inglese «Guides»: vedi AMBIGUITA.md.
       guides: 'Guide',
@@ -708,7 +705,7 @@ export const translations = {
           {
             id: 'pmContractFurniture',
             title: 'Project Management Contract & Furniture',
-            text: 'Project management for kitchens, wardrobes and bathrooms on the contract side. On the showroom side, we manage the showroom, organize meetings with designers, follow the development of villas and large residences with standard and custom furniture, and handle offline promotion.'
+            text: 'No two contract jobs are alike. We run the whole thing: quote, negotiation, import, warehousing, installation. And on the showroom side, designers and large residences.'
           }
         ]
       },
@@ -748,7 +745,6 @@ export const translations = {
     // previous principles. The hero button is the single CTA (cta.button).
     about: {
       title: 'About Us',
-      heroKicker: 'Operating profile',
       // §4.1, «H1» and «Intro».
       heroHeadline: 'After 18+ years in international markets, we help Italian and European companies enter the US.',
       intro: 'Our path runs across Italy, London and the United States, in distribution, retail, strategic partnerships, market entry and complex commercial negotiations. Today we use that experience to help Italian companies first, and European companies next, enter the US market: a sales channel, offline and online, a production site, a commercial office or a high-level event.',
@@ -764,8 +760,6 @@ export const translations = {
         'Italy · London · United States',
         'Miami, Florida'
       ],
-      // Image next to the box (§4.4: «one of the images already in use»).
-      imageAlt: 'Immersive work scenario with 3D dashboards and VR interfaces',
       experienceTitle: 'What we bring to the table',
       // §4.1, «What we bring» (rewrites block 01).
       experience: 'We coordinate projects end to end (logistics, staff, supply and entertainment, finance and cost control) and work with specialist professionals for each area. We can work as a single project manager or with a full team covering legal, tax, finance, management and organisation. Our own strengths are management, training and motivation.',

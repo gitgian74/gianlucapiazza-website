@@ -48,8 +48,13 @@ export function FaqPage() {
                                     })}
                                     className="group inline underline decoration-[var(--us-red)]/50 underline-offset-[6px] transition-colors hover:decoration-[var(--us-red)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--us-red)]"
                                 >
-                                    {group.title}
-                                    <ArrowRight size={22} className="ml-2 inline-block align-[-0.15em] text-red-400 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                                    {/* Design fase 1: la freccia resta legata all'ultima parola
+                                        del titolo, così non va a capo da sola. */}
+                                    {group.title.slice(0, group.title.lastIndexOf(' ') + 1)}
+                                    <span className="whitespace-nowrap">
+                                        {group.title.slice(group.title.lastIndexOf(' ') + 1)}
+                                        <ArrowRight size={22} className="ml-2 inline-block align-[-0.15em] text-red-400 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                                    </span>
                                 </Link>
                             </h2>
                             <div className="divide-y divide-border border-y border-border lg:col-span-2">

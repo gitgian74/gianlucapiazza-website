@@ -266,9 +266,11 @@ function renderHomeFallback(t, lang) {
 }
 
 // About (blocco 4, proposta §4.1 e §4.4): stessi testi e stesso ordine di
-// src/pages/About.jsx. Il link CTA è il bottone unico; «Vedi i lavori scelti»
-// porta a /projects; poi riquadro tipografico, blocchi 01-04, metodo,
-// competenze e le quattro aree con link alle pagine servizio.
+// src/pages/About.jsx. Il link CTA è il bottone unico; poi riquadro
+// tipografico, «Vedi i lavori scelti» (porta a /projects), blocchi 01-04,
+// metodo, competenze e le aree con link alle pagine servizio.
+// Design fase 1 (14/12/2026): testata come le altre pagine (H1, sottotitolo,
+// bottone), senza l'occhiello sopra l'H1; riquadro e secondo link sotto.
 function renderAboutFallback(t, lang) {
   const a = t.about;
   const areas = t.home.areas.items
@@ -278,13 +280,12 @@ function renderAboutFallback(t, lang) {
   return `
       <main class="seo-static-fallback">
         <nav aria-label="Breadcrumb"><a href="${escapeAttr(langPath('/', lang))}">${escapeHtml(t.nav.home)}</a> / <span>${escapeHtml(a.title)}</span></nav>
-        <p>${escapeHtml(a.heroKicker)}</p>
         <h1>${escapeHtml(a.heroHeadline)}</h1>
         <p>${escapeHtml(a.intro)}</p>
         <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.cta.button)}</a></p>
-        <p><a href="${escapeAttr(langPath('/projects', lang))}">${escapeHtml(a.selectedWorkLink)}</a></p>
         <p>${escapeHtml(a.heroCard)}</p>
         <ul>${listItems(a.facts)}</ul>
+        <p><a href="${escapeAttr(langPath('/projects', lang))}">${escapeHtml(a.selectedWorkLink)}</a></p>
         <h2>${escapeHtml(a.experienceTitle)}</h2>
         <p>${escapeHtml(a.experience)}</p>
         <h2>${escapeHtml(a.projectsTitle)}</h2>
@@ -435,7 +436,8 @@ function renderProjectsFallback(t, lang) {
   const p = t.projects;
   const retail = RETAIL_PROJECTS
     .map((key) => p[key])
-    // Il mercato sta prima del titolo, come nella card React (è sull'immagine).
+    // Il mercato sta prima del titolo, come nella card React (di solo testo
+    // dalla fase 1 di design).
     .map((c) => `<article><p>${escapeHtml(c.market)} ${escapeHtml(c.marketName)}</p><h2>${escapeHtml(c.title)}</h2><h3>${escapeHtml(c.objective)}</h3><p>${escapeHtml(c.objectiveText)}</p><h3>${escapeHtml(c.results)}</h3><ul>${listItems(c.resultsList)}</ul><ul>${listItems(c.skillsList)}</ul></article>`)
     .join('');
   const technology = TECHNOLOGY_PROJECTS

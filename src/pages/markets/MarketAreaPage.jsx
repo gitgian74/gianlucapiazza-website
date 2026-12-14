@@ -152,7 +152,7 @@ export function MarketAreaPage({ id }) {
                     <AreaSection id="area-zones" title={labels[page.zonesLabel]} muted={muted('zones')}>
                         <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
                             {content.zones.map((zone) => (
-                                <li key={zone.name} className="border-l-2 border-[var(--us-red)]/60 pl-5">
+                                <li key={zone.name} className="border-t border-border pt-5">
                                     <h3 className="text-lg font-semibold text-foreground">{zone.name}</h3>
                                     <p className="mt-2 text-base leading-relaxed text-muted-foreground">{zone.note}</p>
                                 </li>

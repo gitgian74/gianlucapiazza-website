@@ -165,10 +165,25 @@ Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/blocco9-pm-co
 - Guardate a occhio le schermate prese dal test: hero della pagina PM a 1440 e a 390, riquadro di supporto, modulo, modulo dopo l'invio, hero della home a 390 con il banner cookie.
 - humanize-copy: non usata. Nessun testo di Marketing nuovo: le sole stringhe nuove sono le due etichette del pulsante del menu chieste dal brief (annotate in AMBIGUITA.md, blocco 9b).
 
+## Design fase 1 — P0, quick win, testi PM contract v2 (14/12/2026)
+
+Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/design-fasi-1-3. Riferimento: assessment di design del sito live (sezioni 2 e 3).
+
+- frontend-design, web-design-guidelines, react-best-practices, a11y-audit: non presenti in `~/.claude/skills`, quindi non usate. Le modifiche grafiche sono quelle elencate nell'assessment (P0.1–P0.3, quick win 1–16, P1.5, P1.9, P1.10, P1.13), con le misure obiettivo scritte lì.
+- Controlli equivalenti con script non nel repo, in `.cache/verifica-design-fase1/`:
+  - `check-contrasto.py` (Chromium headless con Playwright, rete esterna bloccata): contrasto a pixel di H1, sottotitolo e voci della barra su tutte le 24 pagine italiane e 5 inglesi a campione, a 1440×900 e 390×844, prima e dopo le modifiche;
+  - `check-fase-1.mjs`: testi PM contract v2 confrontati carattere per carattere con il file di Marketing, accenti delle guide, stringhe tolte, title e description, immagini servite dal sito;
+  - `check-browser-fase1.py`: modulo (bordi, fuoco, segnaposto, errore, WhatsApp, invio riuscito con Turnstile finto e `/api/contact` intercettata), testata di /about, schede di /projects, gerarchia dei titoli in home a 390;
+  - `foto.mjs`: ritaglio delle due foto nuove e controllo dei marchi a 5x.
+- Guardate a occhio le schermate prese dai test: testate di Caraibi, guida food, /about, /projects a 1440 e a 390; modulo con errore.
+- humanize-copy: non usata. Nessun testo nuovo: i testi PM contract v2 sono di Marketing, alla lettera; nelle guide solo accenti e righe tolte.
+
 ## Crediti immagini
 
 | File | Soggetto | Autore | Fonte | Licenza | Scaricata il | Lavorazione |
 |---|---|---|---|---|---|---|
+| `public/images/heroes/caraibi-tramonto.jpg` | Spiaggia tropicale al tramonto, palme in controluce | Magda Ehlers | Pexels, https://www.pexels.com/photo/tropical-beach-sunset-with-palm-trees-38354952/ | Pexels License (uso commerciale ammesso, attribuzione non obbligatoria) | 14/12/2026 | Ritaglio orizzontale 16:9, ridotto a 1600×900, JPEG baseline con ffmpeg (165 KB). Controllata a 5x: nessun marchio, logo o insegna. Sostituisce `caraibi.jpg`, tolta dal repo. |
+| `public/images/heroes/guida-food.jpg` | Cuoco di profilo in una cucina in penombra, fiamma viva sul fuoco (persona generica) | DΛVΞ GΛRCIΛ | Pexels, https://www.pexels.com/photo/chef-in-a-dimly-lit-kitchen-with-open-flame-36073022/ | Pexels License (uso commerciale ammesso, attribuzione non obbligatoria) | 14/12/2026 | Originale 6000×4000. Ritaglio 16:9 che lascia fuori lo scaffale con le bottiglie (etichette di marca leggibili) e la scritta dell'estintore; ridotto a 1600×900, JPEG baseline con ffmpeg (98 KB). Coperta la targhetta della valvola del gas, unica scritta rimasta leggibile a 5x. |
 | `public/images/heroes/contract-furniture.jpg` | Cucina scura con pensili, luce sotto i pensili e piano in marmo (visualizzazione 3D) | Bilal Mansuri | Pexels, https://www.pexels.com/photo/photograph-of-a-kitchen-13722891/ | Pexels License (uso commerciale ammesso, attribuzione non obbligatoria) | 14/12/2026 | Originale 2000×2500 verticale. Ritaglio orizzontale 16:9 (fascia y 644–1769), ridotto a 1280×720, JPEG baseline con ffmpeg come le altre foto hero. Coperto il marchio stampato sul ceppo dei coltelli (unico marchio visibile; controllati piano cottura, rubinetto, prese e manici). |
 
 Le altre foto di `public/images/heroes/` erano già nel repo senza una scheda dei crediti: non ho dati per compilarla.

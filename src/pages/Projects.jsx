@@ -12,27 +12,21 @@ import { ANALYTICS_EVENTS } from '../components/shared/analyticsEvents';
 // Esperienza (riposizionamento, blocco 4; proposta §4.2). URL invariato
 // /projects. Ordine: i 4 casi retail → «Cosa abbiamo coordinato» → fascia
 // scura «Tecnologia e innovazione» con i 3 progetti tecnologici in card
-// grandi → bottone unico (t.cta.button → /contact, senza righe introduttive).
+// di solo testo → bottone unico (t.cta.button → /contact, senza righe introduttive).
 // Testi dei casi: quelli già pubblicati (t.projects.project1..7).
 // Stesso contenuto, nello stesso ordine, nell'HTML statico
 // (scripts/generate_seo_html.mjs, renderProjectsFallback).
 
-// Casi retail: immagine e punto focale, nell'ordine di project1..4.
-const RETAIL = [
-    { key: 'project1', image: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&q=80&w=800', position: 'center 60%' },
-    { key: 'project2', image: '/images/project-mineral-water.jpg', position: 'center center' },
-    { key: 'project3', image: 'https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&q=80&w=800', position: 'center center' },
-    { key: 'project4', image: 'https://images.unsplash.com/photo-1568689595552-ae5eb971f704?auto=format&fit=crop&q=80&w=800', position: 'center center' },
-];
+// Design fase 1 (P0.3, quick win 13-14): schede di solo testo. Tolte
+// l'immagine con gli ologrammi (caso VR) e le foto caricate da un dominio
+// esterno; per non lasciare schede con foto accanto a schede senza, anche le
+// due foto locali non compaiono più. Il mercato sta sopra il titolo, come
+// nell'HTML statico.
+// Casi retail, nell'ordine di project1..4.
+const RETAIL = ['project1', 'project2', 'project3', 'project4'];
 
-// Progetti tecnologici (§4.2, punto 3). Il caso VR usa l'immagine di lavoro
-// immersivo già in uso nella pagina About: la foto di prima mostrava un logo
-// leggibile del produttore e due volti (controllo §4.4, punto 6).
-const TECHNOLOGY = [
-    { key: 'project5', image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800', position: 'center center' },
-    { key: 'project6', image: '/images/vr-work-strategy-room.webp', position: 'center center' },
-    { key: 'project7', image: '/images/project-railway-surveillance.jpg', position: 'center 32%' },
-];
+// Progetti tecnologici (§4.2, punto 3).
+const TECHNOLOGY = ['project5', 'project6', 'project7'];
 
 export function Projects() {
     const { t } = useLanguage();
@@ -49,7 +43,7 @@ export function Projects() {
             {/* Casi retail */}
             <Section className="max-w-6xl">
                 <div className="grid gap-8">
-                    {RETAIL.map(({ key, image, position }, index) => {
+                    {RETAIL.map((key, index) => {
                         const project = p[key];
                         return (
                             <Card
@@ -59,19 +53,11 @@ export function Projects() {
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.1 }}
                                 hoverEffect={true}
-                                className="group liquid-glass border-white/20 flex flex-col md:flex-row md:items-stretch md:min-h-[26rem] lg:min-h-[28rem]"
+                                className="group liquid-glass border-white/20 flex flex-col"
                             >
-                                <div className="relative h-64 overflow-hidden bg-slate-950 md:w-1/3 md:h-auto md:self-stretch">
-                                    <div className="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent z-10"></div>
-                                    <img
-                                        src={image}
-                                        alt={project.title}
-                                        className="absolute inset-0 h-full w-full object-cover group-hover:scale-105 transition-transform duration-500"
-                                        style={{ objectPosition: position }}
-                                        loading="lazy"
-                                    />
-                                    <div className="absolute bottom-4 left-4 z-20 flex items-start gap-3">
-                                        <div className="p-2 bg-card/80 backdrop-blur-sm rounded-lg text-muted-foreground">
+                                <div className="p-8 md:p-10 flex flex-col">
+                                    <div className="mb-6 flex items-start gap-3">
+                                        <div className="p-2 bg-card/80 rounded-lg text-muted-foreground">
                                             <MapPin size={16} aria-hidden="true" />
                                         </div>
                                         <div>
@@ -79,9 +65,6 @@ export function Projects() {
                                             <p className="text-white font-medium text-sm">{project.marketName}</p>
                                         </div>
                                     </div>
-                                </div>
-
-                                <div className="p-8 md:p-10 md:w-2/3 flex flex-col">
                                     <div className="mb-6">
                                         <h2 className="text-2xl font-bold text-white mb-2 group-hover:text-blue-400 transition-colors">
                                             {project.title}
@@ -151,8 +134,9 @@ export function Projects() {
             </section>
 
             {/* §4.2, punti 1-4: fascia a tutta larghezza su blu scuro, card grandi
-                (affiancate da lg in su, una sotto l'altra prima), immagine in alto,
-                etichetta, titolo grande e descrizione già pubblicata. */}
+                (affiancate da lg in su, una sotto l'altra prima), etichetta,
+                titolo grande e descrizione già pubblicata. Senza immagine dalla
+                fase 1 di design. */}
             <section
                 aria-labelledby="projects-technology"
                 className="border-y border-blue-300/20 bg-blue-950 px-4 py-16 text-white md:px-6 md:py-24"
@@ -165,7 +149,7 @@ export function Projects() {
                         {p.technology.intro}
                     </p>
                     <ul className="mt-12 grid gap-8 lg:grid-cols-3">
-                        {TECHNOLOGY.map(({ key, image, position }, index) => {
+                        {TECHNOLOGY.map((key, index) => {
                             const project = p[key];
                             return (
                                 <motion.li
@@ -176,15 +160,6 @@ export function Projects() {
                                     transition={{ delay: index * 0.08 }}
                                     className="flex flex-col overflow-hidden rounded-[1.5rem] border border-blue-200/15 bg-slate-950/45 shadow-2xl shadow-slate-950/40"
                                 >
-                                    <div className="relative aspect-[16/10] overflow-hidden bg-slate-950">
-                                        <img
-                                            src={image}
-                                            alt={project.title}
-                                            className="h-full w-full object-cover"
-                                            style={{ objectPosition: position }}
-                                            loading="lazy"
-                                        />
-                                    </div>
                                     <div className="flex flex-1 flex-col p-7 md:p-8">
                                         <p className="text-sm font-semibold text-blue-200">{p.technology.label}</p>
                                         <h3 className="mt-2 text-2xl font-bold leading-tight text-white md:text-[1.75rem]">

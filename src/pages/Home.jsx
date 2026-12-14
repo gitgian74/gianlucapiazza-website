@@ -194,6 +194,8 @@ export function Home() {
                     style={{ opacity: heroContentOpacity, pointerEvents: heroPointerEvents }}
                 >
                     <div className="max-w-4xl">
+                        {/* Design fase 1 (P1.5): a 390 l'H1 (26 px) non è più piccolo
+                            degli H2 della pagina, scesi a 24 px sotto sm. */}
                         <AnimatedHeading
                             text={hero.title}
                             charDelay={14}
@@ -295,7 +297,7 @@ export function Home() {
                 >
                     <div className="mx-auto max-w-6xl">
                         <div className="mb-10 max-w-3xl md:mb-14">
-                            <h2 id="home-areas-title" className="text-3xl font-bold tracking-tight text-foreground md:text-5xl">
+                            <h2 id="home-areas-title" className="text-2xl font-bold sm:text-3xl tracking-tight text-foreground md:text-5xl">
                                 {areas.title}
                             </h2>
                             <p className="mt-4 text-lg text-muted-foreground md:text-xl">{areas.intro}</p>
@@ -345,7 +347,7 @@ export function Home() {
                 {/* H5 — Come lavoriamo */}
                 <section aria-labelledby="home-method-title" className="bg-background px-4 py-16 md:px-6 md:py-24">
                     <div className="mx-auto max-w-6xl">
-                        <h2 id="home-method-title" className="mb-10 text-3xl font-bold tracking-tight text-foreground md:mb-14 md:text-5xl">
+                        <h2 id="home-method-title" className="mb-10 text-2xl font-bold sm:text-3xl tracking-tight text-foreground md:mb-14 md:text-5xl">
                             {method.title}
                         </h2>
                         <ul className="grid gap-x-10 gap-y-2 md:grid-cols-2 lg:grid-cols-3">
@@ -362,7 +364,7 @@ export function Home() {
                 {/* H6 — Esperienza scelta */}
                 <section aria-labelledby="home-experience-title" className="bg-secondary/30 px-4 py-16 md:px-6 md:py-24">
                     <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-3 lg:gap-16">
-                        <h2 id="home-experience-title" className="mb-8 text-3xl font-bold tracking-tight text-foreground md:text-5xl lg:mb-0">
+                        <h2 id="home-experience-title" className="mb-8 text-2xl font-bold sm:text-3xl tracking-tight text-foreground md:text-5xl lg:mb-0">
                             {experience.title}
                         </h2>
                         <div className="lg:col-span-2">
@@ -424,7 +426,7 @@ export function Home() {
                     className="scroll-mt-24 bg-background px-4 pb-20 pt-4 md:px-6 md:pb-28"
                 >
                     <div className="mx-auto max-w-3xl">
-                        <h2 id="home-contact-title" className="text-3xl font-bold tracking-tight text-foreground md:text-5xl">
+                        <h2 id="home-contact-title" className="text-2xl font-bold sm:text-3xl tracking-tight text-foreground md:text-5xl">
                             {t.cta.sectionTitle}
                         </h2>
                         <div className="mt-8 rounded-[1.75rem] border border-white/15 bg-card/60 p-6 shadow-xl shadow-black/20 md:mt-10 md:p-10">

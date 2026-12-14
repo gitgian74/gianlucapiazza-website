@@ -387,6 +387,9 @@ export const servicePages = {
     },
     // Blocco 9: testi di Marketing del 14/12/2026 (sezione 1). I 6 blocchi
     // sono i `steps`; i campi vuoti non hanno un testo approvato.
+    // Design fase 1: testi v2 di Marketing (testi-marketing-pm-contract-v2.md,
+    // 14/12/2026 13:05), alla lettera: H1, sottotitolo, 6 blocchi, title e
+    // description. La v2 non ha una riga di aggancio nuova: supportLead resta.
     pmContractFurniture: {
         id: 'pmContractFurniture',
         paths: SERVICE_AREA_PATHS.pmContractFurniture,
@@ -401,18 +404,19 @@ export const servicePages = {
         indexItemsFromStart: true,
         it: {
             title: 'Project Management Contract e Furniture | GP & Partners',
-            description: 'Project management per contract e furniture negli USA: cucine, armadi e bagni, showroom, meeting con i designer, ville e grandi residenze.',
+            description: 'Commesse contract negli USA: preventivi, trattativa, importazione e sdoganamento, magazzini con dazi sospesi e supervisione dell\'installazione.',
             h1: 'Project Management Contract e Furniture',
-            sub: 'Project management per il contract e il furniture negli USA: cucine, armadi e bagni sul lato contract; gestione dello showroom, meeting con i designer, sviluppo di ville e grandi residenze e promozione offline sul lato showroom.',
+            sub: 'Ogni commessa contract è diversa: cambiano il progetto, i fornitori, i tempi e le regole d\'ingresso negli USA. Il nostro lavoro è tenere insieme tutto, dal primo preventivo all\'ultimo pezzo installato.',
             problem: '',
             experience: '',
             steps: [
-                { title: 'Contract: cucine, armadi e bagni', text: 'Sul lato contract ci siamo specializzati nella gestione di progetti per cucine, armadi e bagni. Seguiamo il progetto come project manager.' },
-                { title: 'Gestione e organizzazione dello showroom', text: 'Sul lato showroom ci occupiamo della gestione e dell\'organizzazione dello showroom.' },
-                { title: 'Meeting con i designer', text: 'Organizziamo i meeting con i designer.' },
-                { title: 'Ville e grandi residenze', text: 'Gestiamo lo sviluppo di ville e grandi residenze, con arredo sia standard sia su misura.' },
-                { title: 'Promozione offline', text: 'Sul lato showroom seguiamo anche la promozione offline.' },
-                { title: 'Un solo project management', text: 'Contract e showroom hanno un unico punto di riferimento: coordiniamo il lavoro tra chi progetta, chi fornisce e chi segue lo sviluppo.' },
+                { title: 'Commesse e preventivi', text: 'Prendiamo in mano la commessa dall\'inizio: leggiamo il capitolato, costruiamo il preventivo con i fornitori e lo allineiamo a quello che il cliente americano si aspetta di pagare.' },
+                { title: 'Trattativa commerciale', text: 'Ci sediamo al tavolo con general contractor, developer e studi di progettazione. Difendiamo il margine senza perdere il cliente e mettiamo per iscritto quello che conta.' },
+                { title: 'Logistica, importazione e sdoganamento', text: 'Dalla fabbrica al cantiere: trasporto, documenti di importazione e sdoganamento, con broker doganali e team legali al nostro fianco.' },
+                // Blocco 4 in attesa di conferma di Gian (nota interna del file v2).
+                { title: 'Magazzini con dazi sospesi', text: 'Organizziamo lo stoccaggio in magazzini doganali o Foreign Trade Zone: la merce aspetta il cantiere e i dazi si pagano solo quando entra davvero nel mercato USA.' },
+                { title: 'Supervisione dell\'installazione', text: 'Il lavoro finisce in cantiere, non al porto. Coordiniamo squadre e tempi di posa e controlliamo che quello che è stato venduto sia quello che viene montato.' },
+                { title: 'Showroom, designer e grandi residenze', text: 'Lato showroom gestiamo e organizziamo lo spazio, fissiamo i meeting con i designer, seguiamo lo sviluppo di ville e grandi residenze con arredo standard e su misura e curiamo la promozione offline.' },
             ],
             audience: '',
             supportLead: 'Nei progetti contract e furniture possono servire anche pratiche doganali e commerciali.',
@@ -420,18 +424,19 @@ export const servicePages = {
         },
         en: {
             title: 'Project Management Contract & Furniture | GP & Partners',
-            description: 'Project management for contract and furniture work in the US: kitchens, wardrobes, bathrooms, showroom, designer meetings, villas and large residences.',
+            description: 'Contract jobs in the US: quotes, negotiation, import and customs clearance, duty-deferred warehousing and installation supervision.',
             h1: 'Project Management Contract & Furniture',
-            sub: 'Project management for contract and furniture work in the US: kitchens, wardrobes and bathrooms on the contract side; showroom management, meetings with designers, the development of villas and large residences, and offline promotion on the showroom side.',
+            sub: 'No two contract jobs are alike: the project, the suppliers, the timeline and the US import rules change every time. Our job is to hold it all together, from the first quote to the last piece installed.',
             problem: '',
             experience: '',
             steps: [
-                { title: 'Contract: kitchens, wardrobes and bathrooms', text: 'On the contract side, we specialized in managing projects for kitchens, wardrobes and bathrooms. We follow the project as project manager.' },
-                { title: 'Showroom management', text: 'On the showroom side, we manage and organize the showroom.' },
-                { title: 'Meetings with designers', text: 'We organize meetings with designers.' },
-                { title: 'Villas and large residences', text: 'We manage the development of villas and large residences, furnished with standard or custom pieces.' },
-                { title: 'Offline promotion', text: 'On the showroom side, we also handle offline promotion.' },
-                { title: 'One project management', text: 'Contract and showroom work have a single point of contact. We coordinate the work between the designers, the suppliers and the people running the development.' },
+                { title: 'Jobs and quotes', text: 'We take the job from day one: we read the specs, build the quote with the suppliers and keep it in line with what the US client expects to pay.' },
+                { title: 'Commercial negotiation', text: 'We sit at the table with general contractors, developers and design firms. We protect the margin without losing the client, and we put what matters in writing.' },
+                { title: 'Logistics, import and customs clearance', text: 'From the factory to the job site: freight, import documents and customs clearance, with customs brokers and legal teams beside us.' },
+                // Block 4 awaits Gian's confirmation (internal note in the v2 file).
+                { title: 'Duty-deferred warehousing', text: 'We set up storage in bonded warehouses or Foreign Trade Zones: goods wait for the job site, and duties are paid only when they actually enter the US market.' },
+                { title: 'Installation supervision', text: 'The job ends on site, not at the port. We coordinate crews and installation schedules, and we check that what was sold is what gets installed.' },
+                { title: 'Showroom, designers and large residences', text: 'On the showroom side, we run and organize the space, set up meetings with designers, follow the development of villas and large residences with standard and custom furniture, and handle offline promotion.' },
             ],
             audience: '',
             supportLead: 'Contract and furniture projects may also call for customs and commercial procedures.',

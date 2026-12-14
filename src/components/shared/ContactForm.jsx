@@ -65,7 +65,12 @@ const EMPTY_FORM = {
 // Ordine dei campi nel modulo: il primo con un errore riceve il focus.
 const FIELD_ORDER = ['firstName', 'lastName', 'email', 'phone', 'message'];
 
-const inputClass = 'w-full px-6 py-4 bg-input border border-input rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all text-white';
+// Design fase 1 (quick win 10-11, P1.9, P1.10): niente blu. Bordo #64748b
+// (3:1 sul fondo), bordo #ff6467 sui campi con aria-invalid, fuoco bianco,
+// segnaposto nel colore delle etichette. Il fondo del campo è quello delle
+// card (#1e293b) e non più #334155: lì il segnaposto si fermava a 4,04:1,
+// qui è a 5,7:1; il campo lo delimita il bordo.
+const inputClass = 'w-full px-6 py-4 bg-card border border-[#64748b] rounded-2xl placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-white/40 focus:border-white aria-[invalid=true]:border-[#ff6467] transition-all text-white';
 const labelClass = 'text-sm font-semibold text-muted-foreground ml-1';
 
 /**
@@ -361,7 +366,7 @@ export function ContactForm({
                     name="whatsappConsent"
                     checked={formData.whatsappConsent}
                     onChange={handleChange}
-                    className="h-6 w-6 shrink-0 rounded border border-input bg-input accent-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50"
+                    className="h-6 w-6 shrink-0 rounded border border-input bg-input accent-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
                 />
                 <label htmlFor={`${idPrefix}-whatsappConsent`} className="pt-0.5 text-sm text-muted-foreground">
                     {t.contact.form.whatsappConsent}
@@ -412,7 +417,7 @@ export function ContactForm({
                 disabled={submitBlocked}
                 aria-disabled={submitBlocked}
                 aria-describedby={TURNSTILE_SITEKEY ? verifyStatusId : undefined}
-                className="w-full py-4 text-lg shadow-lg shadow-blue-500/20 hover:shadow-xl hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full py-4 text-lg shadow-none hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
             >
                 {status === 'sending' ? t.contact.form.sending : (submitLabel || t.cta.formSubmit)}
                 <Send size={20} />

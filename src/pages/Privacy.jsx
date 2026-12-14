@@ -40,7 +40,7 @@ export function Privacy() {
                                     <p className="font-semibold text-foreground">{t.privacy.controller.name}</p>
                                     <p>{t.privacy.controller.address}</p>
                                     {t.privacy.controller.vat && <p>{t.privacy.controller.vat}</p>}
-                                    <p className="mt-2">Email: <a href={`mailto:${t.privacy.controller.email}`} className="text-blue-400 hover:text-blue-300">{t.privacy.controller.email}</a></p>
+                                    <p className="mt-2">Email: <a href={`mailto:${t.privacy.controller.email}`} className="text-red-400 underline underline-offset-4 transition-colors hover:text-red-300">{t.privacy.controller.email}</a></p>
                                 </div>
                             </section>
 
@@ -98,7 +98,7 @@ export function Privacy() {
                             <section className="pt-8 border-t border-border">
                                 <h2 className="text-xl font-bold text-foreground mb-4">{t.privacy.contact.title}</h2>
                                 <p className="text-muted-foreground">
-                                    {t.privacy.contact.text} <a href={`mailto:${t.privacy.controller.email}`} className="text-blue-400 hover:text-blue-300 transition-colors">{t.privacy.controller.email}</a>
+                                    {t.privacy.contact.text} <a href={`mailto:${t.privacy.controller.email}`} className="text-red-400 underline underline-offset-4 transition-colors hover:text-red-300">{t.privacy.controller.email}</a>
                                 </p>
                             </section>
                         </div>

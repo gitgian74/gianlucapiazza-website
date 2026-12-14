@@ -129,22 +129,19 @@ export function Services() {
 
             {/* Problem solving: voce secondaria dopo le quattro aree (§3.5). */}
             <section aria-labelledby="problem-solving-title" className="px-4 pt-12 md:px-6 md:pt-16">
-                <div className="mx-auto grid max-w-6xl overflow-hidden rounded-[1.75rem] border border-border/60 bg-card/60 lg:grid-cols-[2fr_3fr]">
-                    <img
-                        src="/images/service-strategy.jpg"
-                        alt="Problem solving"
-                        loading="lazy"
-                        decoding="async"
-                        className="h-56 w-full object-cover sm:h-72 lg:h-full"
-                    />
-                    <div className="p-6 md:p-10">
+                {/* Design fase 1 (P0.3): tolta l'illustrazione; restano due colonne
+                    di testo (titolo e testo a sinistra, elenco e bottone a destra). */}
+                <div className="mx-auto grid max-w-6xl gap-8 rounded-[1.75rem] border border-border/60 bg-card/60 p-6 md:p-10 lg:grid-cols-2 lg:gap-14">
+                    <div>
                         <h2 id="problem-solving-title" className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
                             {s.problemSolving.title}
                         </h2>
                         <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">
                             {s.problemSolving.text}
                         </p>
-                        <h3 className="mt-6 text-sm font-semibold text-foreground">{s.includes}</h3>
+                    </div>
+                    <div>
+                        <h3 className="text-sm font-semibold text-foreground">{s.includes}</h3>
                         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                             {s.problemSolving.items.map((item) => (
                                 <li key={item} className="flex items-start gap-3 text-sm text-muted-foreground">

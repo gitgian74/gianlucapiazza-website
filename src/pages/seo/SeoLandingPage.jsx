@@ -12,15 +12,9 @@ import { trackSiteEvent } from '../../components/shared/tracking';
 import { ANALYTICS_EVENTS } from '../../components/shared/analyticsEvents';
 import { buildSeoPageJsonLd } from './seoPageData';
 
-const SITE_URL = 'https://gianlucapiazza.com';
-
-const HERO_CITIES = ['miami', 'new-york', 'los-angeles', 'san-francisco', 'washington-dc'];
-
-function heroImageFor(slug) {
-  let sum = 0;
-  for (const char of slug) sum += char.charCodeAt(0);
-  return `/images/heroes/${HERO_CITIES[sum % HERO_CITIES.length]}.jpg`;
-}
+// Design fase 1 (P0.1): la foto della testata non ruota più su un elenco di
+// città: ogni guida ha la sua (page.heroImage in seoPageData.js), verificata a
+// contrasto a 390 e 1440.
 
 // Le pagine unite nel servizio 1 (blocco 2: /usa-market-entry-italian-companies,
 // /temporary-export-manager-usa, /business-development-usa,
@@ -122,7 +116,7 @@ export function SeoLandingPage({ page }) {
         <PageHeader
           title={content.hero}
           subtitle={content.subtitle}
-          backgroundImage={heroImageFor(page.path)}
+          backgroundImage={page.heroImage}
         >
           <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
             <button
@@ -144,16 +138,13 @@ export function SeoLandingPage({ page }) {
                 <ArrowRight size={18} />
               </a>
             )}
-            <span className="text-sm text-muted-foreground">
-              {SITE_URL.replace('https://', '')}{page.path}
-            </span>
           </div>
         </PageHeader>
 
         <Section className="max-w-4xl mt-16">
           <MotionItem>
             <div className="flex items-start gap-4 liquid-glass rounded-xl border border-white/20 p-6">
-              <SearchCheck className="mt-1 text-primary shrink-0" size={26} />
+              <SearchCheck className="mt-1 text-red-400 shrink-0" size={26} />
               <p className="text-lg md:text-xl leading-relaxed text-foreground">
                 {content.answer}
               </p>
@@ -163,22 +154,16 @@ export function SeoLandingPage({ page }) {
 
         <Section className="max-w-6xl">
           <div className="grid lg:grid-cols-[0.9fr_1.1fr] gap-10 items-start">
+            {/* Design fase 1 (P0.2): tolti l'occhiello «Process» e la frase fissa di
+                servizio; il testo che li sostituirà è di Marketing. */}
             <div>
-              <p className="text-sm uppercase tracking-[0.18em] text-primary font-semibold mb-3">
-                Process
-              </p>
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">{content.processTitle}</h2>
-              <p className="text-muted-foreground leading-relaxed">
-                {language === 'it'
-                  ? 'Ogni pagina risponde a una domanda commerciale precisa e porta il traffico qualificato verso una conversazione concreta.'
-                  : 'Each page answers a precise commercial question and moves qualified traffic toward a concrete conversation.'}
-              </p>
+              <h2 className="text-3xl md:text-4xl font-bold">{content.processTitle}</h2>
             </div>
             <div className="space-y-4">
               {content.process.map((item, index) => (
                 <MotionItem key={item} delay={index * 0.04}>
                   <div className="flex gap-4 liquid-glass rounded-xl border border-white/20 p-5">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/15 text-sm font-bold text-primary">
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary/15 text-sm font-bold text-red-400">
                       {index + 1}
                     </span>
                     <p className="text-muted-foreground leading-relaxed">{item}</p>
@@ -196,7 +181,7 @@ export function SeoLandingPage({ page }) {
               {content.proof.map((item, index) => (
                 <MotionItem key={item} delay={index * 0.04}>
                   <div className="flex gap-3 liquid-glass rounded-xl border border-white/20 p-5">
-                    <CheckCircle2 className="mt-1 text-primary shrink-0" size={20} />
+                    <CheckCircle2 className="mt-1 text-red-400 shrink-0" size={20} />
                     <p className="text-muted-foreground leading-relaxed">{item}</p>
                   </div>
                 </MotionItem>
@@ -207,7 +192,7 @@ export function SeoLandingPage({ page }) {
 
         <Section className="max-w-5xl">
           <div className="border-y border-border/70 py-8 mb-12">
-            <p className="text-sm uppercase tracking-[0.18em] text-primary font-semibold mb-5">
+            <p className="text-sm uppercase tracking-[0.18em] text-red-400 font-semibold mb-5">
               {language === 'it' ? 'Percorsi collegati' : 'Related paths'}
             </p>
             <div className="flex flex-wrap gap-3">
@@ -222,7 +207,7 @@ export function SeoLandingPage({ page }) {
                       source_page: page.path,
                       placement: 'seo_landing_related_paths',
                     })}
-                    className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/30 px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-primary hover:text-primary"
+                    className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/30 px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-red-400 hover:text-red-400"
                   >
                     {relatedPage[language] || relatedPage.it}
                     <ArrowRight size={15} />
@@ -232,7 +217,7 @@ export function SeoLandingPage({ page }) {
           </div>
 
           <div className="flex items-center gap-3 mb-8">
-            <MessageSquareText className="text-primary" size={26} />
+            <MessageSquareText className="text-red-400" size={26} />
             <h2 className="text-3xl md:text-4xl font-bold">FAQ</h2>
           </div>
           <div className="space-y-4">
@@ -269,7 +254,7 @@ export function SeoLandingPage({ page }) {
                 href={page.downloadPath}
                 download
                 onClick={() => trackChecklistDownload('seo_landing_bottom')}
-                className="inline-flex items-center gap-2 rounded-lg border border-border/70 px-8 py-3 font-medium text-foreground transition-colors hover:border-primary hover:text-primary"
+                className="inline-flex items-center gap-2 rounded-lg border border-border/70 px-8 py-3 font-medium text-foreground transition-colors hover:border-red-400 hover:text-red-400"
               >
                 <span>{content.secondaryCta}</span>
                 <ArrowRight size={18} />

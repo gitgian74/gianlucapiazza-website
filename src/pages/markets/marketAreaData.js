@@ -464,7 +464,9 @@ export const marketAreaPages = {
     "caribbean": {
         id: "caribbean",
         paths: pathsOf("caribbean"),
-        heroImage: "/images/heroes/caraibi.jpg",
+        // Design fase 1 (P0.1): veduta scura al tramonto al posto di caraibi.jpg
+        // (mare e cielo chiari: titolo a 1,8:1 a 390). Crediti in SKILLS_USED.md.
+        heroImage: "/images/heroes/caraibi-tramonto.jpg",
         // Pagine servizio mostrate (id di servicePageData.js).
         services: ["salesChannel","commercialOffice","events"],
         // Titolo della sezione zone: chiave di t.markets.page.
