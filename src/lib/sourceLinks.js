@@ -6,11 +6,14 @@
 // statico (scripts/generate_seo_html.mjs). Il JSON-LD resta testo semplice.
 const PORTMIAMI_STATS_URL = 'https://www.miamidade.gov/resources-port/documents/portmiami-main-overall-statistics.pdf';
 const MIA_RANKINGS_URL = 'https://www.miami-airport.com/library/pdfdoc/Cargo%20Documents/2025%20Rankings%20-%20US%20and%20Worldwide.pdf';
+// Rifiniture del 14/12/2026: fonte FDA nelle FAQ Florida (stesso nome in IT e EN).
+const FDA_IMPORTING_HUMAN_FOODS_URL = 'https://www.fda.gov/industry/importing-fda-regulated-products/importing-human-foods';
 
 export const SOURCE_LINKS = [
   { label: 'PortMiami, Overall Statistics 2025', href: PORTMIAMI_STATS_URL },
   { label: 'Miami International Airport, classifica 2025 su dati ACI', href: MIA_RANKINGS_URL },
   { label: 'Miami International Airport, 2025 ranking based on ACI data', href: MIA_RANKINGS_URL },
+  { label: 'FDA, Importing Human Foods', href: FDA_IMPORTING_HUMAN_FOODS_URL },
 ];
 
 const SOURCE_PREFIXES = ['Fonte: ', 'Source: '];

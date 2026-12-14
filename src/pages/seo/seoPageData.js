@@ -170,7 +170,7 @@ export const seoPages = {
       process: [
         'Company intake on product, category, margins, target channel, and US objective.',
         'Materials audit: website, deck, catalog, line sheet, pricing story, proof, and buyer FAQs.',
-        'Readiness scoring across 10 operating areas: channel, pricing, logistics, compliance, materials, proof, team, follow-up, CRM, and next step.',
+        'Scoring across ten areas: channel, pricing, logistics, compliance, materials, commercial proof, team, follow-up, CRM and next step.',
         'Priority gap list with minimum corrections before outreach or trade shows.',
         'Operating go/no-go for distributor search or retail partnerships.',
       ],
@@ -224,7 +224,7 @@ export const seoPages = {
       title: 'Food, Beverage & Wine in the USA | GP & Partners',
       description: 'US channels for food, beverage and wine: importers, distributors, retail, foodservice. Pricing, margins and materials before you sell.',
       hero: 'Food, Beverage & Wine USA for Italian Products',
-      subtitle: 'Bring Italian food, beverage, and wine products into the American market with the right channels, materials, and partners — without mixing different categories such as coffee.',
+      subtitle: 'Bring Italian food, beverage, and wine products into the American market with the right channels, materials, and partners: without mixing different categories such as coffee.',
       answer: 'Italian food, beverage, and wine in the USA require more than quality and origin: companies need the right channel, sustainable pricing, buyer-ready materials, clarity on import, logistics, margins, and positioning. GP & Partners helps read the market, qualify distributors/importers, and prepare credible commercial conversations. Coffee is not casually bundled into F&B: when relevant, it gets its own commercial path.',
       processTitle: 'Recommended path',
       process: [

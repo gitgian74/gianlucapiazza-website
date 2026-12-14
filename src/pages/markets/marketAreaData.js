@@ -84,9 +84,9 @@ export const marketAreaPages = {
                 // Marketing (Sunbiz, Florida Dept. of Revenue, FDA, PortMiami, MIA).
                 ["Come si costituisce una società in Florida?", "Per una LLC si depositano gli Articles of Organization presso la Division of Corporations della Florida (Sunbiz), online o per posta. La società deve avere un registered agent e un registered office in Florida. Ogni anno si deposita anche l'annual report: per il 2026 il termine era il 1° maggio, con una penale di 400 dollari dopo la scadenza. La forma giuridica giusta la sceglie un avvocato o un commercialista abilitato in Florida, non noi."],
                 ["Devo registrarmi per l'imposta sulle vendite?", "Se vendi beni o servizi tassabili in Florida, devi registrarti come sales and use tax dealer presso il Florida Department of Revenue prima di iniziare l'attività. L'aliquota statale generale è il 6%, e molte contee aggiungono una discretionary sales surtax. Che cosa sia tassabile o esente lo conferma un commercialista."],
-                ["Che cosa chiede la FDA a chi importa alimenti?", "La FDA deve ricevere una prior notice prima che il cibo sia presentato all'importazione. Gli importatori hanno anche obblighi FSMA, come il Foreign Supplier Verification Program, e le etichette devono essere in inglese e veritiere. Ogni prodotto ha requisiti suoi: li verifichiamo con un consulente regolatorio prima della prima spedizione."],
+                ["Che cosa chiede la FDA a chi importa alimenti?", "La FDA deve ricevere una prior notice prima che il cibo sia presentato all'importazione. Gli importatori hanno anche obblighi FSMA, come il Foreign Supplier Verification Program, e le etichette devono essere in inglese e veritiere. Ogni prodotto ha requisiti suoi: li verifichiamo con un consulente regolatorio prima della prima spedizione. Fonte: FDA, Importing Human Foods, letto il 14/12/2026."],
                 ["Quanta merce italiana arriva a PortMiami?", "Nell'anno fiscale 2025 l'Italia è stata il terzo paese per container importati a PortMiami (37.242 TEU) e il quarto per valore delle merci (1,24 miliardi di dollari). Il dato dice che il canale esiste. Non dice se funziona per il tuo prodotto: quello si verifica con prezzi e margini. Fonte: PortMiami, Overall Statistics 2025 (miamidade.gov), letto il 14/12/2026."],
-                ["Per le spedizioni aeree conviene Miami?", "Per le merci internazionali è difficile ignorarla: nel 2025 Miami International Airport è stato il primo aeroporto USA per merci internazionali. Fonte: Miami International Airport, classifica 2025 su dati ACI, pubblicata a luglio 2026, letta il 14/12/2026. Per i deperibili contano anche le regole FDA: prior notice ed etichette."],
+                ["Per le spedizioni aeree conviene Miami?", "Per le merci internazionali è difficile ignorarla: nel 2025 Miami International Airport è stato il primo aeroporto USA per merci internazionali. Fonte: Miami International Airport, classifica 2025 su dati ACI, pubblicata a luglio 2026, letta il 14/12/2026. Per i deperibili contano anche le regole FDA: prior notice ed etichette. Fonte: FDA, Importing Human Foods, letto il 14/12/2026."],
             ],
         },
         en: {
@@ -128,9 +128,9 @@ export const marketAreaPages = {
                 // Fase 4 (testi di Marketing del 14/12/2026, punto 6): 5 FAQ nuove.
                 ["How do you set up a company in Florida?", "To form an LLC, you file Articles of Organization with the Florida Division of Corporations (Sunbiz), online or by mail. The company must keep a registered agent and a registered office in Florida. It also files an annual report every year: for 2026 the deadline was May 1, with a USD 400 late fee after that. Choosing the right legal form is a job for a Florida-licensed attorney or accountant, not for us."],
                 ["Do I need to register for sales tax?", "If you sell taxable goods or services in Florida, you must register as a sales and use tax dealer with the Florida Department of Revenue before you start doing business. The general state rate is 6%, and many counties add a discretionary sales surtax. An accountant confirms what is taxable or exempt."],
-                ["What does the FDA require from food importers?", "The FDA must receive prior notice before food is offered for import. Importers also have FSMA duties, such as the Foreign Supplier Verification Program, and labels must be in English and truthful. Every product has its own requirements: we check them with a regulatory consultant before the first shipment."],
+                ["What does the FDA require from food importers?", "The FDA must receive prior notice before food is offered for import. Importers also have FSMA duties, such as the Foreign Supplier Verification Program, and labels must be in English and truthful. Every product has its own requirements: we check them with a regulatory consultant before the first shipment. Source: FDA, Importing Human Foods, accessed 12/14/2026."],
                 ["How much Italian cargo reaches PortMiami?", "In fiscal year 2025, Italy was the third country by imported containers at PortMiami (37,242 TEU) and the fourth by value of goods (USD 1.24 billion). The number tells you the channel exists. It does not tell you whether it works for your product: that depends on prices and margins. Source: PortMiami, Overall Statistics 2025 (miamidade.gov), read on 14/12/2026."],
-                ["Is Miami the right choice for air freight?", "For international cargo it is hard to ignore: in 2025 Miami International Airport was the number one US airport for international freight. Source: Miami International Airport, 2025 ranking based on ACI data, published July 2026, read on 14/12/2026. For perishables, FDA rules also matter: prior notice and labels."],
+                ["Is Miami the right choice for air freight?", "For international cargo it is hard to ignore: in 2025 Miami International Airport was the number one US airport for international freight. Source: Miami International Airport, 2025 ranking based on ACI data, published July 2026, read on 14/12/2026. For perishables, FDA rules also matter: prior notice and labels. Source: FDA, Importing Human Foods, accessed 12/14/2026."],
             ],
         },
     },
@@ -302,7 +302,7 @@ export const marketAreaPages = {
                 // /mercati/los-angeles, FAQ n. 3
                 ["How do I find a distributor or buyer in Los Angeles?", "Through targeted channel mapping: in Los Angeles, fashion buyers work through the Fashion District, design through West Hollywood showrooms, and food through Southern California importers and retailers. The Italy-America Chamber of Commerce West and the Italian Trade Agency office open doors to qualified contacts."],
                 // /mercati/los-angeles, FAQ n. 4
-                ["Do I need a US company to sell in Los Angeles?", "Not at the outset: in Los Angeles you can start with distributors, agency agreements or local partnerships and build a direct presence only once the channel is validated. The right setup depends on sector, volumes and strategy — test the Southern California market before investing in structure."],
+                ["Do I need a US company to sell in Los Angeles?", "Not at the outset: in Los Angeles you can start with distributors, agency agreements or local partnerships and build a direct presence only once the channel is validated. The right setup depends on sector, volumes and strategy. Test the Southern California market before investing in structure."],
                 // /mercati/san-diego, FAQ n. 3
                 ["Why is the Tijuana border an advantage for Italian companies in San Diego?", "Because the Cali-Baja region between San Diego and Tijuana moves tens of billions in trade each year and hosts hundreds of manufacturing plants. For an Italian company that means access to cross-border supply chains through Otay Mesa, California's main commercial crossing, plus logistics routes toward the Pacific and Latin America."],
             ],
@@ -353,7 +353,7 @@ export const marketAreaPages = {
                 // /mercati/new-york, FAQ n. 2
                 ["Quali fiere servono per il Made in Italy a New York?", "Le fiere chiave si tengono al Javits Center: Summer Fancy Food Show per il food, ICFF per design e arredo, NY NOW per il lifestyle, più la New York Fashion Week per la moda. A New York gli incontri B2B preparati attorno alla fiera valgono più della sola presenza in stand."],
                 // /mercati/new-york, FAQ n. 4
-                ["Serve aprire una società negli USA per vendere a New York?", "Non necessariamente all'inizio: a New York si può partire vendendo tramite importatori e distributori locali. Una presenza diretta — società, showroom o agenti — diventa utile quando il canale è validato e i volumi la giustificano. La struttura giusta dipende dal settore e dalla strategia di canale."],
+                ["Serve aprire una società negli USA per vendere a New York?", "Non necessariamente all'inizio: a New York si può partire vendendo tramite importatori e distributori locali. Una presenza diretta (società, showroom o agenti) diventa utile quando il canale è validato e i volumi la giustificano. La struttura giusta dipende dal settore e dalla strategia di canale."],
             ],
         },
         en: {
@@ -393,7 +393,7 @@ export const marketAreaPages = {
                 // /mercati/new-york, FAQ n. 2
                 ["Which trade shows matter for Italian brands in New York?", "The key shows run at the Javits Center: the Summer Fancy Food Show for food, ICFF for design and furniture, NY NOW for lifestyle, plus New York Fashion Week for fashion. In New York, prepared B2B meetings around the show matter more than the booth itself."],
                 // /mercati/new-york, FAQ n. 4
-                ["Do I need a US company to sell in New York?", "Not necessarily at the start: in New York you can begin by selling through local importers and distributors. A direct presence — an entity, showroom or agents — becomes worthwhile once your channel is validated and volumes justify it. The right structure depends on your sector and channel strategy."],
+                ["Do I need a US company to sell in New York?", "Not necessarily at the start: in New York you can begin by selling through local importers and distributors. A direct presence (an entity, showroom or agents) becomes worthwhile once your channel is validated and volumes justify it. The right structure depends on your sector and channel strategy."],
             ],
         },
     },
@@ -416,29 +416,29 @@ export const marketAreaPages = {
                 // /mercati/las-vegas, elenco «Perché Las Vegas & Nevada» n. 2, con la sostituzione di §4ter.1 riga 2
                 "Oltre 200 hotel di lusso, tra cui grandi gruppi di resort e casinò che acquistano food & beverage, amenities, design e arredi",
                 // /mercati/las-vegas, elenco «Perché Las Vegas & Nevada» n. 4
-                "Hub per fiere di settore: CES, NAB Show, MAGIC, ConExpo — porta di accesso a tutto il mercato USA",
+                "Hub per fiere di settore: CES, NAB Show, MAGIC, ConExpo. Da qui si raggiunge tutto il mercato USA.",
                 // /mercati/las-vegas, elenco «Perché Las Vegas & Nevada» n. 3
-                "Nessun income tax in Nevada — vantaggi fiscali per strutture societarie",
+                "Il Nevada non ha imposta statale sul reddito: un vantaggio fiscale per le strutture societarie.",
             ],
             zones: [
                 // /mercati/las-vegas, elenco «Opportunità per Settore» n. 1
                 { name: "Hospitality & Hotel", note: "Fornitura F&B, amenities, design e arredi per i grandi resort del Strip" },
                 // /mercati/las-vegas, elenco «Opportunità per Settore» n. 2
-                { name: "Food & Beverage", note: "Import vini, olio, pasta, salumi — forte domanda dai ristoranti di lusso" },
+                { name: "Food & Beverage", note: "Import vini, olio, pasta, salumi: forte domanda dai ristoranti di lusso" },
                 // /mercati/las-vegas, elenco «Opportunità per Settore» n. 3, con la sostituzione di §4ter.1 riga 4
-                { name: "Luxury Retail", note: "The Strip: negozi principali di grandi case di moda di lusso internazionali — aperture punti vendita e distributori" },
+                { name: "Luxury Retail", note: "The Strip: negozi principali di grandi case di moda di lusso internazionali. Aperture punti vendita e distributori" },
                 // /mercati/las-vegas, elenco «Opportunità per Settore» n. 4
-                { name: "Fiere & Convention", note: "CES, NAB, MAGIC — accesso diretto a buyer da tutto il mercato USA" },
+                { name: "Fiere & Convention", note: "CES, NAB, MAGIC: accesso diretto a buyer da tutto il mercato USA" },
                 // /mercati/las-vegas, elenco «Opportunità per Settore» n. 5
-                { name: "Real Estate & Design", note: "Crescita residenziale intorno a Las Vegas — mercato arredamento premium" },
+                { name: "Real Estate & Design", note: "Crescita residenziale intorno a Las Vegas: mercato arredamento premium" },
                 // /mercati/las-vegas, elenco «Opportunità per Settore» n. 6
-                { name: "Entertainment Tech", note: "Tecnologie per spettacolo, media, realtà virtuale — settore in espansione" },
+                { name: "Entertainment Tech", note: "Tecnologie per spettacolo, media, realtà virtuale: settore in espansione" },
             ],
             faqs: [
                 // /mercati/las-vegas, FAQ n. 2, frase 1
                 ["Le fiere di Las Vegas convengono a un'azienda italiana?", "Sì: Las Vegas ospita CES, NAB Show, MAGIC e ConExpo, fiere che danno accesso diretto a buyer da tutto il mercato USA, non solo dal Nevada."],
                 // /mercati/las-vegas, FAQ n. 3
-                ["Quali settori italiani funzionano meglio a Las Vegas?", "A Las Vegas funzionano soprattutto food & beverage premium — vini, olio, pasta e salumi richiesti da oltre 15.000 ristoranti — hospitality, luxury retail sul Strip, arredo e design legati alla crescita residenziale, ed entertainment tech. La domanda di Made in Italy arriva sia dai resort sia dal retail."],
+                ["Quali settori italiani funzionano meglio a Las Vegas?", "A Las Vegas funzionano soprattutto food & beverage premium (vini, olio, pasta e salumi richiesti da oltre 15.000 ristoranti), hospitality, luxury retail sul Strip, arredo e design legati alla crescita residenziale, ed entertainment tech. La domanda di Made in Italy arriva sia dai resort sia dal retail."],
             ],
         },
         en: {
@@ -452,29 +452,29 @@ export const marketAreaPages = {
                 // /mercati/las-vegas, elenco «Perché Las Vegas & Nevada» n. 2, con la sostituzione di §4ter.1 riga 2
                 "Over 200 luxury hotels, including major resort and casino groups that buy food and beverage, amenities, design and furnishings",
                 // /mercati/las-vegas, elenco «Perché Las Vegas & Nevada» n. 4
-                "Trade show hub: CES, NAB Show, MAGIC, ConExpo — gateway to the entire US market",
+                "Trade show hub: CES, NAB Show, MAGIC, ConExpo. A gateway to the whole US market.",
                 // /mercati/las-vegas, elenco «Perché Las Vegas & Nevada» n. 3
-                "No income tax in Nevada — tax advantages for corporate structures",
+                "Nevada has no state income tax, a tax advantage for corporate structures.",
             ],
             zones: [
                 // /mercati/las-vegas, elenco «Opportunità per Settore» n. 1
                 { name: "Hospitality & Hotel", note: "F&B supply, amenities, design and furnishings for major Strip resorts" },
                 // /mercati/las-vegas, elenco «Opportunità per Settore» n. 2
-                { name: "Food & Beverage", note: "Wine, olive oil, pasta, cold cuts import — strong demand from luxury restaurants" },
+                { name: "Food & Beverage", note: "Wine, olive oil, pasta, cold cuts import: strong demand from luxury restaurants" },
                 // /mercati/las-vegas, elenco «Opportunità per Settore» n. 3, con la sostituzione di §4ter.1 riga 4
-                { name: "Luxury Retail", note: "The Strip: flagship stores of major international luxury fashion houses — retail openings and distributors" },
+                { name: "Luxury Retail", note: "The Strip: flagship stores of major international luxury fashion houses. Retail openings and distributors" },
                 // /mercati/las-vegas, elenco «Opportunità per Settore» n. 4
-                { name: "Trade Shows & Conventions", note: "CES, NAB, MAGIC — direct access to buyers from across the US" },
+                { name: "Trade Shows & Conventions", note: "CES, NAB, MAGIC: direct access to buyers from across the US" },
                 // /mercati/las-vegas, elenco «Opportunità per Settore» n. 5
-                { name: "Real Estate & Design", note: "Residential growth around Las Vegas — premium furnishing market" },
+                { name: "Real Estate & Design", note: "Residential growth around Las Vegas: premium furnishing market" },
                 // /mercati/las-vegas, elenco «Opportunità per Settore» n. 6
-                { name: "Entertainment Tech", note: "Technologies for entertainment, media, virtual reality — expanding sector" },
+                { name: "Entertainment Tech", note: "Technologies for entertainment, media, virtual reality: expanding sector" },
             ],
             faqs: [
                 // /mercati/las-vegas, FAQ n. 2, frase 1
-                ["Are Las Vegas trade shows worth it for an Italian company?", "Yes: Las Vegas hosts CES, NAB Show, MAGIC and ConExpo — trade shows that offer direct access to buyers from across the entire US market, not just Nevada."],
+                ["Are Las Vegas trade shows worth it for an Italian company?", "Yes: Las Vegas hosts CES, NAB Show, MAGIC and ConExpo, trade shows that offer direct access to buyers from across the entire US market, not just Nevada."],
                 // /mercati/las-vegas, FAQ n. 3
-                ["Which Italian sectors work best in Las Vegas?", "Premium food & beverage leads in Las Vegas — wine, olive oil, pasta and cured meats for 15,000+ restaurants — followed by hospitality supply, luxury retail on the Strip, furnishings and design tied to residential growth, and entertainment tech. Demand for Made in Italy comes from both resorts and retail."],
+                ["Which Italian sectors work best in Las Vegas?", "Premium food & beverage leads in Las Vegas (wine, olive oil, pasta and cured meats for 15,000+ restaurants), followed by hospitality supply, luxury retail on the Strip, furnishings and design tied to residential growth, and entertainment tech. Demand for Made in Italy comes from both resorts and retail."],
             ],
         },
     },
