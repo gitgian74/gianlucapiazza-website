@@ -1,6 +1,6 @@
 import nodemailer from 'nodemailer';
 import { z } from 'zod';
-import { emailSchema, enforceJsonBody, escapeHtml, getClientId, isRateLimited, plainText } from './_security.js';
+import { emailSchema, enforceJsonBody, escapeHtml, getClientId, hasControlChars, isRateLimited, normalizePhone, plainText } from './_security.js';
 
 const CHECKLIST_URL =
     process.env.CHECKLIST_PDF_URL ||
@@ -76,11 +76,34 @@ async function verifyTurnstile(token, ip) {
 // una stringa.
 const clipped = (max) => z.string().transform((value) => value.slice(0, max));
 
+// Campi su una riga (blocco 9): CR, LF e caratteri di controllo fanno
+// rifiutare la richiesta. Il controllo è sul valore ricevuto, prima del trim:
+// un «a capo» in coda non viene tolto in silenzio. Nome, cognome ed email
+// finiscono nell'oggetto e negli header della mail (Subject, Reply-To, To).
+const singleLine = (max) => z.string()
+    .max(max * 2)
+    .refine((value) => !hasControlChars(value))
+    .transform((value) => value.trim())
+    .pipe(z.string().max(max));
+
+// Stesse regole del modulo (src/lib/contactValidation.js) e stesse lunghezze
+// massime (CONTACT_LIMITS): nome e cognome obbligatori; email obbligatoria e
+// valida; azienda facoltativa; cellulare facoltativo, obbligatorio solo con il
+// consenso WhatsApp e, se compilato, sempre con prefisso internazionale;
+// consenso WhatsApp facoltativo, vero solo se arriva `true`; messaggio
+// obbligatorio (a capo ammessi, altri caratteri di controllo no).
 const contactSchema = z.object({
-    name: z.string().trim().min(2).max(120),
-    email: emailSchema,
-    company: z.string().trim().max(160).optional().default(''),
-    message: z.string().trim().min(10).max(3_000),
+    firstName: singleLine(80).pipe(z.string().min(1)),
+    lastName: singleLine(80).pipe(z.string().min(1)),
+    email: z.string().max(508).refine((value) => !hasControlChars(value)).pipe(emailSchema),
+    company: singleLine(160).optional().default(''),
+    phone: singleLine(32).optional().default(''),
+    whatsappConsent: z.boolean().optional().default(false),
+    message: z.string()
+        .max(6_000)
+        .refine((value) => !hasControlChars(value.replace(/[\r\n\t]/g, '')))
+        .transform((value) => value.trim())
+        .pipe(z.string().min(1).max(3_000)),
     website: z.string().trim().max(0).optional().default(''),
     turnstileToken: z.string().max(4_096).optional().default(''),
     attribution: z.object({
@@ -101,6 +124,14 @@ const contactSchema = z.object({
         consent_analytics: z.boolean().optional(),
         consent_marketing: z.boolean().optional(),
     }).optional().default({}),
+}).superRefine((data, ctx) => {
+    if (!data.phone) {
+        if (data.whatsappConsent) {
+            ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['phone'], message: 'phone required with WhatsApp consent' });
+        }
+    } else if (!normalizePhone(data.phone)) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, path: ['phone'], message: 'phone needs country code' });
+    }
 });
 
 const RATE_LIMIT = {
@@ -139,10 +170,20 @@ export default async function handler(req, res) {
         return res.status(500).json({ error: 'Server configuration error: mail transport not configured' });
     }
 
-    const { name, email, company, message, attribution } = parsed.data;
+    const { firstName, lastName, email, company, whatsappConsent, message, attribution } = parsed.data;
+    const name = `${firstName} ${lastName}`;
+    // Cellulare in forma normalizzata; consenso WhatsApp con data e ora (ISO
+    // UTC, quelle del server al momento della richiesta) solo se è «sì», per
+    // poterlo dimostrare insieme alla richiesta (blocco 9).
+    const phone = normalizePhone(parsed.data.phone) || '';
+    const consentLabel = whatsappConsent ? 'sì' : 'no';
+    const consentAt = whatsappConsent ? new Date().toISOString() : '';
     const safeName = escapeHtml(name);
+    const safeFirstName = escapeHtml(firstName);
+    const safeLastName = escapeHtml(lastName);
     const safeEmail = escapeHtml(email);
     const safeCompany = escapeHtml(company || 'N/A');
+    const safePhone = escapeHtml(phone || 'N/A');
     const safeMessage = escapeHtml(message).replace(/\n/g, '<br>');
     const textMessage = plainText(message);
     const textCompany = plainText(company || 'N/A');
@@ -185,9 +226,13 @@ export default async function handler(req, res) {
             text: [
                 'New Contact Request',
                 '',
-                `Name: ${name}`,
+                `First name: ${firstName}`,
+                `Last name: ${lastName}`,
                 `Email: ${email}`,
                 `Company: ${textCompany}`,
+                `Mobile: ${phone || 'N/A'}`,
+                `Consenso WhatsApp: ${consentLabel}`,
+                ...(consentAt ? [`Data e ora del consenso (UTC): ${consentAt}`] : []),
                 '',
                 'Attribution:',
                 textAttribution,
@@ -197,9 +242,13 @@ export default async function handler(req, res) {
             ].join('\n'),
             html: `
         <h1>New Contact Request</h1>
-        <p><strong>Name:</strong> ${safeName}</p>
+        <p><strong>First name:</strong> ${safeFirstName}</p>
+        <p><strong>Last name:</strong> ${safeLastName}</p>
         <p><strong>Email:</strong> ${safeEmail}</p>
         <p><strong>Company:</strong> ${safeCompany}</p>
+        <p><strong>Mobile:</strong> ${safePhone}</p>
+        <p><strong>Consenso WhatsApp:</strong> ${consentLabel}</p>${consentAt ? `
+        <p><strong>Data e ora del consenso (UTC):</strong> ${consentAt}</p>` : ''}
         <p><strong>Attribution:</strong></p>
         <p>${safeAttribution}</p>
         <p><strong>Message:</strong></p>

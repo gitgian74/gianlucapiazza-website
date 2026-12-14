@@ -7,7 +7,7 @@
 //    og:description, twitter:title e twitter:description uguali; lang della
 //    pagina; un solo <h1> nell'HTML statico. 404.html: title ≤ 60,
 //    «noindex, follow», nessun canonical, hreflang o og:url (blocco 6).
-// 2. Sitemap: 46 URL (§4bis.5), nessun doppione, nessuna sorgente di redirect
+// 2. Sitemap: 48 URL (46 di §4bis.5 più le 2 del blocco 9), nessun doppione, nessuna sorgente di redirect
 //    di vercel.json, ognuna con il suo file in dist e nessuna pagina in dist
 //    fuori sitemap (404.html a parte); canonical = <loc>; hreflang it, en e
 //    x-default reciproci e uguali agli alternate della sitemap.
@@ -33,9 +33,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = 'https://gianlucapiazza.com';
 const TITLE_MAX = 60;
 const DESCRIPTION_MAX = 155;
-// Proposta §4bis.5: 46 URL finali (23 pagine x 2 lingue). Se si aggiunge o si
-// toglie una pagina, il numero va aggiornato qui insieme alla sitemap.
-const EXPECTED_SITEMAP_URLS = 46;
+// Proposta §4bis.5: 46 URL finali (23 pagine x 2 lingue). Blocco 9: 48 (24 x 2)
+// con la pagina servizio «Project Management Contract e Furniture». Se si
+// aggiunge o si toglie una pagina, il numero va aggiornato qui insieme alla
+// sitemap.
+const EXPECTED_SITEMAP_URLS = 48;
 
 const distFlag = process.argv.indexOf('--dist');
 const DIST = distFlag >= 0 ? path.resolve(process.argv[distFlag + 1]) : path.join(ROOT, 'dist');

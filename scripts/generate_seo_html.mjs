@@ -351,16 +351,27 @@ function renderServicesFallback(t, lang) {
 
 // Pagina servizio (blocco 2, proposta §3): stesso ordine di
 // src/pages/services/ServicePage.jsx. Il link CTA è il bottone unico.
+// Blocco 9: dopo «A chi serve» e prima delle FAQ il blocco di supporto (riga
+// di aggancio dell'attività, testo standard, «Problem solving» con il badge);
+// le sezioni senza testo non compaiono e, senza «A chi serve», il link CTA sta
+// dopo i passi (pagina «Project Management Contract e Furniture»).
 function renderServiceFallback(id, t, lang) {
   const page = servicePages[id];
   const c = page[lang];
   const labels = t.services.page;
+  const support = t.services.support;
+  const cta = `<p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.cta.button)}</a></p>`;
+  const textSection = (title, text) => (text
+    ? `<h2>${escapeHtml(title)}</h2>
+        <p>${escapeHtml(text)}</p>`
+    : '');
   const steps = c.steps
     .map((step) => `<li><strong>${escapeHtml(step.title)}.</strong> ${escapeHtml(step.text)}</li>`)
     .join('');
-  const faqs = c.faqs
-    .map(([question, answer]) => `<article><h3>${escapeHtml(question)}</h3><p>${escapeHtml(answer)}</p></article>`)
-    .join('');
+  const faqs = c.faqs.length
+    ? `<h2>${escapeHtml(labels.faqs)}</h2>
+        ${c.faqs.map(([question, answer]) => `<article><h3>${escapeHtml(question)}</h3><p>${escapeHtml(answer)}</p></article>`).join('')}`
+    : '';
   const guides = page.relatedGuides.length
     ? `<h2>${escapeHtml(t.footer.guides)}</h2>
         <ul>${page.relatedGuides.map((guidePath) => `<li><a href="${escapeAttr(langPath(guidePath, lang))}">${escapeHtml(t.footer.guideLabels[guidePath])}</a></li>`).join('')}</ul>`
@@ -378,16 +389,18 @@ function renderServiceFallback(id, t, lang) {
         </nav>
         <h1>${escapeHtml(c.h1)}</h1>
         <p>${escapeHtml(c.sub)}</p>
-        <h2>${escapeHtml(labels.problem)}</h2>
-        <p>${escapeHtml(c.problem)}</p>
-        <h2>${escapeHtml(labels.experience)}</h2>
-        <p>${escapeHtml(c.experience)}</p>
+        ${textSection(labels.problem, c.problem)}
+        ${textSection(labels.experience, c.experience)}
         <h2>${escapeHtml(labels.steps)}</h2>
         <ol>${steps}</ol>
-        <h2>${escapeHtml(labels.audience)}</h2>
-        <p>${escapeHtml(c.audience)}</p>
-        <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.cta.button)}</a></p>
-        <h2>${escapeHtml(labels.faqs)}</h2>
+        ${textSection(labels.audience, c.audience)}
+        ${cta}
+        <h2>${escapeHtml(support.title)}</h2>
+        <p>${escapeHtml(c.supportLead)}</p>
+        <p>${escapeHtml(support.text)}</p>
+        <p>${escapeHtml(support.badge)}</p>
+        <h3>${escapeHtml(support.heading)}</h3>
+        <p>${escapeHtml(support.body)}</p>
         ${faqs}
         ${guides}
         ${areas}
@@ -502,6 +515,7 @@ function renderPrivacyFallback(t, lang) {
         ${section(p.cookies)}
         ${section(p.sharing)}
         ${section(p.retention)}
+        <p><strong>${escapeHtml(p.whatsapp.lead)}</strong> ${escapeHtml(p.whatsapp.text)}</p>
         <h2>${escapeHtml(p.rights.title)}</h2>
         <p>${escapeHtml(p.rights.text)}</p>
       </main>
@@ -569,19 +583,25 @@ function buildHomeHtml(template, lang) {
 // aree (12 URL). Le URL città hanno un 301 in vercel.json (§4bis.4).
 // Blocco 4: About, Esperienza, Contatti e privacy riviste; FAQ nuova (2 URL),
 // quindi 46 URL in tutto (§4bis.5).
+// Blocco 9 (14/12/2026): pagina servizio nuova «Project Management Contract e
+// Furniture» (2 URL), quindi 48 URL. Data nuova per le pagine cambiate: home,
+// Servizi e About (card nuova), Contatti (modulo), le 5 pagine servizio
+// (blocco di supporto), le 5 aree USA (card nuova) e la privacy.
 const CORE_SITEMAP_URLS = [
-  { path: '/', lastmod: '2026-12-12', changefreq: 'monthly', priority: '1.0' },
-  { path: '/services', lastmod: '2026-12-12', changefreq: 'monthly', priority: '0.9' },
+  { path: '/', lastmod: '2026-12-14', changefreq: 'monthly', priority: '1.0' },
+  { path: '/services', lastmod: '2026-12-14', changefreq: 'monthly', priority: '0.9' },
   { path: '/projects', lastmod: '2026-12-12', changefreq: 'monthly', priority: '0.8' },
-  { path: '/about', lastmod: '2026-12-12', changefreq: 'monthly', priority: '0.7' },
-  { path: '/contact', lastmod: '2026-12-12', changefreq: 'monthly', priority: '0.8' },
+  { path: '/about', lastmod: '2026-12-14', changefreq: 'monthly', priority: '0.7' },
+  { path: '/contact', lastmod: '2026-12-14', changefreq: 'monthly', priority: '0.8' },
   { path: FAQ_PATH, lastmod: '2026-12-12', changefreq: 'monthly', priority: '0.7' },
 ];
 // Pagine servizio (blocco 2): slug diversi per lingua, quindi `paths` al
 // posto di `path`.
-const SERVICE_LASTMOD = '2026-12-12';
-// Pagine area (blocco 3): anche qui slug diversi per lingua.
-const MARKET_AREA_LASTMOD = '2026-12-12';
+const SERVICE_LASTMOD = '2026-12-14';
+// Pagine area (blocco 3): anche qui slug diversi per lingua. L'area Caraibi
+// non è cambiata nel blocco 9 e tiene la sua data.
+const MARKET_AREA_LASTMOD = '2026-12-14';
+const MARKET_AREA_LASTMOD_BY_ID = { caribbean: '2026-12-12' };
 // Guide e pagine settore (blocco 5): title e meta description nuovi (§6) per
 // tutte e sei, quindi una sola data.
 const SEO_LASTMOD = '2026-12-12';
@@ -597,7 +617,7 @@ function renderSitemap() {
     })),
     ...MARKET_AREA_IDS.map((id) => ({
       paths: marketAreaPages[id].paths,
-      lastmod: MARKET_AREA_LASTMOD,
+      lastmod: MARKET_AREA_LASTMOD_BY_ID[id] || MARKET_AREA_LASTMOD,
       changefreq: 'monthly',
       priority: '0.8',
     })),
@@ -607,7 +627,7 @@ function renderSitemap() {
       changefreq: 'monthly',
       priority: '0.9',
     })),
-    { path: '/privacy', lastmod: '2026-12-12', changefreq: 'yearly', priority: '0.2' },
+    { path: '/privacy', lastmod: '2026-12-14', changefreq: 'yearly', priority: '0.2' },
   ];
 
   // Ogni pagina compare due volte, una per lingua, e ciascuna dichiara

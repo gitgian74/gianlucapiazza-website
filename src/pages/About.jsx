@@ -260,7 +260,8 @@ export function About() {
                 </div>
             </Section>
 
-            {/* §4.1: sezione nuova «Le quattro aree», un link per pagina servizio.
+            {/* §4.1: sezione nuova «Le quattro aree», un link per pagina servizio
+                (cinque dal blocco 9, con «Project Management Contract e Furniture»).
                 Titolo e titoli delle card della home, riga breve della pagina servizio. */}
             <section aria-labelledby="about-areas" className="px-4 pt-10 md:px-6 md:pt-16">
                 <div className="mx-auto max-w-6xl">

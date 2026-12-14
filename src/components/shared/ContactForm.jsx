@@ -6,6 +6,7 @@ import { Button } from './Button';
 import { createMetaActionTicket, getLeadAttribution, trackSiteEvent } from './tracking';
 import { ANALYTICS_EVENTS } from './analyticsEvents';
 import { TURNSTILE_SITEKEY, turnstileCanSubmit, useTurnstile } from './useTurnstile';
+import { CONTACT_LIMITS, validateContactForm } from '../../lib/contactValidation';
 
 // Modulo di contatto, unico per tutto il sito: pagina Contatti e sezione finale
 // della home (#contatto) usano questo stesso componente, quindi stesso endpoint
@@ -13,8 +14,16 @@ import { TURNSTILE_SITEKEY, turnstileCanSubmit, useTurnstile } from './useTurnst
 // stessi eventi GA4 (decisione di Gian del 12/12/2026, cta-home.md).
 // Le opzioni servono solo a ciò che cambia tra le due pagine.
 // Blocco 4 (proposta §4.3): niente calendario né prenotazione dopo l'invio
-// («metti email e basta», Gian 12/12/2026); niente segnaposto nei campi (erano
-// in inglese e in prima persona singolare: le etichette bastano).
+// («metti email e basta», Gian 12/12/2026).
+// Blocco 9 (testi di Marketing del 14/12/2026, sezione 3): nome e cognome
+// separati, azienda facoltativa, cellulare con prefisso internazionale
+// (facoltativo, obbligatorio solo con il consenso WhatsApp, sempre validato se
+// compilato), casella del consenso WhatsApp non preselezionata, segnaposto
+// nei campi. La validazione è del modulo (noValidate), con i messaggi di
+// Marketing sotto ogni campo; le stesse regole valgono in api/contact.js.
+// Negli eventi di analytics non entra nessun valore dei campi: solo il nome
+// del primo campo toccato, se l'azienda è compilata e la fascia di lunghezza
+// del messaggio.
 // Blocco 6 (punto 1): con Turnstile attivo il bottone d'invio resta disattivato
 // finché il widget non dà un token valido; sotto il bottone una riga di stato
 // (aria-live) dice che la verifica è in corso, oppure che non è riuscita o è
@@ -28,7 +37,22 @@ const messageLengthBucket = (message) =>
 // tu e non finisce nel codice per svista.
 const FALLBACK_EMAIL = import.meta.env.VITE_CONTACT_FALLBACK_EMAIL;
 
-const EMPTY_FORM = { name: '', email: '', company: '', message: '', website: '' };
+const EMPTY_FORM = {
+    firstName: '',
+    lastName: '',
+    email: '',
+    company: '',
+    phone: '',
+    whatsappConsent: false,
+    message: '',
+    website: '',
+};
+
+// Ordine dei campi nel modulo: il primo con un errore riceve il focus.
+const FIELD_ORDER = ['firstName', 'lastName', 'email', 'phone', 'message'];
+
+const inputClass = 'w-full px-6 py-4 bg-input border border-input rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all text-white';
+const labelClass = 'text-sm font-semibold text-muted-foreground ml-1';
 
 /**
  * @param {object} props
@@ -37,7 +61,6 @@ const EMPTY_FORM = { name: '', email: '', company: '', message: '', website: '' 
  * @param {string} [props.placement] aggiunto agli eventi GA4 per sapere da dove arriva il lead
  * @param {boolean} [props.lazyTurnstile] carica Turnstile alla prima interazione con il modulo
  * @param {boolean} [props.showNextStep] mostra la riga t.contact.form.nextStep sotto il pulsante
- * @param {boolean} [props.companyRequired] campo Azienda obbligatorio (modulo completo, §4.3)
  * @param {string} [props.labelledBy] id del titolo che dà il nome al modulo
  */
 export function ContactForm({
@@ -46,12 +69,13 @@ export function ContactForm({
     placement,
     lazyTurnstile = false,
     showNextStep = true,
-    companyRequired = false,
     labelledBy,
 }) {
     const { t } = useLanguage();
     const [formData, setFormData] = React.useState(EMPTY_FORM);
     const [status, setStatus] = React.useState('idle'); // idle, sending, success, error
+    // Errori di validazione: { campo: chiave di t.contact.form.errors }.
+    const [errors, setErrors] = React.useState({});
     const hasTrackedFormStart = React.useRef(false);
     const extra = placement ? { placement } : {};
 
@@ -80,17 +104,45 @@ export function ContactForm({
             });
         }
 
+        const { name, type, checked, value } = e.target;
         setFormData(prev => ({
             ...prev,
-            [e.target.name]: e.target.value
+            [name]: type === 'checkbox' ? checked : value
         }));
+        // L'errore del campo sparisce appena lo si corregge; togliendo il
+        // consenso WhatsApp sparisce anche «inserisci il tuo cellulare».
+        setErrors((prev) => {
+            const next = { ...prev };
+            delete next[name];
+            if (name === 'whatsappConsent' && !checked && next.phone === 'phoneRequired') delete next.phone;
+            return next;
+        });
     };
+
+    // Campo con errore: stato e collegamento al messaggio sotto il campo.
+    const errorId = (field) => `${idPrefix}-${field}-error`;
+    const errorProps = (field) => (errors[field]
+        ? { 'aria-invalid': 'true', 'aria-describedby': errorId(field) }
+        : {});
+    const fieldError = (field) => errors[field] && (
+        <p id={errorId(field)} className="ml-1 text-sm text-red-400">{t.contact.form.errors[errors[field]]}</p>
+    );
 
     const handleSubmit = async (e) => {
         e.preventDefault();
         // Il bottone è già disattivato: questo copre l'invio con Invio da tastiera
         // o da script mentre la verifica non è pronta.
         if (submitBlocked) return;
+        // Validazione del modulo (blocco 9): con un errore non parte nulla, né
+        // la richiesta né gli eventi di invio; il primo campo sbagliato riceve
+        // il focus.
+        const found = validateContactForm(formData);
+        setErrors(found);
+        const firstInvalid = FIELD_ORDER.find((field) => found[field]);
+        if (firstInvalid) {
+            e.currentTarget.elements.namedItem(firstInvalid)?.focus();
+            return;
+        }
         const turnstileToken = TURNSTILE_SITEKEY
             ? (getTurnstileToken() || String(new FormData(e.currentTarget).get('cf-turnstile-response') || ''))
             : '';
@@ -126,6 +178,7 @@ export function ContactForm({
             if (response.ok) {
                 setStatus('success');
                 setFormData(EMPTY_FORM);
+                setErrors({});
                 trackSiteEvent(ANALYTICS_EVENTS.CONTACT_FORM_SUCCESS, {
                     has_company: Boolean(formData.company.trim()),
                     message_length_bucket: messageLengthBucket(formData.message),
@@ -172,26 +225,49 @@ export function ContactForm({
             onFocusCapture={lazyTurnstile ? wakeTurnstile : undefined}
             onPointerDownCapture={lazyTurnstile ? wakeTurnstile : undefined}
             aria-labelledby={labelledBy}
+            noValidate
             className="space-y-6"
         >
             <div className="grid md:grid-cols-2 gap-6">
                 <div className="space-y-2">
-                    <label htmlFor={`${idPrefix}-name`} className="text-sm font-semibold text-muted-foreground ml-1">{t.contact.form.name}</label>
+                    <label htmlFor={`${idPrefix}-firstName`} className={labelClass}>{t.contact.form.firstName}</label>
                     <input
-                        id={`${idPrefix}-name`}
+                        id={`${idPrefix}-firstName`}
                         type="text"
-                        name="name"
-                        value={formData.name}
+                        name="firstName"
+                        value={formData.firstName}
                         onChange={handleChange}
                         required
-                        minLength={2}
-                        maxLength={120}
-                        autoComplete="name"
-                        className="w-full px-6 py-4 bg-input border border-input rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all text-white"
+                        maxLength={CONTACT_LIMITS.firstName}
+                        autoComplete="given-name"
+                        placeholder={t.contact.form.placeholders.firstName}
+                        className={inputClass}
+                        {...errorProps('firstName')}
                     />
+                    {fieldError('firstName')}
                 </div>
                 <div className="space-y-2">
-                    <label htmlFor={`${idPrefix}-email`} className="text-sm font-semibold text-muted-foreground ml-1">{t.contact.form.email}</label>
+                    <label htmlFor={`${idPrefix}-lastName`} className={labelClass}>{t.contact.form.lastName}</label>
+                    <input
+                        id={`${idPrefix}-lastName`}
+                        type="text"
+                        name="lastName"
+                        value={formData.lastName}
+                        onChange={handleChange}
+                        required
+                        maxLength={CONTACT_LIMITS.lastName}
+                        autoComplete="family-name"
+                        placeholder={t.contact.form.placeholders.lastName}
+                        className={inputClass}
+                        {...errorProps('lastName')}
+                    />
+                    {fieldError('lastName')}
+                </div>
+            </div>
+
+            <div className="grid md:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                    <label htmlFor={`${idPrefix}-email`} className={labelClass}>{t.contact.form.email}</label>
                     <input
                         id={`${idPrefix}-email`}
                         type="email"
@@ -199,29 +275,69 @@ export function ContactForm({
                         value={formData.email}
                         onChange={handleChange}
                         required
+                        maxLength={CONTACT_LIMITS.email}
                         autoComplete="email"
-                        className="w-full px-6 py-4 bg-input border border-input rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all text-white"
+                        placeholder={t.contact.form.placeholders.email}
+                        className={inputClass}
+                        {...errorProps('email')}
+                    />
+                    {fieldError('email')}
+                </div>
+                <div className="space-y-2">
+                    <label htmlFor={`${idPrefix}-company`} className={labelClass}>{t.contact.form.company}</label>
+                    <input
+                        id={`${idPrefix}-company`}
+                        type="text"
+                        name="company"
+                        value={formData.company}
+                        onChange={handleChange}
+                        maxLength={CONTACT_LIMITS.company}
+                        autoComplete="organization"
+                        placeholder={t.contact.form.placeholders.company}
+                        className={inputClass}
                     />
                 </div>
             </div>
 
+            {/* Cellulare: facoltativo, obbligatorio solo con il consenso WhatsApp
+                (l'etichetta cambia). Subito sotto, la casella del consenso,
+                facoltativa e non preselezionata. */}
             <div className="space-y-2">
-                <label htmlFor={`${idPrefix}-company`} className="text-sm font-semibold text-muted-foreground ml-1">{t.contact.form.company}</label>
+                <label htmlFor={`${idPrefix}-phone`} className={labelClass}>
+                    {formData.whatsappConsent ? t.contact.form.phoneRequired : t.contact.form.phoneOptional}
+                </label>
                 <input
-                    id={`${idPrefix}-company`}
-                    type="text"
-                    name="company"
-                    value={formData.company}
+                    id={`${idPrefix}-phone`}
+                    type="tel"
+                    name="phone"
+                    value={formData.phone}
                     onChange={handleChange}
-                    required={companyRequired}
-                    maxLength={160}
-                    autoComplete="organization"
-                    className="w-full px-6 py-4 bg-input border border-input rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all text-white"
+                    required={formData.whatsappConsent}
+                    maxLength={CONTACT_LIMITS.phone}
+                    autoComplete="tel"
+                    placeholder={t.contact.form.placeholders.phone}
+                    className={inputClass}
+                    {...errorProps('phone')}
                 />
+                {fieldError('phone')}
+            </div>
+
+            <div className="flex items-start gap-3">
+                <input
+                    id={`${idPrefix}-whatsappConsent`}
+                    type="checkbox"
+                    name="whatsappConsent"
+                    checked={formData.whatsappConsent}
+                    onChange={handleChange}
+                    className="mt-0.5 h-5 w-5 shrink-0 rounded border border-input bg-input accent-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50"
+                />
+                <label htmlFor={`${idPrefix}-whatsappConsent`} className="text-sm text-muted-foreground">
+                    {t.contact.form.whatsappConsent}
+                </label>
             </div>
 
             <div className="space-y-2">
-                <label htmlFor={`${idPrefix}-message`} className="text-sm font-semibold text-muted-foreground ml-1">{t.contact.form.message}</label>
+                <label htmlFor={`${idPrefix}-message`} className={labelClass}>{t.contact.form.message}</label>
                 <textarea
                     id={`${idPrefix}-message`}
                     rows={6}
@@ -229,10 +345,12 @@ export function ContactForm({
                     value={formData.message}
                     onChange={handleChange}
                     required
-                    minLength={10}
-                    maxLength={3000}
-                    className="w-full px-6 py-4 bg-input border border-input rounded-2xl focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 transition-all resize-none text-white"
+                    maxLength={CONTACT_LIMITS.message}
+                    placeholder={t.contact.form.placeholders.message}
+                    className={`${inputClass} resize-none`}
+                    {...errorProps('message')}
                 ></textarea>
+                {fieldError('message')}
             </div>
 
             <div className="sr-only" aria-hidden="true">
@@ -314,7 +432,7 @@ export function ContactForm({
                             <p className="mt-2 text-sm">
                                 <a
                                     className="text-white underline underline-offset-2"
-                                    href={`mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent(t.contact.form.fallbackSubject)}&body=${encodeURIComponent(`${formData.message}\n\n---\n${formData.name}${formData.company ? ` — ${formData.company}` : ''}\n${formData.email}`)}`}
+                                    href={`mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent(t.contact.form.fallbackSubject)}&body=${encodeURIComponent(`${formData.message}\n\n---\n${formData.firstName} ${formData.lastName}${formData.company ? ` — ${formData.company}` : ''}\n${formData.email}${formData.phone ? `\n${formData.phone}` : ''}`)}`}
                                     onClick={() => trackSiteEvent(ANALYTICS_EVENTS.CONTACT_FORM_ERROR, { error_type: 'fallback_mailto_used', ...extra })}
                                 >
                                     {t.contact.form.fallbackLink}

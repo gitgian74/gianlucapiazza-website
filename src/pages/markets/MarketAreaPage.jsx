@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Building2, CalendarDays, Check, ChevronDown, Factory, Store } from 'lucide-react';
+import { ArrowRight, Building2, CalendarDays, Check, ChevronDown, Factory, Sofa, Store } from 'lucide-react';
 import { useLanguage } from '../../hooks/use-language';
 import { LangLink } from '../../components/shared/LangLink';
 import { PageHeader } from '../../components/shared/PageHeader';
@@ -25,6 +25,7 @@ const SERVICE_ICONS = {
     productionSite: Factory,
     commercialOffice: Building2,
     events: CalendarDays,
+    pmContractFurniture: Sofa,
 };
 
 const ctaClass = 'inline-flex min-h-12 items-center gap-2 rounded-lg bg-white px-6 py-3 text-base font-semibold text-slate-950 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:px-8';

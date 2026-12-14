@@ -15,6 +15,9 @@
 //    Texas: nessuna cifra (avviso di §4bis.2). Elenco completo in AMBIGUITA.md.
 //  - Il bottone CTA è quello unico del sito (t.cta.button → /contact), senza
 //    righe introduttive (cta-home.md): qui non ci sono testi CTA.
+//  - Blocco 9 (14/12/2026): nelle 5 aree USA la sezione servizi mostra anche
+//    «Project Management Contract e Furniture» (il testo della pagina dice
+//    «negli USA»); l'area Caraibi resta con le sue tre attività.
 import { MARKET_AREAS } from '../../lib/siteLinks.js';
 import { langPath } from '../../lib/locale.js';
 import { marketAreaMeta } from './marketAreaMeta.js';
@@ -34,7 +37,7 @@ export const marketAreaPages = {
         paths: pathsOf("florida"),
         heroImage: "/images/heroes/miami.jpg",
         // Pagine servizio mostrate (id di servicePageData.js).
-        services: ["salesChannel","productionSite","commercialOffice","events"],
+        services: ["salesChannel","productionSite","commercialOffice","events","pmContractFurniture"],
         // Titolo della sezione zone: chiave di t.markets.page.
         zonesLabel: "zones",
         it: {
@@ -119,7 +122,7 @@ export const marketAreaPages = {
         paths: pathsOf("texas"),
         heroImage: "/images/heroes/san-antonio.jpg",
         // Pagine servizio mostrate (id di servicePageData.js).
-        services: ["salesChannel","productionSite","commercialOffice","events"],
+        services: ["salesChannel","productionSite","commercialOffice","events","pmContractFurniture"],
         // Titolo della sezione zone: chiave di t.markets.page.
         zonesLabel: "zones",
         it: {
@@ -204,7 +207,7 @@ export const marketAreaPages = {
         paths: pathsOf("california"),
         heroImage: "/images/heroes/san-diego.jpg",
         // Pagine servizio mostrate (id di servicePageData.js).
-        services: ["salesChannel","productionSite","commercialOffice","events"],
+        services: ["salesChannel","productionSite","commercialOffice","events","pmContractFurniture"],
         // Titolo della sezione zone: chiave di t.markets.page.
         zonesLabel: "zones",
         it: {
@@ -293,7 +296,7 @@ export const marketAreaPages = {
         paths: pathsOf("tri-state"),
         heroImage: "/images/heroes/new-york.jpg",
         // Pagine servizio mostrate (id di servicePageData.js).
-        services: ["salesChannel","productionSite","commercialOffice","events"],
+        services: ["salesChannel","productionSite","commercialOffice","events","pmContractFurniture"],
         // Titolo della sezione zone: chiave di t.markets.page.
         zonesLabel: "zones",
         it: {
@@ -382,7 +385,7 @@ export const marketAreaPages = {
         paths: pathsOf("nevada"),
         heroImage: null,
         // Pagine servizio mostrate (id di servicePageData.js).
-        services: ["salesChannel","productionSite","commercialOffice","events"],
+        services: ["salesChannel","productionSite","commercialOffice","events","pmContractFurniture"],
         // Titolo della sezione zone: chiave di t.markets.page.
         zonesLabel: "sectors",
         it: {

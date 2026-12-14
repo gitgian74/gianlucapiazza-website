@@ -12,6 +12,7 @@ import {
     Pause,
     Play,
     Route,
+    Sofa,
     Store,
 } from 'lucide-react';
 import { useLanguage } from '../hooks/use-language';
@@ -24,7 +25,8 @@ import { FadeIn } from '../components/vex/FadeIn';
 import { CONTACT_ANCHOR, CONTACT_EMAIL, serviceAreaPath } from '../lib/siteLinks';
 
 // Home riposizionata (proposta §2, variante A). Ordine dei blocchi:
-// hero → fascia di fiducia → chi siamo → quattro aree (#aree / #areas) →
+// hero → fascia di fiducia → chi siamo → le aree (#aree / #areas; cinque card
+// dal blocco 9, con «Project Management Contract e Furniture») →
 // come lavoriamo → esperienza → fascia readiness → sezione finale #contatto
 // con il modulo. I testi stanno in translations.js (t.home) e sono quelli
 // approvati. CTA (decisione di Gian 12/12, cta-home.md): un solo bottone,
@@ -50,12 +52,14 @@ const AREA_ICONS = {
     productionSite: Factory,
     commercialOffice: Building2,
     events: CalendarDays,
+    pmContractFurniture: Sofa,
 };
 const AREA_TRACKING_IDS = {
     salesChannel: 'us_sales_channel',
     productionSite: 'us_production_site',
     commercialOffice: 'us_commercial_office',
     events: 'us_events',
+    pmContractFurniture: 'us_pm_contract_furniture',
 };
 
 // Clic sulla CTA dell'hero: stessa coppia di eventi della vecchia CTA principale,

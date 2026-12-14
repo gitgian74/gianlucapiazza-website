@@ -30,12 +30,12 @@ export function Contact() {
                     transition={{ delay: 0.2 }}
                     className="liquid-glass border-white/20 p-8 md:p-10 shadow-xl shadow-black/20"
                 >
-                    {/* §4.3: «Company / Azienda» obbligatorio nel modulo completo. */}
+                    {/* Blocco 9 (Marketing, 14/12/2026): «Azienda» è facoltativa
+                        anche qui, come nella home. */}
                     <ContactForm
                         idPrefix="contact"
                         submitLabel={t.cta.formSubmit}
                         placement="contact_page"
-                        companyRequired
                     />
                 </Card>
 
