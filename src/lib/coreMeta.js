@@ -11,14 +11,14 @@ export const coreMetaByLang = {
     // Blocco 5: tolte le keywords del vecchio posizionamento («temporary
     // export manager», «partner operativo»), che la proposta non usa più.
     '/': {
-      title: 'Canali di vendita, sedi ed eventi USA | GP & Partners',
+      title: 'Vendite, sedi, uffici, eventi e contract USA | GP & Partners',
       // Fase 4 (testi di Marketing del 14/12/2026, punti 1, 4 e 7):
       // description nuove di home, /services, /projects e /faq; i title restano.
       description: 'Aiutiamo le aziende italiane ed europee a entrare nel mercato USA: vendite, sede produttiva, ufficio, eventi e project management contract. Scrivici.',
     },
     // Indice Servizi: title dalla proposta, §6 (blocco 2).
     '/services': {
-      title: 'Servizi USA: canale, sede, ufficio, eventi | GP & Partners',
+      title: 'Servizi per entrare nel mercato USA | GP & Partners',
       description: 'Cinque attività per entrare nel mercato USA: canale di vendita, sede produttiva, ufficio commerciale, eventi e project management contract.',
     },
     // Esperienza, About, Contatti e FAQ: title e description dalla proposta,
@@ -28,12 +28,12 @@ export const coreMetaByLang = {
       description: 'Sette progetti di distribuzione retail, partnership e tecnologia, senza nomi di clienti: contesto, cosa abbiamo fatto, risultato.',
     },
     '/about': {
-      title: 'About GP & Partners | US Market Entry',
+      title: 'Chi siamo: GP & Partners, mercato USA | GP & Partners',
       description: 'GP & Partners: oltre 18 anni nei mercati internazionali tra Italia, Londra e Stati Uniti. Come lavoriamo e come coordiniamo i progetti USA.',
     },
     '/contact': {
       title: 'Contatti via email o modulo | GP & Partners',
-      description: 'Raccontaci cosa vuoi aprire negli USA: un canale di vendita, una sede produttiva, un ufficio o un evento. Usa il modulo o scrivici via email.',
+      description: 'Raccontaci cosa vuoi fare negli USA: canale di vendita, sede produttiva, ufficio, evento o commessa contract. Usa il modulo o scrivici via email.',
     },
     // Pagina nuova (§5.1): JSON-LD proprio (FAQPage + BreadcrumbList), come
     // le pagine servizio, quindi niente breadcrumb generico in Seo.jsx.
@@ -50,12 +50,12 @@ export const coreMetaByLang = {
   en: {
     // Home: title and description from the repositioning proposal, §6.
     '/': {
-      title: 'US Sales Channels, Sites, Offices & Events | GP & Partners',
+      title: 'US Sales, Sites, Offices, Events & Contract | GP & Partners',
       description: 'We help Italian and European companies enter the US market: sales, production site, office, events and contract project management. Write to us.',
     },
     // Services index: title from the proposal, §6 (block 2).
     '/services': {
-      title: 'Services: US Channel, Site, Office, Events | GP & Partners',
+      title: 'US Services for Market Entry | GP & Partners',
       description: 'Five ways Italian and European companies enter the US market: sales channel, production site, commercial office, events, contract project management.',
     },
     // Experience, About, Contact and FAQ: title and description from the
@@ -70,7 +70,7 @@ export const coreMetaByLang = {
     },
     '/contact': {
       title: 'Contact Us by Email or Form | GP & Partners',
-      description: 'Tell us what you want to open in the US: a sales channel, a production site, an office or an event. Use the form or write to our email.',
+      description: 'Tell us what you want to do in the US: a sales channel, a production site, an office, an event or a contract job. Use the form or write to us.',
     },
     // New page (§5.1): own JSON-LD (FAQPage + BreadcrumbList).
     '/faq': {

@@ -63,7 +63,7 @@ export function Lead({ children, className = '' }) {
 
 // Elenco con filetti e pallino rosso. `plain`: versione stretta senza filetti,
 // per un elenco dentro una riga che ha già i suoi.
-export function DotList({ items, className = '', plain = false }) {
+export function DotList({ items, className = '', plain = false, renderItem }) {
     if (plain) {
         return (
             <ul className={`space-y-2 ${className}`}>
@@ -81,7 +81,7 @@ export function DotList({ items, className = '', plain = false }) {
             {items.map((item) => (
                 <li key={item} className="flex gap-4 py-5">
                     <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-red-text" aria-hidden="true"></span>
-                    <p className="text-base leading-relaxed text-foreground md:text-lg">{item}</p>
+                    <p className="text-base leading-relaxed text-foreground md:text-lg">{renderItem ? renderItem(item) : item}</p>
                 </li>
             ))}
         </ul>

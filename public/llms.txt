@@ -1,6 +1,6 @@
 # GianlucaPiazza.com
 
-> We help Italian companies first, and European companies next, enter the US market by opening a sales channel, offline and online, a production site, a commercial office or a high-level event, coordinating the project end to end with 18+ years of experience in international markets.
+> We help Italian companies first, and European companies next, enter the US market by opening a sales channel, offline and online, a production site, a commercial office, a high-level event or a contract and furniture project, coordinating the project end to end with 18+ years of experience in international markets.
 
 ## Full text
 
@@ -11,11 +11,11 @@
 
 ## Languages
 
-Italian is served at the root; English lives under /en with the same paths — for example
+Italian is served at the root; English lives under /en with the same paths, for example
 https://gianlucapiazza.com/services and https://gianlucapiazza.com/en/services. Every page
 declares reciprocal hreflang and both are listed in the sitemap. The URLs below are the
 Italian ones; prefix any of them with /en for the English version. The exceptions are the
-four service pages and the six market area pages, whose English URLs have English slugs:
+service pages with translated slugs and the six market area pages, whose English URLs have English slugs:
 both URLs are listed below.
 
 ## Core Pages
@@ -24,7 +24,7 @@ both URLs are listed below.
 - [Services](https://gianlucapiazza.com/services): Five ways Italian and European companies enter the US market: sales channel, production site, commercial office, events, contract project management.
 - [Experience](https://gianlucapiazza.com/projects): Seven projects in retail distribution, partnerships and technology, told without client names: context, what we did, outcome.
 - [About](https://gianlucapiazza.com/about): GP & Partners: 18+ years in international markets across Italy, London and the United States. How we work and how we coordinate US projects.
-- [Contact](https://gianlucapiazza.com/contact): Tell us what you want to open in the US: a sales channel, a production site, an office or an event. Use the form or write to our email.
+- [Contact](https://gianlucapiazza.com/contact): Tell us what you want to do in the US: a sales channel, a production site, an office, an event or a contract job. Use the form or write to us.
 - [FAQ: Opening a Presence in the US](https://gianlucapiazza.com/faq): Answers on US sales channels, production sites, offices, events and contract project management: how it works and what to prepare.
 
 ## Service Pages
@@ -49,12 +49,12 @@ both URLs are listed below.
 
 ## Market Areas
 
-- [Opening in Florida](https://gianlucapiazza.com/mercati/florida) (English: https://gianlucapiazza.com/en/markets/florida): Open a US sales channel, production site, commercial office or event in Florida. Miami, South Florida and the state. Write to us.
-- [Opening in Texas](https://gianlucapiazza.com/mercati/texas) (English: https://gianlucapiazza.com/en/markets/texas): Open a US sales channel, production site, commercial office or event in Texas: Dallas-Fort Worth, Houston, San Antonio. Write to us.
-- [Opening in California](https://gianlucapiazza.com/mercati/california) (English: https://gianlucapiazza.com/en/markets/california): Open a US sales channel, production site, commercial office or event in California: Los Angeles, San Diego, Silicon Valley. Write to us.
-- [Opening in the Tri-State area](https://gianlucapiazza.com/mercati/tri-state) (English: https://gianlucapiazza.com/en/markets/tri-state): Open a US sales channel, production site, commercial office or event in the Tri-State area: New York, New Jersey and Connecticut. Write to us.
-- [Opening in Nevada](https://gianlucapiazza.com/mercati/nevada) (English: https://gianlucapiazza.com/en/markets/nevada): Open a US sales channel, production site, commercial office or event in Nevada: Las Vegas, hospitality, food and beverage, trade shows. Write to us.
-- [Caribbean area](https://gianlucapiazza.com/mercati/caraibi) (English: https://gianlucapiazza.com/en/markets/caribbean): Caribbean area: Dominican Republic, Costa Rica, Puerto Rico and Mexico (Yucatán, Cancún). Sales channels, offices and events.
+- [Opening in Florida](https://gianlucapiazza.com/mercati/florida) (English: https://gianlucapiazza.com/en/markets/florida): Sales channel, production site, commercial office, event or contract job in Florida. Miami, South Florida and the state.
+- [Opening in Texas](https://gianlucapiazza.com/mercati/texas) (English: https://gianlucapiazza.com/en/markets/texas): Sales channel, production site, commercial office, event or contract job in Texas: Dallas-Fort Worth, Houston, San Antonio.
+- [Opening in California](https://gianlucapiazza.com/mercati/california) (English: https://gianlucapiazza.com/en/markets/california): Sales channel, production site, commercial office, event or contract job in California: Los Angeles, San Diego, Silicon Valley.
+- [Opening in the Tri-State area](https://gianlucapiazza.com/mercati/tri-state) (English: https://gianlucapiazza.com/en/markets/tri-state): Sales channel, production site, commercial office, event or contract job in the Tri-State area: New York, New Jersey and Connecticut.
+- [Opening in Nevada](https://gianlucapiazza.com/mercati/nevada) (English: https://gianlucapiazza.com/en/markets/nevada): Sales channel, production site, commercial office, event or contract job in Nevada: Las Vegas, hospitality, food and beverage, trade shows.
+- [Caribbean area](https://gianlucapiazza.com/mercati/caraibi) (English: https://gianlucapiazza.com/en/markets/caribbean): Caribbean area: Dominican Republic, Costa Rica, Puerto Rico and Mexico (Yucatán, Cancún). Sales channels, commercial offices and events.
 
 ## Contact
 

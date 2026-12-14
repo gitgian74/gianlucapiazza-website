@@ -10,6 +10,25 @@ import { trackSiteEvent } from '../../components/shared/tracking';
 import { ANALYTICS_EVENTS } from '../../components/shared/analyticsEvents';
 import { servicePages } from '../services/servicePageData';
 import { buildMarketAreaJsonLd, marketAreaPages } from './marketAreaData';
+import { splitSourceLinks } from '../../lib/sourceLinks';
+
+// Correzioni di Marketing alla preview della PR #52 (A4): il nome della fonte
+// dopo «Fonte: » / «Source: » è un link esterno; le parole non cambiano.
+function withSourceLinks(text) {
+    const parts = splitSourceLinks(text);
+    if (parts.length === 1) return text;
+    return parts.map((part) => (part.href ? (
+        <a
+            key={part.text}
+            href={part.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="underline underline-offset-4 transition-colors hover:text-foreground"
+        >
+            {part.text}
+        </a>
+    ) : part.text));
+}
 
 // Pagina area di mercato (blocco 3, proposta §4bis.2). Ordine fisso:
 // H1 + riga sotto → «Perché quest'area» → i servizi in breve, con link alle
@@ -98,7 +117,7 @@ export function MarketAreaPage({ id }) {
 
                 {content.why.length > 0 && (
                     <PageSection id="area-why" title={labels.why} muted={muted('why')}>
-                        <DotList items={content.why} />
+                        <DotList items={content.why} renderItem={withSourceLinks} />
                     </PageSection>
                 )}
 
@@ -123,7 +142,7 @@ export function MarketAreaPage({ id }) {
 
                 {content.faqs.length > 0 && (
                     <PageSection id="area-faq" title={t.services.page.faqs} muted={muted('faqs')}>
-                        <FaqList faqs={content.faqs} />
+                        <FaqList faqs={content.faqs.map(([question, answer]) => [question, withSourceLinks(answer)])} />
                     </PageSection>
                 )}
 

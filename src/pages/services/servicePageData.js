@@ -51,7 +51,7 @@ export const servicePages = {
             problem: 'La maggior parte delle aziende entra negli USA parlando con il primo che risponde. Poi scopre che il canale non regge margini, logistica o il controllo che vuole sul marchio, e a volte l\'esclusiva è già firmata. Il difficile non è trovare una controparte. È scegliere il canale ed essere pronti quando la controparte risponde.',
             experience: 'Abbiamo coordinato progetti di fornitura per grandi catene della GDO americana, seguendo tutto l\'iter di submission del prodotto, la trattativa sul prezzo e il controllo della logistica di distribuzione alla GDO. Online abbiamo lavorato come direttore commerciale e formatore: abbiamo insegnato ai venditori a vendere prodotti digitali partendo dalle cold call e abbiamo lavorato sulla strategia di posizionamento.',
             steps: [
-                { title: 'Intake', text: 'Prodotto o servizio, categoria, margini, obiettivo USA, punto di partenza.' },
+                { title: 'Primo colloquio', text: 'Prodotto o servizio, categoria, margini, obiettivo USA, punto di partenza.' },
                 { title: 'Verifica di readiness', text: 'Prezzi, margini, logistica, compliance, materiali, prove e follow-up: cosa va sistemato prima che qualcuno veda la tua offerta.' },
                 { title: 'Scelta del canale', text: 'Offline (distributore, importatore, agente, broker, retail, hospitality, showroom) e online, con margine e rischi di ciascuno.' },
                 { title: 'Submission e trattativa', text: 'Per le grandi catene della GDO: l\'iter di submission del prodotto, poi la trattativa sul prezzo.' },
@@ -236,7 +236,7 @@ export const servicePages = {
             experience: 'Abbiamo lavorato sugli uffici commerciali dal trovare la location alla transizione dei manager dall\'Italia agli USA, aiutandoli ad adattarsi al modo di lavorare americano.',
             steps: [
                 { title: 'Ruolo dell\'ufficio', text: 'Vendere, assistere, rappresentare, o tutte e tre; i clienti che serve.' },
-                { title: 'Location', text: 'Trovare la location per l\'ufficio.' },
+                { title: 'Sede dell\'ufficio', text: 'Trovare la location per l\'ufficio.' },
                 { title: 'Assetto legale, fiscale e organizzativo', text: 'Con i professionisti specializzati della nostra rete, quando serve.' },
                 { title: 'Manager in transizione', text: 'Trasferimento dei manager dall\'Italia agli USA e supporto per adattarsi al modo di lavorare americano: formazione e affiancamento.' },
                 // Fase 4 (testi di Marketing del 14/12/2026, punto 10): riga SIMEST.
@@ -433,7 +433,7 @@ export const servicePages = {
                 ],
                 [
                     'Chi gestisce importazione e sdoganamento?',
-                    'Li coordiniamo noi, con un customs broker abilitato, della nostra rete o della vostra. Noi teniamo insieme date, documenti e costi.',
+                    'Li coordiniamo noi, con un broker doganale abilitato, della nostra rete o della vostra. Noi teniamo insieme date, documenti e costi.',
                 ],
                 [
                     'Che cos\'è un bonded warehouse e quando serve?',

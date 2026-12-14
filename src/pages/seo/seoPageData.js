@@ -197,7 +197,7 @@ export const seoPages = {
       title: 'Food, beverage e vino negli USA | GP & Partners',
       description: 'Canali USA per food, beverage e vino: importatori, distributori, retail, foodservice. Prezzi, margini e materiali prima di vendere.',
       hero: 'Food, Beverage & Wine USA per Prodotti Italiani',
-      subtitle: 'Portare food, beverage e wine italiani nel mercato americano con canali, materiali e partner coerenti — senza confondere categorie diverse come il caffè.',
+      subtitle: 'Portare food, beverage e wine italiani nel mercato americano con canali, materiali e partner coerenti, senza confondere categorie diverse come il caffè.',
       answer: 'Il food, beverage e wine italiano negli USA richiede più di qualità e origine: servono canale corretto, pricing sostenibile, materiali buyer-ready, chiarezza su importazione, logistica, margini e posizionamento. GP & Partners aiuta a leggere il mercato, qualificare distributori/importatori e preparare conversazioni commerciali credibili. Il caffè non viene infilato genericamente nel F&B: quando è rilevante, ha una traiettoria commerciale dedicata.',
       processTitle: 'Percorso consigliato',
       process: [

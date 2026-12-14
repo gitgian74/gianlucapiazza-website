@@ -26,7 +26,7 @@ def main() -> None:
     # Blocco 5 (proposta §6, §1): meta di default di index.html = home italiana;
     # JSON-LD di sito senza il vecchio posizionamento; niente tag dell'icona
     # touch (iOS cerca da solo il file alla radice, che resta in public/).
-    assert_contains("index.html", "<title>Canali di vendita, sedi ed eventi USA | GP & Partners</title>")
+    assert_contains("index.html", "<title>Vendite, sedi, uffici, eventi e contract USA | GP & Partners</title>")
     # Fase 4 (testi di Marketing del 14/12/2026, punto 1): description nuova della home.
     assert_contains("index.html", "Aiutiamo le aziende italiane ed europee a entrare nel mercato USA: vendite, sede produttiva, ufficio, eventi e project management contract. Scrivici.")
     index_html = read("index.html")
@@ -37,8 +37,8 @@ def main() -> None:
     assert_contains("scripts/generate_seo_html.mjs", "withSiteJsonLd")
 
     # Home riposizionata (blocco 1, proposta §6): title approvato.
-    assert_contains("src/lib/coreMeta.js", "Canali di vendita, sedi ed eventi USA | GP & Partners")
-    assert_contains("src/lib/coreMeta.js", "US Sales Channels, Sites, Offices & Events | GP & Partners")
+    assert_contains("src/lib/coreMeta.js", "Vendite, sedi, uffici, eventi e contract USA | GP & Partners")
+    assert_contains("src/lib/coreMeta.js", "US Sales, Sites, Offices, Events & Contract | GP & Partners")
     assert_contains("index.html", "structured-data-site")
     assert_contains("index.html", "classList.add('js')")
     assert_contains("src/index.css", "html.js .seo-static-fallback")
@@ -89,8 +89,8 @@ def main() -> None:
                    "buildServicePageJsonLd"):
         assert needle in service_data, f"servicePageData.js must contain: {needle}"
     assert_contains("src/App.jsx", "SERVICE_ROUTES")
-    assert_contains("src/lib/coreMeta.js", "Servizi USA: canale, sede, ufficio, eventi | GP & Partners")
-    assert_contains("src/lib/coreMeta.js", "Services: US Channel, Site, Office, Events | GP & Partners")
+    assert_contains("src/lib/coreMeta.js", "Servizi per entrare nel mercato USA | GP & Partners")
+    assert_contains("src/lib/coreMeta.js", "US Services for Market Entry | GP & Partners")
     app = read("src/App.jsx")
     for component in ("MarketResearch", "UsaMarketEntryItalianCompanies", "BusinessDevelopmentUsa", "TemporaryExportManagerUsa", "VendereProdottiItalianiUsa"):
         assert f"<{component}" not in app, f"merged page must not be routed in App.jsx: {component}"

@@ -36,7 +36,7 @@ export const translations = {
     home: {
       hero: {
         title: 'Entrare negli USA è un progetto, non una missione commerciale.',
-        subtitle: 'Aiutiamo le aziende italiane ed europee ad aprire un canale di vendita USA, offline e online, e gestiamo la transizione verso una sede produttiva, un ufficio commerciale o un evento di alto livello.',
+        subtitle: 'Aiutiamo le aziende italiane ed europee ad aprire un canale di vendita USA, offline e online. Gestiamo la transizione verso una sede produttiva o un ufficio commerciale, organizziamo eventi di alto livello e seguiamo le commesse contract e furniture.',
         // Blocco 6, punto 5: etichetta del bottone a icona pausa/riproduci del
         // video (aria-label fissa, lo stato lo dà aria-pressed). Stringa nuova,
         // annotata in AMBIGUITA.md.
@@ -47,7 +47,7 @@ export const translations = {
         'Sei aree di mercato: Florida, Texas, California, Tri-State, Nevada, Caraibi',
         'Un percorso tra Italia, Londra e Stati Uniti'
       ],
-      intro: 'Dopo oltre 18 anni nei mercati internazionali, lavoriamo con aziende italiane ed europee che vogliono entrare nel mercato USA: vendere attraverso il canale giusto, produrre sul suolo americano, aprire un ufficio commerciale, oppure raggiungere le persone giuste in un evento di alto livello. Coordiniamo il progetto per intero (logistica, personale, forniture, finanza e controllo costi) e lavoriamo con professionisti specializzati per ogni area. Da un singolo project manager a un team completo, secondo ciò che serve al progetto.',
+      intro: 'Dopo oltre 18 anni nei mercati internazionali, lavoriamo con aziende italiane ed europee che vogliono entrare nel mercato USA: vendere attraverso il canale giusto, produrre sul suolo americano, aprire un ufficio commerciale, raggiungere le persone giuste in un evento di alto livello, oppure portare a termine una commessa contract o furniture. Coordiniamo il progetto per intero (logistica, personale, forniture, finanza e controllo costi) e lavoriamo con professionisti specializzati per ogni area. Da un singolo project manager a un team completo, secondo ciò che serve al progetto.',
       areas: {
         // Ancora della sezione: la CTA secondaria dell'hero porta qui.
         anchor: 'aree',
@@ -162,8 +162,8 @@ export const translations = {
       // stesse stringhe di home.method.items[4] e [5].
       principles: [
         'Posizionamento chiaro prima di presentarsi a buyer, partner o investitori.',
-        'Network usato con criterio: la relazione giusta vale più di cento contatti generici.',
-        'Decisioni operative: next step, owner, rischio, metrica.',
+        'Rete usata con criterio: la relazione giusta vale più di cento contatti generici.',
+        'Decisioni operative: prossimo passo, responsabile, rischio, metrica.',
         'Niente folklore sul Made in Italy: negli USA contano valore, margine, affidabilità e velocità.',
         'Un solo coordinatore per l\'intero progetto, che lavora con professionisti specializzati per ogni area: legale, fiscale, finanziario, gestionale e organizzativo.',
         'Trend individuati con analisi di mercato approfondite e con l\'esperienza maturata sul campo.'
@@ -247,7 +247,7 @@ export const translations = {
     markets: {
       page: {
         why: 'Perché quest\'area',
-        zones: 'Aree di Intervento',
+        zones: 'Aree di intervento',
         sectors: 'Opportunità per Settore'
       }
     },
@@ -349,7 +349,7 @@ export const translations = {
     // modulo è cta.formSubmit («Invia»), la riga email cta.contactEmailLead.
     contact: {
       title: 'Raccontaci che cosa vuoi aprire negli USA.',
-      subtitle: 'Scrivi due righe. Indica l\'area (canale di vendita, sede produttiva, ufficio commerciale o evento) e a che punto sei.',
+      subtitle: 'Scrivi due righe. Indica l\'area (canale di vendita, sede produttiva, ufficio commerciale, evento o project management contract) e a che punto sei.',
       // §4.3, «Base»: solo città e Stato.
       location: 'Miami, Florida',
       // Blocco 9: etichette, segnaposto, consenso WhatsApp ed errori sono i
@@ -413,7 +413,7 @@ export const translations = {
     },
     footer: {
       // Proposta §2.3 (H9): tagline nuova, colonne Servizi / Guide / Aree di mercato.
-      tagline: 'Gianluca Piazza · Canali di vendita, sedi produttive, uffici commerciali ed eventi negli USA',
+      tagline: 'Gianluca Piazza · Canali di vendita, sedi produttive, uffici commerciali, eventi e project management contract negli USA',
       location: 'Miami, Florida',
       contactTitle: 'Contatti',
       quickLinks: 'Link rapidi',
@@ -603,7 +603,7 @@ export const translations = {
     home: {
       hero: {
         title: 'Entering the US is a project, not a trade mission.',
-        subtitle: 'We help Italian and European companies open a US sales channel, offline and online, and manage the move to a US production site, a commercial office or a high-level event.',
+        subtitle: 'We help Italian and European companies open a US sales channel, offline and online. We manage the move to a US production site or a commercial office, organize high-level events and run contract and furniture jobs.',
         // Block 6, point 5: label of the pause/play icon button of the video
         // (fixed aria-label, the state comes from aria-pressed).
         videoPause: 'Pause video'
@@ -613,7 +613,7 @@ export const translations = {
         'Six market areas: Florida, Texas, California, Tri-State, Nevada, Caribbean',
         'A career across Italy, London and the United States'
       ],
-      intro: 'After 18+ years in international markets, we work with Italian and European companies that want to enter the US market: selling through the right channel, producing on US soil, opening a commercial office, or reaching the right people at a high-level event. We coordinate the project end to end (logistics, staff, supply, finance and cost control) and work with specialist professionals for each area. From a single project manager to a full team, depending on what the project needs.',
+      intro: 'After 18+ years in international markets, we work with Italian and European companies that want to enter the US market: selling through the right channel, producing on US soil, opening a commercial office, reaching the right people at a high-level event, or completing a contract or furniture job. We coordinate the project end to end (logistics, staff, supply, finance and cost control) and work with specialist professionals for each area. From a single project manager to a full team, depending on what the project needs.',
       areas: {
         anchor: 'areas',
         // Phase 4 (Marketing texts of 14/12/2026, point 1): home section
@@ -911,7 +911,7 @@ export const translations = {
     // button is cta.formSubmit ("Send"), the email line cta.contactEmailLead.
     contact: {
       title: 'Tell us what you want to open in the US.',
-      subtitle: 'Send a few lines. Say which area it is (sales channel, production site, commercial office or event) and where you are today.',
+      subtitle: 'Send a few lines. Say which area it is (sales channel, production site, commercial office, event or contract project management) and where you are today.',
       // §4.3, «Base»: city and State only.
       location: 'Miami, Florida',
       // Block 9: labels, placeholders, WhatsApp consent and errors are the
@@ -974,7 +974,7 @@ export const translations = {
     },
     footer: {
       // Proposal §2.3 (H9): new tagline, columns Services / Guides / Market areas.
-      tagline: 'Gianluca Piazza · US sales channels, production sites, commercial offices and events',
+      tagline: 'Gianluca Piazza · US sales channels, production sites, commercial offices, events and contract project management',
       location: 'Miami, Florida',
       contactTitle: 'Contact',
       quickLinks: 'Quick Links',

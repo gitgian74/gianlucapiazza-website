@@ -46,7 +46,7 @@ export const marketAreaPages = {
             // §4bis.1
             h1: "Aprire in Florida",
             // Meta description §4bis.1 senza la frase finale (riga di §4bis.2, punto 1)
-            sub: "Apri un canale di vendita, una sede produttiva, un ufficio o un evento in Florida. Miami, South Florida e lo Stato.",
+            sub: "Apri un canale di vendita, una sede produttiva, un ufficio, un evento o una commessa contract in Florida. Miami, South Florida e lo Stato.",
             why: [
                 // /mercati/miami, elenco «Perché Miami» n. 1
                 "Gateway delle Americhe: una quota rilevante del commercio USA-America Latina passa da qui, ideale per chi vuole un'unica base per servire più mercati.",
@@ -55,7 +55,7 @@ export const marketAreaPages = {
                 // /mercati/miami, elenco «Perché Miami» n. 3. Fase 4 (testi di
                 // Marketing del 14/12/2026, punto 6): «primo aeroporto USA per
                 // merci internazionali nel 2025» al posto della dicitura di prima.
-                "Miami International Airport, primo aeroporto USA per merci internazionali nel 2025: snodo chiave per food & beverage, deperibili e prodotti ad alto valore.",
+                "Miami International Airport, primo aeroporto USA per merci internazionali nel 2025: snodo chiave per food & beverage, deperibili e prodotti ad alto valore. Fonte: Miami International Airport, classifica 2025 su dati ACI, pubblicata a luglio 2026, letta il 14/12/2026.",
                 // /mercati/miami, elenco «Perché Miami» n. 6. Fase 4, punto 6:
                 // tolta la frase dopo i due punti («un ecosistema istituzionale…»).
                 "Camera di Commercio Italo-Americana del Sud-Est (IACCSE) e Consolato d'Italia a Miami.",
@@ -78,15 +78,15 @@ export const marketAreaPages = {
                 // /mercati/miami, FAQ n. 2
                 ["Come trovo un distributore a Miami per il mio prodotto?", "Il percorso più efficace è una selezione mirata di distributori e buyer già attivi nel tuo settore nella Florida del Sud, seguita da incontri qualificati. A Miami la rete della Camera di Commercio Italo-Americana del Sud-Est (IACCSE) e fiere come Art Basel / Design Miami accelerano i contatti giusti."],
                 // /mercati/miami, FAQ n. 3
-                ["Quali settori italiani funzionano meglio a Miami?", "A Miami funzionano soprattutto design e arredo (Design District e Wynwood), moda e food premium (Miami Beach e l'hospitality di alta gamma) e la filiera nautica, con lo yachting di Fort Lauderdale a meno di un'ora. L'aeroporto cargo più trafficato degli USA facilita anche deperibili e food & beverage."],
+                ["Quali settori italiani funzionano meglio a Miami?", "A Miami funzionano soprattutto design e arredo (Design District e Wynwood), moda e food premium (Miami Beach e l'hospitality di alta gamma) e la filiera nautica, con lo yachting di Fort Lauderdale a meno di un'ora. Per chi spedisce in aereo conta anche l'aeroporto: nel 2025 Miami International Airport è stato il primo aeroporto USA per merci internazionali. Fonte: Miami International Airport, classifica 2025 su dati ACI, pubblicata a luglio 2026, letta il 14/12/2026."],
                 // Fase 4 (testi di Marketing del 14/12/2026, punto 6): 5 FAQ
                 // nuove dopo le 2 esistenti, alla lettera. Fonti nel file di
                 // Marketing (Sunbiz, Florida Dept. of Revenue, FDA, PortMiami, MIA).
                 ["Come si costituisce una società in Florida?", "Per una LLC si depositano gli Articles of Organization presso la Division of Corporations della Florida (Sunbiz), online o per posta. La società deve avere un registered agent e un registered office in Florida. Ogni anno si deposita anche l'annual report: per il 2026 il termine era il 1° maggio, con una penale di 400 dollari dopo la scadenza. La forma giuridica giusta la sceglie un avvocato o un commercialista abilitato in Florida, non noi."],
                 ["Devo registrarmi per l'imposta sulle vendite?", "Se vendi beni o servizi tassabili in Florida, devi registrarti come sales and use tax dealer presso il Florida Department of Revenue prima di iniziare l'attività. L'aliquota statale generale è il 6%, e molte contee aggiungono una discretionary sales surtax. Che cosa sia tassabile o esente lo conferma un commercialista."],
                 ["Che cosa chiede la FDA a chi importa alimenti?", "La FDA deve ricevere una prior notice prima che il cibo sia presentato all'importazione. Gli importatori hanno anche obblighi FSMA, come il Foreign Supplier Verification Program, e le etichette devono essere in inglese e veritiere. Ogni prodotto ha requisiti suoi: li verifichiamo con un consulente regolatorio prima della prima spedizione."],
-                ["Quanta merce italiana arriva a PortMiami?", "Nell'anno fiscale 2025 l'Italia è stata il terzo paese per container importati a PortMiami (37.242 TEU) e il quarto per valore delle merci (1,24 miliardi di dollari). Il dato dice che il canale esiste. Non dice se funziona per il tuo prodotto: quello si verifica con prezzi e margini."],
-                ["Per le spedizioni aeree conviene Miami?", "Per le merci internazionali è difficile ignorarla: nel 2025 Miami International Airport è stato il primo aeroporto USA per merci internazionali, secondo la classifica pubblicata dall'aeroporto su dati ACI. Per i deperibili contano anche le regole FDA: prior notice ed etichette."],
+                ["Quanta merce italiana arriva a PortMiami?", "Nell'anno fiscale 2025 l'Italia è stata il terzo paese per container importati a PortMiami (37.242 TEU) e il quarto per valore delle merci (1,24 miliardi di dollari). Il dato dice che il canale esiste. Non dice se funziona per il tuo prodotto: quello si verifica con prezzi e margini. Fonte: PortMiami, Overall Statistics 2025 (miamidade.gov), letto il 14/12/2026."],
+                ["Per le spedizioni aeree conviene Miami?", "Per le merci internazionali è difficile ignorarla: nel 2025 Miami International Airport è stato il primo aeroporto USA per merci internazionali. Fonte: Miami International Airport, classifica 2025 su dati ACI, pubblicata a luglio 2026, letta il 14/12/2026. Per i deperibili contano anche le regole FDA: prior notice ed etichette."],
             ],
         },
         en: {
@@ -95,14 +95,14 @@ export const marketAreaPages = {
             // §4bis.1
             h1: "Opening in Florida",
             // Meta description §4bis.1 senza la frase finale (riga di §4bis.2, punto 1)
-            sub: "Open a US sales channel, production site, commercial office or event in Florida. Miami, South Florida and the state.",
+            sub: "Open a US sales channel, production site, commercial office, event or contract job in Florida. Miami, South Florida and the state.",
             why: [
                 // /mercati/miami, elenco «Perché Miami» n. 1
                 "Gateway of the Americas: a significant share of US-Latin America trade flows through here, ideal for a single base to serve multiple markets.",
                 // /mercati/miami, elenco «Perché Miami» n. 2
                 "PortMiami, the Cruise Capital of the World and cargo gateway of the Americas, with direct lines to Europe and South America for container shippers.",
                 // /mercati/miami, elenco «Perché Miami» n. 3
-                "Miami International Airport, the number one US airport for international freight in 2025: a key node for food & beverage, perishables and high-value goods.",
+                "Miami International Airport, the number one US airport for international freight in 2025: a key node for food & beverage, perishables and high-value goods. Source: Miami International Airport, 2025 ranking based on ACI data, published July 2026, read on 14/12/2026.",
                 // /mercati/miami, elenco «Perché Miami» n. 6 (fase 4: tolta la frase dopo i due punti)
                 "Italy-America Chamber of Commerce Southeast (IACCSE) and the Italian Consulate in Miami.",
             ],
@@ -124,13 +124,13 @@ export const marketAreaPages = {
                 // /mercati/miami, FAQ n. 2
                 ["How do I find a distributor in Miami for my Italian product?", "The most effective route is a targeted shortlist of distributors and buyers already active in your sector across South Florida, followed by qualified meetings. In Miami, the Italy-America Chamber of Commerce Southeast (IACCSE) network and events such as Art Basel / Design Miami speed up the right introductions."],
                 // /mercati/miami, FAQ n. 3
-                ["Which Italian sectors perform best in Miami?", "Design and furniture (Design District and Wynwood), premium fashion and food (Miami Beach and high-end hospitality), and the marine industry — with Fort Lauderdale's yachting cluster less than an hour away — perform best in Miami. The busiest US cargo airport also makes it strong for perishables and food & beverage."],
+                ["Which Italian sectors perform best in Miami?", "Design and furniture (Design District and Wynwood), premium fashion and food (Miami Beach and high-end hospitality), and the marine industry, with Fort Lauderdale's yachting cluster less than an hour away, perform best in Miami. For air freight the airport matters too: in 2025 Miami International Airport was the number one US airport for international freight. Source: Miami International Airport, 2025 ranking based on ACI data, published July 2026, read on 14/12/2026."],
                 // Fase 4 (testi di Marketing del 14/12/2026, punto 6): 5 FAQ nuove.
                 ["How do you set up a company in Florida?", "To form an LLC, you file Articles of Organization with the Florida Division of Corporations (Sunbiz), online or by mail. The company must keep a registered agent and a registered office in Florida. It also files an annual report every year: for 2026 the deadline was May 1, with a USD 400 late fee after that. Choosing the right legal form is a job for a Florida-licensed attorney or accountant, not for us."],
                 ["Do I need to register for sales tax?", "If you sell taxable goods or services in Florida, you must register as a sales and use tax dealer with the Florida Department of Revenue before you start doing business. The general state rate is 6%, and many counties add a discretionary sales surtax. An accountant confirms what is taxable or exempt."],
                 ["What does the FDA require from food importers?", "The FDA must receive prior notice before food is offered for import. Importers also have FSMA duties, such as the Foreign Supplier Verification Program, and labels must be in English and truthful. Every product has its own requirements: we check them with a regulatory consultant before the first shipment."],
-                ["How much Italian cargo reaches PortMiami?", "In fiscal year 2025, Italy was the third country by imported containers at PortMiami (37,242 TEU) and the fourth by value of goods (USD 1.24 billion). The number tells you the channel exists. It does not tell you whether it works for your product: that depends on prices and margins."],
-                ["Is Miami the right choice for air freight?", "For international cargo it is hard to ignore: in 2025 Miami International Airport was the number one US airport for international freight, according to the ranking the airport publishes from ACI data. For perishables, FDA rules also matter: prior notice and labels."],
+                ["How much Italian cargo reaches PortMiami?", "In fiscal year 2025, Italy was the third country by imported containers at PortMiami (37,242 TEU) and the fourth by value of goods (USD 1.24 billion). The number tells you the channel exists. It does not tell you whether it works for your product: that depends on prices and margins. Source: PortMiami, Overall Statistics 2025 (miamidade.gov), read on 14/12/2026."],
+                ["Is Miami the right choice for air freight?", "For international cargo it is hard to ignore: in 2025 Miami International Airport was the number one US airport for international freight. Source: Miami International Airport, 2025 ranking based on ACI data, published July 2026, read on 14/12/2026. For perishables, FDA rules also matter: prior notice and labels."],
             ],
         },
     },
@@ -148,7 +148,7 @@ export const marketAreaPages = {
             // §4bis.1
             h1: "Aprire in Texas",
             // Meta description §4bis.1 senza la frase finale (riga di §4bis.2, punto 1)
-            sub: "Apri un canale di vendita, una sede produttiva, un ufficio o un evento in Texas: Dallas-Fort Worth, Houston, San Antonio.",
+            sub: "Apri un canale di vendita, una sede produttiva, un ufficio, un evento o una commessa contract in Texas: Dallas-Fort Worth, Houston, San Antonio.",
             why: [
                 // /mercati/san-antonio, elenco «Perché San Antonio» n. 1
                 "Snodo del corridoio I-35 USMCA: gran parte del traffico merci tra USA e Messico transita da qui, ideale per logistica e distribuzione nazionale",
@@ -186,7 +186,7 @@ export const marketAreaPages = {
             // §4bis.1
             h1: "Opening in Texas",
             // Meta description §4bis.1 senza la frase finale (riga di §4bis.2, punto 1)
-            sub: "Open a US sales channel, production site, commercial office or event in Texas: Dallas-Fort Worth, Houston, San Antonio.",
+            sub: "Open a US sales channel, production site, commercial office, event or contract job in Texas: Dallas-Fort Worth, Houston, San Antonio.",
             why: [
                 // /mercati/san-antonio, elenco «Perché San Antonio» n. 1
                 "Hub of the I-35 USMCA corridor: a large share of US-Mexico freight passes through here, ideal for logistics and nationwide distribution",
@@ -233,7 +233,7 @@ export const marketAreaPages = {
             // §4bis.1
             h1: "Aprire in California",
             // Meta description §4bis.1 senza la frase finale (riga di §4bis.2, punto 1)
-            sub: "Apri un canale di vendita, una sede produttiva, un ufficio o un evento in California: Los Angeles, San Diego, Silicon Valley.",
+            sub: "Apri un canale di vendita, una sede produttiva, un ufficio, un evento o una commessa contract in California: Los Angeles, San Diego, Silicon Valley.",
             why: [
                 // /mercati/los-angeles, elenco «Perché Los Angeles» n. 1
                 "Primo complesso portuale per container degli USA: i porti di Los Angeles e Long Beach (San Pedro Bay) movimentano insieme circa un terzo del traffico containerizzato nazionale",
@@ -273,7 +273,7 @@ export const marketAreaPages = {
             // §4bis.1
             h1: "Opening in California",
             // Meta description §4bis.1 senza la frase finale (riga di §4bis.2, punto 1)
-            sub: "Open a US sales channel, production site, commercial office or event in California: Los Angeles, San Diego, Silicon Valley.",
+            sub: "Open a US sales channel, production site, commercial office, event or contract job in California: Los Angeles, San Diego, Silicon Valley.",
             why: [
                 // /mercati/los-angeles, elenco «Perché Los Angeles» n. 1
                 "Largest container port complex in the US: the ports of Los Angeles and Long Beach (San Pedro Bay) together handle roughly a third of national containerized trade",
@@ -322,7 +322,7 @@ export const marketAreaPages = {
             // §4bis.1
             h1: "Aprire nella Tri-State area",
             // Meta description §4bis.1 senza la frase finale (riga di §4bis.2, punto 1)
-            sub: "Apri un canale di vendita, una sede produttiva, un ufficio o un evento nella Tri-State area: New York, New Jersey e Connecticut.",
+            sub: "Apri un canale di vendita, una sede produttiva, un ufficio, un evento o una commessa contract nella Tri-State area: New York, New Jersey e Connecticut.",
             why: [
                 // /mercati/new-york, elenco «Perché New York» n. 2
                 "Capitale americana di moda, design e media: dagli showroom del Garment District alle vetrine di lusso di Fifth e Madison Avenue, è il banco di prova decisivo per brand di moda, arredo e lifestyle.",
@@ -362,7 +362,7 @@ export const marketAreaPages = {
             // §4bis.1
             h1: "Opening in the Tri-State area",
             // Meta description §4bis.1 senza la frase finale (riga di §4bis.2, punto 1)
-            sub: "Open a US sales channel, production site, commercial office or event in the Tri-State area: New York, New Jersey and Connecticut.",
+            sub: "Open a US sales channel, production site, commercial office, event or contract job in the Tri-State area: New York, New Jersey and Connecticut.",
             why: [
                 // /mercati/new-york, elenco «Perché New York» n. 2
                 "America's capital of fashion, design and media: from the Garment District showrooms to the luxury windows of Fifth and Madison Avenue, it is the decisive proving ground for fashion, furniture and lifestyle brands.",
@@ -411,7 +411,7 @@ export const marketAreaPages = {
             // §4bis.1
             h1: "Aprire in Nevada",
             // Meta description §4bis.1 senza la frase finale (riga di §4bis.2, punto 1)
-            sub: "Apri un canale di vendita, una sede produttiva, un ufficio o un evento in Nevada: Las Vegas, hospitality, food & beverage, fiere.",
+            sub: "Apri un canale di vendita, una sede produttiva, un ufficio, un evento o una commessa contract in Nevada: Las Vegas, hospitality, food & beverage, fiere.",
             why: [
                 // /mercati/las-vegas, elenco «Perché Las Vegas & Nevada» n. 2, con la sostituzione di §4ter.1 riga 2
                 "Oltre 200 hotel di lusso, tra cui grandi gruppi di resort e casinò che acquistano food & beverage, amenities, design e arredi",
@@ -447,7 +447,7 @@ export const marketAreaPages = {
             // §4bis.1
             h1: "Opening in Nevada",
             // Meta description §4bis.1 senza la frase finale (riga di §4bis.2, punto 1)
-            sub: "Open a US sales channel, production site, commercial office or event in Nevada: Las Vegas, hospitality, food and beverage, trade shows.",
+            sub: "Open a US sales channel, production site, commercial office, event or contract job in Nevada: Las Vegas, hospitality, food and beverage, trade shows.",
             why: [
                 // /mercati/las-vegas, elenco «Perché Las Vegas & Nevada» n. 2, con la sostituzione di §4ter.1 riga 2
                 "Over 200 luxury hotels, including major resort and casino groups that buy food and beverage, amenities, design and furnishings",
@@ -499,7 +499,7 @@ export const marketAreaPages = {
             h1: "Area Caraibi",
             sub: "Repubblica Dominicana, Costa Rica, Porto Rico e Messico (Yucatán, Cancún). Per aziende italiane ed europee che vogliono aprire un canale di vendita, un ufficio commerciale o un evento. Abbiamo già lavorato lì per clienti specifici.",
             why: [
-                "Si parte da Miami. Nell'anno fiscale 2025 la Repubblica Dominicana è stata il primo partner di PortMiami per valore delle merci importate (4,29 miliardi di dollari) e per container esportati (35.620 TEU). Fonte: PortMiami, Overall Statistics 2025.",
+                "Si parte da Miami. Nell'anno fiscale 2025 la Repubblica Dominicana è stata il primo partner di PortMiami per valore delle merci importate (4,29 miliardi di dollari) e per container esportati (35.620 TEU). Fonte: PortMiami, Overall Statistics 2025 (miamidade.gov), letto il 14/12/2026.",
                 "Quattro paesi, non un mercato. Dazi, origine dei prodotti e fisco cambiano da paese a paese, e non li trattiamo come se fossero uguali.",
                 "Qui lavoriamo su tre cose: un canale di vendita, un ufficio commerciale, un evento. Il resto si decide dopo.",
             ],
@@ -522,7 +522,7 @@ export const marketAreaPages = {
             h1: "Caribbean area",
             sub: "Dominican Republic, Costa Rica, Puerto Rico and Mexico (Yucatán, Cancún). For Italian and European companies that want to open a sales channel, a commercial office or an event. We have already worked there for specific clients.",
             why: [
-                "It starts from Miami. In fiscal year 2025 the Dominican Republic was PortMiami's top trade partner by value of imported goods (USD 4.29 billion) and by exported containers (35,620 TEU). Source: PortMiami, Overall Statistics 2025.",
+                "It starts from Miami. In fiscal year 2025 the Dominican Republic was PortMiami's top trade partner by value of imported goods (USD 4.29 billion) and by exported containers (35,620 TEU). Source: PortMiami, Overall Statistics 2025 (miamidade.gov), read on 14/12/2026.",
                 "Four countries, not one market. Duties, product origin and tax change from country to country, and we do not treat them as if they were the same.",
                 "Here we work on three things: a sales channel, a commercial office, an event. The rest comes later.",
             ],

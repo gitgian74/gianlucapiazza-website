@@ -11,6 +11,7 @@ import { alternatePath, langPath, LANGS } from '../src/lib/locale.js';
 import { CONTACT_ANCHOR, CONTACT_EMAIL, GUIDE_PATHS, MARKET_AREAS, serviceAreaPath } from '../src/lib/siteLinks.js';
 import { SERVICE_IDS, buildServicePageJsonLd, servicePages, servicesIndexItems } from '../src/pages/services/servicePageData.js';
 import { FAQ_PATH, buildFaqPageJsonLd, faqGroups } from '../src/pages/faq/faqPageData.js';
+import { splitSourceLinks } from '../src/lib/sourceLinks.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -147,13 +148,23 @@ function buildPageHtml(template, page, lang) {
 // src/pages/markets/MarketAreaPage.jsx (H1 e riga sotto → «Perché quest'area»
 // → servizi con link alle pagine servizio → zone o settori → FAQ → bottone
 // unico). Le sezioni senza voci non compaiono, come nella pagina React.
+// Nome della fonte come link esterno (correzioni Marketing PR #52, A4), come
+// in MarketAreaPage.jsx: stesse parole, stessi URL (src/lib/sourceLinks.js).
+function sourceHtml(text) {
+  return splitSourceLinks(text)
+    .map((part) => (part.href
+      ? `<a href="${escapeAttr(part.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(part.text)}</a>`
+      : escapeHtml(part.text)))
+    .join('');
+}
+
 function renderMarketAreaFallback(id, t, lang) {
   const page = marketAreaPages[id];
   const c = page[lang];
   const labels = t.markets.page;
   const why = c.why.length
     ? `<h2>${escapeHtml(labels.why)}</h2>
-        <ul>${listItems(c.why)}</ul>`
+        <ul>${c.why.map((item) => `<li>${sourceHtml(item)}</li>`).join('')}</ul>`
     : '';
   const services = page.services
     .map((serviceId) => {
@@ -168,7 +179,7 @@ function renderMarketAreaFallback(id, t, lang) {
     : '';
   const faqs = c.faqs.length
     ? `<h2>${escapeHtml(t.services.page.faqs)}</h2>
-        ${c.faqs.map(([question, answer]) => `<article><h3>${escapeHtml(question)}</h3><p>${escapeHtml(answer)}</p></article>`).join('')}`
+        ${c.faqs.map(([question, answer]) => `<article><h3>${escapeHtml(question)}</h3><p>${sourceHtml(answer)}</p></article>`).join('')}`
     : '';
 
   return `
@@ -524,7 +535,7 @@ function renderPrivacyFallback(t, lang) {
         <h1>${escapeHtml(p.title)}</h1>
         <p>${escapeHtml(p.intro)}</p>
         <h2>${escapeHtml(p.controller.title)}</h2>
-        <p>${escapeHtml(p.controller.text)} ${escapeHtml(p.controller.name)}, ${escapeHtml(p.controller.address)} — Email: <a href="mailto:${escapeAttr(p.controller.email)}">${escapeHtml(p.controller.email)}</a></p>
+        <p>${escapeHtml(p.controller.text)} ${escapeHtml(p.controller.name)}, ${escapeHtml(p.controller.address)}. Email: <a href="mailto:${escapeAttr(p.controller.email)}">${escapeHtml(p.controller.email)}</a></p>
         ${section(p.collection)}
         ${section(p.cookies)}
         ${section(p.sharing)}
@@ -715,6 +726,8 @@ function fallbackToText(html) {
   body = body
     .replace(/<\/(h1|h2|h3|p|li|nav|main)>/gi, '\n')
     .replace(/<li>/gi, '- ')
+    // Link seguito da punteggiatura (nome di una fonte): niente spazio prima.
+    .replace(/<\/a>(?=[,.;:])/gi, '')
     .replace(/<[^>]+>/g, ' ')
   body = decodeEntities(body);
   return body
