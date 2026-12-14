@@ -8,7 +8,7 @@ import { LANGS, langPath } from './locale.js';
 
 export const NOT_FOUND_PATH = '/404';
 
-// Le route del sito (23 pagine per lingua), dalla stessa tabella che dà title,
+// Le route del sito (24 pagine per lingua), dalla stessa tabella che dà title,
 // canonical e sitemap. Chiave in minuscolo: React Router confronta i percorsi
 // senza distinguere maiuscole e minuscole, e ignora lo slash finale.
 const KNOWN_ROUTES = new Map(LANGS.flatMap((lang) => Object.keys(META_BY_PATH[lang])

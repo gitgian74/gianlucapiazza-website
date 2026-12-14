@@ -83,6 +83,8 @@ def main() -> None:
                    "Aprire una sede produttiva negli USA", "Opening a production site in the US",
                    "Aprire un ufficio commerciale negli USA", "Opening a US commercial office",
                    "Eventi di alto livello, aziendali e pubblici, negli USA", "High-level corporate and public events in the US",
+                   # Blocco 9: quinta pagina servizio (testi di Marketing del 14/12/2026).
+                   "h1: 'Project Management Contract e Furniture'", "h1: 'Project Management Contract & Furniture'",
                    "buildServicePageJsonLd"):
         assert needle in service_data, f"servicePageData.js must contain: {needle}"
     assert_contains("src/App.jsx", "SERVICE_ROUTES")
@@ -724,6 +726,8 @@ SERVICE_URLS = (
     "/services/sede-produttiva-usa", "/en/services/us-production-site",
     "/services/ufficio-commerciale-usa", "/en/services/us-commercial-office",
     "/services/eventi-usa", "/en/services/us-events",
+    # Blocco 9: stesso slug nelle due lingue.
+    "/services/project-management-contract-furniture", "/en/services/project-management-contract-furniture",
 )
 
 # Blocco 3 (proposta §4bis.1): le 6 aree, coppie IT/EN, e gli H1 approvati.

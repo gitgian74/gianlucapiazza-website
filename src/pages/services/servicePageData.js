@@ -15,8 +15,16 @@ import { langPath, splitLangPath } from '../../lib/locale.js';
 
 const SITE_URL = 'https://gianlucapiazza.com';
 
+//
+// Blocco 9 (14/12/2026): quinta pagina «Project Management Contract e
+// Furniture» e, in ogni pagina, la riga di aggancio del blocco di supporto
+// (`supportLead`). Testi di Marketing, testi-marketing-2026-12-14.md, sezioni 1
+// e 2, alla lettera. Per la pagina nuova Marketing ha consegnato solo titolo,
+// sottotitolo e i 6 blocchi (che stanno nella sezione dei passi): problema,
+// esperienza, «a chi serve» e FAQ non ci sono, e la pagina non li mostra.
+
 /** Ordine delle pagine: lo stesso delle card della home e dell'indice Servizi. */
-export const SERVICE_IDS = ['salesChannel', 'productionSite', 'commercialOffice', 'events'];
+export const SERVICE_IDS = ['salesChannel', 'productionSite', 'commercialOffice', 'events', 'pmContractFurniture'];
 
 export const servicePages = {
     // Proposta §3.1
@@ -50,6 +58,8 @@ export const servicePages = {
                 { title: 'Online e team di vendita', text: 'Strategia di posizionamento, direzione commerciale e formazione dei venditori, anche per vendere partendo dalle cold call.' },
             ],
             audience: 'Aziende italiane, in primo luogo, e poi europee, che vogliono entrare nel mercato USA con un prodotto o servizio pronto da vendere e scegliere il canale con un metodo. Non serve a chi vuole solo una lista di contatti.',
+            // Blocco di supporto (blocco 9): riga di aggancio di questa attività.
+            supportLead: 'Aprire un canale di vendita negli USA porta con sé anche pratiche doganali e commerciali.',
             faqs: [
                 [
                     'Prima offline o online?',
@@ -91,6 +101,8 @@ export const servicePages = {
                 { title: 'Online and sales team', text: 'Positioning strategy, commercial direction, and training of salespeople, including selling starting from cold calls.' },
             ],
             audience: 'Italian companies first, and European companies next, that want to enter the US market with a product or service ready to sell and want to choose the channel with a method. Not for those who only want a contact list.',
+            // Blocco di supporto (blocco 9): riga di aggancio di questa attività.
+            supportLead: 'Opening a sales channel in the US also brings customs and commercial procedures.',
             faqs: [
                 [
                     'Offline or online first?',
@@ -143,6 +155,8 @@ export const servicePages = {
                 { title: 'Avviamento e passaggio di consegne', text: 'Avvio dell\'unità, poi passaggio al team locale.' },
             ],
             audience: 'Aziende italiane, in primo luogo, e poi europee, che vogliono produrre sul suolo americano o lo stanno valutando.',
+            // Blocco di supporto (blocco 9): riga di aggancio di questa attività.
+            supportLead: 'Aprire una sede produttiva negli USA richiede anche pratiche legali, di visto e commerciali.',
             faqs: [
                 [
                     'Sostituite i nostri ingegneri, avvocati e commercialisti?',
@@ -179,6 +193,8 @@ export const servicePages = {
                 { title: 'Start-up and handover', text: 'Start-up of the unit, then handover to the local team.' },
             ],
             audience: 'Italian companies first, and European companies next, that want to produce on US soil or are evaluating it.',
+            // Blocco di supporto (blocco 9): riga di aggancio di questa attività.
+            supportLead: 'Opening a production site in the US also requires legal, visa and commercial procedures.',
             faqs: [
                 [
                     'Do you replace our engineers, lawyers and tax advisors?',
@@ -224,6 +240,8 @@ export const servicePages = {
                 { title: 'Prima fase operativa', text: 'Coordinamento dell\'avvio, con controllo dei costi.' },
             ],
             audience: 'Aziende italiane, in primo luogo, e poi europee, che vogliono una presenza commerciale negli USA.',
+            // Blocco di supporto (blocco 9): riga di aggancio di questa attività.
+            supportLead: 'Aprire un ufficio commerciale negli USA comporta anche pratiche legali, di visto e commerciali.',
             faqs: [
                 [
                     'Aiutate a trovare la location?',
@@ -260,6 +278,8 @@ export const servicePages = {
                 { title: 'First operating phase', text: 'Coordination of the start-up, with cost control.' },
             ],
             audience: 'Italian companies first, and European companies next, that want a commercial presence in the US.',
+            // Blocco di supporto (blocco 9): riga di aggancio di questa attività.
+            supportLead: 'Opening a commercial office in the US also involves legal, visa and commercial procedures.',
             faqs: [
                 [
                     'Do you help find the location?',
@@ -305,6 +325,8 @@ export const servicePages = {
                 { title: 'Il giorno e il follow-up', text: 'Coordinamento sul posto, poi consegna di contatti e prossimi passi.' },
             ],
             audience: 'Aziende italiane, in primo luogo, e poi europee, consorzi compresi, che vogliono presentarsi negli USA con un evento di alto livello, aziendale o pubblico.',
+            // Blocco di supporto (blocco 9): riga di aggancio di questa attività.
+            supportLead: 'Un evento di alto livello negli USA può richiedere anche pratiche doganali per i prodotti e pratiche commerciali.',
             faqs: [
                 [
                     'Che tipo di eventi avete organizzato?',
@@ -341,6 +363,8 @@ export const servicePages = {
                 { title: 'The day and follow-up', text: 'On-site coordination, then contacts and next steps handed over.' },
             ],
             audience: 'Italian companies first, and European companies next, including consortia, that want to present themselves in the US with a high-level event, corporate or public.',
+            // Blocco di supporto (blocco 9): riga di aggancio di questa attività.
+            supportLead: 'A high-level event in the US may also require customs procedures for the products and commercial procedures.',
             faqs: [
                 [
                     'What kind of events have you organised?',
@@ -361,6 +385,59 @@ export const servicePages = {
             ],
         },
     },
+    // Blocco 9: testi di Marketing del 14/12/2026 (sezione 1). I 6 blocchi
+    // sono i `steps`; i campi vuoti non hanno un testo approvato.
+    pmContractFurniture: {
+        id: 'pmContractFurniture',
+        paths: SERVICE_AREA_PATHS.pmContractFurniture,
+        trackingId: 'us_pm_contract_furniture',
+        // Blocco 9b: cucina scura (crediti in SKILLS_USED.md, «Crediti immagini»).
+        // Ancorata in alto: la striscia luminosa resta fra la barra e il titolo.
+        heroImage: '/images/heroes/contract-furniture.jpg',
+        heroImagePosition: 'object-top',
+        relatedGuides: [],
+        relatedAreas: [],
+        // Card dell'indice Servizi: i primi 4 blocchi (non gli ultimi 4).
+        indexItemsFromStart: true,
+        it: {
+            title: 'Project Management Contract e Furniture | GP & Partners',
+            description: 'Project management per contract e furniture negli USA: cucine, armadi e bagni, showroom, meeting con i designer, ville e grandi residenze.',
+            h1: 'Project Management Contract e Furniture',
+            sub: 'Project management per il contract e il furniture negli USA: cucine, armadi e bagni sul lato contract; gestione dello showroom, meeting con i designer, sviluppo di ville e grandi residenze e promozione offline sul lato showroom.',
+            problem: '',
+            experience: '',
+            steps: [
+                { title: 'Contract: cucine, armadi e bagni', text: 'Sul lato contract ci siamo specializzati nella gestione di progetti per cucine, armadi e bagni. Seguiamo il progetto come project manager.' },
+                { title: 'Gestione e organizzazione dello showroom', text: 'Sul lato showroom ci occupiamo della gestione e dell\'organizzazione dello showroom.' },
+                { title: 'Meeting con i designer', text: 'Organizziamo i meeting con i designer.' },
+                { title: 'Ville e grandi residenze', text: 'Gestiamo lo sviluppo di ville e grandi residenze, con arredo sia standard sia su misura.' },
+                { title: 'Promozione offline', text: 'Sul lato showroom seguiamo anche la promozione offline.' },
+                { title: 'Un solo project management', text: 'Contract e showroom hanno un unico punto di riferimento: coordiniamo il lavoro tra chi progetta, chi fornisce e chi segue lo sviluppo.' },
+            ],
+            audience: '',
+            supportLead: 'Nei progetti contract e furniture possono servire anche pratiche doganali e commerciali.',
+            faqs: [],
+        },
+        en: {
+            title: 'Project Management Contract & Furniture | GP & Partners',
+            description: 'Project management for contract and furniture work in the US: kitchens, wardrobes, bathrooms, showroom, designer meetings, villas and large residences.',
+            h1: 'Project Management Contract & Furniture',
+            sub: 'Project management for contract and furniture work in the US: kitchens, wardrobes and bathrooms on the contract side; showroom management, meetings with designers, the development of villas and large residences, and offline promotion on the showroom side.',
+            problem: '',
+            experience: '',
+            steps: [
+                { title: 'Contract: kitchens, wardrobes and bathrooms', text: 'On the contract side, we specialized in managing projects for kitchens, wardrobes and bathrooms. We follow the project as project manager.' },
+                { title: 'Showroom management', text: 'On the showroom side, we manage and organize the showroom.' },
+                { title: 'Meetings with designers', text: 'We organize meetings with designers.' },
+                { title: 'Villas and large residences', text: 'We manage the development of villas and large residences, furnished with standard or custom pieces.' },
+                { title: 'Offline promotion', text: 'On the showroom side, we also handle offline promotion.' },
+                { title: 'One project management', text: 'Contract and showroom work have a single point of contact. We coordinate the work between the designers, the suppliers and the people running the development.' },
+            ],
+            audience: '',
+            supportLead: 'Contract and furniture projects may also call for customs and commercial procedures.',
+            faqs: [],
+        },
+    },
 };
 
 /** Percorso senza prefisso di lingua, come le chiavi dei meta in Seo.jsx. */
@@ -376,17 +453,26 @@ export function serviceMetaKey(id, lang) {
  * dell'ufficio, Obiettivo e pubblico) e, nel servizio 1, che ha sei passi,
  * anche «Verifica di readiness». Usato da src/pages/Services.jsx e dall'HTML
  * statico (scripts/generate_seo_html.mjs).
+ * Blocco 9: la pagina «Project Management Contract e Furniture» non ha un
+ * passo iniziale di inquadramento, quindi elenca i primi quattro blocchi
+ * (`indexItemsFromStart`).
  */
 export const SERVICES_INDEX_ITEM_COUNT = 4;
 
 export function servicesIndexItems(id, lang) {
-    return servicePages[id][lang].steps.slice(-SERVICES_INDEX_ITEM_COUNT).map((step) => step.title);
+    const page = servicePages[id];
+    const steps = page.indexItemsFromStart
+        ? page[lang].steps.slice(0, SERVICES_INDEX_ITEM_COUNT)
+        : page[lang].steps.slice(-SERVICES_INDEX_ITEM_COUNT);
+    return steps.map((step) => step.title);
 }
 
 /**
  * JSON-LD della pagina servizio: Service + FAQPage + BreadcrumbList (brief del
  * blocco 2). Usato sia dalla pagina React sia dall'HTML statico
  * (scripts/generate_seo_html.mjs), così i due non divergono.
+ * Blocco 9: senza FAQ nella pagina il nodo FAQPage non c'è (un FAQPage vuoto
+ * non è valido).
  * `t` è il dizionario della lingua (translations[lang]).
  */
 export function buildServicePageJsonLd(id, lang, t) {
@@ -427,7 +513,7 @@ export function buildServicePageJsonLd(id, lang, t) {
                 },
                 url: pageUrl,
             },
-            {
+            ...(content.faqs.length > 0 ? [{
                 '@type': 'FAQPage',
                 '@id': `${pageUrl}#faq`,
                 inLanguage: lang,
@@ -439,7 +525,7 @@ export function buildServicePageJsonLd(id, lang, t) {
                         text: answer,
                     },
                 })),
-            },
+            }] : []),
             {
                 '@type': 'BreadcrumbList',
                 '@id': `${pageUrl}#breadcrumb`,

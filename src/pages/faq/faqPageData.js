@@ -22,7 +22,9 @@ export const FAQ_PATH = '/faq';
  * `t` è il dizionario della lingua (translations[lang]).
  */
 export function faqGroups(lang, t) {
-    return SERVICE_IDS.map((id) => ({
+    // Blocco 9: una pagina servizio senza FAQ (Project Management Contract e
+    // Furniture) non ha un gruppo.
+    return SERVICE_IDS.filter((id) => servicePages[id][lang].faqs.length > 0).map((id) => ({
         id,
         title: t.home.areas.items.find((item) => item.id === id).title,
         path: servicePages[id].paths[lang],

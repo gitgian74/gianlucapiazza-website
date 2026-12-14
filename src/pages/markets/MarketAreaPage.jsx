@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Building2, CalendarDays, Check, ChevronDown, Factory, Store } from 'lucide-react';
+import { ArrowRight, Building2, CalendarDays, Check, ChevronDown, Factory, Sofa, Store } from 'lucide-react';
 import { useLanguage } from '../../hooks/use-language';
 import { LangLink } from '../../components/shared/LangLink';
 import { PageHeader } from '../../components/shared/PageHeader';
@@ -25,6 +25,7 @@ const SERVICE_ICONS = {
     productionSite: Factory,
     commercialOffice: Building2,
     events: CalendarDays,
+    pmContractFurniture: Sofa,
 };
 
 const ctaClass = 'inline-flex min-h-12 items-center gap-2 rounded-lg bg-white px-6 py-3 text-base font-semibold text-slate-950 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:px-8';
@@ -115,7 +116,7 @@ export function MarketAreaPage({ id }) {
                                     key={serviceId}
                                     className="group relative flex flex-col rounded-[1.5rem] border border-border/60 bg-card p-6 shadow-sm transition-colors focus-within:border-[var(--us-red)]/70 hover:border-[var(--us-red)]/70"
                                 >
-                                    <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--us-red)]/15 text-[var(--us-red)]">
+                                    <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--us-red)]/15 text-red-400">
                                         <Icon size={22} aria-hidden="true" />
                                     </span>
                                     <h3 className="text-lg font-bold leading-tight text-foreground md:text-xl">

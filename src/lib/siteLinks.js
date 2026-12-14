@@ -7,7 +7,11 @@
 // con LangLink (che aggiungerebbe /en una seconda volta).
 // Se le pagine non esistono ancora le creano i blocchi 2 (servizi) e 3 (aree).
 
-/** Le quattro aree servizio, nell'ordine delle card della home. */
+/**
+ * Le aree servizio, nell'ordine delle card della home: le quattro del
+ * riposizionamento e, dal blocco 9 (14/12/2026), «Project Management Contract
+ * e Furniture», che ha lo stesso slug nelle due lingue.
+ */
 export const SERVICE_AREA_PATHS = {
     salesChannel: {
         it: '/services/canale-di-vendita-usa',
@@ -24,6 +28,10 @@ export const SERVICE_AREA_PATHS = {
     events: {
         it: '/services/eventi-usa',
         en: '/en/services/us-events',
+    },
+    pmContractFurniture: {
+        it: '/services/project-management-contract-furniture',
+        en: '/en/services/project-management-contract-furniture',
     },
 };
 
@@ -47,6 +55,7 @@ export const MARKET_AREAS = [
  * lo switch di lingua e gli hreflang, Seo.jsx e scripts/generate_seo_html.mjs.
  * Le pagine fuori registro cambiano solo il prefisso /en.
  * Blocco 2: le quattro pagine servizio. Blocco 3: le sei aree di mercato.
+ * Blocco 9: la quinta pagina servizio (stesso slug, solo il prefisso /en).
  */
 export const LOCALIZED_PAGES = [...Object.values(SERVICE_AREA_PATHS), ...MARKET_AREAS];
 

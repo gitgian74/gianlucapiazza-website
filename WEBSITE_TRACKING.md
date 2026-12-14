@@ -54,6 +54,8 @@ The 12 city pages (/mercati/miami, /en/mercati/miami, …) were replaced by six 
 
 The contact form is one component (`src/components/shared/ContactForm.jsx`) used both on /contact and in the `#contatto` section at the bottom of the home: same endpoint, same events and parameters. The home copy adds `placement: home_contact` to the form events and, since block 4, the Contact page adds `placement: contact_page`, so GA4 can tell the two apart.
 
+Block 9 (14 December 2026): fifth service page "Project Management Contract & Furniture" (/services/project-management-contract-furniture, /en/services/project-management-contract-furniture), `service_id: us_pm_contract_furniture` in `service_card_click` and `cta_click`. The contact form now has first name, last name, mobile phone and an optional WhatsApp consent box; no new event and no new parameter was added. Form events never carry field values: only `field_name` (the name of the first field touched, for example `firstName`), `has_company` (true/false) and `message_length_bucket` (short/medium/long). A submit that fails the form validation sends no request and no submit event.
+
 Block 4 (December 2026): new FAQ page (/faq, /en/faq) collecting the FAQ of the four service pages; /contatti has a 301 to /contact; /blog stays a real 404, and the 404 page links to Services, FAQ and Contact.
 
 Recommended GA4 key events for first reporting cycle (to be marked by the GA4 property owner, not by code):

@@ -9,7 +9,10 @@ export const translations = {
       insights: 'Insights',
       contact: 'Contatti',
       // Link della pagina 404 (blocco 4, proposta §5.1: link a Servizi, FAQ, Contatti).
-      faq: 'FAQ'
+      faq: 'FAQ',
+      // Etichetta (aria-label) del pulsante del menu mobile (blocco 9b, P2.9).
+      openMenu: 'Apri menu',
+      closeMenu: 'Chiudi menu'
     },
     // CTA unica del sito: decisione finale di Gian (12/12/2026, 12:48 e 12:51),
     // file cta-home.md. Tutti i testi CTA stanno qui e solo qui: bottone (menu,
@@ -71,6 +74,12 @@ export const translations = {
             id: 'events',
             title: 'Eventi di alto livello, aziendali e pubblici',
             text: 'Eventi di alto livello organizzati per consorzi del vino e del food, con coordinamento di logistica, personale, forniture ed entertainment.'
+          },
+          // Blocco 9: card di Marketing del 14/12/2026 (testi-marketing-2026-12-14.md, sezione 1).
+          {
+            id: 'pmContractFurniture',
+            title: 'Project Management Contract e Furniture',
+            text: 'Project management per cucine, armadi e bagni sul lato contract. Sul lato showroom gestiamo lo showroom, organizziamo i meeting con i designer, seguiamo lo sviluppo di ville e grandi residenze con arredo standard e su misura e curiamo la promozione offline.'
           }
         ]
       },
@@ -213,6 +222,16 @@ export const translations = {
         steps: 'Come lavoriamo',
         audience: 'A chi serve',
         faqs: 'FAQ'
+      },
+      // Blocco di supporto delle 5 pagine attività (blocco 9; testi di Marketing
+      // del 14/12/2026, sezione 2, versione standard). La riga di aggancio di
+      // ogni attività sta in servicePageData.js (`supportLead`).
+      support: {
+        title: 'Supporto su pratiche legali, doganali, di visto e commerciali',
+        text: 'Con il supporto di team legali e avvocati specializzati, supportiamo anche le pratiche legali, doganali, di visto e commerciali legate al progetto.',
+        badge: 'In evidenza',
+        heading: 'Problem solving',
+        body: 'Quando un progetto si ferma per decisioni aperte, responsabilità poco chiare o parti che non vanno più nella stessa direzione, interveniamo come coordinatori. Guardiamo a che punto è il progetto, individuiamo cosa lo blocca e riportiamo le persone coinvolte attorno a un unico piano.'
       }
     },
     // Pagine area (blocco 3, proposta §4bis.2). «Perché quest'area» è il
@@ -404,11 +423,33 @@ export const translations = {
       subtitle: 'Scrivi due righe. Indica l\'area (canale di vendita, sede produttiva, ufficio commerciale o evento) e a che punto sei.',
       // §4.3, «Base»: solo città e Stato.
       location: 'Miami, Florida',
+      // Blocco 9: etichette, segnaposto, consenso WhatsApp ed errori sono i
+      // testi di Marketing del 14/12/2026 (testi-marketing-2026-12-14.md,
+      // sezione 3), alla lettera. Azienda è sempre facoltativa; il cellulare è
+      // facoltativo, tranne quando è spuntato il consenso WhatsApp.
       form: {
-        name: 'Nome',
+        firstName: 'Nome',
+        lastName: 'Cognome',
         email: 'Email',
-        company: 'Azienda',
+        company: 'Azienda (facoltativo)',
+        phoneOptional: 'Cellulare (facoltativo)',
+        phoneRequired: 'Cellulare (con prefisso internazionale)',
         message: 'Messaggio',
+        placeholders: {
+          firstName: 'Mario',
+          lastName: 'Rossi',
+          email: 'nome@azienda.com',
+          company: 'Nome dell\'azienda',
+          phone: '+39 02 1234 5678',
+          message: 'Raccontaci in breve il tuo progetto'
+        },
+        whatsappConsent: 'Acconsento a essere contattato dal vostro team via WhatsApp per organizzare un meeting.',
+        errors: {
+          required: 'Questo campo è obbligatorio.',
+          email: 'Inserisci un indirizzo email valido.',
+          phone: 'Inserisci il numero con il prefisso internazionale, per esempio +39 o +1.',
+          phoneRequired: 'Per essere contattato via WhatsApp, inserisci il tuo cellulare.'
+        },
         website: 'Sito web',
         privacyNoticePre: "Inviando il modulo accetti il trattamento dei tuoi dati come descritto nell'",
         privacyNoticeLink: 'Informativa privacy',
@@ -421,7 +462,7 @@ export const translations = {
         verifyRetry: 'Riprova',
         // Conferma approvata (proposta §4.3); il modulo è condiviso con la home.
         success: 'Grazie. Abbiamo ricevuto il messaggio e ti rispondiamo via email.',
-        error: 'Non è stato possibile inviare il messaggio. Riprova o scrivi direttamente via email.',
+        error: 'Non è stato possibile inviare il messaggio. Riprova o scrivici a mail@gianlucapiazza.com.',
         fallbackLink: 'Invialo con un clic dalla tua email',
         fallbackSubject: 'Richiesta dal sito gianlucapiazza.com',
         nextStep: 'Descrivi prodotto, canale desiderato e stato attuale: la risposta qualifica priorità, rischi e prossimi passi.'
@@ -500,7 +541,7 @@ export const translations = {
         text: 'Durante la navigazione e l\'utilizzo del sito, possono essere raccolti i seguenti dati:',
         list: [
           "Dati tecnici di navigazione trattati dall’infrastruttura di hosting Vercel e dal proxy Cloudflare (es. indirizzo IP, log di richiesta, orari, user agent, stato della risposta).",
-          "Dati forniti volontariamente dall’utente: nome, email, azienda e messaggio nel modulo di contatto.",
+          "Dati forniti volontariamente dall’utente: nome, cognome, email, azienda, numero di cellulare e messaggio nel modulo di contatto.",
           "Dati di provenienza del contatto, allegati alla richiesta inviata dal modulo: parametri UTM, referrer, pagine di ingresso e un identificativo di sessione. Raccolti solo previo consenso analytics.",
           "Dati aggregati di utilizzo tramite Vercel Web Analytics, previo consenso analytics e senza cookie di terza parte.",
           "Preferenze tecniche salvate nel browser, come scelta della lingua ed esito del banner cookie.",
@@ -551,7 +592,9 @@ export const translations = {
           "Cloudflare, Inc. (Stati Uniti) come CDN e proxy dell’intero dominio: tratta indirizzo IP e dati tecnici di ogni visita, e fornisce il servizio antibot Turnstile sul modulo di contatto.",
           "Google LLC (Stati Uniti) per Google Analytics 4.",
           "Meta Platforms, Inc. (Stati Uniti) per il Pixel, solo previo consenso marketing e solo se il Pixel ID è configurato.",
-          "Resend (Stati Uniti) per il recapito delle email generate dal modulo di contatto, incluse la notifica al Titolare e la conferma inviata all’utente."
+          "Resend (Stati Uniti) per il recapito delle email generate dal modulo di contatto, incluse la notifica al Titolare e la conferma inviata all’utente.",
+          // Blocco 9: nota interna di Marketing del 14/12/2026 (sezione 4).
+          "WhatsApp LLC / WhatsApp Ireland Limited, solo se il contatto avviene via WhatsApp."
         ],
         transfer: 'Alcuni fornitori possono trattare dati fuori da UE/SEE o dal paese dell’utente. Quando richiesto, il trasferimento avviene sulla base di garanzie appropriate, come clausole contrattuali standard, decisioni di adeguatezza, Data Privacy Framework o misure equivalenti disponibili.'
       },
@@ -564,6 +607,12 @@ export const translations = {
           "Preferenze di consenso: fino a modifica, cancellazione dei dati del browser o aggiornamento della versione del consenso.",
           "Dati analytics e marketing: secondo le impostazioni di conservazione dei relativi strumenti, nel rispetto del consenso prestato."
         ]
+      },
+      // Blocco 9: paragrafo di Marketing del 14/12/2026 (testi-marketing-2026-12-14.md,
+      // sezione 4), tale e quale: titoletto in grassetto e testo, in un solo paragrafo.
+      whatsapp: {
+        lead: "Numero di cellulare e contatto via WhatsApp.",
+        text: "Nel modulo di contatto puoi indicarci il tuo numero di cellulare. Lo usiamo per ricontattarti in merito alla richiesta che ci hai inviato. Ti contattiamo via WhatsApp solo se spunti l'apposita casella, che è facoltativa e non preselezionata, e solo per organizzare il meeting che ci hai chiesto. Non usiamo il numero per inviare comunicazioni promozionali. La base giuridica del contatto via WhatsApp è il tuo consenso (art. 6, par. 1, lett. a, GDPR). Puoi revocarlo in qualsiasi momento scrivendo a mail@gianlucapiazza.com; la revoca non pregiudica la liceità dei contatti avvenuti prima. WhatsApp è un servizio di terzi: per gli utenti della Regione europea il fornitore è WhatsApp Ireland Limited, per gli utenti fuori dalla Regione europea, Stati Uniti compresi, è WhatsApp LLC. Se ci scrivi o ti rispondiamo su WhatsApp, il servizio tratta i dati secondo la propria informativa. Il numero di cellulare e l'eventuale consenso WhatsApp sono conservati insieme alla richiesta di contatto, fino a 24 mesi dall'ultimo scambio, salvo obblighi legali o necessità di accertare o difendere un diritto."
       },
       // Blocco 6, punto 8: tolta la sezione sullo strumento AI Market Research
       // (pagina rimossa nel blocco 2); testo originale in AMBIGUITA.md.
@@ -596,7 +645,10 @@ export const translations = {
       insights: 'Insights',
       contact: 'Contact',
       // Link on the 404 page (block 4, proposal §5.1: links to Services, FAQ, Contact).
-      faq: 'FAQ'
+      faq: 'FAQ',
+      // Label (aria-label) of the mobile menu button (block 9b, P2.9).
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu'
     },
     // Single site CTA: Gian's final decision (12/12/2026, 12:48 and 12:51),
     // file cta-home.md. Every CTA text lives here and only here.
@@ -651,6 +703,12 @@ export const translations = {
             id: 'events',
             title: 'High-level corporate and public events',
             text: 'High-level events organised for wine and food consortia, with coordination of logistics, staff, supply and entertainment.'
+          },
+          // Block 9: Marketing card of 14/12/2026 (testi-marketing-2026-12-14.md, section 1).
+          {
+            id: 'pmContractFurniture',
+            title: 'Project Management Contract & Furniture',
+            text: 'Project management for kitchens, wardrobes and bathrooms on the contract side. On the showroom side, we manage the showroom, organize meetings with designers, follow the development of villas and large residences with standard and custom furniture, and handle offline promotion.'
           }
         ]
       },
@@ -792,6 +850,16 @@ export const translations = {
         steps: 'How we work',
         audience: 'Who it is for',
         faqs: 'FAQ'
+      },
+      // Support block of the 5 activity pages (block 9; Marketing texts of
+      // 14/12/2026, section 2, standard version). The hook line of each
+      // activity lives in servicePageData.js (`supportLead`).
+      support: {
+        title: 'Support with legal, customs, visa and commercial procedures',
+        text: 'With the support of legal teams and specialized attorneys, we also support the legal, customs, visa and commercial procedures related to the project.',
+        badge: 'Featured',
+        heading: 'Problem solving',
+        body: 'When a project stalls because decisions stay open, responsibilities are unclear or the parties involved stop moving in the same direction, we step in as coordinators. We look at where the project stands, identify what is blocking it and bring the people involved back around one plan.'
       }
     },
     // Market area pages (block 3, proposal §4bis.2). «Why this area»
@@ -983,11 +1051,33 @@ export const translations = {
       subtitle: 'Send a few lines. Say which area it is (sales channel, production site, commercial office or event) and where you are today.',
       // §4.3, «Base»: city and State only.
       location: 'Miami, Florida',
+      // Block 9: labels, placeholders, WhatsApp consent and errors are the
+      // Marketing texts of 14/12/2026 (testi-marketing-2026-12-14.md, section
+      // 3), verbatim. Company is always optional; the mobile phone is
+      // optional unless the WhatsApp consent box is ticked.
       form: {
-        name: 'Name',
+        firstName: 'First name',
+        lastName: 'Last name',
         email: 'Email',
-        company: 'Company',
+        company: 'Company (optional)',
+        phoneOptional: 'Mobile phone (optional)',
+        phoneRequired: 'Mobile phone (with country code)',
         message: 'Message',
+        placeholders: {
+          firstName: 'John',
+          lastName: 'Smith',
+          email: 'name@company.com',
+          company: 'Company name',
+          phone: '+1 305 555 0100',
+          message: 'Tell us briefly about your project'
+        },
+        whatsappConsent: 'I agree to be contacted by your team on WhatsApp to arrange a meeting.',
+        errors: {
+          required: 'This field is required.',
+          email: 'Enter a valid email address.',
+          phone: 'Enter the number with the country code, for example +1 or +39.',
+          phoneRequired: 'To be contacted on WhatsApp, enter your mobile number.'
+        },
         website: 'Website',
         privacyNoticePre: "By submitting this form you accept the processing of your data as described in the ",
         privacyNoticeLink: 'Privacy Policy',
@@ -1000,8 +1090,7 @@ export const translations = {
         verifyRetry: 'Try again',
         // Approved confirmation (proposal §4.3); the form is shared with the home.
         success: 'Thank you. We have your message and will reply by email.',
-        // «we» voice (00-comune.md, rule 7): «email me» → «email us».
-        error: 'The message could not be sent. Please try again or email us directly.',
+        error: 'The message could not be sent. Please try again or write to us at mail@gianlucapiazza.com.',
         fallbackLink: 'Send it in one click from your email',
         fallbackSubject: 'Enquiry from gianlucapiazza.com',
         nextStep: 'Share product, target channel, and current stage: the reply qualifies priorities, risks, and next steps.'
@@ -1078,7 +1167,7 @@ export const translations = {
         text: 'During navigation and use of the site, the following data may be collected:',
         list: [
           "Technical navigation data processed by the Vercel hosting infrastructure and the Cloudflare proxy (for example IP address, request logs, timestamps, user agent, response status).",
-          "Data voluntarily provided by the user: name, email, company and message in the contact form.",
+          "Data voluntarily provided by the user: first name, last name, email, company, mobile phone number and message in the contact form.",
           "Contact attribution data attached to the request sent through the form: UTM parameters, referrer, landing pages and a session identifier. Collected only after analytics consent.",
           "Aggregated usage data through Vercel Web Analytics, after analytics consent and without third-party cookies.",
           "Technical preferences stored in the browser, such as the chosen language and the cookie banner outcome.",
@@ -1129,7 +1218,9 @@ export const translations = {
           "Cloudflare, Inc. (United States) as CDN and proxy for the whole domain: it processes the IP address and technical data of every visit, and provides the Turnstile anti-bot service on the contact form.",
           "Google LLC (United States) for Google Analytics 4.",
           "Meta Platforms, Inc. (United States) for the Pixel, only after marketing consent and only if the Pixel ID is configured.",
-          "Resend (United States) for delivering the emails generated by the contact form, including the notification to the Controller and the confirmation sent to the user."
+          "Resend (United States) for delivering the emails generated by the contact form, including the notification to the Controller and the confirmation sent to the user.",
+          // Block 9: Marketing internal note of 14/12/2026 (section 4).
+          "WhatsApp LLC / WhatsApp Ireland Limited, only if contact takes place via WhatsApp."
         ],
         transfer: 'Some providers may process data outside the EU/EEA or the user’s country. Where required, transfers rely on appropriate safeguards such as standard contractual clauses, adequacy decisions, the Data Privacy Framework or equivalent available measures.'
       },
@@ -1142,6 +1233,12 @@ export const translations = {
           "Consent preferences: until changed, cleared from the browser or superseded by a new consent version.",
           "Analytics and marketing data: according to the retention settings of the respective tools, in line with the consent given."
         ]
+      },
+      // Block 9: Marketing paragraph of 14/12/2026 (testi-marketing-2026-12-14.md,
+      // section 4), verbatim: bold lead and text, in one paragraph.
+      whatsapp: {
+        lead: "Mobile phone number and contact via WhatsApp.",
+        text: "In the contact form you can give us your mobile phone number. We use it to get back to you about the request you sent us. We contact you on WhatsApp only if you tick the dedicated box, which is optional and not pre-selected, and only to arrange the meeting you asked for. We do not use the number to send promotional messages. The legal basis for contacting you on WhatsApp is your consent (Article 6(1)(a) GDPR). You can withdraw it at any time by writing to mail@gianlucapiazza.com; withdrawal does not affect the lawfulness of contact made before it. WhatsApp is a third-party service: for users in the European Region the provider is WhatsApp Ireland Limited, and for users outside the European Region, including the United States, it is WhatsApp LLC. If you write to us or we reply on WhatsApp, the service processes data under its own privacy policy. The mobile phone number and any WhatsApp consent are kept together with the contact request, for up to 24 months from the last exchange, unless legal obligations apply or a right must be established or defended."
       },
       // Block 6, point 8: section on the AI Market Research tool removed (page
       // removed in block 2); original text in AMBIGUITA.md.

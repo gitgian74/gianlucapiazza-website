@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Building2, CalendarDays, Check, Factory, Store } from 'lucide-react';
+import { ArrowRight, Building2, CalendarDays, Check, Factory, Sofa, Store } from 'lucide-react';
 import { useLanguage } from '../hooks/use-language';
 import { LangLink } from '../components/shared/LangLink';
 import { PageHeader } from '../components/shared/PageHeader';
@@ -17,12 +17,15 @@ import { servicePages, servicesIndexItems } from './services/servicePageData';
 // gli ultimi quattro di «Come lavoriamo»). Tutti i bottoni sono la CTA unica
 // (t.cta.button → /contact, cta-home.md), senza righe introduttive.
 // Stessi testi, stesso ordine nell'HTML statico (generate_seo_html.mjs).
+// Blocco 9: quinta card «Project Management Contract e Furniture» (testi di
+// Marketing del 14/12/2026), stesso componente delle altre.
 
 const AREA_ICONS = {
     salesChannel: Store,
     productionSite: Factory,
     commercialOffice: Building2,
     events: CalendarDays,
+    pmContractFurniture: Sofa,
 };
 
 const ctaClass = 'inline-flex min-h-12 items-center gap-2 rounded-lg bg-white px-6 py-3 text-base font-semibold text-slate-950 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:px-8';
@@ -85,7 +88,7 @@ export function Services() {
                                 key={item.id}
                                 className="group relative flex flex-col rounded-[1.75rem] border border-border/60 bg-card p-6 shadow-sm transition-colors focus-within:border-[var(--us-red)]/70 hover:border-[var(--us-red)]/70 md:p-9"
                             >
-                                <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--us-red)]/15 text-[var(--us-red)]">
+                                <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--us-red)]/15 text-red-400">
                                     <Icon size={24} aria-hidden="true" />
                                 </span>
                                 <h2 className="text-xl font-bold leading-tight text-foreground md:text-2xl">
@@ -145,7 +148,7 @@ export function Services() {
                         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                             {s.problemSolving.items.map((item) => (
                                 <li key={item} className="flex items-start gap-3 text-sm text-muted-foreground">
-                                    <Check size={16} className="mt-0.5 shrink-0 text-[var(--us-red)]" aria-hidden="true" />
+                                    <Check size={16} className="mt-0.5 shrink-0 text-red-400" aria-hidden="true" />
                                     <span>{item}</span>
                                 </li>
                             ))}

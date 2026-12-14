@@ -68,6 +68,15 @@ export function Privacy() {
                                 </section>
                             ))}
 
+                            {/* Blocco 9: paragrafo di Marketing (14/12/2026) su
+                                numero di cellulare e WhatsApp, tale e quale:
+                                titoletto in grassetto e testo, un paragrafo. */}
+                            <section>
+                                <p className="text-muted-foreground leading-relaxed">
+                                    <strong className="font-semibold text-foreground">{t.privacy.whatsapp.lead}</strong> {t.privacy.whatsapp.text}
+                                </p>
+                            </section>
+
                             {/* Rights. La sezione sullo strumento AI Market
                                 Research (pagina rimossa) è stata tolta nel
                                 blocco 6, punto 8. */}

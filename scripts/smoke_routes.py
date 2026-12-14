@@ -32,6 +32,9 @@ STATIC_ROUTES = [
     "/en/services/us-commercial-office",
     "/services/eventi-usa",
     "/en/services/us-events",
+    # Blocco 9: stesso slug nelle due lingue.
+    "/services/project-management-contract-furniture",
+    "/en/services/project-management-contract-furniture",
     "/ricerca-distributori-usa",
     "/us-retail-partnerships",
     "/buyer-readiness-usa",
