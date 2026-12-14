@@ -88,7 +88,7 @@ export function Services() {
                                 key={item.id}
                                 className="group relative flex flex-col rounded-[1.75rem] border border-border/60 bg-card p-6 shadow-sm transition-colors focus-within:border-[var(--us-red)]/70 hover:border-[var(--us-red)]/70 md:p-9"
                             >
-                                <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--us-red)]/15 text-[var(--us-red)]">
+                                <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--us-red)]/15 text-red-400">
                                     <Icon size={24} aria-hidden="true" />
                                 </span>
                                 <h2 className="text-xl font-bold leading-tight text-foreground md:text-2xl">
@@ -148,7 +148,7 @@ export function Services() {
                         <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                             {s.problemSolving.items.map((item) => (
                                 <li key={item} className="flex items-start gap-3 text-sm text-muted-foreground">
-                                    <Check size={16} className="mt-0.5 shrink-0 text-[var(--us-red)]" aria-hidden="true" />
+                                    <Check size={16} className="mt-0.5 shrink-0 text-red-400" aria-hidden="true" />
                                     <span>{item}</span>
                                 </li>
                             ))}

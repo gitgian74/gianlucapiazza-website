@@ -116,7 +116,7 @@ export function MarketAreaPage({ id }) {
                                     key={serviceId}
                                     className="group relative flex flex-col rounded-[1.5rem] border border-border/60 bg-card p-6 shadow-sm transition-colors focus-within:border-[var(--us-red)]/70 hover:border-[var(--us-red)]/70"
                                 >
-                                    <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--us-red)]/15 text-[var(--us-red)]">
+                                    <span className="mb-5 flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--us-red)]/15 text-red-400">
                                         <Icon size={22} aria-hidden="true" />
                                     </span>
                                     <h3 className="text-lg font-bold leading-tight text-foreground md:text-xl">

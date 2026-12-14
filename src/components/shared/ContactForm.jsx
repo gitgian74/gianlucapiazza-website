@@ -28,6 +28,20 @@ import { CONTACT_LIMITS, validateContactForm } from '../../lib/contactValidation
 // finché il widget non dà un token valido; sotto il bottone una riga di stato
 // (aria-live) dice che la verifica è in corso, oppure che non è riuscita o è
 // scaduta, con «Riprova».
+// Blocco 9b (14/12/2026):
+//  - dopo un invio riuscito il token è già stato usato e Turnstile rifà la
+//    verifica: finché c'è il messaggio di successo la riga di stato di
+//    Turnstile resta vuota (prima compariva «Verifica in corso…» accanto al
+//    successo). Alla prima modifica del modulo comincia un messaggio nuovo: il
+//    successo sparisce e lo stato della verifica torna visibile, con
+//    «Riprova» se serve;
+//  - le righe di stato vuote non occupano spazio (empty:…), così gli spazi
+//    tra i blocchi sono tutti uguali; il testo guida (nextStep) sta sotto il
+//    messaggio, prima del bottone;
+//  - sotto il cellulare c'è sempre l'aiuto sul prefisso internazionale: è la
+//    stringa di Marketing dell'errore di formato (errors.phone), non una
+//    copia. Quando quell'errore scatta, la riga compare una volta sola, come
+//    errore.
 
 const messageLengthBucket = (message) =>
     message.length < 250 ? 'short' : message.length < 1000 ? 'medium' : 'long';
@@ -60,7 +74,7 @@ const labelClass = 'text-sm font-semibold text-muted-foreground ml-1';
  * @param {string} [props.submitLabel] testo del pulsante; di default t.cta.formSubmit («Invia»)
  * @param {string} [props.placement] aggiunto agli eventi GA4 per sapere da dove arriva il lead
  * @param {boolean} [props.lazyTurnstile] carica Turnstile alla prima interazione con il modulo
- * @param {boolean} [props.showNextStep] mostra la riga t.contact.form.nextStep sotto il pulsante
+ * @param {boolean} [props.showNextStep] mostra la riga t.contact.form.nextStep sotto il campo del messaggio
  * @param {string} [props.labelledBy] id del titolo che dà il nome al modulo
  */
 export function ContactForm({
@@ -104,6 +118,10 @@ export function ContactForm({
             });
         }
 
+        // Dopo un invio riuscito, la prima modifica apre un messaggio nuovo:
+        // via il messaggio di successo, torna lo stato della verifica.
+        if (status === 'success') setStatus('idle');
+
         const { name, type, checked, value } = e.target;
         setFormData(prev => ({
             ...prev,
@@ -119,11 +137,22 @@ export function ContactForm({
         });
     };
 
-    // Campo con errore: stato e collegamento al messaggio sotto il campo.
+    // Campo con errore: stato e collegamento al messaggio sotto il campo. Se il
+    // campo ha anche una riga di aiuto (helpId), aria-describedby le elenca
+    // entrambe, prima l'errore.
     const errorId = (field) => `${idPrefix}-${field}-error`;
-    const errorProps = (field) => (errors[field]
-        ? { 'aria-invalid': 'true', 'aria-describedby': errorId(field) }
-        : {});
+    const errorProps = (field, helpId) => {
+        const describedBy = [errors[field] && errorId(field), helpId].filter(Boolean).join(' ');
+        return {
+            ...(errors[field] ? { 'aria-invalid': 'true' } : {}),
+            ...(describedBy ? { 'aria-describedby': describedBy } : {}),
+        };
+    };
+    // Aiuto del cellulare: la stringa di errors.phone. Con l'errore di formato
+    // la stessa riga è già mostrata come errore, quindi l'aiuto non si ripete.
+    const phoneHelpId = errors.phone === 'phone' ? undefined : `${idPrefix}-phone-help`;
+    const messageHelpId = showNextStep ? `${idPrefix}-message-help` : undefined;
+    const helpClass = 'ml-1 text-sm text-muted-foreground';
     const fieldError = (field) => errors[field] && (
         <p id={errorId(field)} className="ml-1 text-sm text-red-400">{t.contact.form.errors[errors[field]]}</p>
     );
@@ -317,8 +346,11 @@ export function ContactForm({
                     autoComplete="tel"
                     placeholder={t.contact.form.placeholders.phone}
                     className={inputClass}
-                    {...errorProps('phone')}
+                    {...errorProps('phone', phoneHelpId)}
                 />
+                {phoneHelpId && (
+                    <p id={phoneHelpId} className={helpClass}>{t.contact.form.errors.phone}</p>
+                )}
                 {fieldError('phone')}
             </div>
 
@@ -329,9 +361,9 @@ export function ContactForm({
                     name="whatsappConsent"
                     checked={formData.whatsappConsent}
                     onChange={handleChange}
-                    className="mt-0.5 h-5 w-5 shrink-0 rounded border border-input bg-input accent-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50"
+                    className="h-6 w-6 shrink-0 rounded border border-input bg-input accent-blue-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/50"
                 />
-                <label htmlFor={`${idPrefix}-whatsappConsent`} className="text-sm text-muted-foreground">
+                <label htmlFor={`${idPrefix}-whatsappConsent`} className="pt-0.5 text-sm text-muted-foreground">
                     {t.contact.form.whatsappConsent}
                 </label>
             </div>
@@ -348,8 +380,11 @@ export function ContactForm({
                     maxLength={CONTACT_LIMITS.message}
                     placeholder={t.contact.form.placeholders.message}
                     className={`${inputClass} resize-none`}
-                    {...errorProps('message')}
+                    {...errorProps('message', messageHelpId)}
                 ></textarea>
+                {messageHelpId && (
+                    <p id={messageHelpId} className={helpClass}>{t.contact.form.nextStep}</p>
+                )}
                 {fieldError('message')}
             </div>
 
@@ -366,8 +401,10 @@ export function ContactForm({
                 />
             </div>
 
+            {/* Vuoto finché il widget non disegna qualcosa: senza margine, così
+                non lascia uno spazio doppio sopra il bottone (blocco 9b). */}
             {TURNSTILE_SITEKEY && (
-                <div ref={turnstileRef} className="flex justify-center"></div>
+                <div ref={turnstileRef} className="flex justify-center empty:mb-0"></div>
             )}
 
             <Button
@@ -384,13 +421,16 @@ export function ContactForm({
             {/* Stato della verifica antispam, sotto il bottone (blocco 6, punto 1).
                 «Verifica in corso…» solo da quando il caricamento è partito
                 (blocco 7, punto 1): nella home, prima del primo focus o tocco nel
-                modulo, il bottone è disattivato e la riga resta vuota. */}
+                modulo, il bottone è disattivato e la riga resta vuota.
+                Blocco 9b: vuota anche finché c'è il messaggio di successo (il
+                token nuovo serve solo al messaggio successivo); da vuota non
+                occupa spazio. */}
             {TURNSTILE_SITEKEY && (
-                <div id={verifyStatusId} role="status" aria-live="polite" className="text-center text-sm text-muted-foreground">
-                    {verification === 'loading' && (
+                <div id={verifyStatusId} role="status" aria-live="polite" className="text-center text-sm text-muted-foreground empty:mb-0">
+                    {status !== 'success' && verification === 'loading' && (
                         <p>{t.contact.form.verifying}</p>
                     )}
-                    {(verification === 'error' || verification === 'expired') && (
+                    {status !== 'success' && (verification === 'error' || verification === 'expired') && (
                         <p className="text-red-400">
                             {verification === 'expired' ? t.contact.form.verifyExpired : t.contact.form.verifyError}{' '}
                             <button
@@ -405,10 +445,6 @@ export function ContactForm({
                 </div>
             )}
 
-            {showNextStep && (
-                <p className="text-center text-sm text-muted-foreground">{t.contact.form.nextStep}</p>
-            )}
-
             {/* Informativa al punto di raccolta (art. 13 GDPR): fino a ora
                 l'unico link all'informativa era nel footer. */}
             <p className="text-center text-xs text-muted-foreground">
@@ -419,7 +455,9 @@ export function ContactForm({
                 .
             </p>
 
-            <div role="status" aria-live="polite">
+            {/* Da vuota non occupa spazio: il margine negativo toglie quello
+                lasciato dalla riga sopra (blocco 9b). */}
+            <div role="status" aria-live="polite" className="empty:-mt-6">
                 {status === 'success' && (
                     <div className="text-center">
                         <p className="text-green-400 font-medium">{t.contact.form.success}</p>

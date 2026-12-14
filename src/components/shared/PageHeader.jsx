@@ -2,7 +2,10 @@ import React from 'react';
 import { AnimatedHeading } from '../vex/AnimatedHeading';
 import { FadeIn } from '../vex/FadeIn';
 
-export function PageHeader({ title, subtitle, children, className, backgroundImage, tag }) {
+// imagePosition (blocco 9b): classe object-* per la foto quando il centro non
+// va bene. La foto della pagina PM Contract ha una striscia luminosa in alto:
+// ancorata in alto (object-top) resta fra la barra e il titolo a ogni larghezza.
+export function PageHeader({ title, subtitle, children, className, backgroundImage, imagePosition, tag }) {
     const isShortTitle = typeof title === 'string' && title.length < 60;
 
     return (
@@ -12,7 +15,7 @@ export function PageHeader({ title, subtitle, children, className, backgroundIma
                     <img
                         src={backgroundImage}
                         alt=""
-                        className="w-full h-full object-cover"
+                        className={`w-full h-full object-cover ${imagePosition || ''}`}
                         loading="eager"
                         fetchPriority="high"
                         decoding="async"

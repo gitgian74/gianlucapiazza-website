@@ -391,7 +391,10 @@ export const servicePages = {
         id: 'pmContractFurniture',
         paths: SERVICE_AREA_PATHS.pmContractFurniture,
         trackingId: 'us_pm_contract_furniture',
-        heroImage: '/images/heroes/san-antonio.jpg',
+        // Blocco 9b: cucina scura (crediti in SKILLS_USED.md, «Crediti immagini»).
+        // Ancorata in alto: la striscia luminosa resta fra la barra e il titolo.
+        heroImage: '/images/heroes/contract-furniture.jpg',
+        heroImagePosition: 'object-top',
         relatedGuides: [],
         relatedAreas: [],
         // Card dell'indice Servizi: i primi 4 blocchi (non gli ultimi 4).

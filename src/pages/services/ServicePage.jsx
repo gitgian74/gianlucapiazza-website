@@ -22,9 +22,11 @@ import { buildServicePageJsonLd, servicePages } from './servicePageData';
 // Blocco 9 (testi di Marketing del 14/12/2026):
 //  - dopo «A chi serve» e prima delle FAQ c'è il blocco di supporto, una fascia
 //    a sé uguale in tutte le pagine tranne la riga di aggancio
-//    (content.supportLead); dentro, il box «Problem solving» con bordo sinistro
-//    di 4 px in --us-red, sfondo più chiaro e badge sopra il titoletto (H3).
-//    Nessun bottone nel blocco;
+//    (content.supportLead); dentro, il box «Problem solving» con sfondo più
+//    chiaro e l'etichetta sopra il titoletto (H3). Blocco 9b (review di design,
+//    P2.1): bordo intero sottile e raggio uniforme al posto della barra
+//    laterale di 4 px, etichetta a testo semplice (text-red-300: almeno 5.5:1
+//    anche sulla fascia chiara). Nessun bottone nel blocco;
 //  - le sezioni senza testo non compaiono (la pagina «Project Management
 //    Contract e Furniture» ha solo i 6 blocchi, nella sezione dei passi); lo
 //    sfondo si alterna sulle sezioni presenti. Senza «A chi serve» il bottone
@@ -91,22 +93,29 @@ export function ServicePage({ id }) {
         <>
             <Seo title={content.title} description={content.description} jsonLd={jsonLd} />
             <div className="min-h-screen bg-background pb-12">
-                <PageHeader title={content.h1} subtitle={content.sub} backgroundImage={page.heroImage} />
+                <PageHeader
+                    title={content.h1}
+                    subtitle={content.sub}
+                    backgroundImage={page.heroImage}
+                    imagePosition={page.heroImagePosition}
+                />
 
                 <nav aria-label="Breadcrumb" className="px-4 pt-8 md:px-6">
-                    <ol className="mx-auto flex max-w-6xl flex-wrap items-center text-sm text-muted-foreground">
-                        <li>
+                    {/* Blocco 9b (P2.8): una riga sola; se non ci sta, si tronca
+                        l'ultima voce (la pagina corrente, già nell'H1). */}
+                    <ol className="mx-auto flex max-w-6xl items-center text-sm text-muted-foreground">
+                        <li className="shrink-0">
                             <LangLink to="/" className="underline-offset-4 hover:text-foreground hover:underline">
                                 {t.nav.home}
                             </LangLink>
                         </li>
-                        <li>
+                        <li className="shrink-0">
                             <span className="mx-2" aria-hidden="true">/</span>
                             <LangLink to="/services" className="underline-offset-4 hover:text-foreground hover:underline">
                                 {t.nav.services}
                             </LangLink>
                         </li>
-                        <li aria-current="page" className="text-foreground">
+                        <li aria-current="page" className="min-w-0 truncate text-foreground">
                             <span className="mx-2 text-muted-foreground" aria-hidden="true">/</span>
                             {content.h1}
                         </li>
@@ -132,7 +141,7 @@ export function ServicePage({ id }) {
                         {content.steps.map((step, index) => (
                             <li key={step.title} className="flex gap-5 py-5">
                                 <span
-                                    className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--us-red)]/15 text-sm font-semibold text-[var(--us-red)]"
+                                    className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--us-red)]/15 text-sm font-semibold text-red-400"
                                     aria-hidden="true"
                                 >
                                     {index + 1}
@@ -158,10 +167,8 @@ export function ServicePage({ id }) {
                 <ServiceSection id="service-support" title={support.title} muted={muted('support')}>
                     <p className="text-lg leading-relaxed text-slate-200 md:text-xl">{content.supportLead}</p>
                     <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">{support.text}</p>
-                    <div className="mt-8 rounded-r-2xl border-l-4 border-[var(--us-red)] bg-white/5 p-6 md:p-8">
-                        <p className="inline-flex items-center rounded-full bg-[var(--us-red)]/15 px-3 py-1 text-xs font-semibold text-red-400">
-                            {support.badge}
-                        </p>
+                    <div className="mt-8 rounded-2xl border border-[var(--us-red)]/40 bg-white/5 p-6 md:p-8">
+                        <p className="text-xs font-semibold text-red-300">{support.badge}</p>
                         <h3 className="mt-3 text-xl font-bold tracking-tight text-foreground md:text-2xl">
                             {support.heading}
                         </h3>

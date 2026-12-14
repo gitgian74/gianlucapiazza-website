@@ -197,10 +197,11 @@ export function Home() {
                         <AnimatedHeading
                             text={hero.title}
                             charDelay={14}
-                            className="mb-4 text-[1.625rem] font-normal leading-[1.1] text-white drop-shadow-[0_2px_18px_rgba(2,6,23,0.6)] sm:mb-5 sm:text-4xl sm:leading-[1.08] md:text-5xl xl:text-6xl"
+                            className="mb-4 text-balance text-[1.625rem] font-normal leading-[1.1] text-white drop-shadow-[0_2px_18px_rgba(2,6,23,0.6)] sm:mb-5 sm:text-4xl sm:leading-[1.08] md:text-5xl xl:text-6xl"
                         />
                         <FadeIn delay={700} duration={900}>
-                            <p className="mb-5 max-w-3xl text-sm leading-relaxed text-white/90 drop-shadow-[0_2px_16px_rgba(2,6,23,0.7)] sm:mb-7 sm:text-base md:text-lg">
+                            {/* Blocco 9b (P2.7): 16 px da 390 px di larghezza in su. */}
+                            <p className="mb-5 max-w-3xl text-sm leading-relaxed text-white/90 drop-shadow-[0_2px_16px_rgba(2,6,23,0.7)] min-[390px]:text-base sm:mb-7 md:text-lg">
                                 {hero.subtitle}
                             </p>
                         </FadeIn>
@@ -269,7 +270,7 @@ export function Home() {
                                     key={line}
                                     className="liquid-glass flex items-center gap-4 rounded-2xl border border-white/15 px-5 py-4 md:px-6 md:py-5"
                                 >
-                                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--us-red)]/15 text-[var(--us-red)]">
+                                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--us-red)]/15 text-red-400">
                                         <Icon size={20} aria-hidden="true" />
                                     </span>
                                     <span className="text-sm font-medium leading-snug text-white md:text-base">{line}</span>
@@ -309,7 +310,7 @@ export function Home() {
                                         key={item.id}
                                         className="group relative flex flex-col rounded-[1.75rem] border border-border/60 bg-card p-6 shadow-sm transition-colors focus-within:border-[var(--us-red)]/70 hover:border-[var(--us-red)]/70 md:p-9"
                                     >
-                                        <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--us-red)]/15 text-[var(--us-red)]">
+                                        <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--us-red)]/15 text-red-400">
                                             <Icon size={24} aria-hidden="true" />
                                         </span>
                                         <h3 className="text-xl font-bold leading-tight text-foreground md:text-2xl">
@@ -350,7 +351,7 @@ export function Home() {
                         <ul className="grid gap-x-10 gap-y-2 md:grid-cols-2 lg:grid-cols-3">
                             {method.items.map((line) => (
                                 <li key={line} className="flex gap-4 border-t border-border py-5">
-                                    <Check size={20} className="mt-1 shrink-0 text-[var(--us-red)]" aria-hidden="true" />
+                                    <Check size={20} className="mt-1 shrink-0 text-red-400" aria-hidden="true" />
                                     <span className="text-base leading-relaxed text-slate-200 md:text-lg">{line}</span>
                                 </li>
                             ))}

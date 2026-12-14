@@ -135,7 +135,7 @@ export function Layout({ children }) {
                         <button
                             className="lg:hidden p-2 text-white hover:bg-white/10 rounded-full transition-colors"
                             onClick={() => setIsMenuOpen(!isMenuOpen)}
-                            aria-label={isMenuOpen ? 'Chiudi menu' : 'Apri menu'}
+                            aria-label={isMenuOpen ? t.nav.closeMenu : t.nav.openMenu}
                             aria-expanded={isMenuOpen}
                             aria-controls="mobile-navigation"
                         >
@@ -169,7 +169,7 @@ export function Layout({ children }) {
                                         setIsMenuOpen(false);
                                     }}
                                     className={`flex items-center justify-between p-4 rounded-2xl text-lg font-medium transition-colors ${isActive(link.path)
-                                            ? 'bg-[var(--us-red)]/10 text-[var(--us-red)]'
+                                            ? 'bg-[var(--us-red)]/10 text-red-400'
                                             : 'hover:bg-muted text-foreground'
                                         }`}
                                 >
@@ -221,12 +221,12 @@ export function Layout({ children }) {
                                         href={`mailto:${CONTACT_EMAIL}`}
                                         className="inline-flex items-center gap-2 break-all text-foreground underline decoration-white/30 underline-offset-4 hover:decoration-white"
                                     >
-                                        <Mail size={16} className="shrink-0 text-[var(--us-red)]" aria-hidden="true" />
+                                        <Mail size={16} className="shrink-0 text-red-400" aria-hidden="true" />
                                         {CONTACT_EMAIL}
                                     </a>
                                 </li>
                                 <li className="flex items-center gap-2 text-muted-foreground">
-                                    <MapPin size={16} className="shrink-0 text-[var(--us-red)]" aria-hidden="true" />
+                                    <MapPin size={16} className="shrink-0 text-red-400" aria-hidden="true" />
                                     {t.footer.location}
                                 </li>
                             </ul>

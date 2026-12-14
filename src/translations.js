@@ -9,7 +9,10 @@ export const translations = {
       insights: 'Insights',
       contact: 'Contatti',
       // Link della pagina 404 (blocco 4, proposta §5.1: link a Servizi, FAQ, Contatti).
-      faq: 'FAQ'
+      faq: 'FAQ',
+      // Etichetta (aria-label) del pulsante del menu mobile (blocco 9b, P2.9).
+      openMenu: 'Apri menu',
+      closeMenu: 'Chiudi menu'
     },
     // CTA unica del sito: decisione finale di Gian (12/12/2026, 12:48 e 12:51),
     // file cta-home.md. Tutti i testi CTA stanno qui e solo qui: bottone (menu,
@@ -642,7 +645,10 @@ export const translations = {
       insights: 'Insights',
       contact: 'Contact',
       // Link on the 404 page (block 4, proposal §5.1: links to Services, FAQ, Contact).
-      faq: 'FAQ'
+      faq: 'FAQ',
+      // Label (aria-label) of the mobile menu button (block 9b, P2.9).
+      openMenu: 'Open menu',
+      closeMenu: 'Close menu'
     },
     // Single site CTA: Gian's final decision (12/12/2026, 12:48 and 12:51),
     // file cta-home.md. Every CTA text lives here and only here.

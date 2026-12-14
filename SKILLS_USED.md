@@ -153,3 +153,22 @@ Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/blocco9-pm-co
   - `check-browser-9.py` (195 controlli più prova negativa, Chromium headless con Playwright, rete esterna e `/api/contact` intercettate): modulo su home e Contatti, in italiano e in inglese (etichette, `autocomplete`, `aria-invalid` e `aria-describedby` sugli errori, focus sul primo campo sbagliato, i 5 casi del brief più email non valida ed errore del server); nessun valore dei campi nelle richieste a GA4, Meta e Vercel; box «Problem solving» (bordo sinistro di 4 px in `--us-red`, badge sopra l'H3, nessun link) e sfondo alternato nelle 5 pagine attività.
 - Guardate a occhio quattro schermate prese dal test: box di supporto, pagina nuova intera, modulo con un errore, card della home.
 - humanize-copy: non usata. I testi vengono dal file di Marketing del 14/12/2026, alla lettera; le uniche frasi mie sono le due voci di lista della privacy in inglese, annotate in AMBIGUITA.md (blocco 9).
+
+## Blocco 9b — Nuova foto hero della pagina PM Contract, P2 della review di design, stato del modulo dopo l'invio (14/12/2026)
+
+Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/blocco9-pm-contract. Skill richieste dal brief comune (regola 11):
+
+- frontend-design, web-design-guidelines, react-best-practices, a11y-audit: non presenti in `~/.claude/skills` (ricontrollato: skill Blender, GP e unslop), quindi non usate. Le modifiche grafiche sono quelle elencate nella review di design del blocco 9 (righe P0.1 e P2.1–P2.9), con le misure obiettivo scritte lì.
+- Controlli equivalenti con script non nel repo, in `.cache/verifica-blocco-9b/`:
+  - `check-browser-9b.py` (88 controlli, Chromium headless con Playwright, rete esterna bloccata): contrasto a pixel di H1, sottotitolo e voci della barra sulla foto nuova a 1440×900 e 390×844; P2.1–P2.9 misurati nel DOM (bordi, raggi, colori, spazi del modulo, casella 24×24, aiuto del cellulare, righe dell'H1, briciole di pane, etichette del menu); stati del modulo con Turnstile finto a comando (caricamento, token, invio, successo, errore, retry, scadenza). Lanciato prima delle modifiche dà 50 NO: è la prova che i controlli sanno fallire;
+  - `prepara-foto.mjs` e `zoom-loghi.mjs`: ritaglio e controllo dei marchi sulla foto.
+- Guardate a occhio le schermate prese dal test: hero della pagina PM a 1440 e a 390, riquadro di supporto, modulo, modulo dopo l'invio, hero della home a 390 con il banner cookie.
+- humanize-copy: non usata. Nessun testo di Marketing nuovo: le sole stringhe nuove sono le due etichette del pulsante del menu chieste dal brief (annotate in AMBIGUITA.md, blocco 9b).
+
+## Crediti immagini
+
+| File | Soggetto | Autore | Fonte | Licenza | Scaricata il | Lavorazione |
+|---|---|---|---|---|---|---|
+| `public/images/heroes/contract-furniture.jpg` | Cucina scura con pensili, luce sotto i pensili e piano in marmo (visualizzazione 3D) | Bilal Mansuri | Pexels, https://www.pexels.com/photo/photograph-of-a-kitchen-13722891/ | Pexels License (uso commerciale ammesso, attribuzione non obbligatoria) | 14/12/2026 | Originale 2000×2500 verticale. Ritaglio orizzontale 16:9 (fascia y 644–1769), ridotto a 1280×720, JPEG baseline con ffmpeg come le altre foto hero. Coperto il marchio stampato sul ceppo dei coltelli (unico marchio visibile; controllati piano cottura, rubinetto, prese e manici). |
+
+Le altre foto di `public/images/heroes/` erano già nel repo senza una scheda dei crediti: non ho dati per compilarla.
