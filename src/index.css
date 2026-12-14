@@ -3,11 +3,85 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ── Carattere (design fase 3, P1.6) ─────────────────────────────────────────
+   Libre Franklin (licenza OFL, public/fonts/libre-franklin/OFL.txt), un file
+   variabile per insieme di caratteri, servito dal sito: nessuna chiamata a
+   terzi. Si usano tre pesi: 400 (H1 e testo), 500 (etichette, bottoni, link),
+   700 (H2, H3). unicode-range come Google Fonts: il browser scarica il file
+   latin-ext solo se la pagina ha un carattere di quell'insieme. Il file latin
+   è precaricato in index.html (e quindi in ogni pagina statica generata). */
+@font-face {
+  font-family: "Libre Franklin";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/libre-franklin/libre-franklin-latin-ext-var.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Libre Franklin";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/libre-franklin/libre-franklin-latin-var.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Fallback metrico: finché Libre Franklin non è arrivato (font-display: swap)
+   il testo è in Arial, corretto in larghezza e in altezza perché occupi lo
+   stesso spazio: quando il font arriva le righe non si spostano (CLS).
+   Valori misurati con .cache/verifica-design-fase3/metriche-font.py su un
+   testo vero del sito: rapporto di larghezza con Arial 1,0327 (peso 400) e
+   0,9901 (peso 700); ascendente 0,966 em, discendente 0,246 em. */
+@font-face {
+  font-family: "Libre Franklin Fallback";
+  font-style: normal;
+  font-weight: 400 500;
+  src: local("Arial"), local("ArialMT");
+  size-adjust: 103.27%;
+  ascent-override: 93.54%;
+  descent-override: 23.82%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Libre Franklin Fallback";
+  font-style: normal;
+  font-weight: 700;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 99.01%;
+  ascent-override: 97.57%;
+  descent-override: 24.85%;
+  line-gap-override: 0%;
+}
+
+@theme {
+  --font-sans: "Libre Franklin", "Libre Franklin Fallback", ui-sans-serif, system-ui, sans-serif;
+
+  /* ── Scala tipografica (design fase 3): al massimo 7 corpi per pagina ──────
+     A 1440: 14 (text-sm) · 16 (text-base) · 18 (text-lg) · 20 (text-xl) ·
+     24 (text-2xl) · 32 (text-3xl) e il corpo dell'H1: 60 (text-6xl), 48
+     (text-5xl) per i titoli lunghi, 40 (text-4xl) per i più lunghi.
+     A 390: 14 · 16 · 18 · 20 · 24 e il corpo dell'H1: 32, 28 o 26.
+     text-3xl e text-4xl sono ridefiniti qui (erano 30 e 36 px). text-xs
+     (12 px) resta solo nel banner dei cookie. */
+  --text-3xl: 2rem;
+  --text-3xl--line-height: 1.2;
+  --text-4xl: 2.5rem;
+  --text-4xl--line-height: 1.1;
+}
+
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
+  /* Raggi degli angoli (design fase 3): due valori in tutto il sito, 16 px
+     (--radius: bottoni, campi, riquadri) e pieno (rounded-full: pillole,
+     cerchi). Ogni classe rounded-sm … rounded-3xl dà lo stesso raggio. */
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
   --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-xl: var(--radius);
+  --radius-2xl: var(--radius);
+  --radius-3xl: var(--radius);
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -15,11 +89,9 @@
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
 
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
+  --color-red-text: var(--red-text);
 
   --color-secondary: var(--secondary);
   --color-secondary-foreground: var(--secondary-foreground);
@@ -27,125 +99,69 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
 
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-
-  --color-destructive: var(--destructive);
   --color-border: var(--border);
+  --color-field: var(--field-border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 }
 
 :root {
   --radius: 1rem;
-  /* Generously rounded corners */
 
-  /* Modern Palette - Dark Mode Default (Deep Blue/Gray base) */
-  --background: #0f172a;
-  /* Slate 900 */
+  /* Ritmo verticale (design fase 3): lo spazio sopra e sotto ogni sezione,
+     56 px sui telefoni e 80 px da 768 px in su (classi section-y, section-t,
+     section-b più sotto). */
+  --section-gap: 3.5rem;
+
+  /* ── Palette «Notturno rifinito» (design fase 3) ──────────────────────────
+     Tutti i colori del sito partono da qui. */
+  --background: #0a1022;
+  /* fondo della pagina */
+  --card: #0f172a;
+  /* superficie: fasce alterne, campi del modulo, menu, piede */
   --foreground: #f8fafc;
-  /* Slate 50 */
-
-  --card: #1e293b;
-  /* Slate 800 */
+  /* testo (18,08:1 sul fondo) */
   --card-foreground: #f8fafc;
+  --muted-foreground: #94a3b8;
+  /* testo secondario (7,38:1 sul fondo) */
 
-  --popover: #1e293b;
-  --popover-foreground: #f8fafc;
-
-  --primary: #E30613;
-  /* GP & Partners brand red */
+  --primary: #e30613;
+  /* rosso del marchio: SOLO azioni (fondo dei bottoni, bordo al passaggio
+     del puntatore). Mai per testi, numeri, icone o decorazioni. */
   --primary-foreground: #ffffff;
-  --us-red: #E30613;
-  --us-red-foreground: #ffffff;
+  --red-text: #ff6467;
+  /* rosso per testi, numeri, icone e segni su fondo scuro (6,55:1 sul fondo,
+     6,18:1 sulla superficie) */
+
+  --field-border: #64748b;
+  /* bordo dei campi del modulo (3,98:1 sul fondo) */
+  --border: #334155;
+  /* filetti */
+  --input: #334155;
+  --ring: #f8fafc;
 
   --secondary: #334155;
-  /* Slate 700 */
   --secondary-foreground: #f8fafc;
-
   --muted: #334155;
-  --muted-foreground: #94a3b8;
-  /* Slate 400 */
-
-  --accent: #1e293b;
-  --accent-foreground: #E30613;
-
-  --destructive: #ef4444;
-  --destructive-foreground: #ffffff;
-
-  --border: #334155;
-  --input: #334155;
-  --ring: #E30613;
-
-  --chart-1: #3b82f6;
-  --chart-2: #60a5fa;
-  --chart-3: #93c5fd;
-  --chart-4: #bfdbfe;
-  --chart-5: #dbeafe;
-
-  --sidebar: #0f172a;
-  --sidebar-foreground: #f8fafc;
-  --sidebar-primary: #E30613;
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: #1e293b;
-  --sidebar-accent-foreground: #f8fafc;
-  --sidebar-border: #334155;
-  --sidebar-ring: #E30613;
+  /* fondo al passaggio del puntatore su voci di menu e bottoni secondari */
 }
 
-.light {
-  /* Modern Palette - Light Mode (Clean, Airy) */
-  --background: #ffffff;
-  /* Pure White */
-  --foreground: #0f172a;
-  /* Slate 900 */
+@media (min-width: 768px) {
+  :root {
+    --section-gap: 5rem;
+  }
+}
 
-  --card: #ffffff;
-  --card-foreground: #0f172a;
+@utility section-y {
+  padding-block: var(--section-gap);
+}
 
-  --popover: #ffffff;
-  --popover-foreground: #0f172a;
+@utility section-t {
+  padding-top: var(--section-gap);
+}
 
-  --primary: #E30613;
-  /* GP & Partners brand red */
-  --primary-foreground: #ffffff;
-  --us-red: #E30613;
-  --us-red-foreground: #ffffff;
-
-  --secondary: #f1f5f9;
-  /* Slate 100 */
-  --secondary-foreground: #0f172a;
-
-  --muted: #f1f5f9;
-  --muted-foreground: #64748B;
-
-  --accent: #f1f5f9;
-  --accent-foreground: #0f172a;
-
-  --destructive: #ef4444;
-  --destructive-foreground: #ffffff;
-
-  --border: #e2e8f0;
-  /* Slate 200 */
-  --input: #e2e8f0;
-  --ring: #E30613;
-
-  --radius: 1rem;
+@utility section-b {
+  padding-bottom: var(--section-gap);
 }
 
 @layer base {
@@ -153,11 +169,10 @@
     @apply border-border outline-ring/50;
   }
 
-
-html {
-  background-color: #0f172a; /* match dark bg — fixes iOS Safari overscroll bounce */
-  overscroll-behavior: none;
-}
+  html {
+    background-color: var(--background); /* come il fondo: niente stacco nel rimbalzo di Safari su iOS */
+    overscroll-behavior: none;
+  }
 
   body {
     @apply bg-background text-foreground antialiased;
@@ -166,24 +181,10 @@ html {
 }
 
 @layer utilities {
-  .card-hover {
-    @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:shadow-primary/10 border border-transparent hover:border-border/50;
-  }
-
-  .glass-nav {
-    @apply bg-background/70 backdrop-blur-xl border-b border-border/10 supports-[backdrop-filter]:bg-background/60;
-  }
-
-  .glass-card {
-    @apply bg-card/80 backdrop-blur-md border border-white/10 shadow-lg;
-  }
-
+  /* Filetto rosso che sfuma verso destra (testata e piede): è un segno, non
+     un'azione, quindi usa il rosso dei testi. */
   .us-red-rule {
-    background: linear-gradient(90deg, var(--us-red), rgba(227, 6, 19, 0));
-  }
-
-  .us-red-glow {
-    box-shadow: 0 24px 80px rgba(227, 6, 19, 0.24);
+    background: linear-gradient(90deg, var(--red-text), rgb(255 100 103 / 0));
   }
 
   .liquid-glass {

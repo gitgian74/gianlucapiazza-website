@@ -19,7 +19,7 @@ export function Contact() {
     const { t } = useLanguage();
 
     return (
-        <div className="min-h-screen bg-background pb-12">
+        <div className="min-h-screen bg-background">
             <PageHeader
                 compact
                 title={t.contact.title}
@@ -27,7 +27,9 @@ export function Contact() {
                 backgroundImage="/images/heroes/miami.jpg"
             />
 
-            <div className="px-4 pb-14 pt-6 md:px-6 md:py-16">
+            {/* Design fase 3: sotto il modulo lo spazio delle sezioni (section-b);
+                sopra, a 390 resta stretto perché il primo campo stia in alto. */}
+            <div className="section-b px-4 pt-6 md:px-6 md:pt-20">
                 <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-3 lg:gap-16">
                     <div className="lg:col-span-2">
                         {/* Blocco 9 (Marketing, 14/12/2026): «Azienda» è facoltativa
@@ -44,7 +46,7 @@ export function Contact() {
                             {t.cta.contactEmailLead}{' '}
                             <a
                                 href={`mailto:${CONTACT_EMAIL}`}
-                                className="font-medium text-white underline decoration-white/30 underline-offset-4 hover:decoration-white inline-block max-w-full break-words"
+                                className="font-medium text-foreground underline decoration-white/30 underline-offset-4 hover:decoration-white inline-block max-w-full break-words"
                             >
                                 {CONTACT_EMAIL}
                             </a>
@@ -54,7 +56,7 @@ export function Contact() {
                         <p className="mt-4 text-base">
                             <LangLink
                                 to="/faq"
-                                className="inline-flex min-h-11 items-center font-semibold text-red-400 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--us-red)]"
+                                className="inline-flex min-h-11 items-center font-medium text-red-text underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
                             >
                                 {t.faq.title}
                             </LangLink>

@@ -30,13 +30,13 @@ const RETAIL = ['project1', 'project2', 'project3', 'project4'];
 // Progetti tecnologici (§4.2, punto 3).
 const TECHNOLOGY = ['project5', 'project6', 'project7'];
 
-const labelClass = 'text-sm font-semibold text-foreground';
+const labelClass = 'text-sm font-bold text-foreground';
 
 // Mercato: etichetta e valore su una riga.
 function Market({ project, className = '' }) {
     return (
         <p className={`text-sm leading-relaxed text-muted-foreground ${className}`}>
-            <span className="font-semibold">{project.market}</span> {project.marketName}
+            <span className="font-medium">{project.market}</span> {project.marketName}
         </p>
     );
 }
@@ -46,7 +46,7 @@ function Skills({ items }) {
     return (
         <ul className="mt-6 flex flex-col gap-y-1 text-sm leading-relaxed text-muted-foreground sm:flex-row sm:flex-wrap sm:gap-x-3">
             {items.map((skill) => (
-                <li key={skill} className="after:text-slate-500 sm:after:ml-3 sm:after:content-['·'] sm:last:after:content-none">
+                <li key={skill} className="after:text-muted-foreground sm:after:ml-3 sm:after:content-['·'] sm:last:after:content-none">
                     {skill}
                 </li>
             ))}
@@ -59,7 +59,7 @@ export function Projects() {
     const p = t.projects;
 
     return (
-        <div className="min-h-screen bg-background pb-12">
+        <div className="min-h-screen bg-background">
             <PageHeader
                 title={p.title}
                 subtitle={p.subtitle}
@@ -108,11 +108,11 @@ export function Projects() {
                         const project = p[key];
                         return (
                             <li key={key} className="py-8">
-                                <p className="text-sm font-semibold text-muted-foreground">{p.technology.label}</p>
+                                <p className="text-sm font-medium text-muted-foreground">{p.technology.label}</p>
                                 <h3 className="mt-2 text-xl font-bold leading-snug tracking-tight text-foreground md:text-2xl md:leading-snug">
                                     {project.title}
                                 </h3>
-                                <p className="mt-3 text-base leading-relaxed text-slate-200 md:text-lg">
+                                <p className="mt-3 text-base leading-relaxed text-foreground md:text-lg">
                                     {project.objectiveText}
                                 </p>
                                 <Market project={project} className="mt-3" />

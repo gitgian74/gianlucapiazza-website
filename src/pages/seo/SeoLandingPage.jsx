@@ -135,7 +135,7 @@ export function SeoLandingPage({ page }) {
         keywords={page.keywords}
         jsonLd={pageJsonLd}
       />
-      <div className="min-h-screen bg-background pb-12">
+      <div className="min-h-screen bg-background">
         <PageHeader
           title={content.hero}
           subtitle={content.subtitle}
@@ -147,7 +147,7 @@ export function SeoLandingPage({ page }) {
         </PageHeader>
 
         {/* La risposta breve: paragrafo d'apertura, a tutta larghezza di lettura. */}
-        <div className="px-4 pt-14 md:px-6 md:pt-20">
+        <div className="section-t px-4 md:px-6">
           <div className="mx-auto max-w-6xl">
             <p className="max-w-4xl text-xl leading-relaxed text-foreground md:text-2xl md:leading-relaxed">
               {content.answer}

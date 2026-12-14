@@ -72,7 +72,7 @@ export function MarketAreaPage({ id }) {
     return (
         <>
             <Seo title={content.title} description={content.description} jsonLd={jsonLd} />
-            <div className="min-h-screen bg-background pb-12">
+            <div className="min-h-screen bg-background">
                 <PageHeader title={content.h1} subtitle={content.sub} backgroundImage={page.heroImage || undefined}>
                     <LangLink to="/contact" onClick={trackCta('market_area_hero')} className={ctaClass}>
                         {t.cta.button}
@@ -111,7 +111,7 @@ export function MarketAreaPage({ id }) {
                         <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
                             {content.zones.map((zone) => (
                                 <li key={zone.name} className="border-t border-border pt-5">
-                                    <h3 className="text-lg font-semibold text-foreground">{zone.name}</h3>
+                                    <h3 className="text-lg font-bold text-foreground">{zone.name}</h3>
                                     <p className="mt-2 text-base leading-relaxed text-muted-foreground">{zone.note}</p>
                                 </li>
                             ))}

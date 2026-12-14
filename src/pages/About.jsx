@@ -51,7 +51,7 @@ export function About() {
     });
 
     return (
-        <div className="min-h-screen bg-background pb-12">
+        <div className="min-h-screen bg-background">
             {/* Un solo bottone nella testata (CTA unica del sito, cta-home.md). */}
             <PageHeader
                 title={about.heroHeadline}
@@ -74,15 +74,15 @@ export function About() {
 
             {/* §4.4: fatti già pubblicati al posto di un ritratto. Sotto, il
                 secondo invito di §4.1: link testuale verso /projects. */}
-            <div className="px-4 py-14 md:px-6 md:py-20">
+            <div className="section-y px-4 md:px-6">
                 <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-3 lg:gap-16">
-                    <p className="mb-8 text-xl font-semibold leading-snug text-foreground md:text-2xl md:leading-snug lg:mb-0">
+                    <p className="mb-8 text-xl font-bold leading-snug text-foreground md:text-2xl md:leading-snug lg:mb-0">
                         {about.heroCard}
                     </p>
                     <div className="lg:col-span-2">
                         <ul className="divide-y divide-border border-y border-border">
                             {about.facts.map((fact) => (
-                                <li key={fact} className="py-4 text-lg leading-snug text-slate-200 md:text-xl">
+                                <li key={fact} className="py-4 text-lg leading-snug text-foreground md:text-xl">
                                     {fact}
                                 </li>
                             ))}
@@ -114,7 +114,7 @@ export function About() {
             ))}
 
             <PageSection id="about-method" title={about.philosophyTitle} muted>
-                <blockquote className="text-2xl font-semibold leading-snug text-foreground md:text-3xl md:leading-snug">
+                <blockquote className="text-2xl font-medium leading-snug text-foreground md:text-3xl md:leading-snug">
                     {about.philosophyQuote}
                 </blockquote>
                 <Lead className="mt-5">{about.philosophy}</Lead>
@@ -127,7 +127,7 @@ export function About() {
             <PageSection id="about-skills" title={about.skillsTitle} muted>
                 <ul className="grid gap-x-10 border-b border-border sm:grid-cols-2">
                     {about.skills.map((skill) => (
-                        <li key={skill} className="border-t border-border py-3.5 text-base leading-snug text-slate-200 md:text-lg">
+                        <li key={skill} className="border-t border-border py-3.5 text-base leading-snug text-foreground md:text-lg">
                             {skill}
                         </li>
                     ))}

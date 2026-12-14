@@ -9,7 +9,8 @@ const SITE_URL = 'https://gianlucapiazza.com';
 export const seoPages = {
   ricercaDistributoriUsa: {
     path: '/ricerca-distributori-usa',
-    heroImage: '/images/heroes/new-york.jpg',
+    // Design fase 3: ogni veduta di città su due pagine al massimo.
+    heroImage: '/images/heroes/san-francisco.jpg',
     keywords: 'ricerca distributori USA, distributori Stati Uniti prodotti italiani, importatori USA, canali distribuzione America',
     it: {
       title: 'Ricerca distributori USA | GP & Partners',
@@ -68,7 +69,7 @@ export const seoPages = {
   },
   usRetailPartnerships: {
     path: '/us-retail-partnerships',
-    heroImage: '/images/heroes/miami.jpg',
+    heroImage: '/images/heroes/los-angeles.jpg',
     keywords: 'US retail partnerships, retail USA prodotti italiani, buyer retail Stati Uniti, partnership retail America',
     it: {
       title: 'Retail partnership USA | GP & Partners',

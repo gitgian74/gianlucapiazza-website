@@ -32,7 +32,8 @@ export const servicePages = {
         id: 'salesChannel',
         paths: SERVICE_AREA_PATHS.salesChannel,
         trackingId: 'us_sales_channel',
-        heroImage: '/images/heroes/san-francisco.jpg',
+        // Design fase 3: foto a tema (crediti in SKILLS_USED.md, «Crediti immagini»).
+        heroImage: '/images/heroes/attivita-canale-vendita.jpg',
         // Proposta §5.1: guide «linkate dal servizio 1» e checklist (magnete del servizio 1).
         relatedGuides: [
             '/ricerca-distributori-usa',
@@ -132,7 +133,7 @@ export const servicePages = {
         id: 'productionSite',
         paths: SERVICE_AREA_PATHS.productionSite,
         trackingId: 'us_production_site',
-        heroImage: '/images/heroes/washington-dc.jpg',
+        heroImage: '/images/heroes/attivita-sede-produttiva.jpg',
         relatedGuides: [],
         // Proposta §4bis.6 (blocco 3): le pagine città che parlavano di
         // manifattura non esistono più, «link alle pagine area California e
@@ -220,7 +221,7 @@ export const servicePages = {
         id: 'commercialOffice',
         paths: SERVICE_AREA_PATHS.commercialOffice,
         trackingId: 'us_commercial_office',
-        heroImage: '/images/heroes/new-york.jpg',
+        heroImage: '/images/heroes/attivita-ufficio-commerciale.jpg',
         relatedGuides: [],
         relatedAreas: [],
         it: {
@@ -305,7 +306,7 @@ export const servicePages = {
         id: 'events',
         paths: SERVICE_AREA_PATHS.events,
         trackingId: 'us_events',
-        heroImage: '/images/heroes/miami.jpg',
+        heroImage: '/images/heroes/attivita-eventi.jpg',
         relatedGuides: [],
         relatedAreas: [],
         it: {

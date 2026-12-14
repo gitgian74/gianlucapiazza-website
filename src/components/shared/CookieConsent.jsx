@@ -126,7 +126,7 @@ export function CookieConsent() {
                             )}
                             <p>
                                 {t.cookieConsent.title && (
-                                    <strong className="text-slate-950 font-semibold">
+                                    <strong className="text-slate-950 font-bold">
                                         {t.cookieConsent.title}.{' '}
                                     </strong>
                                 )}
@@ -166,7 +166,7 @@ export function CookieConsent() {
                             <Button
                                 size="sm"
                                 onClick={handleAcceptAll}
-                                className="min-h-10 bg-[var(--us-red)] px-2 py-2 text-xs text-white shadow-lg shadow-red-900/15 hover:bg-[var(--us-red)]/90 sm:text-sm lg:min-h-0 lg:px-3 lg:py-1.5 lg:text-xs"
+                                className="min-h-10 bg-primary px-2 py-2 text-xs text-primary-foreground hover:bg-primary/90 sm:text-sm lg:min-h-0 lg:px-3 lg:py-1.5 lg:text-xs"
                             >
                                 {t.cookieConsent.acceptAll}
                             </Button>

@@ -47,17 +47,17 @@ export class ErrorBoundary extends React.Component {
         return (
             <div
                 role="alert"
-                className="min-h-screen flex flex-col items-center justify-center gap-4 px-6 text-center bg-slate-950 text-slate-100"
+                className="min-h-screen flex flex-col items-center justify-center gap-4 px-6 text-center bg-background text-foreground"
             >
-                <h1 className="text-2xl font-medium">Qualcosa è andato storto</h1>
-                <p className="text-slate-400 max-w-md">
+                <h1 className="text-2xl font-normal">Qualcosa è andato storto</h1>
+                <p className="text-muted-foreground max-w-md">
                     Si è verificato un errore imprevisto. Ricaricare la pagina di solito risolve.
                     <span className="block mt-1">Something went wrong. Reloading usually fixes it.</span>
                 </p>
                 <button
                     type="button"
                     onClick={() => window.location.reload()}
-                    className="mt-2 bg-white text-slate-950 px-6 py-2.5 rounded-lg font-medium hover:bg-slate-200 transition-colors"
+                    className="mt-2 bg-foreground text-background px-6 py-2.5 rounded-lg font-medium hover:bg-primary hover:text-primary-foreground transition-colors"
                 >
                     Ricarica / Reload
                 </button>

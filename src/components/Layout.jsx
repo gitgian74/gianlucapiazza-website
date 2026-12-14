@@ -12,13 +12,13 @@ import { trackSiteEvent } from './shared/tracking';
 import { ANALYTICS_EVENTS } from './shared/analyticsEvents';
 import { CONTACT_EMAIL, GUIDE_PATHS, MARKET_AREAS, serviceAreaPath } from '../lib/siteLinks';
 
-const footerLinkClass = 'text-muted-foreground hover:text-[var(--us-red)] transition-colors leading-snug inline-block';
+const footerLinkClass = 'text-muted-foreground hover:text-red-text transition-colors leading-snug inline-block';
 
 // Colonna del footer: titolo + elenco di link.
 function FooterColumn({ title, children }) {
     return (
         <div>
-            <h2 className="font-semibold text-foreground mb-5 text-sm">{title}</h2>
+            <h2 className="font-bold text-foreground mb-5 text-sm">{title}</h2>
             <ul className="space-y-3 text-sm">{children}</ul>
         </div>
     );
@@ -74,13 +74,13 @@ export function Layout({ children }) {
     });
 
     return (
-        <div className="min-h-screen bg-background font-sans text-foreground flex flex-col selection:bg-[var(--us-red)]/20 selection:text-[var(--us-red)]">
+        <div className="min-h-screen bg-background font-sans text-foreground flex flex-col selection:bg-red-text/25 selection:text-foreground">
             {/* Navigazione. Design fase 2 (P1.8): sotto md è una barra compatta
                 fissa a tutta larghezza, a fondo pieno (logo e nome a sinistra,
                 lingua e menu a destra, nessun bottone CTA): resta leggibile su
                 ogni sfondo durante lo scorrimento. Da md in su resta la
                 pillola centrata di prima. */}
-            <div className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-slate-950 md:pointer-events-none md:top-6 md:flex md:justify-center md:border-b-0 md:bg-transparent md:px-4">
+            <div className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-background md:pointer-events-none md:top-6 md:flex md:justify-center md:border-b-0 md:bg-transparent md:px-4">
                 <motion.nav
                     initial={shouldReduceMotion ? false : { y: -100, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
@@ -98,7 +98,7 @@ export function Layout({ children }) {
                         />
                         {/* Il nome si vede nella barra mobile e da xl in su: tra
                             768 e 1279 px serve lo spazio per le cinque voci. */}
-                        <span className="text-sm font-semibold tracking-normal text-white md:hidden xl:inline">
+                        <span className="text-sm font-bold tracking-normal text-white md:hidden xl:inline">
                             GP &amp; Partners
                         </span>
                     </Link>
@@ -115,8 +115,8 @@ export function Layout({ children }) {
                                     placement: 'header_desktop',
                                 })}
                                 className={`px-3 lg:px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${isActive(link.path)
-                                        ? 'bg-white text-slate-950 shadow-sm ring-1 ring-[var(--us-red)]/25'
-                                        : 'text-white/82 hover:text-white hover:bg-white/10 hover:ring-1 hover:ring-[var(--us-red)]/20'
+                                        ? 'bg-white text-slate-950 shadow-sm'
+                                        : 'text-white/82 hover:text-white hover:bg-white/10'
                                     }`}
                             >
                                 {link.label}
@@ -159,7 +159,7 @@ export function Layout({ children }) {
                         initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
                         exit={{ opacity: 0, scale: 0.95 }}
-                        className="fixed inset-x-3 top-[3.75rem] z-40 max-h-[calc(100dvh-4.5rem)] overflow-y-auto rounded-2xl border border-border bg-card p-4 shadow-2xl md:inset-x-4 md:top-24 md:max-h-[calc(100dvh-7rem)] md:p-6 lg:hidden"
+                        className="fixed inset-x-3 top-[3.75rem] z-40 max-h-[calc(100dvh-4.5rem)] overflow-y-auto rounded-lg border border-border bg-card p-4 shadow-2xl md:inset-x-4 md:top-24 md:max-h-[calc(100dvh-7rem)] md:p-6 lg:hidden"
                     >
                         <div className="flex flex-col gap-2">
                             {navLinks.map((link) => (
@@ -174,8 +174,8 @@ export function Layout({ children }) {
                                         });
                                         setIsMenuOpen(false);
                                     }}
-                                    className={`flex items-center justify-between p-4 rounded-2xl text-lg font-medium transition-colors ${isActive(link.path)
-                                            ? 'bg-[var(--us-red)]/10 text-red-400'
+                                    className={`flex items-center justify-between p-4 rounded-lg text-lg font-medium transition-colors ${isActive(link.path)
+                                            ? 'bg-red-text/15 text-red-text'
                                             : 'hover:bg-muted text-foreground'
                                         }`}
                                 >
@@ -184,7 +184,7 @@ export function Layout({ children }) {
                                 </Link>
                             ))}
                             <div className="mt-4 border-t border-border pt-5">
-                                <p className="mb-3 text-sm font-semibold text-muted-foreground">{t.footer.followSocial}</p>
+                                <p className="mb-3 text-sm font-medium text-muted-foreground">{t.footer.followSocial}</p>
                                 <SocialLinks showLabels linkClassName="bg-muted/30" />
                             </div>
                         </div>
@@ -199,7 +199,6 @@ export function Layout({ children }) {
 
             {/* Footer */}
             <footer className="bg-card border-t border-border py-10 md:py-16 mt-auto relative overflow-hidden">
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--color-primary)_0%,_transparent_40%)] opacity-5"></div>
                 <div className="absolute inset-x-0 top-0 h-px us-red-rule opacity-70"></div>
 
                 <div className="container mx-auto px-6 relative z-10">
@@ -227,16 +226,16 @@ export function Layout({ children }) {
                                         href={`mailto:${CONTACT_EMAIL}`}
                                         className="inline-flex items-center gap-2 break-all text-foreground underline decoration-white/30 underline-offset-4 hover:decoration-white"
                                     >
-                                        <Mail size={16} className="shrink-0 text-red-400" aria-hidden="true" />
+                                        <Mail size={16} className="shrink-0 text-red-text" aria-hidden="true" />
                                         {CONTACT_EMAIL}
                                     </a>
                                 </li>
                                 <li className="flex items-center gap-2 text-muted-foreground">
-                                    <MapPin size={16} className="shrink-0 text-red-400" aria-hidden="true" />
+                                    <MapPin size={16} className="shrink-0 text-red-text" aria-hidden="true" />
                                     {t.footer.location}
                                 </li>
                             </ul>
-                            <h2 className="font-semibold text-foreground mb-4 text-sm">{t.footer.followSocial}</h2>
+                            <h2 className="font-bold text-foreground mb-4 text-sm">{t.footer.followSocial}</h2>
                             <SocialLinks showLabels className="max-w-sm" linkClassName="bg-card/60" />
                         </div>
 

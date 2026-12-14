@@ -26,10 +26,16 @@ import { FadeIn } from '../vex/FadeIn';
 //   corpo.
 // - `compact`: testata bassa, senza altezza minima e con il titolo di una
 //   misura più piccolo, per /contact (P1.11) e /faq (P1.12).
+//
+// Design fase 3 (14/12/2026): Libre Franklin è più largo del font di sistema
+// di prima (circa il 12%), quindi a 390 l'H1 scende di una misura. Corpi
+// dell'H1 (text-3xl e text-4xl valgono 32 e 40 px, index.css): 32/48/60 per i
+// titoli corti, 28/40/48 per i lunghi, 26/32/40 per i più lunghi. Il
+// sottotitolo è nel colore del testo (--foreground).
 const TITLE_SIZES = {
-    short: 'text-4xl md:text-5xl lg:text-6xl',
-    long: 'text-3xl md:text-4xl lg:text-5xl',
-    longest: 'text-[1.625rem] md:text-4xl lg:text-[2.75rem]',
+    short: 'text-3xl md:text-5xl lg:text-6xl',
+    long: 'text-[1.75rem] md:text-4xl lg:text-5xl',
+    longest: 'text-[1.625rem] md:text-3xl lg:text-4xl',
 };
 
 const COMPACT_TITLE_SIZES = {
@@ -85,7 +91,7 @@ export function PageHeader({ title, subtitle, children, className, backgroundIma
                     )}
                 </div>
                 <FadeIn delay={800}>
-                    <p className="text-base md:text-lg text-slate-200 leading-relaxed max-w-2xl">
+                    <p className="text-base md:text-lg text-foreground leading-relaxed max-w-2xl">
                         {subtitle}
                     </p>
                 </FadeIn>

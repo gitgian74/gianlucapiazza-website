@@ -4,6 +4,7 @@ import { ArrowRight, ChevronDown } from 'lucide-react';
 import { useLanguage } from '../../hooks/use-language';
 import { LangLink } from '../../components/shared/LangLink';
 import { PageHeader } from '../../components/shared/PageHeader';
+import { ctaClass } from '../../components/shared/PageSections';
 import { Seo } from '../../components/shared/Seo';
 import { trackSiteEvent } from '../../components/shared/tracking';
 import { ANALYTICS_EVENTS } from '../../components/shared/analyticsEvents';
@@ -32,7 +33,9 @@ import { buildServicePageJsonLd, servicePages } from './servicePageData';
 //    sfondo si alterna sulle sezioni presenti. Senza «A chi serve» il bottone
 //    sta sotto i passi.
 
-const ctaClass = 'inline-flex min-h-12 items-center gap-2 rounded-lg bg-white px-6 py-3 text-base font-semibold text-slate-950 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:px-8';
+// Design fase 3: il bottone è ctaClass di PageSections (uno solo per tutto il
+// sito); colori, corpi, raggi e spazi dai token di index.css. L'etichetta del
+// box «Problem solving» è in --red-text a 14 px (era 12).
 
 // Sezione a due colonne (titolo a sinistra, contenuto a destra da lg in su),
 // come «Esperienza scelta» nella home.
@@ -40,10 +43,10 @@ function ServiceSection({ id, title, muted = false, children }) {
     return (
         <section
             aria-labelledby={id}
-            className={`px-4 py-14 md:px-6 md:py-20 ${muted ? 'bg-secondary/30' : 'bg-background'}`}
+            className={`section-y px-4 md:px-6 ${muted ? 'bg-card' : 'bg-background'}`}
         >
             <div className="mx-auto max-w-6xl lg:grid lg:grid-cols-3 lg:gap-16">
-                <h2 id={id} className="mb-6 text-2xl font-bold tracking-tight text-foreground md:text-4xl lg:mb-0">
+                <h2 id={id} className="mb-6 text-2xl font-bold tracking-tight text-foreground md:text-3xl lg:mb-0">
                     {title}
                 </h2>
                 <div className="lg:col-span-2">{children}</div>
@@ -92,7 +95,7 @@ export function ServicePage({ id }) {
     return (
         <>
             <Seo title={content.title} description={content.description} jsonLd={jsonLd} />
-            <div className="min-h-screen bg-background pb-12">
+            <div className="min-h-screen bg-background">
                 {/* Design fase 2 (P1.7): la stessa CTA anche nella testata, nel
                     primo schermo (hero = H1, sottotitolo, un bottone). */}
                 <PageHeader
@@ -131,13 +134,13 @@ export function ServicePage({ id }) {
 
                 {content.problem && (
                     <ServiceSection id="service-problem" title={labels.problem} muted={muted('problem')}>
-                        <p className="text-lg leading-relaxed text-slate-200 md:text-xl">{content.problem}</p>
+                        <p className="text-lg leading-relaxed text-foreground md:text-xl">{content.problem}</p>
                     </ServiceSection>
                 )}
 
                 {content.experience && (
                     <ServiceSection id="service-experience" title={labels.experience} muted={muted('experience')}>
-                        <p className="text-lg leading-relaxed text-slate-200 md:text-xl">{content.experience}</p>
+                        <p className="text-lg leading-relaxed text-foreground md:text-xl">{content.experience}</p>
                     </ServiceSection>
                 )}
 
@@ -148,13 +151,13 @@ export function ServicePage({ id }) {
                         {content.steps.map((step, index) => (
                             <li key={step.title} className="flex gap-5 py-5">
                                 <span
-                                    className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--us-red)]/15 text-sm font-semibold text-red-400"
+                                    className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-red-text/15 text-sm font-medium text-red-text"
                                     aria-hidden="true"
                                 >
                                     {index + 1}
                                 </span>
-                                <p className="text-base leading-relaxed text-slate-200 md:text-lg">
-                                    <strong className="font-semibold text-foreground">{step.title}.</strong> {step.text}
+                                <p className="text-base leading-relaxed text-foreground md:text-lg">
+                                    <strong className="font-bold text-foreground">{step.title}.</strong> {step.text}
                                 </p>
                             </li>
                         ))}
@@ -164,7 +167,7 @@ export function ServicePage({ id }) {
 
                 {content.audience && (
                     <ServiceSection id="service-audience" title={labels.audience} muted={muted('audience')}>
-                        <p className="text-lg leading-relaxed text-slate-200 md:text-xl">{content.audience}</p>
+                        <p className="text-lg leading-relaxed text-foreground md:text-xl">{content.audience}</p>
                         {cta}
                     </ServiceSection>
                 )}
@@ -172,14 +175,16 @@ export function ServicePage({ id }) {
                 {/* Blocco di supporto (blocco 9): riga di aggancio dell'attività,
                     testo standard e box «Problem solving» in evidenza. */}
                 <ServiceSection id="service-support" title={support.title} muted={muted('support')}>
-                    <p className="text-lg leading-relaxed text-slate-200 md:text-xl">{content.supportLead}</p>
+                    <p className="text-lg leading-relaxed text-foreground md:text-xl">{content.supportLead}</p>
                     <p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">{support.text}</p>
-                    <div className="mt-8 rounded-2xl border border-[var(--us-red)]/40 bg-white/5 p-6 md:p-8">
-                        <p className="text-xs font-semibold text-red-300">{support.badge}</p>
+                    {/* Design fase 3: il riquadro ha il fondo opposto a quello della fascia
+                        (pagina o superficie), così l'etichetta #ff6467 resta sopra 5,5:1. */}
+                    <div className={`mt-8 rounded-lg border border-red-text/40 p-6 md:p-8 ${muted('support') ? 'bg-background' : 'bg-card'}`}>
+                        <p className="text-sm font-medium text-red-text">{support.badge}</p>
                         <h3 className="mt-3 text-xl font-bold tracking-tight text-foreground md:text-2xl">
                             {support.heading}
                         </h3>
-                        <p className="mt-3 text-base leading-relaxed text-slate-200 md:text-lg">{support.body}</p>
+                        <p className="mt-3 text-base leading-relaxed text-foreground md:text-lg">{support.body}</p>
                     </div>
                 </ServiceSection>
 
@@ -188,7 +193,7 @@ export function ServicePage({ id }) {
                     <div className="divide-y divide-border border-y border-border">
                         {content.faqs.map(([question, answer]) => (
                             <details key={question} className="group">
-                                <summary className="cursor-pointer list-none rounded-lg py-5 text-left text-base font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--us-red)] md:text-lg [&::-webkit-details-marker]:hidden">
+                                <summary className="cursor-pointer list-none rounded-lg py-5 text-left text-base font-medium text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground md:text-lg [&::-webkit-details-marker]:hidden">
                                     <span className="flex items-center justify-between gap-4">
                                         <span>{question}</span>
                                         <ChevronDown size={20} className="shrink-0 text-muted-foreground transition-transform group-open:rotate-180" aria-hidden="true" />
@@ -213,7 +218,7 @@ export function ServicePage({ id }) {
                                             source_page: page.paths[language],
                                             placement: 'service_page_guides',
                                         })}
-                                        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border/70 bg-background px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-[var(--us-red)] hover:text-[var(--us-red)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--us-red)]"
+                                        className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-red-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
                                     >
                                         {t.footer.guideLabels[guidePath]}
                                         <ArrowRight size={15} aria-hidden="true" />
@@ -239,7 +244,7 @@ export function ServicePage({ id }) {
                                                 source_page: page.paths[language],
                                                 placement: 'service_page_areas',
                                             })}
-                                            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border/70 bg-background px-4 py-2 text-sm font-semibold text-foreground transition-colors hover:border-[var(--us-red)] hover:text-[var(--us-red)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--us-red)]"
+                                            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-primary hover:text-red-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
                                         >
                                             {t.footer.areaLabels[areaId]}
                                             <ArrowRight size={15} aria-hidden="true" />
