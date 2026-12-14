@@ -28,7 +28,8 @@ export function FaqPage() {
         <>
             <Seo title={meta.title} description={meta.description} jsonLd={jsonLd} />
             <div className="min-h-screen bg-background pb-12">
-                <PageHeader title={t.faq.title} subtitle={t.faq.subtitle} />
+                {/* Design fase 2 (P1.12): testata bassa, le domande salgono. */}
+                <PageHeader compact title={t.faq.title} subtitle={t.faq.subtitle} />
 
                 {groups.map((group, index) => (
                     <section

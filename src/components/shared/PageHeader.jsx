@@ -14,19 +14,44 @@ import { FadeIn } from '../vex/FadeIn';
 //   alto sotto la barra di navigazione, uno dal basso verso il fondo pagina.
 //   Il sottotitolo è slate-200, come in home: su foto il grigio delle
 //   etichette non arrivava a 4,5:1. Misure: .cache/verifica-design-fase1.
+//
+// Design fase 2 (14/12/2026):
+// - Il contenuto sta nel contenitore delle pagine (1152 px, stessi margini
+//   delle sezioni): a 1440 l'H1 parte a x 144 come il testo sotto, non più a 64.
+// - `children` è il posto del bottone (hero = H1, sottotitolo, un bottone): lo
+//   usano /about, le guide e, da questa fase, le pagine attività e mercato
+//   (P1.7). A 390 lo spazio sopra il titolo è quello della barra fissa.
+// - La radice è un <header> (dentro <main>: intestazione della pagina, non un
+//   secondo banner), così il bottone della testata si distingue da quelli del
+//   corpo.
+// - `compact`: testata bassa, senza altezza minima e con il titolo di una
+//   misura più piccolo, per /contact (P1.11) e /faq (P1.12).
 const TITLE_SIZES = {
     short: 'text-4xl md:text-5xl lg:text-6xl',
     long: 'text-3xl md:text-4xl lg:text-5xl',
     longest: 'text-[1.625rem] md:text-4xl lg:text-[2.75rem]',
 };
 
-export function PageHeader({ title, subtitle, children, className, backgroundImage, imagePosition, tag }) {
+const COMPACT_TITLE_SIZES = {
+    short: 'text-[1.625rem] md:text-4xl lg:text-5xl',
+    long: 'text-[1.625rem] md:text-3xl lg:text-4xl',
+    longest: 'text-2xl md:text-3xl lg:text-4xl',
+};
+
+export function PageHeader({ title, subtitle, children, className, backgroundImage, imagePosition, compact = false }) {
     const titleLength = typeof title === 'string' ? title.length : 0;
     const isShortTitle = typeof title === 'string' && titleLength < 60;
-    const titleSize = isShortTitle ? TITLE_SIZES.short : titleLength < 100 ? TITLE_SIZES.long : TITLE_SIZES.longest;
+    const sizes = compact ? COMPACT_TITLE_SIZES : TITLE_SIZES;
+    const titleSize = isShortTitle ? sizes.short : titleLength < 100 ? sizes.long : sizes.longest;
+    const frame = compact
+        ? 'pb-6 pt-[4.5rem] md:pb-12 md:pt-32'
+        : 'min-h-[55vh] pb-10 pt-24 md:min-h-[65vh] md:pb-12 md:pt-32';
 
     return (
-        <div className={`relative flex min-h-[55vh] flex-col justify-end overflow-hidden border-b border-border px-6 pb-12 pt-32 md:min-h-[65vh] md:px-12 lg:px-16 ${className || ''}`}>
+        <header
+            data-page-header={compact ? 'compact' : 'tall'}
+            className={`relative flex flex-col justify-end overflow-hidden border-b border-border px-4 md:px-6 ${frame} ${className || ''}`}
+        >
             {backgroundImage && (
                 <div className="absolute inset-0 z-0">
                     <img
@@ -43,40 +68,33 @@ export function PageHeader({ title, subtitle, children, className, backgroundIma
                 </div>
             )}
             <div className="absolute inset-x-0 bottom-0 h-px us-red-rule opacity-80"></div>
-            <div className="relative z-10 w-full lg:grid lg:grid-cols-2 lg:items-end">
-                <div>
+            <div className="relative z-10 mx-auto w-full max-w-6xl">
+                <div className="max-w-3xl">
                     {isShortTitle ? (
                         <AnimatedHeading
                             text={title}
                             charDelay={title.length >= 40 ? 15 : 30}
-                            className={`${titleSize} font-normal leading-[1.08] text-foreground mb-4`}
+                            className={`${titleSize} font-normal leading-[1.08] text-foreground ${compact ? 'mb-3' : 'mb-4'}`}
                         />
                     ) : (
                         <FadeIn>
-                            <h1 className={`${titleSize} font-normal leading-[1.08] tracking-tight text-foreground mb-4`}>
+                            <h1 className={`${titleSize} font-normal leading-[1.08] tracking-tight text-foreground ${compact ? 'mb-3' : 'mb-4'}`}>
                                 {title}
                             </h1>
                         </FadeIn>
                     )}
-                    <FadeIn delay={800}>
-                        <p className="text-base md:text-lg text-slate-200 leading-relaxed max-w-2xl">
-                            {subtitle}
-                        </p>
-                    </FadeIn>
-                    {children && (
-                        <FadeIn delay={1200} className="mt-6">
-                            {children}
-                        </FadeIn>
-                    )}
                 </div>
-                {tag && (
-                    <FadeIn delay={1400} className="flex items-end justify-start lg:justify-end">
-                        <div className="liquid-glass border border-white/20 px-6 py-3 rounded-xl mt-8 lg:mt-0">
-                            <span className="text-lg md:text-xl font-light text-white">{tag}</span>
-                        </div>
+                <FadeIn delay={800}>
+                    <p className="text-base md:text-lg text-slate-200 leading-relaxed max-w-2xl">
+                        {subtitle}
+                    </p>
+                </FadeIn>
+                {children && (
+                    <FadeIn delay={1200} className="mt-6">
+                        {children}
                     </FadeIn>
                 )}
             </div>
-        </div>
+        </header>
     );
 }

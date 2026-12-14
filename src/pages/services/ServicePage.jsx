@@ -75,15 +75,15 @@ export function ServicePage({ id }) {
     ].filter(Boolean);
     const muted = (key) => sections.indexOf(key) % 2 === 1;
 
-    const trackCta = () => trackSiteEvent(ANALYTICS_EVENTS.CTA_CLICK, {
+    const trackCta = (placement) => () => trackSiteEvent(ANALYTICS_EVENTS.CTA_CLICK, {
         cta_id: 'service_page_contact',
         service_id: page.trackingId,
         destination: '/contact',
-        placement: 'service_page',
+        placement,
     });
-    // La CTA unica della pagina: in «A chi serve», oppure sotto i passi.
+    // Il bottone nel corpo della pagina: in «A chi serve», oppure sotto i passi.
     const cta = (
-        <LangLink to="/contact" onClick={trackCta} className={`mt-8 ${ctaClass}`}>
+        <LangLink to="/contact" onClick={trackCta('service_page')} className={`mt-8 ${ctaClass}`}>
             {t.cta.button}
             <ArrowRight size={18} aria-hidden="true" />
         </LangLink>
@@ -93,12 +93,19 @@ export function ServicePage({ id }) {
         <>
             <Seo title={content.title} description={content.description} jsonLd={jsonLd} />
             <div className="min-h-screen bg-background pb-12">
+                {/* Design fase 2 (P1.7): la stessa CTA anche nella testata, nel
+                    primo schermo (hero = H1, sottotitolo, un bottone). */}
                 <PageHeader
                     title={content.h1}
                     subtitle={content.sub}
                     backgroundImage={page.heroImage}
                     imagePosition={page.heroImagePosition}
-                />
+                >
+                    <LangLink to="/contact" onClick={trackCta('service_page_hero')} className={ctaClass}>
+                        {t.cta.button}
+                        <ArrowRight size={18} aria-hidden="true" />
+                    </LangLink>
+                </PageHeader>
 
                 <nav aria-label="Breadcrumb" className="px-4 pt-8 md:px-6">
                     {/* Blocco 9b (P2.8): una riga sola; se non ci sta, si tronca

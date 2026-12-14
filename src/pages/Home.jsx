@@ -23,6 +23,7 @@ import { ANALYTICS_EVENTS } from '../components/shared/analyticsEvents';
 import { AnimatedHeading } from '../components/vex/AnimatedHeading';
 import { FadeIn } from '../components/vex/FadeIn';
 import { CONTACT_ANCHOR, CONTACT_EMAIL, serviceAreaPath } from '../lib/siteLinks';
+import { BALANCED_GRID_CLASS, balancedItemClass } from '../lib/gridBalance';
 
 // Home riposizionata (proposta §2, variante A). Ordine dei blocchi:
 // hero → fascia di fiducia → chi siamo → le aree (#aree / #areas; cinque card
@@ -190,9 +191,12 @@ export function Home() {
                 ></div>
 
                 <motion.div
-                    className="relative z-10 flex flex-1 flex-col justify-end px-6 pt-20 md:px-12 md:pt-32 lg:px-16 hero-safe-bottom"
+                    className="relative z-10 flex flex-1 flex-col justify-end px-6 pt-20 md:pt-32 hero-safe-bottom"
                     style={{ opacity: heroContentOpacity, pointerEvents: heroPointerEvents }}
                 >
+                    {/* Design fase 2: il testo sta nel contenitore delle pagine
+                        (1152 px): a 1440 l'H1 parte a x 144 come le sezioni sotto. */}
+                    <div className="mx-auto w-full max-w-6xl">
                     <div className="max-w-4xl">
                         {/* Design fase 1 (P1.5): a 390 l'H1 (26 px) non è più piccolo
                             degli H2 della pagina, scesi a 24 px sotto sm. */}
@@ -224,6 +228,7 @@ export function Home() {
                                 <ArrowRight size={18} aria-hidden="true" />
                             </a>
                         </FadeIn>
+                    </div>
                     </div>
                 </motion.div>
 
@@ -303,14 +308,17 @@ export function Home() {
                             <p className="mt-4 text-lg text-muted-foreground md:text-xl">{areas.intro}</p>
                         </div>
 
-                        <ul className="grid gap-5 md:grid-cols-2 md:gap-6">
-                            {areas.items.map((item) => {
+                        {/* Design fase 2 (P1.4): le attività sono cinque. Da lg tre
+                            card più due centrate; tra md e lg due per riga con la
+                            quinta centrata: nessuna card orfana. */}
+                        <ul className={BALANCED_GRID_CLASS}>
+                            {areas.items.map((item, index) => {
                                 const Icon = AREA_ICONS[item.id] || Check;
                                 const to = serviceAreaPath(item.id, language);
                                 return (
                                     <li
                                         key={item.id}
-                                        className="group relative flex flex-col rounded-[1.75rem] border border-border/60 bg-card p-6 shadow-sm transition-colors focus-within:border-[var(--us-red)]/70 hover:border-[var(--us-red)]/70 md:p-9"
+                                        className={`group relative flex flex-col rounded-[1.75rem] border border-border/60 bg-card p-6 shadow-sm transition-colors focus-within:border-[var(--us-red)]/70 hover:border-[var(--us-red)]/70 md:p-8 lg:p-7 ${balancedItemClass(index, areas.items.length)}`}
                                     >
                                         <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--us-red)]/15 text-red-400">
                                             <Icon size={24} aria-hidden="true" />

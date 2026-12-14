@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Building2, CalendarDays, Check, Factory, Sofa, Store } from 'lucide-react';
+import { ArrowRight, Check } from 'lucide-react';
 import { useLanguage } from '../hooks/use-language';
 import { LangLink } from '../components/shared/LangLink';
 import { PageHeader } from '../components/shared/PageHeader';
+import { DotList } from '../components/shared/PageSections';
 import { trackSiteEvent } from '../components/shared/tracking';
 import { ANALYTICS_EVENTS } from '../components/shared/analyticsEvents';
 import { GUIDE_PATHS, serviceAreaPath } from '../lib/siteLinks';
@@ -17,16 +18,12 @@ import { servicePages, servicesIndexItems } from './services/servicePageData';
 // gli ultimi quattro di «Come lavoriamo»). Tutti i bottoni sono la CTA unica
 // (t.cta.button → /contact, cta-home.md), senza righe introduttive.
 // Stessi testi, stesso ordine nell'HTML statico (generate_seo_html.mjs).
-// Blocco 9: quinta card «Project Management Contract e Furniture» (testi di
-// Marketing del 14/12/2026), stesso componente delle altre.
-
-const AREA_ICONS = {
-    salesChannel: Store,
-    productionSite: Factory,
-    commercialOffice: Building2,
-    events: CalendarDays,
-    pmContractFurniture: Sofa,
-};
+// Blocco 9: quinta attività «Project Management Contract e Furniture» (testi
+// di Marketing del 14/12/2026), stesso componente delle altre.
+// Design fase 2 (P1.4): le attività sono cinque, quindi non più una griglia di
+// card da due (la quinta restava orfana) ma un elenco a righe con filetti: a
+// sinistra il titolo, a destra il testo e «Cosa include», come le sezioni a due
+// colonne delle pagine attività. Senza riquadri-icona.
 
 const ctaClass = 'inline-flex min-h-12 items-center gap-2 rounded-lg bg-white px-6 py-3 text-base font-semibold text-slate-950 transition-colors hover:bg-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:px-8';
 
@@ -76,23 +73,16 @@ export function Services() {
                 </div>
             </section>
 
-            {/* Le quattro aree: ogni card porta alla sua pagina servizio. */}
+            {/* Le attività: una riga per attività, tutta la riga porta alla sua
+                pagina (un solo link per riga, esteso dallo pseudo-elemento). */}
             <div className="px-4 pt-14 md:px-6 md:pt-20">
-                <ul className="mx-auto grid max-w-6xl gap-5 md:grid-cols-2 md:gap-6">
+                <ul className="mx-auto max-w-6xl divide-y divide-border border-y border-border">
                     {t.home.areas.items.map((item) => {
-                        const Icon = AREA_ICONS[item.id] || Check;
                         const page = servicePages[item.id];
                         const to = serviceAreaPath(item.id, language);
                         return (
-                            <li
-                                key={item.id}
-                                className="group relative flex flex-col rounded-[1.75rem] border border-border/60 bg-card p-6 shadow-sm transition-colors focus-within:border-[var(--us-red)]/70 hover:border-[var(--us-red)]/70 md:p-9"
-                            >
-                                <span className="mb-6 flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--us-red)]/15 text-red-400">
-                                    <Icon size={24} aria-hidden="true" />
-                                </span>
-                                <h2 className="text-xl font-bold leading-tight text-foreground md:text-2xl">
-                                    {/* Un solo link per card: lo pseudo-elemento lo estende a tutta la card. */}
+                            <li key={item.id} className="group relative py-10 lg:grid lg:grid-cols-3 lg:gap-16">
+                                <h2 className="mb-4 text-xl font-bold leading-tight tracking-tight text-foreground md:text-2xl lg:mb-0">
                                     <Link
                                         to={to}
                                         onClick={() => trackSiteEvent(ANALYTICS_EVENTS.SERVICE_CARD_CLICK, {
@@ -100,27 +90,26 @@ export function Services() {
                                             destination: to,
                                             placement: 'services_index',
                                         })}
-                                        className="after:absolute after:inset-0 after:rounded-[1.75rem] focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-[var(--us-red)]"
+                                        className="underline-offset-4 after:absolute after:inset-0 group-hover:underline focus-visible:outline-none focus-visible:after:ring-2 focus-visible:after:ring-[var(--us-red)]"
                                     >
                                         {item.title}
                                     </Link>
                                 </h2>
-                                <p className="mt-4 text-base leading-relaxed text-muted-foreground">
-                                    {item.text}
-                                </p>
-                                <h3 className="mt-6 text-sm font-semibold text-foreground">{s.includes}</h3>
-                                <ul className="mt-3 flex-1 space-y-2">
-                                    {servicesIndexItems(item.id, language).map((title) => (
-                                        <li key={title} className="flex items-start gap-3 text-sm text-muted-foreground">
-                                            <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--us-red)]" aria-hidden="true"></span>
-                                            <span>{title}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                                <span className="mt-6 inline-flex items-center gap-2 font-semibold text-red-400" aria-hidden="true">
-                                    {t.home.areas.learnMore}
-                                    <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
-                                </span>
+                                {/* Stesso ordine nel codice di prima (testo, «Cosa include»,
+                                    invito): da md l'invito torna sotto il testo, a sinistra. */}
+                                <div className="grid gap-x-10 gap-y-6 md:grid-cols-2 md:grid-rows-[auto_1fr] lg:col-span-2">
+                                    <p className="text-base leading-relaxed text-slate-200 md:text-lg">
+                                        {item.text}
+                                    </p>
+                                    <div className="md:row-span-2">
+                                        <h3 className="text-sm font-semibold text-foreground">{s.includes}</h3>
+                                        <DotList plain className="mt-3" items={servicesIndexItems(item.id, language)} />
+                                    </div>
+                                    <span className="inline-flex items-center gap-2 self-start font-semibold text-red-400 md:col-start-1" aria-hidden="true">
+                                        {t.home.areas.learnMore}
+                                        <ArrowRight size={18} className="transition-transform group-hover:translate-x-1" />
+                                    </span>
+                                </div>
                             </li>
                         );
                     })}

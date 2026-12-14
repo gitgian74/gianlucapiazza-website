@@ -70,7 +70,9 @@ const FIELD_ORDER = ['firstName', 'lastName', 'email', 'phone', 'message'];
 // segnaposto nel colore delle etichette. Il fondo del campo è quello delle
 // card (#1e293b) e non più #334155: lì il segnaposto si fermava a 4,04:1,
 // qui è a 5,7:1; il campo lo delimita il bordo.
-const inputClass = 'w-full px-6 py-4 bg-card border border-[#64748b] rounded-2xl placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-white/40 focus:border-white aria-[invalid=true]:border-[#ff6467] transition-all text-white';
+// Design fase 2: scroll-mt-32, così il campo che riceve il fuoco dopo un invio
+// con errori non finisce sotto la barra fissa.
+const inputClass = 'scroll-mt-32 w-full px-6 py-4 bg-card border border-[#64748b] rounded-2xl placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-white/40 focus:border-white aria-[invalid=true]:border-[#ff6467] transition-all text-white';
 const labelClass = 'text-sm font-semibold text-muted-foreground ml-1';
 
 /**

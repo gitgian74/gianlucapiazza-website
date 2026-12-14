@@ -178,6 +178,18 @@ Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/design-fasi-1
 - Guardate a occhio le schermate prese dai test: testate di Caraibi, guida food, /about, /projects a 1440 e a 390; modulo con errore.
 - humanize-copy: non usata. Nessun testo nuovo: i testi PM contract v2 sono di Marketing, alla lettera; nelle guide solo accenti e righe tolte.
 
+## Design fase 2 — Pagine unificate, barra fissa, CTA nel primo schermo (14/12/2026)
+
+Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/design-fasi-1-3. Riferimento: assessment di design del sito live (P1.1, P1.2, P1.4, P1.7, P1.8, P1.11, P1.12, P1.13).
+
+- frontend-design, web-design-guidelines, react-best-practices, a11y-audit: non presenti in `~/.claude/skills`, quindi non usate. Il modello è la pagina attività già nel sito (ServicePage): i suoi pezzi sono ora in `src/components/shared/PageSections.jsx` e li usano /about, /projects, le guide e le pagine mercato.
+- Controlli equivalenti con script non nel repo, in `.cache/verifica-design-fase2/`:
+  - `misura-fase2.py` (Chromium headless con Playwright, rete esterna bloccata), lanciato prima e dopo le modifiche sulle 48 pagine a 1440×900 e 390×844: x dell'H1 e del primo contenuto, bottone nella testata sopra il banner dei cookie, primo campo di /contact, altezza della testata di /faq, pillole, sfumature, effetto vetro, icone, colori fuori palette e card annidate su /about, /projects e guide, testi uguali a prima nodo per nodo, barra a 390 (posizione, contenuto, contrasto a pixel a ogni scorrimento, menu aperto), card orfane a 390, 768, 1024 e 1440;
+  - `check-fase-2.mjs`: file dei testi e HTML statico identici alla fase 1, perimetro dei file toccati, nessuna immagine da domini esterni.
+- Rilanciati gli script delle fasi precedenti (`check-fase-1.mjs`, `check-contrasto.py`, `check-browser-fase1.py`, `check-blocco-9.mjs`, `check-browser-9.py`, `check-browser-9b.py`), con le sole attese cambiate di proposito.
+- Guardate a occhio le schermate a 1440 e a 390 di /about, /projects, una guida, /services, /contact, /faq, una pagina attività, una pagina mercato, la home e il menu aperto.
+- humanize-copy: non usata. Nessun testo nuovo e nessuna riscrittura: i testi sono quelli di prima, solo spostati.
+
 ## Crediti immagini
 
 | File | Soggetto | Autore | Fonte | Licenza | Scaricata il | Lavorazione |

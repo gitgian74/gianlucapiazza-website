@@ -212,6 +212,21 @@ html {
   }
 }
 
+/* Design fase 2 (P1.8): sotto 768 px la barra di navigazione è una fascia
+   fissa a fondo pieno (Layout.jsx): la pillola di vetro resta da md in su. */
+@media (max-width: 767px) {
+  .site-nav.liquid-glass {
+    background: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: none;
+    overflow: visible;
+  }
+  .site-nav.liquid-glass::before {
+    content: none;
+  }
+}
+
 /* Static prerender fallback (crawler-visible content before hydration) */
 .seo-static-fallback {
   max-width: 52rem;
