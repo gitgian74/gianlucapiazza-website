@@ -19,8 +19,11 @@ import { servicePages } from './services/servicePageData';
 // è una sezione a due colonne (titolo a sinistra, testo a destra) con filetti;
 // le competenze sono un elenco a due colonne, le aree righe-link. Non ci sono
 // più card con effetto vetro, sfumature, riquadri-icona, numeri 01-04, pillole
-// né blu e verde fuori palette. I testi sono quelli di prima, nello stesso
-// ordine. H1 e intro restano lunghi (serve un H1 corto da Marketing).
+// né blu e verde fuori palette.
+// Fase 4 (testi di Marketing del 14/12/2026, punto 3): H1 corto e sottotitolo
+// nella testata; il paragrafo che prima faceva da sottotitolo (about.intro,
+// riscritto) apre la pagina sotto la testata; riquadro, metodo e le 14
+// competenze riscritti. La struttura delle sezioni non cambia.
 // Nessuna foto di persone e nessun segnaposto per un volto (§4.4).
 // Stesso contenuto, nello stesso ordine, nell'HTML statico
 // (scripts/generate_seo_html.mjs, renderAboutFallback).
@@ -55,7 +58,7 @@ export function About() {
             {/* Un solo bottone nella testata (CTA unica del sito, cta-home.md). */}
             <PageHeader
                 title={about.heroHeadline}
-                subtitle={about.intro}
+                subtitle={about.heroSubtitle}
                 backgroundImage="/images/heroes/new-york.jpg"
             >
                 <LangLink
@@ -71,6 +74,16 @@ export function About() {
                     <ArrowRight size={18} aria-hidden="true" />
                 </LangLink>
             </PageHeader>
+
+            {/* Fase 4 (testi di Marketing, punto 3): il paragrafo sotto la
+                testata, come il paragrafo d'apertura delle guide. */}
+            <div className="section-t px-4 md:px-6">
+                <div className="mx-auto max-w-6xl">
+                    <p className="max-w-4xl text-xl leading-relaxed text-foreground md:text-2xl md:leading-relaxed">
+                        {about.intro}
+                    </p>
+                </div>
+            </div>
 
             {/* §4.4: fatti già pubblicati al posto di un ritratto. Sotto, il
                 secondo invito di §4.1: link testuale verso /projects. */}
@@ -137,7 +150,7 @@ export function About() {
             {/* §4.1: le aree, una riga-link per pagina attività (cinque dal
                 blocco 9). Titolo e titoli delle voci della home, riga breve
                 della pagina attività. */}
-            <PageSection id="about-areas" title={t.home.areas.title}>
+            <PageSection id="about-areas" title={t.home.areas.listTitle}>
                 <LinkRows items={areaRows} LinkComponent={Link} />
             </PageSection>
         </div>

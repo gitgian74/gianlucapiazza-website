@@ -27,7 +27,8 @@ def main() -> None:
     # JSON-LD di sito senza il vecchio posizionamento; niente tag dell'icona
     # touch (iOS cerca da solo il file alla radice, che resta in public/).
     assert_contains("index.html", "<title>Canali di vendita, sedi ed eventi USA | GP & Partners</title>")
-    assert_contains("index.html", "Aiutiamo le aziende italiane ed europee a entrare nel mercato USA: canale di vendita, sede produttiva, ufficio commerciale o evento. Scrivici.")
+    # Fase 4 (testi di Marketing del 14/12/2026, punto 1): description nuova della home.
+    assert_contains("index.html", "Aiutiamo le aziende italiane ed europee a entrare nel mercato USA: vendite, sede produttiva, ufficio, eventi e project management contract. Scrivici.")
     index_html = read("index.html")
     for stale in ("USA Market Entry Partner operativo", "pipeline commerciale reale", "Temporary Export Manager", "touch-icon"):
         assert stale not in index_html, f"index.html must not contain: {stale}"
@@ -745,8 +746,9 @@ AREA_H1 = (
     "Aprire in California", "Opening in California",
     "Aprire nella Tri-State area", "Opening in the Tri-State area",
     "Aprire in Nevada", "Opening in Nevada",
-    "Area Caraibi: Repubblica Dominicana, Costa Rica, Porto Rico e Messico",
-    "Caribbean area: Dominican Republic, Costa Rica, Puerto Rico and Mexico",
+    # Fase 4 (testi di Marketing del 14/12/2026, punto 5): H1 corto.
+    "Area Caraibi",
+    "Caribbean area",
 )
 # Blocco 3 (proposta §4bis.4): 23 redirect 301 delle pagine città, una sola
 # tappa. /mercati/caraibi resta (pagina IT dell'area Caraibi).

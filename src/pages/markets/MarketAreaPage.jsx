@@ -102,7 +102,9 @@ export function MarketAreaPage({ id }) {
                     </PageSection>
                 )}
 
-                <PageSection id="area-services" title={t.home.areas.title} muted={muted('services')}>
+                {/* Fase 4: il titolo della home parla di cinque attività; qui
+                    resta quello di prima (listTitle), l'area Caraibi ne ha tre. */}
+                <PageSection id="area-services" title={t.home.areas.listTitle} muted={muted('services')}>
                     <LinkRows items={serviceRows} LinkComponent={Link} />
                 </PageSection>
 

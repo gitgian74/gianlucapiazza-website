@@ -205,6 +205,18 @@ Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/design-fasi-1
 - Guardate a occhio le schermate a 1440 e a 390 di home, pagine attività (le quattro foto nuove), /services, /contact, /about, una guida, una pagina mercato, /privacy.
 - humanize-copy: non usata. Nessun testo nuovo e nessuna riscrittura.
 
+## Design fase 4 — Testi di Marketing: fasi design, IT/EN (14/12/2026)
+
+Lavoro svolto da Claude Code sul Mac (utente gianusa), branch feat/design-fasi-1-3. Riferimento: file definitivo di Marketing del 14/12/2026 (punti 1–10 e sezione PM Contract & Furniture v2).
+
+- humanize-copy, copywriting, copy-editing: non usate. I testi sono di Marketing e sono inseriti alla lettera, in IT e in EN; nessuna riscrittura e nessun testo mio.
+- frontend-design, web-design-guidelines, react-best-practices, a11y-audit: non presenti in `~/.claude/skills`, quindi non usate. La struttura delle pagine resta quella delle fasi 1–3; cambiano solo i punti che servono ai testi nuovi (paragrafo sotto la testata di /about, tre campi per caso in /projects, occhiello e frase nelle guide, un solo bottone in /services).
+- Controlli con script non nel repo, in `.cache/verifica-design-fase4/`:
+  - `check-fase-4.mjs`: ogni stringa cambiata nei dati è scritta così nel file di Marketing e ogni testo nuovo del file è nei dati, nella lingua giusta; in `dist` i testi nuovi ci sono e i vecchi no; description e title con i conteggi di Marketing; JSON-LD delle FAQ uguale ai dati; ordine di /about; perimetro dei file. Ha una prova negativa;
+  - `fine-fase4.mjs`: lint, `test:seo`, validatore e statici delle fasi 4, 3, 2, 1 e del blocco 9, in fila.
+- Rilanciati gli script delle fasi precedenti (statici e nel browser: misure delle fasi 2 e 3, contrasti delle testate, modulo, blocco 9 e 9b), con le sole attese cambiate di proposito.
+- Guardate a occhio le schermate a 1440 e a 390 di /about, /projects, area Caraibi, una guida e /services.
+
 ## Crediti immagini
 
 | File | Soggetto | Autore | Fonte | Licenza | Scaricata il | Lavorazione |

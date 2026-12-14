@@ -52,10 +52,13 @@ export const marketAreaPages = {
                 "Gateway delle Americhe: una quota rilevante del commercio USA-America Latina passa da qui, ideale per chi vuole un'unica base per servire più mercati.",
                 // /mercati/miami, elenco «Perché Miami» n. 2
                 "PortMiami, capitale mondiale delle crociere e porta cargo delle Americhe, con linee dirette verso Europa e Sud America per chi spedisce container.",
-                // /mercati/miami, elenco «Perché Miami» n. 3
-                "Miami International Airport, aeroporto cargo più trafficato degli Stati Uniti: snodo chiave per food & beverage, deperibili e prodotti ad alto valore.",
-                // /mercati/miami, elenco «Perché Miami» n. 6
-                "Camera di Commercio Italo-Americana del Sud-Est (IACCSE) e Consolato d'Italia a Miami: un ecosistema istituzionale già pronto ad accogliere il Made in Italy.",
+                // /mercati/miami, elenco «Perché Miami» n. 3. Fase 4 (testi di
+                // Marketing del 14/12/2026, punto 6): «primo aeroporto USA per
+                // merci internazionali nel 2025» al posto della dicitura di prima.
+                "Miami International Airport, primo aeroporto USA per merci internazionali nel 2025: snodo chiave per food & beverage, deperibili e prodotti ad alto valore.",
+                // /mercati/miami, elenco «Perché Miami» n. 6. Fase 4, punto 6:
+                // tolta la frase dopo i due punti («un ecosistema istituzionale…»).
+                "Camera di Commercio Italo-Americana del Sud-Est (IACCSE) e Consolato d'Italia a Miami.",
             ],
             zones: [
                 // /mercati/miami, elenco «Aree di Intervento» n. 1
@@ -76,6 +79,14 @@ export const marketAreaPages = {
                 ["Come trovo un distributore a Miami per il mio prodotto?", "Il percorso più efficace è una selezione mirata di distributori e buyer già attivi nel tuo settore nella Florida del Sud, seguita da incontri qualificati. A Miami la rete della Camera di Commercio Italo-Americana del Sud-Est (IACCSE) e fiere come Art Basel / Design Miami accelerano i contatti giusti."],
                 // /mercati/miami, FAQ n. 3
                 ["Quali settori italiani funzionano meglio a Miami?", "A Miami funzionano soprattutto design e arredo (Design District e Wynwood), moda e food premium (Miami Beach e l'hospitality di alta gamma) e la filiera nautica, con lo yachting di Fort Lauderdale a meno di un'ora. L'aeroporto cargo più trafficato degli USA facilita anche deperibili e food & beverage."],
+                // Fase 4 (testi di Marketing del 14/12/2026, punto 6): 5 FAQ
+                // nuove dopo le 2 esistenti, alla lettera. Fonti nel file di
+                // Marketing (Sunbiz, Florida Dept. of Revenue, FDA, PortMiami, MIA).
+                ["Come si costituisce una società in Florida?", "Per una LLC si depositano gli Articles of Organization presso la Division of Corporations della Florida (Sunbiz), online o per posta. La società deve avere un registered agent e un registered office in Florida. Ogni anno si deposita anche l'annual report: per il 2026 il termine era il 1° maggio, con una penale di 400 dollari dopo la scadenza. La forma giuridica giusta la sceglie un avvocato o un commercialista abilitato in Florida, non noi."],
+                ["Devo registrarmi per l'imposta sulle vendite?", "Se vendi beni o servizi tassabili in Florida, devi registrarti come sales and use tax dealer presso il Florida Department of Revenue prima di iniziare l'attività. L'aliquota statale generale è il 6%, e molte contee aggiungono una discretionary sales surtax. Che cosa sia tassabile o esente lo conferma un commercialista."],
+                ["Che cosa chiede la FDA a chi importa alimenti?", "La FDA deve ricevere una prior notice prima che il cibo sia presentato all'importazione. Gli importatori hanno anche obblighi FSMA, come il Foreign Supplier Verification Program, e le etichette devono essere in inglese e veritiere. Ogni prodotto ha requisiti suoi: li verifichiamo con un consulente regolatorio prima della prima spedizione."],
+                ["Quanta merce italiana arriva a PortMiami?", "Nell'anno fiscale 2025 l'Italia è stata il terzo paese per container importati a PortMiami (37.242 TEU) e il quarto per valore delle merci (1,24 miliardi di dollari). Il dato dice che il canale esiste. Non dice se funziona per il tuo prodotto: quello si verifica con prezzi e margini."],
+                ["Per le spedizioni aeree conviene Miami?", "Per le merci internazionali è difficile ignorarla: nel 2025 Miami International Airport è stato il primo aeroporto USA per merci internazionali, secondo la classifica pubblicata dall'aeroporto su dati ACI. Per i deperibili contano anche le regole FDA: prior notice ed etichette."],
             ],
         },
         en: {
@@ -91,9 +102,9 @@ export const marketAreaPages = {
                 // /mercati/miami, elenco «Perché Miami» n. 2
                 "PortMiami, the Cruise Capital of the World and cargo gateway of the Americas, with direct lines to Europe and South America for container shippers.",
                 // /mercati/miami, elenco «Perché Miami» n. 3
-                "Miami International Airport, the busiest cargo airport in the United States: a key node for food & beverage, perishables and high-value goods.",
-                // /mercati/miami, elenco «Perché Miami» n. 6
-                "Italy-America Chamber of Commerce Southeast (IACCSE) and the Italian Consulate in Miami: an institutional ecosystem already geared to welcome Made in Italy.",
+                "Miami International Airport, the number one US airport for international freight in 2025: a key node for food & beverage, perishables and high-value goods.",
+                // /mercati/miami, elenco «Perché Miami» n. 6 (fase 4: tolta la frase dopo i due punti)
+                "Italy-America Chamber of Commerce Southeast (IACCSE) and the Italian Consulate in Miami.",
             ],
             zones: [
                 // /mercati/miami, elenco «Aree di Intervento» n. 1
@@ -114,6 +125,12 @@ export const marketAreaPages = {
                 ["How do I find a distributor in Miami for my Italian product?", "The most effective route is a targeted shortlist of distributors and buyers already active in your sector across South Florida, followed by qualified meetings. In Miami, the Italy-America Chamber of Commerce Southeast (IACCSE) network and events such as Art Basel / Design Miami speed up the right introductions."],
                 // /mercati/miami, FAQ n. 3
                 ["Which Italian sectors perform best in Miami?", "Design and furniture (Design District and Wynwood), premium fashion and food (Miami Beach and high-end hospitality), and the marine industry — with Fort Lauderdale's yachting cluster less than an hour away — perform best in Miami. The busiest US cargo airport also makes it strong for perishables and food & beverage."],
+                // Fase 4 (testi di Marketing del 14/12/2026, punto 6): 5 FAQ nuove.
+                ["How do you set up a company in Florida?", "To form an LLC, you file Articles of Organization with the Florida Division of Corporations (Sunbiz), online or by mail. The company must keep a registered agent and a registered office in Florida. It also files an annual report every year: for 2026 the deadline was May 1, with a USD 400 late fee after that. Choosing the right legal form is a job for a Florida-licensed attorney or accountant, not for us."],
+                ["Do I need to register for sales tax?", "If you sell taxable goods or services in Florida, you must register as a sales and use tax dealer with the Florida Department of Revenue before you start doing business. The general state rate is 6%, and many counties add a discretionary sales surtax. An accountant confirms what is taxable or exempt."],
+                ["What does the FDA require from food importers?", "The FDA must receive prior notice before food is offered for import. Importers also have FSMA duties, such as the Foreign Supplier Verification Program, and labels must be in English and truthful. Every product has its own requirements: we check them with a regulatory consultant before the first shipment."],
+                ["How much Italian cargo reaches PortMiami?", "In fiscal year 2025, Italy was the third country by imported containers at PortMiami (37,242 TEU) and the fourth by value of goods (USD 1.24 billion). The number tells you the channel exists. It does not tell you whether it works for your product: that depends on prices and margins."],
+                ["Is Miami the right choice for air freight?", "For international cargo it is hard to ignore: in 2025 Miami International Airport was the number one US airport for international freight, according to the ranking the airport publishes from ACI data. For perishables, FDA rules also matter: prior notice and labels."],
             ],
         },
     },
@@ -474,29 +491,51 @@ export const marketAreaPages = {
         it: {
             // title e description (§4bis.1)
             ...marketAreaMeta["caribbean"].it,
-            // §4bis.1
-            h1: "Area Caraibi: Repubblica Dominicana, Costa Rica, Porto Rico e Messico",
-            // §4bis.3, intro
-            sub: "Lavoriamo nell'area Caraibi (Repubblica Dominicana, Costa Rica, Porto Rico e Messico: Yucatán, Cancún) con aziende italiane ed europee che vogliono aprire un canale di vendita, un ufficio commerciale o un evento. Abbiamo lavorato lì per clienti specifici.",
+            // Fase 4 (testi di Marketing del 14/12/2026, punto 5): H1 corto,
+            // sottotitolo, «Perché quest'area», una nota per paese e 3 FAQ,
+            // alla lettera. Fonti nel file di Marketing (PortMiami, USTR, 19 CFR
+            // 101.1). Nelle note per paese la prima lettera è maiuscola perché
+            // il nome del paese fa da titolo (nel file: «Paese: nota»).
+            h1: "Area Caraibi",
+            sub: "Repubblica Dominicana, Costa Rica, Porto Rico e Messico (Yucatán, Cancún). Per aziende italiane ed europee che vogliono aprire un canale di vendita, un ufficio commerciale o un evento. Abbiamo già lavorato lì per clienti specifici.",
             why: [
+                "Si parte da Miami. Nell'anno fiscale 2025 la Repubblica Dominicana è stata il primo partner di PortMiami per valore delle merci importate (4,29 miliardi di dollari) e per container esportati (35.620 TEU). Fonte: PortMiami, Overall Statistics 2025.",
+                "Quattro paesi, non un mercato. Dazi, origine dei prodotti e fisco cambiano da paese a paese, e non li trattiamo come se fossero uguali.",
+                "Qui lavoriamo su tre cose: un canale di vendita, un ufficio commerciale, un evento. Il resto si decide dopo.",
             ],
             zones: [
+                { name: "Repubblica Dominicana", note: "Parte del CAFTA-DR, l'accordo di libero scambio con gli Stati Uniti. Le regole su origine e dazi dipendono dal prodotto e si verificano prima di fissare i prezzi." },
+                { name: "Costa Rica", note: "Fa parte del CAFTA-DR come la Repubblica Dominicana. Stesso metodo: prima le regole del prodotto, poi i prezzi." },
+                { name: "Porto Rico", note: "Per le dogane è parte del territorio degli Stati Uniti. Fisco, licenze e requisiti locali vanno verificati con un professionista del posto." },
+                { name: "Messico (Yucatán, Cancún)", note: "Ha con gli Stati Uniti l'accordo USMCA, con regole diverse dal CAFTA-DR. Lo stato attuale dell'accordo si verifica prima di impostare prezzi e origine." },
             ],
             faqs: [
+                ["Perché Caraibi e Messico nello stesso gruppo?", "Si servono da Miami e spesso si valutano insieme. Ma non sono un mercato unico: regole commerciali, fisco e canali cambiano da paese a paese, e le trattiamo una per una."],
+                ["Porto Rico conta come mercato USA?", "Per le dogane sì: fa parte del territorio doganale degli Stati Uniti. Per fisco, licenze e requisiti locali serve un professionista del posto. Noi coordiniamo e ve lo indichiamo."],
+                ["Che cosa possiamo fare in quest'area?", "Impostare un canale di vendita, aprire un ufficio commerciale, organizzare un evento. Abbiamo già lavorato nell'area per clienti specifici."],
             ],
         },
         en: {
             // title e description (§4bis.1)
             ...marketAreaMeta["caribbean"].en,
-            // §4bis.1
-            h1: "Caribbean area: Dominican Republic, Costa Rica, Puerto Rico and Mexico",
-            // §4bis.3, intro
-            sub: "We work in the Caribbean area (Dominican Republic, Costa Rica, Puerto Rico and Mexico: Yucatán, Cancún) with Italian and European companies that want to open a sales channel, a commercial office or an event. We have worked there for specific clients.",
+            // Fase 4 (testi di Marketing del 14/12/2026, punto 5), alla lettera.
+            h1: "Caribbean area",
+            sub: "Dominican Republic, Costa Rica, Puerto Rico and Mexico (Yucatán, Cancún). For Italian and European companies that want to open a sales channel, a commercial office or an event. We have already worked there for specific clients.",
             why: [
+                "It starts from Miami. In fiscal year 2025 the Dominican Republic was PortMiami's top trade partner by value of imported goods (USD 4.29 billion) and by exported containers (35,620 TEU). Source: PortMiami, Overall Statistics 2025.",
+                "Four countries, not one market. Duties, product origin and tax change from country to country, and we do not treat them as if they were the same.",
+                "Here we work on three things: a sales channel, a commercial office, an event. The rest comes later.",
             ],
             zones: [
+                { name: "Dominican Republic", note: "Part of CAFTA-DR, the free trade agreement with the United States. Origin and duty rules depend on the product, so we check them before setting prices." },
+                { name: "Costa Rica", note: "Also part of CAFTA-DR. Same method: product rules first, prices second." },
+                { name: "Puerto Rico", note: "For customs purposes it is part of US territory. Tax, licences and local requirements need a local professional." },
+                { name: "Mexico (Yucatán, Cancún)", note: "Has the USMCA agreement with the United States, with rules different from CAFTA-DR. We check the agreement's current status before setting prices and origin." },
             ],
             faqs: [
+                ["Why group the Caribbean and Mexico together?", "They are served from Miami and often assessed together. But they are not one market: trade rules, tax and channels change from country to country, and we handle them one by one."],
+                ["Does Puerto Rico count as a US market?", "For customs, yes: it is part of the US customs territory. For tax, licences and local requirements you need a local professional. We coordinate and point you to one."],
+                ["What can we do in this area?", "Set up a sales channel, open a commercial office, organize an event. We have already worked in the area for specific clients."],
             ],
         },
     },

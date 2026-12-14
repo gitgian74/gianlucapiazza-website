@@ -120,7 +120,7 @@ export function Services() {
             {/* Problem solving: voce secondaria dopo le quattro aree (§3.5). */}
             <section aria-labelledby="problem-solving-title" className="section-t px-4 md:px-6">
                 {/* Design fase 1 (P0.3): tolta l'illustrazione; restano due colonne
-                    di testo (titolo e testo a sinistra, elenco e bottone a destra). */}
+                    di testo (titolo e testo a sinistra, elenco a destra). */}
                 <div className="mx-auto grid max-w-6xl gap-8 rounded-lg border border-border bg-card p-6 md:p-10 lg:grid-cols-2 lg:gap-14">
                     <div>
                         <h2 id="problem-solving-title" className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">
@@ -140,14 +140,8 @@ export function Services() {
                                 </li>
                             ))}
                         </ul>
-                        <LangLink
-                            to="/contact"
-                            onClick={trackContact('services_problem_solving_contact', 'services_problem_solving')}
-                            className={`mt-8 ${ctaClass}`}
-                        >
-                            {t.cta.button}
-                            <ArrowRight size={18} aria-hidden="true" />
-                        </LangLink>
+                        {/* Fase 4 (testi di Marketing, punto 8): la card non ha
+                            più un bottone; resta quello in fondo alla pagina. */}
                     </div>
                 </div>
             </section>

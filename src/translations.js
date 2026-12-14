@@ -51,8 +51,14 @@ export const translations = {
       areas: {
         // Ancora della sezione: la CTA secondaria dell'hero porta qui.
         anchor: 'aree',
-        title: 'Come possiamo aiutarti',
-        intro: 'Quattro modi per aprire una presenza negli USA. Parti da uno, o combinali.',
+        // Fase 4 (testi di Marketing del 14/12/2026, punto 1): titolo e
+        // sottotitolo della sezione della home.
+        title: 'Cinque attività, un solo coordinatore',
+        intro: 'Vendere, produrre, aprire un ufficio, fare un evento, seguire una commessa contract. Parti da quello che ti serve adesso. Il resto arriva dopo, se serve.',
+        // Titolo di prima, per l'elenco delle attività in /about e nelle
+        // pagine area (nell'area Caraibi le attività sono tre): Marketing ha
+        // riscritto solo il titolo della home.
+        listTitle: 'Come possiamo aiutarti',
         learnMore: 'Scopri di più',
         items: [
           {
@@ -79,7 +85,7 @@ export const translations = {
           {
             id: 'pmContractFurniture',
             title: 'Project Management Contract e Furniture',
-            text: 'Ogni commessa contract è diversa. Noi la seguiamo tutta: preventivo, trattativa, importazione, magazzino, installazione. E lato showroom, designer e grandi residenze.'
+            text: 'Ogni commessa contract è diversa. Noi la seguiamo tutta: preventivo, trattativa, importazione, bonded warehouse, installazione. E lato showroom, designer e grandi residenze.'
           }
         ]
       },
@@ -102,7 +108,7 @@ export const translations = {
           'Un lancio nazionale di vino bag-in-box, seguendo il manuale logistico di una grande catena di supermercati.',
           'Progetti di fornitura per grandi catene della GDO americana: submission del prodotto, trattativa sul prezzo e controllo della logistica di distribuzione.',
           'Eventi di alto livello organizzati per consorzi del vino e del food.',
-          'Esperienza con progetti cofinanziati da programmi europei e da SIMEST.'
+          'Finanziamenti SIMEST e fondi UE: li gestiamo dentro il progetto, rendicontazione compresa. È la parte su cui molte aziende si fermano. La seguiamo noi, fino alla fine.'
         ],
         cta: 'Vedi tutti i lavori'
       },
@@ -119,16 +125,18 @@ export const translations = {
     // principi di prima. Il bottone dell'hero è la CTA unica (cta.button).
     about: {
       title: 'Chi Siamo',
-      // §4.1, «H1» e «Intro».
-      heroHeadline: 'Dopo oltre 18 anni nei mercati internazionali, aiutiamo le aziende italiane ed europee a entrare negli USA.',
-      intro: 'Il nostro percorso tocca Italia, Londra e Stati Uniti, tra distribuzione, retail, partnership strategiche, market entry e negoziazioni commerciali complesse. Oggi usiamo quell\'esperienza per aiutare le aziende italiane, in primo luogo, e poi quelle europee, a entrare nel mercato USA: un canale di vendita, offline e online, una sede produttiva, un ufficio commerciale o un evento di alto livello.',
+      // Fase 4 (testi di Marketing del 14/12/2026, punto 3): H1 corto,
+      // sottotitolo della testata e paragrafo sotto la testata (`intro`).
+      heroHeadline: 'Negli USA con chi ci è già passato',
+      heroSubtitle: 'Oltre 18 anni tra Italia, Londra e Stati Uniti. Oggi li usiamo per aiutare le aziende italiane ed europee a entrare nel mercato USA.',
+      intro: 'Il nostro percorso passa da distribuzione, retail, partnership strategiche, market entry e trattative commerciali complesse. Oggi lo mettiamo al servizio di cinque attività: canale di vendita, sede produttiva, ufficio commerciale, eventi e project management contract.',
       // §4.1, «CTA: Scrivici · Vedi i lavori scelti». «Scrivici» è diventato il
       // bottone unico (cta-home.md, 12:48); questo è il secondo, un link
       // testuale verso /projects (niente coppie di bottoni).
       selectedWorkLink: 'Vedi i lavori scelti',
       // §4.4: riquadro tipografico al posto di una foto profilo. In testa la
-      // frase «Non consulenza da presentazione: …» di §4.1, poi i tre fatti.
-      heroCard: 'Non consulenza da presentazione: relazioni commerciali, negoziazione ed esecuzione sul campo.',
+      // frase del riquadro (fase 4, punto 3), poi i tre fatti.
+      heroCard: 'Niente slide: relazioni commerciali, trattative e lavoro sul campo.',
       facts: [
         'Oltre 18 anni nei mercati internazionali',
         'Italia · Londra · Stati Uniti',
@@ -140,15 +148,15 @@ export const translations = {
       projectsTitle: 'Dove il team ha già giocato la partita',
       projects: 'Nel percorso operativo tra Miami e Stati Uniti abbiamo lavorato sul campo nella distribuzione e nel retail con catene della grande distribuzione nazionale americana, una catena premium di caffetterie, rivenditori di prodotti naturali e biologici e un distributore nazionale di acque. In questi contesti prezzo, margini, logistica, posizionamento e fiducia decidono se un progetto entra davvero nel mercato.',
       // §4.1, «Esperienza»: aggiunta al blocco 02 (esperienze dichiarate da Gian).
-      projectsMore: 'Progetti di fornitura per grandi catene della GDO americana, dalla submission del prodotto e dalla trattativa sul prezzo al controllo della logistica di distribuzione. Direzione commerciale e formazione, anche per vendere prodotti digitali partendo dalle cold call, e strategia di posizionamento. Uffici commerciali, dal trovare la location alla transizione dei manager dall\'Italia agli USA. Progetti per l\'apertura di unità produttive. Eventi di alto livello organizzati per consorzi del vino e del food. Esperienza con progetti cofinanziati da programmi europei e da SIMEST.',
+      projectsMore: 'Progetti di fornitura per grandi catene della GDO americana, dalla submission del prodotto e dalla trattativa sul prezzo al controllo della logistica di distribuzione. Direzione commerciale e formazione, anche per vendere prodotti digitali partendo dalle cold call, e strategia di posizionamento. Uffici commerciali, dal trovare la location alla transizione dei manager dall\'Italia agli USA. Progetti per l\'apertura di unità produttive. Eventi di alto livello organizzati per consorzi del vino e del food. Finanziamenti SIMEST e fondi UE: li gestiamo dentro il progetto, rendicontazione compresa. È la parte su cui molte aziende si fermano. La seguiamo noi, fino alla fine.',
       backgroundTitle: 'Il tratto distintivo',
       background: 'Il valore non è “conoscere l\'America”. È sapere leggere il punto in cui prodotto, partner, compliance, distribuzione e cultura commerciale si incastrano. Da lì costruiamo percorsi concreti: pochi passaggi chiari, priorità operative, responsabilità definite.',
       // §4.1, «Trend»: titolo = etichetta della proposta.
       trendsTitle: 'Trend',
       trends: 'Individuiamo i trend con analisi di mercato approfondite e con l\'esperienza maturata sul campo.',
       philosophyTitle: 'Metodo',
-      philosophyQuote: 'Prima la traiettoria, poi l\'execution.',
-      philosophy: 'La visione serve solo se diventa una sequenza di mosse verificabili. Preferiamo una strategia asciutta, leggibile dal board e utile al team commerciale, a documenti lunghi che non cambiano il risultato.',
+      philosophyQuote: 'Prima decidiamo dove andare, poi ci mettiamo al lavoro.',
+      philosophy: 'Un piano vale solo se dice chi fa cosa, entro quando e come si misura. Preferiamo un piano di due pagine che il team commerciale usa, a un documento di quaranta che finisce in un cassetto.',
       principlesTitle: 'Come lavoriamo',
       // I 4 principi di prima, poi i 2 punti nuovi «come in home, H5» (§4.1):
       // stesse stringhe di home.method.items[4] e [5].
@@ -160,21 +168,20 @@ export const translations = {
         'Un solo coordinatore per l\'intero progetto, che lavora con professionisti specializzati per ogni area: legale, fiscale, finanziario, gestionale e organizzativo.',
         'Trend individuati con analisi di mercato approfondite e con l\'esperienza maturata sul campo.'
       ],
-      skillsTitle: 'Competenze chiave',
-      // §4.1: tolto «SEM»; aggiunte le tre competenze dichiarate da Gian (in
-      // italiano come in «Cosa portiamo»: gestione, formazione e motivazione) e
-      // le 4 aree di servizio (titoli delle card della home, home.areas.items).
+      skillsTitle: 'Competenze',
+      // Fase 4 (testi di Marketing del 14/12/2026, punto 3): le 14 voci
+      // riscritte; le ultime quattro restano i titoli di quattro attività.
       skills: [
-        'USA Market Entry',
-        'Strategic Planning',
-        'Project Management',
-        'Brand Consulting',
-        'Marketing Consulting',
-        'PR & Positioning',
-        'Retail Negotiation',
-        'Gestione',
-        'Formazione',
-        'Motivazione',
+        'Ingresso nel mercato USA',
+        'Pianificazione strategica',
+        'Project management',
+        'Costruzione del brand',
+        'Marketing',
+        'Posizionamento e relazioni pubbliche',
+        'Trattativa con il retail',
+        'Gestione di progetti e persone',
+        'Formazione dei venditori',
+        'Motivazione dei team',
         'Canale di vendita USA, offline e online',
         'Sede produttiva negli USA',
         'Ufficio commerciale USA',
@@ -186,7 +193,7 @@ export const translations = {
     // proposta non li riscrive, vedi AMBIGUITA.md). Le CTA stanno in `cta`.
     services: {
       title: 'Servizi',
-      subtitle: 'Quattro modi in cui possiamo aiutare le aziende italiane ed europee a entrare nel mercato USA. Parti da uno, o combinali.',
+      subtitle: 'Cinque attività per le aziende italiane ed europee che entrano nel mercato USA. Ne scegli una oppure le metti in sequenza.',
       intro: 'GP & Partners è uno studio operativo che affianca aziende e imprenditori nei percorsi di crescita internazionale, con particolare focus sul mercato USA, sulle partnership commerciali e sull\'integrazione di competenze specialistiche nei processi aziendali.',
       modular: {
         eyebrow: 'Modulare e scalabile',
@@ -198,16 +205,17 @@ export const translations = {
       },
       // Etichetta degli elenchi delle card (§3.5, card «Problem solving»).
       includes: 'Cosa include',
-      // Card secondaria dopo le quattro aree (§3.5), al posto di «Litigation e
-      // Risoluzione Dispute». Il suo bottone è la CTA unica (cta.button).
+      // Card secondaria dopo le attività (§3.5). Fase 4 (testi di Marketing
+      // del 14/12/2026, punto 8): titolo con sottotitolo in italiano, testo ed
+      // elenco nuovi; la card non ha più un bottone (resta quello in fondo).
       problemSolving: {
-        title: 'Problem solving',
-        text: 'Alcuni progetti USA si fermano: decisioni aperte, responsabilità poco chiare, oppure le parti coinvolte smettono di andare nella stessa direzione. Interveniamo come coordinatori: guardiamo a che punto è il progetto, individuiamo cosa lo blocca e riportiamo le persone coinvolte attorno a un unico piano, con un prossimo passo, un responsabile e una scadenza per ogni azione. Quando emergono questioni legali, fiscali o finanziarie, coinvolgiamo i professionisti specializzati della nostra rete.',
+        title: 'Problem solving: quando il progetto si ferma',
+        text: 'Un progetto USA si ferma spesso per una ragione semplice: nessuno decide. Entriamo come coordinatori. Capiamo a che punto siamo, troviamo cosa blocca e riportiamo tutti sullo stesso piano, con un prossimo passo, un responsabile e una data per ogni azione. Se servono legali, fiscalisti o doganalisti, li coinvolgiamo noi.',
         items: [
-          'Analisi dello stato del progetto',
-          'Individuazione di cosa lo blocca',
-          'Un solo coordinatore per le parti coinvolte',
-          'Prossimi passi con responsabili e scadenze'
+          'Dove siamo davvero',
+          'Che cosa blocca il progetto',
+          'Un coordinatore per tutte le parti',
+          'Prossimi passi con responsabile e data'
         ]
       },
       // Sezione «US paths» dell'indice (§3.5, «Tengo»): link alle guide.
@@ -225,10 +233,10 @@ export const translations = {
       // ogni attività sta in servicePageData.js (`supportLead`).
       support: {
         title: 'Supporto su pratiche legali, doganali, di visto e commerciali',
-        text: 'Con il supporto di team legali e avvocati specializzati, supportiamo anche le pratiche legali, doganali, di visto e commerciali legate al progetto.',
+        text: 'Lavoriamo con team legali e avvocati specializzati. Supportiamo anche le pratiche legali, doganali, di visto e commerciali del progetto.',
         badge: 'In evidenza',
         heading: 'Problem solving',
-        body: 'Quando un progetto si ferma per decisioni aperte, responsabilità poco chiare o parti che non vanno più nella stessa direzione, interveniamo come coordinatori. Guardiamo a che punto è il progetto, individuiamo cosa lo blocca e riportiamo le persone coinvolte attorno a un unico piano.'
+        body: 'Quando un progetto si ferma perché nessuno decide, o perché le parti non vanno più nella stessa direzione, entriamo come coordinatori: vediamo a che punto siamo, troviamo il blocco e riportiamo tutti su un unico piano.'
       }
     },
     // Pagine area (blocco 3, proposta §4bis.2). «Perché quest'area» è il
@@ -251,9 +259,8 @@ export const translations = {
     projects: {
       // §4.2: nome della pagina (= voce di menu nav.projects).
       title: 'Esperienza',
-      // = meta description di §6 per /projects: la riga di prima era in prima
-      // persona singolare («che ho guidato»), contro la voce «noi».
-      subtitle: 'Progetti scelti di distribuzione retail USA, partnership strategiche e tecnologia, descritti senza nomi di clienti. Guarda come si lavora.',
+      // Fase 4 (testi di Marketing del 14/12/2026, punto 7).
+      subtitle: 'Sette progetti scelti, raccontati senza nomi: che problema c\'era, che cosa abbiamo fatto, come è finita.',
       // §4.2: la proposta dà solo la traccia del blocco. Ogni voce è una frase
       // già approvata: le sei frasi di «Esperienza» di §4.1 (la voce eventi con
       // la frase di §3.4 sul gruppo di resort e casinò di Las Vegas) e il testo
@@ -266,149 +273,74 @@ export const translations = {
           'Uffici commerciali, dal trovare la location alla transizione dei manager dall\'Italia agli USA.',
           'Progetti per l\'apertura di unità produttive.',
           'Eventi di alto livello organizzati per consorzi del vino e del food. Un grande gruppo di resort e casinò di Las Vegas acquistava prodotti ed era anche sede degli eventi che organizzavamo.',
-          'Esperienza con progetti cofinanziati da programmi europei e da SIMEST.',
-          'Lavoriamo nell\'area Caraibi (Repubblica Dominicana, Costa Rica, Porto Rico e Messico: Yucatán, Cancún) con aziende italiane ed europee che vogliono aprire un canale di vendita, un ufficio commerciale o un evento. Abbiamo lavorato lì per clienti specifici.'
+          'Finanziamenti SIMEST e fondi UE: li gestiamo dentro il progetto, rendicontazione compresa. È la parte su cui molte aziende si fermano. La seguiamo noi, fino alla fine.',
+          'Lavoriamo nell\'area Caraibi (Repubblica Dominicana, Costa Rica, Porto Rico e Messico) per aziende italiane ed europee. Dettagli nella pagina dell\'area.'
         ]
       },
       // §4.2, punti 1 e 4: titolo, riga di introduzione ed etichetta delle card.
       technology: {
         title: 'Tecnologia e innovazione',
-        intro: 'Progetti in cui abbiamo lavorato su tecnologie per il posizionamento, la formazione e la sicurezza.',
+        intro: 'Tre progetti in cui abbiamo lavorato su tecnologie per posizionamento, formazione e sicurezza.',
         label: 'Tecnologia'
+      },
+      // Fase 4 (testi di Marketing del 14/12/2026, punto 7): ogni caso ha il
+      // mercato e tre campi uguali (contesto, cosa abbiamo fatto, risultato).
+      // Niente più cliente, partner, obiettivo, elenco dei risultati né
+      // competenze applicate.
+      labels: {
+        market: 'Mercato:',
+        context: 'Contesto',
+        did: 'Cosa abbiamo fatto',
+        outcome: 'Risultato'
       },
       project1: {
         title: 'Un birrificio storico lombardo in una catena premium di caffetterie USA',
-        client: 'Cliente:',
-        clientName: 'Un distributore USA e un birrificio storico lombardo',
-        market: 'Mercato:',
-        marketName: 'USA - Miami',
-        objective: 'Obiettivo:',
-        objectiveText: 'Introduzione prodotti premium italiani in un circuito premium di caffetterie',
-        results: 'Risultati:',
-        resultsList: [
-          'Partnership strategica con una catena premium di caffetterie',
-          'Prodotti del birrificio portati nella catena',
-          'Espansione presenza brand italiano nel mercato premium USA',
-          'Creazione modello replicabile per altri brand'
-        ],
-        skills: 'Competenze Applicate:',
-        skillsList: ['Negoziazione partnership', 'Posizionamento premium', 'Gestione relazioni strategiche']
+        marketName: 'USA, Miami',
+        context: 'Un distributore USA e un birrificio storico lombardo volevano entrare in una catena premium di caffetterie a Miami.',
+        did: 'Abbiamo negoziato la partnership con la catena e costruito il posizionamento premium dei prodotti.',
+        outcome: 'Una partnership strategica con la catena: i prodotti del birrificio ci sono entrati.'
       },
       project2: {
         title: 'Un produttore italiano di acque minerali nella distribuzione nazionale USA',
-        client: 'Cliente:',
-        clientName: 'Un produttore italiano di acque minerali',
-        partner: 'Partner:',
-        partnerName: 'Distributore nazionale di acque',
-        market: 'Mercato:',
-        marketName: 'USA - Network nazionale',
-        objective: 'Obiettivo:',
-        objectiveText: 'Distribuzione eccellenza italiana nelle principali catene retail USA',
-        results: 'Risultati:',
-        resultsList: [
-          'Accordo distributivo con un distributore nazionale di acque',
-          'Prodotti presenti in catene della grande distribuzione nazionale americana e presso rivenditori di prodotti naturali e biologici',
-          'Espansione nazionale del brand',
-          'Consolidamento presenza mercato USA'
-        ],
-        skills: 'Competenze Applicate:',
-        skillsList: ['Partnership strategiche', 'Negoziazione con grandi catene', 'Supply chain internazionale']
+        marketName: 'USA, rete nazionale',
+        context: 'Un produttore italiano di acque minerali voleva la distribuzione nazionale negli USA, con un distributore nazionale di acque come partner.',
+        did: 'Abbiamo seguito la trattativa con il distributore e il lavoro con le grandi catene, compresa la supply chain internazionale.',
+        outcome: 'Accordo con il distributore nazionale. I prodotti sono presenti in catene della grande distribuzione americana e presso rivenditori di prodotti naturali e biologici.'
       },
       project3: {
-        title: 'Distribuzione nazionale di vini bag-in-box in GDO USA',
-        client: 'Cliente:',
-        clientName: 'Produttori vinicoli italiani',
-        partner: 'Partner:',
-        partnerName: 'Catena GDO nazionale USA',
-        market: 'Mercato:',
-        marketName: 'USA - Network nazionale',
-        objective: 'Obiettivo:',
-        objectiveText: 'Inserimento nazionale vini bag-in-box seguendo il manuale logistico di una grande catena GDO',
-        results: 'Risultati:',
-        resultsList: [
-          'Creazione flow di delivery ai centri distribuzione di una grande catena GDO',
-          'Sistema logistico ottimizzato conforme agli standard della catena',
-          'Distribuzione nazionale vini bag-in-box',
-          'Sviluppo listino e trattativa prezzi completata'
-        ],
-        skills: 'Competenze Applicate:',
-        skillsList: ['Supply chain management', 'Negoziazione retail', 'Logistica internazionale']
+        title: 'Vino bag-in-box nella grande distribuzione USA',
+        marketName: 'USA, rete nazionale',
+        context: 'Produttori vinicoli italiani volevano portare il vino bag-in-box nella grande distribuzione americana, rispettando il manuale logistico di una grande catena.',
+        did: 'Abbiamo costruito il flusso di consegna ai centri di distribuzione della catena, adattato la logistica ai suoi standard, sviluppato il listino e chiuso la trattativa sui prezzi.',
+        outcome: 'Distribuzione nazionale del vino bag-in-box, con una logistica conforme agli standard della catena.'
       },
       project4: {
         title: 'Un pastificio italiano e le sue linee gourmet',
-        client: 'Cliente:',
-        clientName: 'Un pastificio italiano',
-        market: 'Mercato:',
-        marketName: 'USA - rivenditori di prodotti naturali e biologici e negozi alimentari specializzati',
-        objective: 'Obiettivo:',
-        objectiveText: 'Sviluppo linee gourmet e inserimento in GDO premium USA',
-        results: 'Risultati:',
-        resultsList: [
-          'Prodotti inseriti presso rivenditori di prodotti naturali e biologici',
-          'Presenza consolidata in catene grocery specialty',
-          'Posizionamento premium raggiunto',
-          'Espansione brand gourmet nel mercato USA'
-        ],
-        skills: 'Competenze Applicate:',
-        skillsList: ['Product development', 'Premium positioning', 'Retail negotiation']
+        marketName: 'USA, rivenditori di prodotti naturali e biologici e negozi alimentari specializzati',
+        context: 'Un pastificio italiano voleva sviluppare linee gourmet e portarle nella grande distribuzione premium americana.',
+        did: 'Abbiamo sviluppato le linee e trattato con i rivenditori di prodotti naturali e biologici e con i negozi alimentari specializzati.',
+        outcome: 'Prodotti inseriti presso rivenditori di prodotti naturali e biologici e in catene grocery specialty.'
       },
       project5: {
-        title: 'Indoor Positioning Startup - Miami',
-        client: 'Ruolo:',
-        clientName: 'Co-Founder & Technology Lead',
-        market: 'Mercato:',
-        marketName: 'USA - Miami',
-        objective: 'Obiettivo:',
-        objectiveText: 'Sviluppo sistema posizionamento indoor ad alta precisione con tecnologia multi-source',
-        technology: 'Tecnologia:',
-        technologyName: 'WiFi + Bluetooth + NFC combinati',
-        results: 'Risultati:',
-        resultsList: [
-          'Sistema di posizionamento innovativo sviluppato',
-          'Accuratezza superiore ai sistemi tradizionali',
-          'Applicazioni retail e logistics implementate',
-          'Tecnologia brevettabile creata'
-        ],
-        skills: 'Competenze Applicate:',
-        skillsList: ['Entrepreneurship', 'IoT Technology', 'Innovation management']
+        title: 'Un sistema di posizionamento indoor a Miami',
+        marketName: 'USA, Miami',
+        context: 'A Miami, una startup lavorava a un sistema di posizionamento indoor ad alta precisione.',
+        did: 'Abbiamo co-fondato la startup e guidato la tecnologia: Wi-Fi, Bluetooth e NFC combinati in un unico sistema.',
+        outcome: 'Un sistema di posizionamento sviluppato, con applicazioni per retail e logistica.'
       },
       project6: {
         title: 'Formazione in realtà virtuale con un\'azienda tech globale',
-        client: 'Partner:',
-        clientName: 'Un\'azienda tech globale e un produttore di tute aptiche',
-        market: 'Mercato:',
-        marketName: 'Internazionale',
-        objective: 'Obiettivo:',
-        objectiveText: 'Progetti di formazione per le forze armate in realtà virtuale',
-        results: 'Risultati:',
-        resultsList: [
-          'Partnership con un\'azienda tech globale',
-          'Tute aptiche integrate nella formazione immersiva',
-          'Progetti di formazione militare sviluppati',
-          'Contributo avanzamento ecosistema VR/AR (rallentato da COVID-19)'
-        ],
-        skills: 'Competenze Applicate:',
-        skillsList: ['Innovation management', 'VR/AR technology', 'Strategic partnerships']
+        marketName: 'internazionale',
+        context: 'Formazione immersiva per le forze armate, con un\'azienda tech globale e un produttore di tute aptiche.',
+        did: 'Abbiamo messo insieme realtà virtuale e tute aptiche in progetti di formazione militare.',
+        outcome: 'Progetti di formazione sviluppati e una partnership con l\'azienda tech. Il COVID-19 ha rallentato il lavoro.'
       },
       project7: {
         title: 'Videosorveglianza con intelligenza artificiale per la rete ferroviaria italiana',
-        client: 'Cliente:',
-        clientName: 'Il gestore della rete ferroviaria italiana e le imprese consorziate',
-        market: 'Mercato:',
-        marketName: 'Italia - Progetto Alta Velocità PNRR',
-        objective: 'Obiettivo:',
-        objectiveText: 'Implementazione sistema avanzato di video sorveglianza con intelligenza artificiale per infrastrutture ferroviarie ad alta velocità',
-        technology: 'Tecnologia:',
-        technologyName: 'AI-powered video surveillance, Computer Vision, Real-time analytics',
-        results: 'Risultati:',
-        resultsList: [
-          'Sistema di sorveglianza intelligente implementato',
-          'Monitoraggio real-time infrastrutture critiche',
-          'Integrazione con progetto PNRR Alta Velocità',
-          'Sicurezza e efficienza operativa migliorate'
-        ],
-        skills: 'Competenze Applicate:',
-        skillsList: ['AI & Computer Vision', 'Infrastructure security', 'PNRR project management']
+        marketName: 'Italia, Alta Velocità, PNRR',
+        context: 'Il gestore della rete ferroviaria italiana e le imprese consorziate cercavano videosorveglianza con intelligenza artificiale per l\'Alta Velocità, nell\'ambito del PNRR.',
+        did: 'Abbiamo seguito il progetto di un sistema con computer vision e analisi in tempo reale per monitorare le infrastrutture critiche.',
+        outcome: 'Sistema di sorveglianza implementato e integrato nel progetto PNRR Alta Velocità.'
       }
     },
     // Contatti (blocco 4, proposta §4.3): H1, riga sotto, conferma e riga
@@ -433,12 +365,12 @@ export const translations = {
         phoneRequired: 'Cellulare (con prefisso internazionale)',
         message: 'Messaggio',
         placeholders: {
-          firstName: 'Mario',
-          lastName: 'Rossi',
-          email: 'nome@azienda.com',
+          firstName: 'Laura',
+          lastName: 'Bianchi',
+          email: 'nome@example.com',
           company: 'Nome dell\'azienda',
-          phone: '+39 02 1234 5678',
-          message: 'Raccontaci in breve il tuo progetto'
+          phone: '+39 3XX XXX XXXX',
+          message: 'Che cosa vendi o vuoi aprire negli USA, e a che punto sei?'
         },
         whatsappConsent: 'Acconsento a essere contattato dal vostro team via WhatsApp per organizzare un meeting.',
         errors: {
@@ -470,7 +402,14 @@ export const translations = {
     // §6 senza « | GP & Partners»; riga sotto = meta description di §6.
     faq: {
       title: 'FAQ: aprire una presenza negli USA',
-      subtitle: 'Risposte su canali di vendita, sedi produttive, uffici commerciali ed eventi negli USA: come funziona, a chi serve, cosa preparare.'
+      subtitle: 'Risposte sulle cinque attività: canale di vendita, sede produttiva, ufficio commerciale, eventi e project management contract. Come funziona, a chi serve, cosa preparare.'
+    },
+    // Guide e pagine settore (fase 4, testi di Marketing del 14/12/2026,
+    // punto 2): riga sopra il titolo della sezione dei passi e frase sotto,
+    // uguali su tutte le guide (al posto di «Process» e della frase di servizio).
+    guides: {
+      processEyebrow: 'Come lavoriamo',
+      processNote: 'Lavoriamo in questo ordine perché saltare un passaggio costa più che farlo. Se uno non regge, lo diciamo prima di muovere campioni, buyer o budget.'
     },
     footer: {
       // Proposta §2.3 (H9): tagline nuova, colonne Servizi / Guide / Aree di mercato.
@@ -677,8 +616,13 @@ export const translations = {
       intro: 'After 18+ years in international markets, we work with Italian and European companies that want to enter the US market: selling through the right channel, producing on US soil, opening a commercial office, or reaching the right people at a high-level event. We coordinate the project end to end (logistics, staff, supply, finance and cost control) and work with specialist professionals for each area. From a single project manager to a full team, depending on what the project needs.',
       areas: {
         anchor: 'areas',
-        title: 'How we can help',
-        intro: 'Four ways to open a presence in the US. Start with one, or combine them.',
+        // Phase 4 (Marketing texts of 14/12/2026, point 1): home section
+        // title and subtitle.
+        title: 'Five activities, one coordinator',
+        intro: 'Sell, produce, open an office, run an event, manage a contract job. Start with what you need now. The rest comes later, if you need it.',
+        // Previous title, for the list of activities on /about and on the
+        // market area pages (the Caribbean area has three).
+        listTitle: 'How we can help',
         learnMore: 'Learn more',
         items: [
           {
@@ -705,7 +649,7 @@ export const translations = {
           {
             id: 'pmContractFurniture',
             title: 'Project Management Contract & Furniture',
-            text: 'No two contract jobs are alike. We run the whole thing: quote, negotiation, import, warehousing, installation. And on the showroom side, designers and large residences.'
+            text: 'No two contract jobs are alike. We run the whole thing: quote, negotiation, import, bonded warehousing, installation. And on the showroom side, designers and large residences.'
           }
         ]
       },
@@ -728,7 +672,7 @@ export const translations = {
           'A national roll-out of bag-in-box wines, following a major grocery chain\'s logistics manual.',
           'Supply projects for large US retail chains: product submission, price negotiation and control of distribution logistics to the retailer.',
           'High-level events organised for wine and food consortia.',
-          'Experience with projects co-funded by EU programs and SIMEST.'
+          'SIMEST financing and EU funds: we manage them inside the project, reporting to the funder included. It is the part where many companies stall. We see it through.'
         ],
         cta: 'See all work'
       },
@@ -745,16 +689,18 @@ export const translations = {
     // previous principles. The hero button is the single CTA (cta.button).
     about: {
       title: 'About Us',
-      // §4.1, «H1» and «Intro».
-      heroHeadline: 'After 18+ years in international markets, we help Italian and European companies enter the US.',
-      intro: 'Our path runs across Italy, London and the United States, in distribution, retail, strategic partnerships, market entry and complex commercial negotiations. Today we use that experience to help Italian companies first, and European companies next, enter the US market: a sales channel, offline and online, a production site, a commercial office or a high-level event.',
+      // Phase 4 (Marketing texts of 14/12/2026, point 3): short H1, header
+      // subtitle and the paragraph below the header (`intro`).
+      heroHeadline: 'Into the US with people who have done it before',
+      heroSubtitle: '18+ years across Italy, London and the United States. Today we use them to help Italian and European companies enter the US market.',
+      intro: 'Our background runs through distribution, retail, strategic partnerships, market entry and complex commercial negotiations. Today we put it to work in five activities: sales channel, production site, commercial office, events and contract project management.',
       // §4.1, «CTA: Write to us · See selected work». «Write to us» became the
       // single button (cta-home.md, 12:48); this is the second one, a text
       // link to /projects (no pairs of buttons).
       selectedWorkLink: 'See selected work',
-      // §4.4: typographic box instead of a profile photo. First the sentence
-      // «Not slide-deck consulting: …» from §4.1, then the three facts.
-      heroCard: 'Not slide-deck consulting: commercial relationships, negotiation and field execution.',
+      // §4.4: typographic box instead of a profile photo. First the box
+      // sentence (phase 4, point 3), then the three facts.
+      heroCard: 'No slide decks: commercial relationships, negotiation and work on the ground.',
       facts: [
         '18+ years in international markets',
         'Italy · London · United States',
@@ -766,15 +712,15 @@ export const translations = {
       projectsTitle: 'Where the team has already played the game',
       projects: 'Across Miami and the United States, we have worked on the ground in distribution and retail with national US grocery chains, a premium coffeehouse chain, natural and organic retailers, and a national water distributor. In these settings, price, margins, logistics, positioning, and trust decide whether a project truly enters the market.',
       // §4.1, «Experience»: added to block 02 (experience stated by Gian).
-      projectsMore: 'Supply projects for large US retail chains, from product submission and price negotiation to control of distribution logistics. Sales direction and training, including selling digital products starting from cold calls, and positioning strategy. Commercial offices, from finding the location to the transition of managers from Italy to the US. Projects for opening production units. High-level events organised for wine and food consortia. Experience with projects co-funded by EU programs and SIMEST.',
+      projectsMore: 'Supply projects for large US retail chains, from product submission and price negotiation to control of distribution logistics. Sales direction and training, including selling digital products starting from cold calls, and positioning strategy. Commercial offices, from finding the location to the transition of managers from Italy to the US. Projects for opening production units. High-level events organised for wine and food consortia. SIMEST financing and EU funds: we manage them inside the project, reporting to the funder included. It is the part where many companies stall. We see it through.',
       backgroundTitle: 'The differentiator',
       background: 'The value is not “knowing America”. It is knowing where product, partner, compliance, distribution, and commercial culture need to lock together. From there we build concrete paths: clear steps, operating priorities, defined responsibility.',
       // §4.1, «Trends»: title = the proposal's label.
       trendsTitle: 'Trends',
       trends: 'We spot trends through in-depth market analysis and experience gained on the job.',
       philosophyTitle: 'Method',
-      philosophyQuote: 'Trajectory first. Execution immediately after.',
-      philosophy: 'Vision matters only when it becomes a sequence of verifiable moves. We prefer a sharp strategy that the board can understand and the sales team can use over long documents that do not change the outcome.',
+      philosophyQuote: 'First we decide where to go, then we get to work.',
+      philosophy: 'A plan is worth something only if it says who does what, by when and how it is measured. We prefer a two-page plan your sales team uses to a forty-page document that ends up in a drawer.',
       principlesTitle: 'How we work',
       // The 4 previous principles, then the 2 new points «as in the home, H5»
       // (§4.1): same strings as home.method.items[4] and [5].
@@ -786,20 +732,20 @@ export const translations = {
         'One coordinator for the whole project, working with specialist professionals for each area: legal, tax, finance, management and organisation.',
         'Trends spotted through in-depth market analysis and experience gained on the job.'
       ],
-      skillsTitle: 'Key Skills',
-      // §4.1: «SEM» removed; added Management, Training, Motivation (skills
-      // stated by Gian) and the 4 service areas (home card titles).
+      skillsTitle: 'Skills',
+      // Phase 4 (Marketing texts of 14/12/2026, point 3): the 14 entries
+      // rewritten; the last four stay the titles of four activities.
       skills: [
-        'USA Market Entry',
-        'Strategic Planning',
-        'Project Management',
-        'Brand Consulting',
-        'Marketing Consulting',
-        'PR & Positioning',
-        'Retail Negotiation',
-        'Management',
-        'Training',
-        'Motivation',
+        'US market entry',
+        'Strategic planning',
+        'Project management',
+        'Brand building',
+        'Marketing',
+        'Positioning and PR',
+        'Retail negotiation',
+        'Managing projects and people',
+        'Sales training',
+        'Team motivation',
         'US sales channel, offline and online',
         'Production site in the US',
         'US commercial office',
@@ -811,7 +757,7 @@ export const translations = {
     // (the proposal does not rewrite them, see AMBIGUITA.md). CTAs live in `cta`.
     services: {
       title: 'Services',
-      subtitle: 'Four ways we can help Italian and European companies enter the US market. Start with one, or combine them.',
+      subtitle: 'Five activities for Italian and European companies entering the US market. Pick one, or line them up in sequence.',
       intro: 'GP & Partners is an operating studio supporting companies and entrepreneurs in international growth projects, with a specific focus on the US market, commercial partnerships, and the integration of specialist capabilities into business processes.',
       modular: {
         eyebrow: 'Modular and scalable',
@@ -823,16 +769,17 @@ export const translations = {
       },
       // Label of the card lists (§3.5, «Problem solving» card).
       includes: 'What\'s included',
-      // Secondary card after the four areas (§3.5), replacing «Litigation and
-      // Dispute Resolution». Its button is the single CTA (cta.button).
+      // Secondary card after the activities (§3.5). Phase 4 (Marketing texts
+      // of 14/12/2026, point 8): new title, text and list; the card has no
+      // button any more (the one at the bottom of the page stays).
       problemSolving: {
-        title: 'Problem solving',
-        text: 'Some US projects stall: decisions stay open, responsibilities are unclear, or the parties involved stop moving in the same direction. We step in as coordinator: we look at where the project stands, identify what is blocking it and bring the people involved back around one plan, with a next step, an owner and a deadline for each action. When legal, tax or financial questions come up, we involve the specialist professionals in our network.',
+        title: 'Problem solving: when a project stalls',
+        text: 'A US project often stalls for a simple reason: nobody decides. We step in as coordinators. We find out where the project really stands, identify what is blocking it and put everyone back on the same plan, with a next step, an owner and a date for every action. If you need lawyers, tax advisors or customs brokers, we bring them in.',
         items: [
-          'Review of where the project stands',
-          'Identification of what is blocking it',
-          'One coordinator for the parties involved',
-          'Next steps with owners and deadlines'
+          'Where the project really stands',
+          'What is blocking it',
+          'One coordinator for all parties',
+          'Next steps with an owner and a date'
         ]
       },
       // «US paths» section of the index (§3.5, «Tengo»): links to the guides.
@@ -850,10 +797,10 @@ export const translations = {
       // activity lives in servicePageData.js (`supportLead`).
       support: {
         title: 'Support with legal, customs, visa and commercial procedures',
-        text: 'With the support of legal teams and specialized attorneys, we also support the legal, customs, visa and commercial procedures related to the project.',
+        text: 'We work with legal teams and specialist attorneys. We also support the legal, customs, visa and commercial procedures of the project.',
         badge: 'Featured',
         heading: 'Problem solving',
-        body: 'When a project stalls because decisions stay open, responsibilities are unclear or the parties involved stop moving in the same direction, we step in as coordinators. We look at where the project stands, identify what is blocking it and bring the people involved back around one plan.'
+        body: 'When a project stalls because nobody decides, or because the parties no longer move in the same direction, we step in as coordinators: we see where we stand, find the blocker and put everyone back on one plan.'
       }
     },
     // Market area pages (block 3, proposal §4bis.2). «Why this area»
@@ -876,9 +823,8 @@ export const translations = {
     projects: {
       // §4.2: page name (= menu label nav.projects).
       title: 'Experience',
-      // = §6 meta description for /projects: the previous line was first
-      // person singular («I have successfully led»), against the «we» voice.
-      subtitle: 'Selected projects in US retail distribution, strategic partnerships and technology, described without client names. See how the work is done.',
+      // Phase 4 (Marketing texts of 14/12/2026, point 7).
+      subtitle: 'Seven selected projects, told without names: what the problem was, what we did, how it ended.',
       // §4.2 gives only the outline of this block. Every item is an approved
       // sentence: the six «Experience» sentences of §4.1 (the events item with
       // the §3.4 sentence on the Las Vegas resort and casino group) and the
@@ -891,149 +837,72 @@ export const translations = {
           'Commercial offices, from finding the location to the transition of managers from Italy to the US.',
           'Projects for opening production units.',
           'High-level events organised for wine and food consortia. A major Las Vegas resort and casino group bought products and also hosted events we organised.',
-          'Experience with projects co-funded by EU programs and SIMEST.',
-          'We work in the Caribbean area (Dominican Republic, Costa Rica, Puerto Rico and Mexico: Yucatán, Cancún) with Italian and European companies that want to open a sales channel, a commercial office or an event. We have worked there for specific clients.'
+          'SIMEST financing and EU funds: we manage them inside the project, reporting to the funder included. It is the part where many companies stall. We see it through.',
+          'We work in the Caribbean area (Dominican Republic, Costa Rica, Puerto Rico and Mexico) for Italian and European companies. Details on the area page.'
         ]
       },
       // §4.2, points 1 and 4: title, intro line and card label.
       technology: {
         title: 'Technology and innovation',
-        intro: 'Projects where we worked on technology for positioning, training and security.',
+        intro: 'Three projects where we worked on technology for positioning, training and security.',
         label: 'Technology'
+      },
+      // Phase 4 (Marketing texts of 14/12/2026, point 7): every case has the
+      // market and the same three fields (context, what we did, outcome).
+      labels: {
+        market: 'Market:',
+        context: 'Context',
+        did: 'What we did',
+        outcome: 'Outcome'
       },
       project1: {
         title: 'A historic Lombardy brewery in a premium US coffeehouse chain',
-        client: 'Client:',
-        clientName: 'A US distributor and a historic Lombardy brewery',
-        market: 'Market:',
-        marketName: 'USA - Miami',
-        objective: 'Objective:',
-        objectiveText: 'Introduction of premium Italian products in a premium coffeehouse circuit',
-        results: 'Results:',
-        resultsList: [
-          'Strategic partnership with a premium coffeehouse chain',
-          'The brewery\'s products brought into the chain',
-          'Expansion of Italian brand presence in premium US market',
-          'Creation of replicable model for other brands'
-        ],
-        skills: 'Applied Skills:',
-        skillsList: ['Partnership negotiation', 'Premium positioning', 'Strategic relationship management']
+        marketName: 'USA, Miami',
+        context: 'A US distributor and a historic Lombardy brewery wanted to get into a premium coffeehouse chain in Miami.',
+        did: 'We negotiated the partnership with the chain and built the premium positioning of the products.',
+        outcome: 'A strategic partnership with the chain: the brewery\'s products got in.'
       },
       project2: {
         title: 'An Italian mineral water producer in national US distribution',
-        client: 'Client:',
-        clientName: 'An Italian mineral water producer',
-        partner: 'Partner:',
-        partnerName: 'National water distributor',
-        market: 'Market:',
-        marketName: 'USA - National network',
-        objective: 'Objective:',
-        objectiveText: 'Distribution of Italian excellence in major US retail chains',
-        results: 'Results:',
-        resultsList: [
-          'Distribution agreement with a national water distributor',
-          'Products on the shelves of national US grocery chains and natural and organic retailers',
-          'National brand expansion',
-          'Consolidation of US market presence'
-        ],
-        skills: 'Applied Skills:',
-        skillsList: ['Strategic partnerships', 'Negotiation with major chains', 'International supply chain']
+        marketName: 'USA, national network',
+        context: 'An Italian mineral water producer wanted national distribution in the US, with a national water distributor as its partner.',
+        did: 'We followed the negotiation with the distributor and the work with the large chains, including the international supply chain.',
+        outcome: 'An agreement with the national distributor. The products are in large US grocery chains and at natural and organic retailers.'
       },
       project3: {
-        title: 'National bag-in-box wine distribution in US grocery retail',
-        client: 'Client:',
-        clientName: 'Italian wine producers',
-        partner: 'Partner:',
-        partnerName: 'National US grocery chain',
-        market: 'Market:',
-        marketName: 'USA - National network',
-        objective: 'Objective:',
-        objectiveText: 'National rollout of bag-in-box wines following a major grocery chain logistics manual',
-        results: 'Results:',
-        resultsList: [
-          'Created delivery flow to a major grocery chain\'s distribution centers',
-          'Optimized logistics system compliant with the chain\'s standards',
-          'National distribution of bag-in-box wines',
-          'Completed pricing list development and negotiation'
-        ],
-        skills: 'Applied Skills:',
-        skillsList: ['Supply chain management', 'Retail negotiation', 'International logistics']
+        title: 'Bag-in-box wine in US large-scale retail',
+        marketName: 'USA, national network',
+        context: 'Italian wine producers wanted to bring bag-in-box wine to large US retail, following a major chain\'s logistics manual.',
+        did: 'We built the delivery flow to the chain\'s distribution centers, adapted logistics to its standards, developed the price list and closed the price negotiation.',
+        outcome: 'National distribution of bag-in-box wine, with logistics that meet the chain\'s standards.'
       },
       project4: {
         title: 'An Italian pasta maker and its gourmet lines',
-        client: 'Client:',
-        clientName: 'An Italian pasta maker',
-        market: 'Market:',
-        marketName: 'USA - natural and organic retailers, specialty grocery stores',
-        objective: 'Objective:',
-        objectiveText: 'Development of gourmet lines and placement in premium US retail',
-        results: 'Results:',
-        resultsList: [
-          'Products placed with natural and organic retailers',
-          'Consolidated presence in specialty grocery chains',
-          'Premium positioning achieved',
-          'Gourmet brand expansion in US market'
-        ],
-        skills: 'Applied Skills:',
-        skillsList: ['Product development', 'Premium positioning', 'Retail negotiation']
+        marketName: 'USA, natural and organic retailers and specialty food stores',
+        context: 'An Italian pasta maker wanted to develop gourmet lines and bring them to premium US retail.',
+        did: 'We developed the lines and negotiated with natural and organic retailers and specialty food stores.',
+        outcome: 'Products placed with natural and organic retailers and in specialty grocery chains.'
       },
       project5: {
-        title: 'Indoor Positioning Startup - Miami',
-        client: 'Role:',
-        clientName: 'Co-Founder & Technology Lead',
-        market: 'Market:',
-        marketName: 'USA - Miami',
-        objective: 'Objective:',
-        objectiveText: 'Development of high-precision indoor positioning system with multi-source technology',
-        technology: 'Technology:',
-        technologyName: 'Combined WiFi + Bluetooth + NFC',
-        results: 'Results:',
-        resultsList: [
-          'Innovative positioning system developed',
-          'Superior accuracy vs traditional systems',
-          'Retail and logistics applications implemented',
-          'Patentable technology created'
-        ],
-        skills: 'Applied Skills:',
-        skillsList: ['Entrepreneurship', 'IoT Technology', 'Innovation management']
+        title: 'An indoor positioning system in Miami',
+        marketName: 'USA, Miami',
+        context: 'In Miami, a startup was working on a high-precision indoor positioning system.',
+        did: 'We co-founded the startup and led the technology: Wi-Fi, Bluetooth and NFC combined in a single system.',
+        outcome: 'A positioning system developed, with applications for retail and logistics.'
       },
       project6: {
         title: 'Virtual reality training with a global tech company',
-        client: 'Partner:',
-        clientName: 'A global tech company and a haptic suit maker',
-        market: 'Market:',
-        marketName: 'International',
-        objective: 'Objective:',
-        objectiveText: 'Virtual reality training projects for the armed forces',
-        results: 'Results:',
-        resultsList: [
-          'Partnership with a global tech company',
-          'Haptic suits integrated into immersive training',
-          'Military training projects developed',
-          'Contribution to VR/AR ecosystem advancement (slowed by COVID-19)'
-        ],
-        skills: 'Applied Skills:',
-        skillsList: ['Innovation management', 'VR/AR technology', 'Strategic partnerships']
+        marketName: 'international',
+        context: 'Immersive training for the armed forces, with a global tech company and a haptic suit maker.',
+        did: 'We combined virtual reality and haptic suits in military training projects.',
+        outcome: 'Training projects developed and a partnership with the tech company. COVID-19 slowed the work down.'
       },
       project7: {
-        title: 'AI video surveillance for the Italian railway network',
-        client: 'Client:',
-        clientName: 'The Italian railway network operator and its consortium partners',
-        market: 'Market:',
-        marketName: 'Italy - High-Speed Rail PNRR Project',
-        objective: 'Objective:',
-        objectiveText: 'Implementation of advanced AI-powered video surveillance system for high-speed railway infrastructure',
-        technology: 'Technology:',
-        technologyName: 'AI-powered video surveillance, Computer Vision, Real-time analytics',
-        results: 'Results:',
-        resultsList: [
-          'Intelligent surveillance system implemented',
-          'Real-time monitoring of critical infrastructure',
-          'Integration with PNRR High-Speed Rail project',
-          'Enhanced security and operational efficiency'
-        ],
-        skills: 'Applied Skills:',
-        skillsList: ['AI & Computer Vision', 'Infrastructure security', 'PNRR project management']
+        title: 'AI video surveillance for the Italian rail network',
+        marketName: 'Italy, High Speed, PNRR',
+        context: 'The operator of the Italian rail network and its consortium companies wanted AI video surveillance for the High Speed line, under the PNRR.',
+        did: 'We followed the project of a system with computer vision and real-time analytics to monitor critical infrastructure.',
+        outcome: 'Surveillance system implemented and integrated into the PNRR High Speed project.'
       }
     },
     // Contact (block 4, proposal §4.3): H1, line below, confirmation and email
@@ -1058,12 +927,12 @@ export const translations = {
         phoneRequired: 'Mobile phone (with country code)',
         message: 'Message',
         placeholders: {
-          firstName: 'John',
-          lastName: 'Smith',
-          email: 'name@company.com',
+          firstName: 'Jordan',
+          lastName: 'Miller',
+          email: 'name@example.com',
           company: 'Company name',
-          phone: '+1 305 555 0100',
-          message: 'Tell us briefly about your project'
+          phone: '+1 305 555 0142',
+          message: 'What do you sell or want to open in the US, and where are you now?'
         },
         whatsappConsent: 'I agree to be contacted by your team on WhatsApp to arrange a meeting.',
         errors: {
@@ -1095,7 +964,13 @@ export const translations = {
     // without " | GP & Partners"; line below = §6 meta description.
     faq: {
       title: 'FAQ: Opening a Presence in the US',
-      subtitle: 'Answers on US sales channels, production sites, commercial offices and events: how it works, who it is for, what to prepare.'
+      subtitle: 'Answers on the five activities: sales channel, production site, commercial office, events and contract project management. How it works, who it is for, what to prepare.'
+    },
+    // Guides and sector pages (phase 4, Marketing texts of 14/12/2026, point
+    // 2): line above the title of the steps section and sentence below it.
+    guides: {
+      processEyebrow: 'How we work',
+      processNote: 'We work in this order because skipping a step costs more than doing it. If one does not hold up, we say so before samples, buyers or budget move.'
     },
     footer: {
       // Proposal §2.3 (H9): new tagline, columns Services / Guides / Market areas.

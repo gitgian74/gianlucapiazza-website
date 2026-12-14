@@ -156,8 +156,16 @@ export function SeoLandingPage({ page }) {
         </div>
 
         {/* Design fase 1 (P0.2): tolti l'occhiello «Process» e la frase fissa di
-            servizio; il testo che li sostituirà è di Marketing. */}
-        <PageSection id="guide-process" title={content.processTitle}>
+            servizio. Fase 4 (testi di Marketing del 14/12/2026, punto 2): al
+            loro posto la riga «Come lavoriamo» sopra il titolo e la frase
+            sotto, uguali su tutte le guide (t.guides), nella colonna del
+            titolo come mercato e introduzione di /projects. */}
+        <PageSection
+          id="guide-process"
+          title={content.processTitle}
+          before={<p className="mb-3 text-sm font-medium text-muted-foreground">{t.guides.processEyebrow}</p>}
+          after={<p className="mt-4 text-base leading-relaxed text-muted-foreground md:text-lg">{t.guides.processNote}</p>}
+        >
           <StepList items={content.process} />
         </PageSection>
 

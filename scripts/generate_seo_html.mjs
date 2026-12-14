@@ -55,7 +55,9 @@ function renderFallback(page, content, lang) {
         <h1>${escapeHtml(content.hero)}</h1>
         <p>${escapeHtml(content.subtitle)}</p>
         <p>${escapeHtml(content.answer)}</p>
+        <p>${escapeHtml(t.guides.processEyebrow)}</p>
         <h2>${escapeHtml(content.processTitle)}</h2>
+        <p>${escapeHtml(t.guides.processNote)}</p>
         <ul>${bullets}</ul>
         <h2>FAQ</h2>
         ${faqs}
@@ -177,7 +179,7 @@ function renderMarketAreaFallback(id, t, lang) {
         <h1>${escapeHtml(c.h1)}</h1>
         <p>${escapeHtml(c.sub)}</p>
         ${why}
-        <h2>${escapeHtml(t.home.areas.title)}</h2>
+        <h2>${escapeHtml(t.home.areas.listTitle)}</h2>
         <ul>${services}</ul>
         ${zones}
         ${faqs}
@@ -271,6 +273,8 @@ function renderHomeFallback(t, lang) {
 // metodo, competenze e le aree con link alle pagine servizio.
 // Design fase 1 (14/12/2026): testata come le altre pagine (H1, sottotitolo,
 // bottone), senza l'occhiello sopra l'H1; riquadro e secondo link sotto.
+// Fase 4 (testi di Marketing del 14/12/2026): sottotitolo nuovo nella testata
+// (a.heroSubtitle); il paragrafo a.intro sta sotto il bottone, come in pagina.
 function renderAboutFallback(t, lang) {
   const a = t.about;
   const areas = t.home.areas.items
@@ -281,8 +285,9 @@ function renderAboutFallback(t, lang) {
       <main class="seo-static-fallback">
         <nav aria-label="Breadcrumb"><a href="${escapeAttr(langPath('/', lang))}">${escapeHtml(t.nav.home)}</a> / <span>${escapeHtml(a.title)}</span></nav>
         <h1>${escapeHtml(a.heroHeadline)}</h1>
-        <p>${escapeHtml(a.intro)}</p>
+        <p>${escapeHtml(a.heroSubtitle)}</p>
         <p><a href="${escapeAttr(langPath('/contact', lang))}">${escapeHtml(t.cta.button)}</a></p>
+        <p>${escapeHtml(a.intro)}</p>
         <p>${escapeHtml(a.heroCard)}</p>
         <ul>${listItems(a.facts)}</ul>
         <p><a href="${escapeAttr(langPath('/projects', lang))}">${escapeHtml(a.selectedWorkLink)}</a></p>
@@ -302,7 +307,7 @@ function renderAboutFallback(t, lang) {
         <ul>${listItems(a.principles)}</ul>
         <h2>${escapeHtml(a.skillsTitle)}</h2>
         <ul>${listItems(a.skills)}</ul>
-        <h2>${escapeHtml(t.home.areas.title)}</h2>
+        <h2>${escapeHtml(t.home.areas.listTitle)}</h2>
         <ul>${areas}</ul>
       </main>
     `;
@@ -341,7 +346,6 @@ function renderServicesFallback(t, lang) {
           <p>${escapeHtml(s.problemSolving.text)}</p>
           <h3>${escapeHtml(s.includes)}</h3>
           <ul>${listItems(s.problemSolving.items)}</ul>
-          ${contactLink}
         </article>
         <h2>${escapeHtml(s.pathsTitle)}</h2>
         <ul>${guideLinks}</ul>
@@ -432,17 +436,25 @@ function buildServicePageHtml(template, id, lang) {
 const RETAIL_PROJECTS = ['project1', 'project2', 'project3', 'project4'];
 const TECHNOLOGY_PROJECTS = ['project5', 'project6', 'project7'];
 
+// Fase 4 (testi di Marketing del 14/12/2026, punto 7): ogni caso ha il mercato
+// e tre campi uguali (contesto, cosa abbiamo fatto, risultato).
+const PROJECT_FIELDS = ['context', 'did', 'outcome'];
+
 function renderProjectsFallback(t, lang) {
   const p = t.projects;
+  const market = (c) => `<p>${escapeHtml(p.labels.market)} ${escapeHtml(c.marketName)}</p>`;
+  const fields = (c, tag) => PROJECT_FIELDS
+    .map((field) => `<${tag}>${escapeHtml(p.labels[field])}</${tag}><p>${escapeHtml(c[field])}</p>`)
+    .join('');
   const retail = RETAIL_PROJECTS
     .map((key) => p[key])
     // Il mercato sta prima del titolo, come nella card React (di solo testo
     // dalla fase 1 di design).
-    .map((c) => `<article><p>${escapeHtml(c.market)} ${escapeHtml(c.marketName)}</p><h2>${escapeHtml(c.title)}</h2><h3>${escapeHtml(c.objective)}</h3><p>${escapeHtml(c.objectiveText)}</p><h3>${escapeHtml(c.results)}</h3><ul>${listItems(c.resultsList)}</ul><ul>${listItems(c.skillsList)}</ul></article>`)
+    .map((c) => `<article>${market(c)}<h2>${escapeHtml(c.title)}</h2>${fields(c, 'h3')}</article>`)
     .join('');
   const technology = TECHNOLOGY_PROJECTS
     .map((key) => p[key])
-    .map((c) => `<article><p>${escapeHtml(p.technology.label)}</p><h3>${escapeHtml(c.title)}</h3><p>${escapeHtml(c.objectiveText)}</p><p>${escapeHtml(c.market)} ${escapeHtml(c.marketName)}</p><h4>${escapeHtml(c.results)}</h4><ul>${listItems(c.resultsList)}</ul><ul>${listItems(c.skillsList)}</ul></article>`)
+    .map((c) => `<article><p>${escapeHtml(p.technology.label)}</p><h3>${escapeHtml(c.title)}</h3>${market(c)}${fields(c, 'h4')}</article>`)
     .join('');
 
   return `
@@ -589,24 +601,26 @@ function buildHomeHtml(template, lang) {
 // Furniture» (2 URL), quindi 48 URL. Data nuova per le pagine cambiate: home,
 // Servizi e About (card nuova), Contatti (modulo), le 5 pagine servizio
 // (blocco di supporto), le 5 aree USA (card nuova) e la privacy.
+// Fase 4 (testi di Marketing del 14/12/2026): cambiano anche Esperienza, FAQ,
+// l'area Caraibi e le sei guide, quindi una sola data per tutte le pagine.
 const CORE_SITEMAP_URLS = [
   { path: '/', lastmod: '2026-12-14', changefreq: 'monthly', priority: '1.0' },
   { path: '/services', lastmod: '2026-12-14', changefreq: 'monthly', priority: '0.9' },
-  { path: '/projects', lastmod: '2026-12-12', changefreq: 'monthly', priority: '0.8' },
+  { path: '/projects', lastmod: '2026-12-14', changefreq: 'monthly', priority: '0.8' },
   { path: '/about', lastmod: '2026-12-14', changefreq: 'monthly', priority: '0.7' },
   { path: '/contact', lastmod: '2026-12-14', changefreq: 'monthly', priority: '0.8' },
-  { path: FAQ_PATH, lastmod: '2026-12-12', changefreq: 'monthly', priority: '0.7' },
+  { path: FAQ_PATH, lastmod: '2026-12-14', changefreq: 'monthly', priority: '0.7' },
 ];
 // Pagine servizio (blocco 2): slug diversi per lingua, quindi `paths` al
 // posto di `path`.
 const SERVICE_LASTMOD = '2026-12-14';
-// Pagine area (blocco 3): anche qui slug diversi per lingua. L'area Caraibi
-// non è cambiata nel blocco 9 e tiene la sua data.
+// Pagine area (blocco 3): anche qui slug diversi per lingua. Dalla fase 4
+// anche l'area Caraibi ha la data comune (pagina arricchita).
 const MARKET_AREA_LASTMOD = '2026-12-14';
-const MARKET_AREA_LASTMOD_BY_ID = { caribbean: '2026-12-12' };
+const MARKET_AREA_LASTMOD_BY_ID = {};
 // Guide e pagine settore (blocco 5): title e meta description nuovi (§6) per
-// tutte e sei, quindi una sola data.
-const SEO_LASTMOD = '2026-12-12';
+// tutte e sei, quindi una sola data. Fase 4: riga e frase nuove su tutte.
+const SEO_LASTMOD = '2026-12-14';
 
 function renderSitemap() {
   const urls = [

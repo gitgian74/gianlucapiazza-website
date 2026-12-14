@@ -12,18 +12,20 @@ export const coreMetaByLang = {
     // export manager», «partner operativo»), che la proposta non usa più.
     '/': {
       title: 'Canali di vendita, sedi ed eventi USA | GP & Partners',
-      description: 'Aiutiamo le aziende italiane ed europee a entrare nel mercato USA: canale di vendita, sede produttiva, ufficio commerciale o evento. Scrivici.',
+      // Fase 4 (testi di Marketing del 14/12/2026, punti 1, 4 e 7):
+      // description nuove di home, /services, /projects e /faq; i title restano.
+      description: 'Aiutiamo le aziende italiane ed europee a entrare nel mercato USA: vendite, sede produttiva, ufficio, eventi e project management contract. Scrivici.',
     },
-    // Indice Servizi: title e description dalla proposta, §6 (blocco 2).
+    // Indice Servizi: title dalla proposta, §6 (blocco 2).
     '/services': {
       title: 'Servizi USA: canale, sede, ufficio, eventi | GP & Partners',
-      description: 'Quattro modi per aiutare le aziende italiane ed europee a entrare nel mercato USA: canale di vendita, sede produttiva, ufficio, eventi.',
+      description: 'Cinque attività per entrare nel mercato USA: canale di vendita, sede produttiva, ufficio commerciale, eventi e project management contract.',
     },
     // Esperienza, About, Contatti e FAQ: title e description dalla proposta,
     // §6 (blocco 4). Privacy: title invariato (§6).
     '/projects': {
       title: 'Esperienza e case study | GP & Partners',
-      description: 'Progetti scelti di distribuzione retail USA, partnership strategiche e tecnologia, descritti senza nomi di clienti. Guarda come si lavora.',
+      description: 'Sette progetti di distribuzione retail, partnership e tecnologia, senza nomi di clienti: contesto, cosa abbiamo fatto, risultato.',
     },
     '/about': {
       title: 'About GP & Partners | US Market Entry',
@@ -37,7 +39,7 @@ export const coreMetaByLang = {
     // le pagine servizio, quindi niente breadcrumb generico in Seo.jsx.
     '/faq': {
       title: 'FAQ: aprire una presenza negli USA | GP & Partners',
-      description: 'Risposte su canali di vendita, sedi produttive, uffici commerciali ed eventi negli USA: come funziona, a chi serve, cosa preparare.',
+      description: 'Risposte su canali di vendita, sedi produttive, uffici, eventi e project management contract negli USA: come funziona e cosa preparare.',
       hasPageJsonLd: true,
     },
     '/privacy': {
@@ -49,18 +51,18 @@ export const coreMetaByLang = {
     // Home: title and description from the repositioning proposal, §6.
     '/': {
       title: 'US Sales Channels, Sites, Offices & Events | GP & Partners',
-      description: 'We help Italian and European companies enter the US market: sales channel, production site, commercial office or high-level event. Write to us.',
+      description: 'We help Italian and European companies enter the US market: sales, production site, office, events and contract project management. Write to us.',
     },
-    // Services index: title and description from the proposal, §6 (block 2).
+    // Services index: title from the proposal, §6 (block 2).
     '/services': {
       title: 'Services: US Channel, Site, Office, Events | GP & Partners',
-      description: 'Four ways we help Italian and European companies enter the US market: sales channel, production site, commercial office, high-level events.',
+      description: 'Five ways Italian and European companies enter the US market: sales channel, production site, commercial office, events, contract project management.',
     },
     // Experience, About, Contact and FAQ: title and description from the
     // proposal, §6 (block 4). Privacy: title unchanged (§6).
     '/projects': {
       title: 'Selected Work & Case Studies | GP & Partners',
-      description: 'Selected projects in US retail distribution, strategic partnerships and technology, described without client names. See how the work is done.',
+      description: 'Seven projects in retail distribution, partnerships and technology, told without client names: context, what we did, outcome.',
     },
     '/about': {
       title: 'About Gianluca Piazza | GP & Partners',
@@ -73,7 +75,7 @@ export const coreMetaByLang = {
     // New page (§5.1): own JSON-LD (FAQPage + BreadcrumbList).
     '/faq': {
       title: 'FAQ: Opening a Presence in the US | GP & Partners',
-      description: 'Answers on US sales channels, production sites, commercial offices and events: how it works, who it is for, what to prepare.',
+      description: 'Answers on US sales channels, production sites, offices, events and contract project management: how it works and what to prepare.',
       hasPageJsonLd: true,
     },
     '/privacy': {
